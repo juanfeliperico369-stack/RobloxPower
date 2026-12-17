@@ -1,5 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pjzpVOA1CIKDwDyiEaXM28U+mtU8ga8BIkNEw0uGFJw=' 'sha256-6zUPJ+TxRty9Mqp31qjKmGLHz1LRCO2tHxfSwg+LxnQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; media-src 'self' data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#0b0b0f"><meta name="color-scheme" content="dark">
 <meta name="description" content="Brazaletes del Poder: RPG de acción estilo cómic y anime. Entrena, forja tu negocio, sobrevive a la Noche y gana el Torneo Mundial. Funciona sin internet.">
@@ -189,8 +191,18 @@ table.tb{width:100%;border-collapse:collapse;font-size:13px}
 .big .panel .say{font-size:19px}.big .panel .who{font-size:26px}.big #quest .qh{font-size:14.5px}.big #quest .qt{font-size:19px}.big #toast div{font-size:17px}.big #coach{font-size:16px}.big .it .ds,.big .card .ds{font-size:14px}.big .sheet p{font-size:17px}.big #feed div{font-size:14px}
 .calm #banner .mega,.calm #banner .kick{animation-duration:2.6s}.calm .ab,#bAct{animation:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ---------- edición Ánima: otra identidad visual sobre el mismo juego ---------- */
+body.ed-anima{--ink:#0a0b14;--red:#7b2cff;--red2:#3b0f7a;--mus:#2de2c4;--mus2:#128a78;--tea:#1e3a8a;--tea2:#0f1d4a;--mag:#ff5fd2}
+body.ed-anima .t1{text-shadow:5px 5px 0 var(--red),10px 10px 0 #000}
+.t3{font-size:clamp(40px,12vw,96px);color:var(--mus);text-shadow:4px 4px 0 var(--red),8px 8px 0 var(--ink);letter-spacing:.06em;margin-top:-.02em;position:relative;z-index:2}
+.vins{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.vin{border:3px solid var(--ink);background:var(--pap);box-shadow:var(--sh);display:flex;flex-direction:column;min-height:150px;transform:rotate(-1deg)}
+.vin.v1{transform:rotate(1deg);background:#fff}.vin.v2{transform:rotate(-.5deg)}
+.vic{flex:1;display:flex;align-items:center;justify-content:center;font-size:44px;background:var(--dots)}
+.vcap{background:var(--mus);color:var(--ink);font-weight:700;font-size:12px;padding:6px;border-top:3px solid var(--ink)}
+@media (max-width:420px){.vins{grid-template-columns:1fr}.vin{min-height:96px;flex-direction:row}.vic{font-size:34px;min-width:70px}.vcap{border-top:0;border-left:3px solid var(--ink);display:flex;align-items:center}}
 
-</style></head><body><noscript>Brazaletes del Poder necesita JavaScript activado.</noscript>
+</style></head><body class="ed-original"><noscript>Brazaletes del Poder necesita JavaScript activado.</noscript>
 <canvas id="cv"></canvas><div id="tone"></div>
 <div id="hud" hidden>
   <div class="htop">
@@ -227,7 +239,7 @@ table.tb{width:100%;border-collapse:collapse;font-size:13px}
    Lo usan el juego (navegador) y tools/sim.js (Node). Todas las fórmulas viven aquí. */
 (function (root) {
 'use strict';
-var VERSION = '0.8.0';
+var VERSION = '0.8.1';
 var SAVE_KEY = 'bdp.save.v1';
 
 /* ---------- utilidades ---------- */
@@ -446,9 +458,9 @@ function makeBots(seed) {
 }
 function newState(o) {
   o = o || {};
-  var orig = ORIG[o.origin] ? o.origin : 'discipulo', O = ORIG[orig], now = o.now || Date.now();
+  var orig = has(ORIG, o.origin) ? o.origin : 'discipulo', O = ORIG[orig], now = o.now || Date.now();
   var seed = (o.seed >>> 0) || ((now ^ 0x5bd1e995) >>> 0) || 7;
-  var el = EL[o.el] && !EL[o.el].lock ? o.el : 'fuego';
+  var el = has(EL, o.el) && !EL[o.el].lock ? o.el : 'fuego';
   var s = {
     v: 1, ver: VERSION, seed: seed, created: now, last: now,
     name: cleanName(o.name) || 'Heroe', origin: orig,
@@ -462,19 +474,54 @@ function newState(o) {
     cnt: { taps: 0, kills: 0, deaths: 0, oroTot: 0, play: 0, tours: 0, wins: 0, best: 0, cook: 0, harvest: 0, chest: 0 },
     tours: [], title: '', pend: null,
     bots: makeBots(seed),
-    cfg: { snd: 1, mus: 1, q: 1, vib: 1, big: 0, calm: 0 }
+    cfg: { snd: 1, mus: 1, q: 1, vib: 1, big: 0, calm: 0, dif: 1 }
   };
   BLD.forEach(function (d) { s.tyc[d.id] = 0; });
   return s;
 }
 function isNum(v) { return typeof v === 'number' && isFinite(v); }
+function has(o, k) { return typeof k === 'string' && Object.prototype.hasOwnProperty.call(o, k); }
+function badKey(k) { return k === '__proto__' || k === 'constructor' || k === 'prototype'; }
+/* Limpia datos no confiables (archivo importado / localStorage): sin claves peligrosas, profundidad y tamaño acotados, solo tipos JSON. */
+function scrub(v, dep) {
+  if (v === null || typeof v === 'boolean') return v;
+  if (typeof v === 'number') return isFinite(v) ? v : 0;
+  if (typeof v === 'string') return v.slice(0, 200);
+  if (dep > 8 || typeof v !== 'object') return undefined;
+  if (Array.isArray(v)) return v.slice(0, 200).map(function (x) { var c = scrub(x, dep + 1); return c === undefined ? null : c; });
+  var r = {}, ks = Object.keys(v).slice(0, 400);
+  for (var i = 0; i < ks.length; i++) { var k = ks[i]; if (badKey(k) || k.length > 64) continue; var c = scrub(v[k], dep + 1); if (c !== undefined) r[k] = c; }
+  return r;
+}
+function nn(v) { return isNum(v) && v > 0 ? v : 0; } /* número no negativo */
+function onlyNums(m, ok) { var r = {}; for (var k in m) if (has(m, k) && isNum(m[k]) && (!ok || ok(k))) r[k] = m[k]; return r; }
+var BOTN = /^[A-Za-z0-9_]{1,24}$/;
+function titleOk(t) {
+  if (t === '' || t === 'Corazón de Ánima' || t === 'Nuevo Anfitrión' || t === 'Guardián del Origen') return true;
+  for (var i = 0; i < LEAGUES.length; i++) if (LEAGUES[i].title === t) return true;
+  for (var j = 0; j < SIDE.length; j++) if (SIDE[j].title === t) return true;
+  return false;
+}
+function cleanDaily(dl) {
+  if (!dl || typeof dl.day !== 'string' || !/^[0-9-]{0,12}$/.test(dl.day) || !Array.isArray(dl.q) || dl.q.length > 3) return { day: '', q: [] };
+  var q = [];
+  for (var i = 0; i < dl.q.length; i++) {
+    var x = dl.q[i], t = null;
+    if (!x || !isNum(x.n) || x.n < 0 || !isNum(x.p)) return { day: '', q: [] };
+    for (var j = 0; j < DQ.length; j++) if (DQ[j].k === x.k && DQ[j].st === x.st && DQ[j].z === x.z) t = DQ[j];
+    if (!t) return { day: '', q: [] };
+    q.push({ k: t.k, st: t.st, z: t.z, n: x.n, p: nn(x.p), done: x.done ? 1 : 0, t: t.k === 'oro' ? 'Gana ' + fmt(x.n) + ' de oro' : t.t });
+  }
+  return { day: dl.day, q: q };
+}
 /* Repara/migra un objeto cargado (de localStorage o de un archivo exportado). Devuelve estado válido o null. */
 function migrate(o) {
-  if (!o || typeof o !== 'object' || !o.stats || !o.name) return null;
-  var d = newState({ origin: o.origin, name: o.name, seed: o.seed, el: (o.brz && o.brz[0] && o.brz[0].el) || 'fuego', now: o.created });
+  o = scrub(o, 0);
+  if (!o || typeof o !== 'object' || Array.isArray(o) || !o.stats || typeof o.stats !== 'object' || !o.name) return null;
+  var d = newState({ origin: o.origin, name: o.name, seed: o.seed, el: (o.brz && o.brz[0] && o.brz[0].el) || 'fuego', now: isNum(o.created) ? o.created : undefined });
   (function merge(t, f) {
     for (var k in t) {
-      if (!(k in f)) continue;
+      if (!has(f, k)) continue;
       var tv = t[k], fv = f[k];
       if (Array.isArray(tv)) { if (Array.isArray(fv)) t[k] = fv; }
       else if (tv && typeof tv === 'object') { if (fv && typeof fv === 'object' && !Array.isArray(fv)) { if (Object.keys(tv).length === 0) t[k] = fv; else merge(tv, fv); } } /* mapas vacíos por defecto (side, tips, unlock): se copian enteros */
@@ -483,29 +530,49 @@ function migrate(o) {
       else if (tv === null && fv && typeof fv === 'object') t[k] = fv;
     }
   })(d, o);
+  /* --- validación campo por campo (nada externo llega sin revisar a la pantalla ni a las reglas) --- */
+  if (!has(ORIG, d.origin)) d.origin = 'discipulo';
+  ['skin', 'shirt', 'hair'].forEach(function (k) { d.look[k] = clamp(d.look[k] | 0, 0, LOOK[k].length - 1); });
+  ['oro', 'gemas', 'chispas', 'legado', 'elix', 'caja'].forEach(function (k) { d[k] = nn(d[k]); });
+  d.en = clamp(d.en, 0, 1e6); if (d.hp !== -1) d.hp = nn(d.hp);
+  ['fue', 'tec', 'esp'].forEach(function (k) { d.stats[k] = nn(d.stats[k]); d.gear[k] = clamp(d.gear[k] | 0, 0, 1e4); });
+  for (var ck in d.cnt) d.cnt[ck] = nn(d.cnt[ck]);
+  for (var fk in d.cfg) d.cfg[fk] = fk === 'dif' ? clamp(Math.round(d.cfg[fk]), 0, 2) : d.cfg[fk] ? 1 : 0;
   ['tyc', 'cos'].forEach(function (k) { for (var q in d[k]) if (!isNum(d[k][q]) || d[k][q] < 0) d[k][q] = 0; });
-  d.brz = (d.brz || []).filter(function (b) { return b && EL[b.el] && isNum(b.t) && isNum(b.id); }).map(function (b) { return { id: b.id | 0, el: b.el, t: clamp(b.t | 0, 0, 4), m: isNum(b.m) && b.m > 0 ? b.m : 0 }; });
+  d.brz = (d.brz || []).filter(function (b) { return b && has(EL, b.el) && isNum(b.t) && isNum(b.id); }).slice(0, 64).map(function (b) { return { id: b.id | 0, el: b.el, t: clamp(b.t | 0, 0, 4), m: isNum(b.m) && b.m > 0 ? b.m : 0 }; });
   if (!d.brz.length) d.brz = [{ id: 1, el: 'fuego', t: 0, m: 0 }];
   if (!d.brz.some(function (b) { return b.id === d.eq; })) d.eq = d.brz[0].id;
-  d.nid = Math.max(d.nid, d.brz.reduce(function (m, b) { return Math.max(m, b.id); }, 0) + 1);
+  d.nid = Math.max(d.nid | 0, d.brz.reduce(function (m, b) { return Math.max(m, b.id); }, 0) + 1);
   if (!Array.isArray(d.bots) || d.bots.length !== 99) d.bots = makeBots(d.seed);
-  d.friends = d.friends.filter(function (f) { return f && isNum(f.bi) && f.bi >= 0 && f.bi < 99; }).slice(0, 12);
+  else { var B0 = null; d.bots = d.bots.map(function (b, i) { if (b && typeof b.n === 'string' && BOTN.test(b.n) && isNum(b.p) && b.p >= 0 && ELK5.indexOf(b.el) >= 0 && isNum(b.h)) return { n: b.n, p: b.p, el: b.el, h: b.h }; B0 = B0 || makeBots(d.seed); return B0[i]; }); }
+  d.friends = d.friends.filter(function (f) { return f && isNum(f.bi) && f.bi >= 0 && f.bi < 99 && (f.bi | 0) === f.bi; }).slice(0, 12).map(function (f) { return { bi: f.bi, af: clamp(nn(f.af), 0, 100) }; });
   d.party = d.party.filter(function (bi) { return d.friends.some(function (f) { return f.bi === bi; }); }).slice(0, 2);
-  for (var sid in d.side) if (!SIDEI[sid] || !d.side[sid] || !isNum(d.side[sid].n)) delete d.side[sid];
-  for (var fid in d.frag) if (!FRAGI[fid]) delete d.frag[fid];
-  if (d.clan.id && !CLANI[d.clan.id]) d.clan.id = '';
-  if (d.evt && !EVENTI[d.evt]) d.evt = '';
-  for (var aid in d.ach) if (!ACHI[aid]) delete d.ach[aid];
-  for (var fid2 in d.fish) if (!FISHI[fid2] || !isNum(d.fish[fid2])) delete d.fish[fid2];
+  var sd = {}; for (var sid in d.side) { var sv = d.side[sid]; if (has(SIDEI, sid) && sv && typeof sv === 'object' && isNum(sv.n) && (sv.s === 1 || sv.s === 2)) { sd[sid] = { s: sv.s, n: nn(sv.n) }; if (sv.nt) sd[sid].nt = 1; } } d.side = sd;
+  d.frag = onlyNums(d.frag, function (k) { return has(FRAGI, k); });
+  if (d.clan.id && !has(CLANI, d.clan.id)) d.clan.id = '';
+  ['since', 'week', 'pts'].forEach(function (k) { d.clan[k] = nn(d.clan[k]); });
+  var cl = d.clan.last; d.clan.last = cl && isNum(cl.w) && isNum(cl.place) && isNum(cl.gems) && isNum(cl.pts) ? { w: cl.w, place: cl.place, gems: cl.gems, pts: cl.pts } : {};
+  if (d.evt && !has(EVENTI, d.evt)) d.evt = '';
+  d.ach = onlyNums(d.ach, function (k) { return has(ACHI, k); });
+  d.fish = onlyNums(d.fish, function (k) { return has(FISHI, k); });
+  d.tips = onlyNums(d.tips, function (k) { return /^[\w-]{1,32}$/.test(k); });
+  d.unlock = onlyNums(d.unlock, function (k) { return /^[\w-]{1,32}$/.test(k); });
+  d.compras = onlyNums(d.compras, function (k) { return /^[\w-]{1,64}$/.test(k); }); /* recibos de compra (PurchaseId) */
   d.farm.p = d.farm.p.filter(isNum).map(function (x) { return clamp(x, 0, 1); }).slice(0, 16); if (!d.farm.p.length) d.farm.p = [0];
   d.farm.lv = clamp(d.farm.lv | 0, 0, 15); d.farm.auto = clamp(d.farm.auto | 0, 0, 4);
-  for (var tk in d.trof) if (!LEAGUEI[tk] || !isNum(d.trof[tk])) delete d.trof[tk];
-  for (var hk in d.house.f) if (!FURNI[hk]) delete d.house.f[hk];
-  for (var sk2 in d.styles) if (!STYLES[sk2]) delete d.styles[sk2];
+  d.trof = onlyNums(d.trof, function (k) { return has(LEAGUEI, k); });
+  d.house.f = onlyNums(d.house.f, function (k) { return has(FURNI, k); });
+  d.styles = onlyNums(d.styles, function (k) { return has(STYLES, k); });
   if (d.style && !d.styles[d.style]) d.style = '';
-  if (d.pet && !petOwned(d, d.pet)) d.pet = '';
-  d.story.i = clamp(d.story.i | 0, 0, STORY.length - 1);
-  if (!ZONES[d.zone]) d.zone = 'plaza';
+  if (d.pet && !(has(PETI, d.pet) && petOwned(d, d.pet))) d.pet = '';
+  d.story.i = clamp(d.story.i | 0, 0, STORY.length - 1); d.story.n = nn(d.story.n);
+  if (d.story.seen && !has(STI, d.story.seen)) d.story.seen = '';
+  if (!has(ZONES, d.zone)) d.zone = 'plaza';
+  if (!titleOk(d.title)) d.title = '';
+  if (d.ending !== 'compartir' && d.ending !== 'corona') d.ending = '';
+  d.daily = cleanDaily(d.daily);
+  d.tours = d.tours.filter(function (x) { return x && isNum(x.d) && isNum(x.r) && isNum(x.pct) && isNum(x.lost) && isNum(x.p0); }).slice(0, 20).map(function (x) { var r = { d: x.d, r: clamp(x.r, 1, 100), pct: x.pct, lost: x.lost, p0: x.p0 }; if (has(LEAGUEI, x.lg)) r.lg = x.lg; return r; });
+  d.pend = d.pend && isNum(d.pend.r) && isNum(d.pend.t) ? { r: clamp(Math.round(d.pend.r), 1, 100), t: d.pend.t } : null;
   d.name = cleanName(d.name) || 'Heroe'; d.v = 1; d.ver = VERSION;
   return d;
 }
@@ -1069,6 +1136,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = API;
 </script>
 <script>
 (function(){'use strict';
+var ED = {"id":"original","ver":"0.8.1","core":"0.8.1","name":"Brazaletes del Poder","short":"Brazaletes","save":"","site":"https://juanfeliperico369-stack.github.io/RobloxPower/"};
 /* BRAZALETES DEL PODER · motor: mapas, entidades, render cómic, combate, torneo.
    Se concatena con ui.js dentro de un mismo IIFE (ver tools/build.js). */
 var C = window.BDP, S = null, $ = function (id) { return document.getElementById(id); };
@@ -1525,7 +1593,7 @@ function drawPortal(g, o) {
   var c = o.to === 'plaza' ? '#f0b429' : o.to === 'tierras' ? '#e0262f' : o.to === 'coliseo' ? '#a42cff' : o.to === 'dojo' ? '#ff8fb8' : '#39c8ff', p = (time * 1.5) % 1;
   g.lineWidth = 4; g.strokeStyle = c; g.globalAlpha = .9; g.beginPath(); g.ellipse(o.x, o.y, 26, 12, 0, 0, TAU); g.stroke();
   g.globalAlpha = 1 - p; g.beginPath(); g.ellipse(o.x, o.y - p * 30, 26 * (1 - p * .4), 12 * (1 - p * .4), 0, 0, TAU); g.stroke(); g.globalAlpha = 1;
-  ctext(g, C.ZONES[o.to].n, o.x, o.y - 44, 14, c);
+  var lk = !zoneOpen(o.to); ctext(g, (lk ? '🔒 ' : '') + C.ZONES[o.to].n, o.x, o.y - 44, 14, lk ? '#9b917c' : c);
 }
 
 /* ---------- entidades ---------- */
@@ -1611,7 +1679,7 @@ function dmgFoe(f, d, big, kx, ky, kb) {
   var kf = f.boss ? .25 : f.pvp ? (f.st === 'wind' ? 0 : .4) : 1; /* los rivales no se interrumpen al cargar su golpe */
   var af = C.afin(C.eqB(S).el, f.el); d *= af;
   if (af !== 1 && time - (f.afT || -9) > 1.2) { f.afT = time; txt(f.x + 26, f.y - 88, af > 1 ? '¡EFICAZ!' : 'RESISTE', af > 1 ? '#2dffb3' : '#9b917c', 15, .8); }
-  d = Math.max(1, d); f.hp -= d; f.flash = .12; f.kbx = kx * kb * kf; f.kby = ky * kb * kf; f.kbT = kf ? .12 : 0;
+  d = Math.max(1, d * difM().o); f.hp -= d; f.flash = .12; f.kbx = kx * kb * kf; f.kby = ky * kb * kf; f.kbT = kf ? .12 : 0;
   if (f.st === 'idle' || f.st === 'home') f.st = 'chase';
   txt(f.x, f.y - 50, C.fmt(d), big ? '#f0b429' : '#fff', big ? 24 : 17);
   burst(f.x + rnd(-6, 6), f.y - 22, big ? '#f0b429' : '#fff', big);
@@ -1629,7 +1697,7 @@ function killFoe(f) {
       if (r.ch) txt(f.x - 30, f.y - 60, '+' + r.ch + ' ✧', '#39c8ff', 16, 1.2); if (r.gem) toast('¡Encontraste 1 gema! ◆', 'gold');
       sfx('coin'); orbs(f.x, f.y, '#2dffb3', 4); orbs(f.x, f.y, '#f0b429', 3); if (r.ch) orbs(f.x, f.y, '#39c8ff', 2);
       refreshCombat(); if (f.type === 'rival' && f.bi >= 0 && S.bots[f.bi]) S.bots[f.bi].p *= .97;
-      if (f.type === 'rival') feed('<b>' + S.name + '</b> venció a ' + f.name + ' en PvP');
+      if (f.type === 'rival') feed('<b>' + esc(S.name) + '</b> venció a ' + esc(f.name) + ' en PvP');
     }
     if (f.type === 'golem') MAP.golemT = 60;
     if (f.type === 'reyeco' || f.type === 'alfa') { MAP.bossT[f.type] = 90; banner('¡' + C.FOES[f.type].n.toUpperCase() + ' CAE!', '+chispas garantizadas'); }
@@ -1640,7 +1708,7 @@ function hurtP(d, src) {
   if (P.dead || mode === 'off') return;
   if (P.iT > 0) { if (P.dashT > 0) txt(P.x, P.y - 60, '¡ESQUIVA!', '#2dffb3', 18, .6); return; }
   d = d * (1 - P.cs.def) * (P.shieldT > 0 ? .4 : 1) * (src && src.el ? C.afin(src.el, C.eqB(S).el) : 1); tip('esquiva', 'Las zonas ROJAS avisan un ataque. Toca » ESQUIVA: eres invulnerable un instante.');
-  P.hp -= d; P.iT = .35; P.flash = .15; P.lastHurt = time; shake(6); vib(30); sfx('hurt');
+  d *= difM().i; P.hp -= d; P.iT = .35; P.flash = .15; P.lastHurt = time; shake(6); vib(30); sfx('hurt');
   txt(P.x, P.y - 56, '-' + C.fmt(d), '#e0262f', 19);
   if (src) { var dx = P.x - src.x, dy = P.y - src.y, l = Math.hypot(dx, dy) || 1; P.kbx = dx / l * 220; P.kby = dy / l * 220; P.kbT = .12; }
   if (P.hp <= 0) playerDown();
@@ -1811,7 +1879,7 @@ function stepTo(e, tx, ty, sp, dt) { var dx = tx - e.x, dy = ty - e.y, l = Math.
 function emoY(e) { if (!e.emo || e.mv) return 0; return e.emo.k === 'baile' ? Math.abs(Math.sin(time * 8)) * 6 : e.emo.k === 'sentar' ? -7 : 0; }
 function emoA(e) { if (!e.emo || e.mv) return 0; return (e.emo.k === 'saludo' || e.emo.k === 'baile') && Math.sin(time * (e.emo.k === 'baile' ? 9 : 14)) > 0 ? 1 : 0; }
 function emote(e, k) { e.emo = { k: k, t: k === 'sentar' ? 1e9 : 3.5 }; }
-function say(e, t) { e.bub = { t: t, life: 4 }; if (e.name) feed('<b>' + e.name + ':</b> ' + t); }
+function say(e, t) { e.bub = { t: t, life: 4 }; if (e.name) feed('<b>' + esc(e.name) + ':</b> ' + esc(t)); }
 function quickChat(t) {
   say(P, t); P.name = S.name;
   if (t.indexOf('Amigos') >= 0) {
@@ -1942,6 +2010,13 @@ function interact() { if (curInter && !P.dead && mode === 'world') { sfx('ui'); 
 
 /* ---------- objetivo (flecha guía) ---------- */
 var ZG = { plaza: ['coliseo', 'tierras', 'dojo', 'forja', 'villa'], dojo: ['plaza'], forja: ['plaza', 'huertos'], tierras: ['plaza', 'bosque'], coliseo: ['plaza'], huertos: ['forja'], bosque: ['tierras'], villa: ['plaza'] };
+/* ---------- edición Ánima: dificultad y zonas guiadas por la historia (en la Original todo queda como siempre) ---------- */
+var DIFS = [{ n: 'Relajado', d: 'Recibes menos daño y golpeas más fuerte. Ideal para disfrutar la historia.', i: .6, o: 1.25 }, { n: 'Normal', d: 'La experiencia pensada para todos.', i: 1, o: 1 }, { n: 'Desafío', d: 'Los enemigos pegan más y resisten. Para expertos.', i: 1.35, o: .9 }];
+function difM() { return ED.id === 'anima' && S ? DIFS[S.cfg.dif] || DIFS[1] : DIFS[1]; }
+var ZREQ = { tierras: 3, huertos: 5, coliseo: 7, bosque: 7, villa: 8 }; /* índice de la misión de historia que abre cada zona */
+function zoneOpen(z) { if (ED.id !== 'anima' || !S || !(z in ZREQ)) return true; return S.story.i >= ZREQ[z] || C.ORIG[S.origin].z === z || S.zone === z; }
+var lockMsgT = -9;
+function zoneLockedMsg(z) { if (time - lockMsgT < 2.5) return; lockMsgT = time; toast('🔒 ' + C.ZONES[z].n + ' se abre con la misión «' + C.STORY[ZREQ[z]].t + '»', 'bad'); sfx('ui'); }
 function hop(a, z) { /* siguiente zona en el camino más corto de a → z */
   var prev = {}, q = [a]; prev[a] = a;
   while (q.length) { var c = q.shift(); if (c === z) break; (ZG[c] || []).forEach(function (n) { if (!(n in prev)) { prev[n] = c; q.push(n); } }); }
@@ -1971,7 +2046,7 @@ function update(dt) {
     curInter = findInter();
     if (MAP.id === 'tierras') spawnFoes(dt);
     P.portCd -= dt;
-    if (P.portCd <= 0 && !P.dead) for (var i = 0; i < MAP.portals.length; i++) { var pt = MAP.portals[i]; if (Math.hypot(pt.x - P.x, pt.y - P.y) < 24) { P.portCd = 2; go(pt.to, MAP.id); return; } }
+    if (P.portCd <= 0 && !P.dead) for (var i = 0; i < MAP.portals.length; i++) { var pt = MAP.portals[i]; if (Math.hypot(pt.x - P.x, pt.y - P.y) < 24) { if (!zoneOpen(pt.to)) { P.portCd = 1.5; zoneLockedMsg(pt.to); continue; } P.portCd = 2; go(pt.to, MAP.id); return; } }
   } else curInter = null;
   updPlayer(dt);
   for (var j = 0; j < ents.length; j++) {
@@ -2175,7 +2250,7 @@ function updNight(dt) {
   TR.shT += dt; var want = Math.min(9 + TR.L.i, 3 + TR.L.i + Math.floor(TR.t / 11)), have = ents.filter(function (e) { return e.type === 'sombra'; }).length; if (have < want && TR.shT > 2) { TR.shT = 0; addShadow(); }
   var alive = C.aliveAt(TR.t, TR.L.night);
   while (99 - TR.out > alive && TR.out < TR.order.length) {
-    var fi = TR.order[TR.out++], b = TR.field[fi]; feed('✖ <b>' + b.n + '</b> cayó en la oscuridad');
+    var fi = TR.order[TR.out++], b = TR.field[fi]; feed('✖ <b>' + esc(b.n) + '</b> cayó en la oscuridad');
     ents.forEach(function (e) { if (e.k === 'cont' && e.fi === fi) { e.dead = 1; parts(e.x, e.y - 20, '#000', 12); txt(e.x, e.y - 60, '¡AAAH!', '#fff', 18); } });
   }
   TR.pendT -= dt; if (TR.pendT <= 0) { TR.pendT = 1; C.setPend(S, 99 - TR.out + 1); }
@@ -2230,7 +2305,7 @@ function updCerco(dt) {
   if (TR.cs <= 0 && nf < 5 + TR.L.i) { TR.cs = 3.2; var a2 = rnd(0, TAU), d2 = Math.min(r * .9, 260), fx2 = P.x + Math.cos(a2) * d2, fy2 = P.y + Math.sin(a2) * d2; if (!hitT(fx2, fy2, 12)) { var f = mkFoe(Math.random() < .6 ? 'eco' : 'lobo', fx2, fy2, TR.P * .5); f.st = 'chase'; f.aggro = 2000; ents.push(f); parts(fx2, fy2 - 10, '#a42cff', 8); } }
   ents.forEach(function (e) { if (e.k === 'cont') { var d3 = Math.hypot(e.x - cx, e.y - cy); if (d3 > r - 30) { e.tx = cx + (e.x - cx) / d3 * (r - 80) * Math.random(); e.ty = cy + (e.y - cy) / d3 * (r - 80) * Math.random(); } } });
   var alive = C.aliveAt2(TR.ct);
-  while (99 - TR.out > alive && TR.out < TR.order.length) { var fi = TR.order[TR.out++], b = TR.field[fi]; feed('✖ <b>' + b.n + '</b> quedó fuera del cerco'); ents.forEach(function (e) { if (e.k === 'cont' && e.fi === fi) { e.dead = 1; parts(e.x, e.y - 20, '#a42cff', 12); } }); }
+  while (99 - TR.out > alive && TR.out < TR.order.length) { var fi = TR.order[TR.out++], b = TR.field[fi]; feed('✖ <b>' + esc(b.n) + '</b> quedó fuera del cerco'); ents.forEach(function (e) { if (e.k === 'cont' && e.fi === fi) { e.dead = 1; parts(e.x, e.y - 20, '#a42cff', 12); } }); }
   TR.pendT -= dt; if (TR.pendT <= 0) { TR.pendT = 1; C.setPend(S, 99 - TR.out + 1); }
   var left = Math.max(0, C.TOUR.cercoT - TR.ct);
   tbar('CERCO · <b>' + Math.ceil(left) + 's</b> · QUEDAN <b>' + (99 - TR.out + (P.dead ? 0 : 1)) + '</b> · PASAN 16');
@@ -2267,10 +2342,10 @@ function loadDuel(o) {
 }
 function updDuel(dt) {
   var f = TR.opp;
-  if (TR.cd > 0) { var c0 = Math.ceil(TR.cd); TR.cd -= dt; if (Math.ceil(TR.cd) !== c0) { if (TR.cd > 0) banner(String(Math.ceil(TR.cd)), ''); else { banner('¡PELEA!', ''); f.frozen = 0; } sfx('ui'); } tbar('VS <b>' + f.name + '</b> · PODER <b>' + C.fmt(f.eP) + '</b>'); return; }
+  if (TR.cd > 0) { var c0 = Math.ceil(TR.cd); TR.cd -= dt; if (Math.ceil(TR.cd) !== c0) { if (TR.cd > 0) banner(String(Math.ceil(TR.cd)), ''); else { banner('¡PELEA!', ''); f.frozen = 0; } sfx('ui'); } tbar('VS <b>' + esc(f.name) + '</b> · PODER <b>' + C.fmt(f.eP) + '</b>'); return; }
   if (TR.ended) return;
   TR.dt += dt; var left = Math.max(0, (TR.boss ? 120 : 60) - TR.dt);
-  tbar('VS <b>' + f.name + '</b> · <b>' + Math.ceil(left) + 's</b> · TÚ ' + Math.round(P.hp / P.cs.maxHp * 100) + '% · ÉL ' + Math.round(Math.max(0, f.hp) / f.maxHp * 100) + '%');
+  tbar('VS <b>' + esc(f.name) + '</b> · <b>' + Math.ceil(left) + 's</b> · TÚ ' + Math.round(P.hp / P.cs.maxHp * 100) + '% · ÉL ' + Math.round(Math.max(0, f.hp) / f.maxHp * 100) + '%');
   if (f.hp <= 0 || f.dead) { TR.ended = 1; hitstop = .3; setTimeout(function () { duelEnd(true); }, 1200); }
   else if (left <= 0) { TR.ended = 1; duelEnd(P.hp / P.cs.maxHp >= f.hp / f.maxHp); }
 }
@@ -2307,12 +2382,14 @@ function vantEnd(won) {
 }
 
 /* BRAZALETES DEL PODER · interfaz: portada, creación, HUD, diálogos, paneles, minijuegos, guardado, entrada. */
+var SKEY = C.SAVE_KEY + (ED.save || ''), ANIMA = ED.id === 'anima';
 var DLG = { q: null, i: 0, cb: null, full: '', shown: 0, tm: 0 }, PANEL = null, SC = { busy: 0 }, lastRank = -1, installEv = null;
 
 /* ---------- avisos ---------- */
 function toast(m, c) { var d = document.createElement('div'); d.className = c || ''; d.textContent = m; var t = $('toast'); t.appendChild(d); while (t.children.length > 3) t.removeChild(t.firstChild); setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 2800); }
-function banner(big, small) { $('banner').innerHTML = '<div class="mega">' + big + '</div>' + (small ? '<span class="kick">' + small + '</span>' : ''); }
-function whisper(t) { $('banner').innerHTML = '<span class="kick" style="color:#c77dff;font-size:24px">' + t + '</span>'; }
+function mk(tag, cls, txt, st) { var e = document.createElement(tag); e.className = cls; e.textContent = txt; if (st) e.style.cssText = st; return e; } /* texto plano: nunca HTML */
+function banner(big, small) { var b = $('banner'); b.textContent = ''; b.appendChild(mk('div', 'mega', String(big))); if (small) b.appendChild(mk('span', 'kick', String(small))); }
+function whisper(t) { var b = $('banner'); b.textContent = ''; b.appendChild(mk('span', 'kick', String(t), 'color:#c77dff;font-size:24px')); }
 function feed(h) { var f = $('feed'), d = document.createElement('div'); d.innerHTML = h; f.appendChild(d); while (f.children.length > 5) f.removeChild(f.firstChild); setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 7000); }
 function tbar(h) { $('tbar').innerHTML = h; }
 function flashScreen() { if (S && S.cfg.calm) return; var f = $('fade'); f.style.background = '#5a0010'; f.classList.add('on'); setTimeout(function () { f.classList.remove('on'); setTimeout(function () { f.style.background = '#000'; }, 300); }, 90); }
@@ -2418,6 +2495,7 @@ function rewardText(r) { var a = []; if (r.oro) a.push('+' + C.fmt(r.oro) + ' or
 function storyCheck(force) {
   if (!S || SC.busy || DLG.q || (mode !== 'world' && !force) || paused) return;
   for (var sid in S.side) { var sx = S.side[sid]; if (sx.s === 1 && !sx.nt && C.sideReady(S, sid)) { sx.nt = 1; toast('Secundaria lista: vuelve con ' + C.NPC[C.SIDEI[sid].who].n + ' ✓', 'gold'); sfx('up'); } }
+  if (actoCheck()) return;
   var st = C.STORY[S.story.i];
   if (S.story.seen !== st.id) { S.story.seen = st.id; var i = C.stepDialog(S, 'i'); if (i) { SC.busy = 1; dialog(i, function () { SC.busy = 0; questBox(); }); return; } }
   if (C.stepDone(S)) {
@@ -2439,7 +2517,7 @@ function openPanel(n, a) { if ($('ov').hidden) paused++; $('ov').hidden = false;
 function closePanel() { if (!$('ov').hidden) { $('ov').hidden = true; paused = Math.max(0, paused - 1); } var p = PANEL; PANEL = null; if (S) hudFull(); return p; }
 function renderPanel() {
   if (!PANEL) return; var sh = $('ov').querySelector('.sheet'), sc = sh ? sh.scrollTop : 0, fn = PANELS[PANEL.n];
-  var h = fn(PANEL.a), pap = ['res', 'cine', 'choice', 'page'].indexOf(PANEL.n) >= 0, nox = ['strat', 'res', 'cine', 'choice', 'page'].indexOf(PANEL.n) >= 0;
+  var h = fn(PANEL.a), pap = ['res', 'cine', 'choice', 'page', 'acto'].indexOf(PANEL.n) >= 0, nox = ['strat', 'res', 'cine', 'choice', 'page', 'acto', 'pausa'].indexOf(PANEL.n) >= 0;
   $('ov').innerHTML = '<div class="sheet' + (pap ? ' pap' : '') + '">' + (nox ? '' : '<button class="x" data-a="close" aria-label="Cerrar">✕</button>') + h + '</div>';
   var s2 = $('ov').querySelector('.sheet'); s2.scrollTop = sc; afford();
   var pc = $('ov').querySelector('canvas[data-av]'); if (pc) { var g = pc.getContext('2d'); g.save(); g.translate(pc.width / 2, pc.height - 12); g.scale(2.4, 2.4); drawAvatar(g, 0, 0, playerLook(), { dir: 0, el: brzColor(), aura: S.cos.aura ? brzColor() : 0 }); g.restore(); }
@@ -2538,7 +2616,15 @@ var PANELS = {
     var q = r.rank === 1 ? 'Ganaste sin quitarle nada a nadie… ¿o no? Mira quién aplaude en el palco.' : r.rank <= 10 ? 'Tan cerca. El poder vuelve; la experiencia se queda.' : r.rank <= 32 ? 'Sobreviviste a la Noche. Eso ya es mucho.' : 'Caer es parte del camino. Lo que perdiste lo puedes recuperar; lo que aprendiste, no se pierde.';
     return h + '<p class="kick" style="color:#8a1219">“' + q + '”</p><button class="btn red" data-a="resOk">Continuar</button>';
   },
-  cine: function (a) { return '<div class="band"><span class="spaced">BRAZALETES DEL PODER</span><span class="spaced">EDICIÓN ESPECIAL</span></div><h2 class="mega" style="font-size:clamp(40px,12vw,72px)">' + a.t + '</h2><p class="kick" style="color:#8a1219">' + a.s + '</p><button class="btn red" data-a="cineOk">¡Comenzar!</button>'; },
+  cine: function (a) { return '<div class="band"><span class="spaced">' + esc(ED.name.toUpperCase()) + '</span><span class="spaced">EDICIÓN ESPECIAL</span></div><h2 class="mega" style="font-size:clamp(40px,12vw,72px)">' + a.t + '</h2><p class="kick" style="color:#8a1219">' + a.s + '</p><button class="btn red" data-a="cineOk">¡Comenzar!</button>'; },
+  acto: function (a) {
+    var A = ACTOS[a.n]; return '<div class="band"><span class="spaced">' + A.k + '</span><span class="spaced">ÁNIMA · VIÑETAS</span></div><h2 class="mega" style="font-size:clamp(34px,10vw,60px)">' + A.t + '</h2><div class="vins">' +
+      A.f.map(function (v, i) { return '<div class="vin v' + i + '"><div class="vic">' + v[0] + '</div><div class="vcap">' + v[1] + '</div></div>'; }).join('') + '</div><button class="btn red" data-a="actoOk">Seguir la historia</button>';
+  },
+  pausa: function (a) {
+    return '<div class="band"><span class="spaced">PAUSA SALUDABLE</span><span class="spaced">' + a.min + ' MIN</span></div><h2 class="mega">¿Un respiro?</h2><p>Llevas <b>' + a.min + ' minutos</b> jugando. Buen momento para estirarte, tomar agua y descansar la vista mirando algo lejano unos segundos.</p>' + sessHTML() +
+      '<div class="row" style="margin-top:12px">' + bt('pausaOk', '', 'Seguir jugando', undefined, '', 'tea') + bt('pausaSalir', '', 'Guardar y salir', undefined, '', 'red') + '</div>';
+  },
   choice: function () {
     return '<div class="band"><span class="spaced">ACTO III · LA DECISIÓN</span><span class="spaced">FINAL</span></div><h2 class="mega">El Brazalete del Origen</h2><p>Tienes en tus manos el poder de miles. Nima te mira en silencio.</p><div class="list">' +
       '<button class="it" data-a="choose" data-v="compartir" style="background:#0f5c66;color:#fff"><div class="ic">💛</div><div class="tx"><div class="nm">Romperlo y devolver el poder</div><div class="ds" style="color:#e3d3b0">Ánima entera se fortalece. Tú ganas un gran Legado.</div></div></button>' +
@@ -2596,7 +2682,7 @@ var PANELS = {
     }
     if (t === 'mis') {
       var st = C.STORY[S.story.i], pr = C.stepProg(S);
-      h += '<div class="spaced gold">Historia · Acto ' + Math.min(3, st.act) + '</div><h2 class="mega" style="font-size:36px">' + st.t + '</h2><p>' + C.stepHint(S) + (pr[1] > 1 ? ' · ' + C.fmt(pr[0]) + '/' + C.fmt(pr[1]) : '') + '</p>';
+      h += '<div class="spaced gold">Historia · ' + (st.act <= 4 ? 'Acto ' + ['I', 'II', 'III', 'IV'][st.act - 1] : 'Epílogo') + '</div><h2 class="mega" style="font-size:36px">' + st.t + '</h2><p>' + C.stepHint(S) + (pr[1] > 1 ? ' · ' + C.fmt(pr[0]) + '/' + C.fmt(pr[1]) : '') + '</p>';
       h += '<div class="spaced gold" style="margin:12px 0 6px">Secundarias</div><div class="list">';
       C.SIDE.forEach(function (q) { var x = S.side[q.id]; if (!x && S.story.i < C.STI[q.req]) return; h += item(x && x.s === 2 ? '✅' : x ? '📜' : '❔', q.t + ' · ' + C.NPC[q.who].n, x && x.s === 2 ? 'Completada' : x ? q.h + ' · ' + Math.min(x.n, q.o.n) + '/' + q.o.n + (C.sideReady(S, q.id) ? ' · ¡vuelve con ' + C.NPC[q.who].n + '!' : '') : 'Habla con ' + C.NPC[q.who].n + ' (' + C.ZONES[NPCZ[q.who]].n + ')'); });
       h += '</div><div class="spaced gold" style="margin:12px 0 6px">Historia completada</div><div class="list">' + C.STORY.slice(0, S.story.i).map(function (x) { return '<div class="m">✔ ' + x.t + '</div>'; }).join('') + '</div>';
@@ -2622,8 +2708,9 @@ var PANELS = {
     }
     if (t === 'cfg') {
       var on = function (k) { return S.cfg[k] ? 'Sí' : 'No'; };
-      h += '<h2 class="mega">Ajustes</h2><div class="list">' + item('🔊', 'Sonido', 'Efectos sintetizados', bt('cfg', 'snd', on('snd'))) + item('🎵', 'Música', 'Melodías por zona', bt('cfg', 'mus', on('mus'))) + item('📱', 'Calidad alta', 'Desactívala en celulares modestos', bt('cfg', 'q', on('q'))) + item('📳', 'Vibración', 'En golpes y daño', bt('cfg', 'vib', on('vib'))) + item('🔠', 'Texto grande', 'Diálogos, misiones y avisos más grandes', bt('cfg', 'big', on('big'))) + item('🕊️', 'Modo calma', 'Sin destellos ni sacudidas de pantalla (fotosensibilidad)', bt('cfg', 'calm', on('calm'))) + '</div>';
-      h += '<div class="spaced gold" style="margin:14px 0 6px">Tu partida</div><div class="row">' + bt('exp', '', '⬇ Exportar partida', undefined, '', 'tea') + bt('imp', '', '⬆ Importar', undefined, '', 'pap') + bt('reset', '', 'Borrar partida', undefined, '', 'red') + '</div><p class="m">Se guarda sola en este dispositivo. Exporta un archivo para respaldarla o pasarla a otro teléfono.</p><p class="pag">Versión ' + C.VERSION + '</p>';
+      h += '<h2 class="mega">Ajustes</h2><p class="m">' + esc(ED.name) + ' · v' + ED.ver + (ED.ver !== ED.core ? ' · reglas ' + ED.core : '') + '</p><div class="list">' + item('🔊', 'Sonido', 'Efectos sintetizados', bt('cfg', 'snd', on('snd'))) + item('🎵', 'Música', 'Melodías por zona', bt('cfg', 'mus', on('mus'))) + item('📱', 'Calidad alta', 'Desactívala en celulares modestos', bt('cfg', 'q', on('q'))) + item('📳', 'Vibración', 'En golpes y daño', bt('cfg', 'vib', on('vib'))) + item('🔠', 'Texto grande', 'Diálogos, misiones y avisos más grandes', bt('cfg', 'big', on('big'))) + item('🕊️', 'Modo calma', 'Sin destellos ni sacudidas de pantalla (fotosensibilidad)', bt('cfg', 'calm', on('calm'))) + '</div>';
+      if (ANIMA) { h += '<div class="spaced gold" style="margin:14px 0 6px">Dificultad</div><div class="list">' + DIFS.map(function (d, i) { return item(['🌱', '⚔', '🔥'][i], d.n, d.d, S.cfg.dif === i ? '<span class="tag ok">Activa</span>' : bt('dif', i, 'Elegir', undefined, '', 'pap')); }).join('') + '</div><div class="spaced gold" style="margin:14px 0 6px">Tu sesión</div>' + sessHTML(); }
+      h += '<div class="spaced gold" style="margin:14px 0 6px">Tu partida</div><div class="row">' + (ANIMA ? bt('fromOrig', '', '⇄ Traer de la Original', undefined, '', 'blk') : '') + bt('exp', '', '⬇ Exportar partida', undefined, '', 'tea') + bt('imp', '', '⬆ Importar', undefined, '', 'pap') + bt('reset', '', 'Borrar partida', undefined, '', 'red') + '</div><p class="m">Se guarda sola en este dispositivo. Exporta un archivo para respaldarla o pasarla a otro teléfono.</p><p class="pag">Versión ' + C.VERSION + '</p>';
       return h;
     }
     return h + '<h2 class="mega">Cómo jugar</h2><div class="film">MOVER: joystick (izquierda) o WASD · GOLPE: ⚔ o J/espacio · PODER: K · ESQUIVA: » o L/shift · INTERACTUAR: botón amarillo o E · MENÚ: M</div>' +
@@ -2652,6 +2739,11 @@ var ACTS = {
   strat: function (v) { if (v === 'atk') TR.buf.atk *= 1.12; else if (v === 'hp') TR.buf.hp *= 1.15; else TR.buf.au *= 1.3; var cb = PANEL.a.cb; closePanel(); cb(); },
   resOk: function () { var cb = PANEL.a.cb; closePanel(); cb(); },
   cineOk: function () { var cb = PANEL.a.cb; closePanel(); cb(); },
+  actoOk: function () { closePanel(); setTimeout(storyCheck, 300); },
+  pausaOk: function () { closePanel(); },
+  pausaSalir: function () { closePanel(); save(); showCover(S); },
+  dif: function (v) { S.cfg.dif = Math.max(0, Math.min(2, v | 0)); save(); toast('Dificultad: ' + DIFS[S.cfg.dif].n, 'ok'); renderPanel(); },
+  fromOrig: function () { var raw = null; try { raw = localStorage.getItem(C.SAVE_KEY); } catch (e) { } var st = raw && C.deserialize(raw); if (!st) { toast('No hay partida de la edición Original en este dispositivo', 'bad'); return; } if (!confirm('¿Traer la partida de ' + st.name + ' (⚡' + C.fmt(C.poder(st)) + ') desde la edición Original? Reemplaza la de Ánima en este dispositivo; la Original no se toca.')) return; S = st; save(); location.reload(); },
   clanJoin: function (v) { var r = C.clanJoin(S, v, Date.now()); if (r === true) { toast('¡Bienvenida, bienvenido al ' + C.CLANI[v].n + '! ' + C.CLANI[v].ic, 'gold'); sfx('win'); refreshCombat(); save(); if (mode === 'world') { ents = ents.filter(function (e) { return e.k !== 'bot'; }); spawnBots(MAP.id); } } else if (r === 'espera') toast('Solo puedes cambiar de clan una vez cada 24 h', 'bad'); renderPanel(); },
   farm: function (v) { if (C.farmBuy(S, v)) { sfx('up'); toast(v === 'plot' ? '¡Nueva parcela! 🌱' : v === 'lv' ? '¡Abono mejorado! 🧪' : '¡Nuevo ayudante! 👩‍🌾', 'ok'); if (mode === 'world' && MAP.id === 'huertos' && v === 'auto') loadZone('huertos', 'huertos'); save(); } renderPanel(); },
   emote: function (v) { closePanel(); emote(P, v); },
@@ -2664,7 +2756,7 @@ var ACTS = {
   cfg: function (v) { S.cfg[v] = S.cfg[v] ? 0 : 1; applyA11y(); if (v === 'q') { MAPS = {}; resize(); document.body.classList.toggle('low', !S.cfg.q); if (mode === 'world') { var z = MAP.id; MAP = null; loadZone(z); } } save(); renderPanel(); },
   exp: function () { exportSave(); },
   imp: function () { $('fileIn').click(); },
-  reset: function () { if (confirm('¿Borrar tu partida? Exporta antes si quieres conservarla.') && confirm('¿Seguro? No se puede deshacer.')) { try { localStorage.removeItem(C.SAVE_KEY); } catch (e) { } location.reload(); } }
+  reset: function () { if (confirm('¿Borrar tu partida? Exporta antes si quieres conservarla.') && confirm('¿Seguro? No se puede deshacer.')) { try { localStorage.removeItem(SKEY); } catch (e) { } location.reload(); } }
 };
 function burstUI() { parts(P.x, P.y - 30, '#f0b429', 6); }
 $('ov').addEventListener('click', function (e) {
@@ -2677,7 +2769,7 @@ function showResults(res, cb) { res.cb = cb; sfx(res.rank <= 10 ? 'win' : 'ko');
 function cinematic(t, s, cb) { openPanel('cine', { t: t, s: s, cb: cb }); }
 
 /* ---------- guardado ---------- */
-function save() { if (!S) return; S.last = Date.now(); if (P && mode === 'world') S.hp = P.hp; try { localStorage.setItem(C.SAVE_KEY, C.serialize(S)); } catch (e) { } }
+function save() { if (!S) return; S.last = Date.now(); if (P && mode === 'world') S.hp = P.hp; try { localStorage.setItem(SKEY, C.serialize(S)); } catch (e) { } }
 function exportSave() {
   save(); var d = new Date(), name = 'brazaletes-' + S.name.replace(/\W+/g, '') + '-' + d.getFullYear() + (d.getMonth() + 1) + d.getDate() + '.json';
   var blob = new Blob([C.serialize(S)], { type: 'application/json' }), a = document.createElement('a');
@@ -2685,7 +2777,7 @@ function exportSave() {
   toast('Partida exportada: ' + name, 'ok');
 }
 $('fileIn').addEventListener('change', function () {
-  var f = this.files && this.files[0]; if (!f) return; var rd = new FileReader();
+  var f = this.files && this.files[0]; if (!f) return; if (f.size > 524288) { toast('Archivo demasiado grande (máx. 512 KB)', 'bad'); this.value = ''; return; } var rd = new FileReader();
   rd.onload = function () { var st = C.deserialize(String(rd.result)); if (!st) { toast('Archivo no válido', 'bad'); return; } if (S && !confirm('¿Reemplazar la partida actual por la de ' + st.name + '?')) return; S = st; save(); location.reload(); };
   rd.readAsText(f); this.value = '';
 });
@@ -2894,9 +2986,9 @@ $('quest').addEventListener('click', function () { au(); sfx('ui'); PANEL = null
 /* ---------- portada y creación ---------- */
 var CR = null, coverAnim = 0;
 function coverHTML(st) {
-  return '<div class="cband"><div>Edición Nº 1 · Ánima</div><div>Funciona sin internet</div></div><div class="cbody">' +
+  return '<div class="cband"><div>' + (ANIMA ? 'Edición Ánima · v' + ED.ver : 'Edición Nº 1 · Ánima') + '</div><div>Funciona sin internet</div></div><div class="cbody">' +
     '<div class="srf">RPG de acción · Cómic & anime · Tycoon · Torneo de supervivencia</div>' +
-    '<h1 class="mega t1">Brazaletes</h1><canvas id="coverCv" width="560" height="560"></canvas><div class="mega t2">del Poder</div>' +
+    '<h1 class="mega t1">' + (ANIMA ? 'Brazalete' : 'Brazaletes') + '</h1><canvas id="coverCv" width="560" height="560"></canvas><div class="mega t2">del Poder</div>' + (ANIMA ? '<div class="mega t3">Ánima</div>' : '') +
     '<p class="kick" style="font-size:19px;color:#ff2fb3;margin:6px 0">¿Cuánto vale tu poder?</p>' +
     '<div class="ctag">Entrena. Forja.<br>Sobrevive a la Noche.</div><div class="cbtns">' +
     (st ? '<button class="btn red" id="cvCont">Continuar · ' + esc(st.name) + ' · ⚡' + C.fmt(C.poder(st)) + '</button>' : '') +
@@ -2920,7 +3012,7 @@ function drawCover() {
 }
 function lookOf(o) { return { skin: C.LOOK.skin[o.skin], shirt: C.LOOK.shirt[o.shirt], pants: o.shirt === 7 ? '#33333d' : '#1b1b22', hair: C.LOOK.hair[o.hair] }; }
 function showCreate() {
-  CR = CR || { name: '', origin: 'discipulo', el: 'fuego', skin: 1, shirt: 0, hair: 0 };
+  CR = CR || { name: '', origin: 'discipulo', el: 'fuego', skin: 1, shirt: 0, hair: 0, dif: 1 };
   var c = $('cover'), sw = function (k, arr) { return '<div class="sw">' + arr.map(function (col, i) { return '<button style="background:' + col + '" class="' + (CR[k] === i ? 'on' : '') + '" data-k="' + k + '" data-i="' + i + '" aria-label="color"></button>'; }).join('') + '</div>'; };
   var h = '<div class="cband"><div>Crea tu personaje</div><div>Pág. 2</div></div><div class="cbody" style="text-align:left;align-items:stretch;max-width:640px">';
   h += '<canvas id="coverCv" width="560" height="560" style="width:min(48vw,200px);height:min(48vw,200px);margin:0 auto"></canvas>';
@@ -2928,13 +3020,14 @@ function showCreate() {
   h += '<div class="spaced gold" style="margin-top:14px">¿Dónde empieza tu historia?</div><div class="opts">' + Object.keys(C.ORIG).map(function (k) { var o = C.ORIG[k]; return '<button class="card' + (CR.origin === k ? ' on' : '') + '" data-o="' + k + '"><div class="nm">' + o.ic + ' ' + o.n + '</div><div class="ds">' + o.d + '</div><div class="ds gold">Empiezas en: ' + C.ZONES[o.z].n + '</div></button>'; }).join('') + '</div>';
   h += '<div class="spaced gold" style="margin-top:14px">Tu primer brazalete</div><div class="opts">' + C.ELK5.map(function (k) { var e = C.EL[k]; return '<button class="card' + (CR.el === k ? ' on' : '') + '" data-e="' + k + '"><div class="nm" style="color:' + e.c + '">' + e.ic + ' ' + e.n + '</div><div class="ds">' + e.sk + ': ' + e.d + afTxt(k) + '</div></button>'; }).join('') + '</div>';
   h += '<div class="spaced gold" style="margin-top:14px">Piel</div>' + sw('skin', C.LOOK.skin) + '<div class="spaced gold" style="margin-top:10px">Ropa</div>' + sw('shirt', C.LOOK.shirt) + '<div class="spaced gold" style="margin-top:10px">Cabello</div>' + sw('hair', C.LOOK.hair);
+  if (ANIMA) h += '<div class="spaced gold" style="margin-top:14px">Dificultad</div><div class="opts">' + DIFS.map(function (d, i) { return '<button class="card' + (CR.dif === i ? ' on' : '') + '" data-d="' + i + '"><div class="nm">' + ['🌱', '⚔', '🔥'][i] + ' ' + d.n + '</div><div class="ds">' + d.d + '</div></button>'; }).join('') + '</div>';
   h += '<div class="cbtns" style="margin:18px auto"><button class="btn red" id="crGo">¡Comenzar la historia!</button><button class="btn pap" id="crBack">Volver</button></div></div>';
   c.innerHTML = h; coverAnim = 1;
   $('crName').addEventListener('input', function () { CR.name = this.value; });
   c.onclick = function (e) {
     var b = e.target.closest('button'); if (!b) return; sfx('ui');
-    if (b.dataset.o) CR.origin = b.dataset.o; else if (b.dataset.e) CR.el = b.dataset.e; else if (b.dataset.k) CR[b.dataset.k] = +b.dataset.i;
-    else if (b.id === 'crGo') { var n = C.cleanName(CR.name); if (!n) { toast('Escribe un nombre (sin groserías)', 'bad'); return; } CR.name = n; c.onclick = null; var st = C.newState({ name: n, origin: CR.origin, el: CR.el, skin: CR.skin, shirt: CR.shirt, hair: CR.hair }); startGame(st, true); return; }
+    if (b.dataset.o) CR.origin = b.dataset.o; else if (b.dataset.d) CR.dif = +b.dataset.d; else if (b.dataset.e) CR.el = b.dataset.e; else if (b.dataset.k) CR[b.dataset.k] = +b.dataset.i;
+    else if (b.id === 'crGo') { var n = C.cleanName(CR.name); if (!n) { toast('Escribe un nombre (sin groserías)', 'bad'); return; } CR.name = n; c.onclick = null; var st = C.newState({ name: n, origin: CR.origin, el: CR.el, skin: CR.skin, shirt: CR.shirt, hair: CR.hair }); if (ANIMA) st.cfg.dif = CR.dif; startGame(st, true); return; }
     else if (b.id === 'crBack') { c.onclick = null; boot2(); return; }
     else return;
     var sc = c.scrollTop; showCreate(); c.scrollTop = sc;
@@ -2953,7 +3046,7 @@ function startGame(st, isNew) {
   var gift = C.dailyCheck(S, Date.now());
   $('hud').hidden = false; $('ctl').hidden = false;
   if (!matchMedia('(pointer:coarse)').matches) document.body.classList.add('nomob');
-  loadZone(S.zone); save();
+  loadZone(S.zone); save(); sessStart();
   if (S.pend) { var r = C.applyTour(S, S.pend.r); refreshCombat(); save(); toast('Abandonaste el torneo: puesto #' + r.rank + ' (−' + r.pct + '% de poder)', 'bad'); }
   if (off && off.oro > 1) toast('Mientras no estabas tu negocio ganó ' + C.fmt(off.oro) + ' de oro' + (off.capped ? ' (caja llena)' : ''), 'gold');
   if (gift) toast('¡Regalo diario! +5 ◆ · Nuevas misiones en el tablón', 'gold');
@@ -2962,7 +3055,7 @@ function startGame(st, isNew) {
   if (isNew) dialog([['nar', 'En Ánima cada persona nace con un brazalete. No responde a lo que deseas: responde a lo que haces.'], ['nar', 'Cada temporada, el Anfitrión organiza el Torneo Mundial. Cien entran. Uno gana. Los demás pierden poder según su puesto.'], ['nar', 'Hoy empieza tu historia, ' + S.name + '. ' + C.ORIG[S.origin].d]], function () { storyCheck(); });
   else setTimeout(storyCheck, 600);
 }
-function boot2() { var raw = null; try { raw = localStorage.getItem(C.SAVE_KEY); } catch (e) { } var st = raw ? C.deserialize(raw) : null; showCover(st); }
+function boot2() { var raw = null; try { raw = localStorage.getItem(SKEY); } catch (e) { } var st = raw ? C.deserialize(raw) : null; showCover(st); }
 
 /* ---------- bucle principal ---------- */
 var RSCALE = 1, TSCALE = 1, hudT = 0, scT = 0, saveT = 0, fpsE = 60, slowT = 0;
@@ -2981,6 +3074,7 @@ function frame(ts) {
   try {
     if (S && mode !== 'off') { C.tick(S, dt); saveT += dt; if (saveT > 10) { saveT = 0; save(); } }
     if (mode !== 'off' && mode !== 'pause' && !paused && P) { var g = dt; if (hitstop > 0) { hitstop -= dt; g = dt * .15; } for (var ts = 0; ts < TSCALE && mode !== 'pause' && !paused; ts++) update(g); scT += dt; if (scT > .5) { scT = 0; storyCheck(); if ((time | 0) % 60 === 0) clanCheck(); if ((time * 2 | 0) % 2 === 0) achTick(); } }
+    sessTick(dt);
     if (MG.on) { mgUpdate(dt); mgDraw(); }
     if (mode !== 'off') render(); else if (coverAnim) drawCover();
     hudT += dt; if (hudT > .1 && S && mode !== 'off') { hudT = 0; hud(); if (PANEL && !$('ov').hidden) afford(); }
@@ -2988,13 +3082,30 @@ function frame(ts) {
     governor(dt);
   } catch (e) { errors.push(e.message + ' @ ' + String(e.stack || '').split('\n')[1]); if (errors.length > 60) errors.shift(); }
 }
+/* ---------- edición Ánima: viñetas de acto, sesión y pausas saludables ---------- */
+var ACTOS = {
+  2: { k: 'ACTO II', t: 'Fragmentos', f: [['🏟️', 'Tras tu primer torneo, algo cambió en el Coliseo.'], ['💎', 'Dax encontró una piedra que late como un corazón.'], ['🗿', 'El Gólem de Obsidiana guarda el resto del secreto.']] },
+  3: { k: 'ACTO III', t: 'El precio del poder', f: [['🔮', 'Nima ve sombras donde otros solo ven luces.'], ['🎩', 'El Anfitrión colecciona algo más que trofeos.'], ['🏆', 'Para salvar Ánima tendrás que llegar a la cima.']] },
+  4: { k: 'ACTO IV', t: 'Lo que no se olvida', f: [['🕯️', 'La final terminó, pero las luces robadas siguen perdidas.'], ['🌑', 'Vant espera solo en el Coliseo vacío.'], ['🤝', 'Perdonar no es olvidar: es decidir quién eres.']] },
+  5: { k: 'EPÍLOGO', t: 'Ánima libre', f: [['🎉', 'El Festival del Origen une a todo el pueblo.'], ['✨', 'Tu brazalete ya no mide lo que tienes, sino lo que haces.'], ['📖', 'La historia sigue. Tú también.']] }
+};
+function actoCheck() { if (!ANIMA) return false; var a = C.STORY[S.story.i].act; if (!ACTOS[a] || S.tips['acto' + a]) return false; S.tips['acto' + a] = 1; save(); sfx('win'); openPanel('acto', { n: a }); return true; }
+var SESS = { t: 0, p0: 0, o0: 0, k0: 0, nextBreak: 45 * 60 };
+function sessStart() { SESS.t = 0; SESS.p0 = C.poder(S); SESS.o0 = S.cnt.oroTot; SESS.k0 = S.cnt.kills; SESS.nextBreak = 45 * 60; }
+function sessHTML() { var m = Math.floor(SESS.t / 60); return '<div class="film">Esta sesión: <b>' + m + ' min</b> · ⚡ +' + C.fmt(Math.max(0, C.poder(S) - SESS.p0)) + ' poder · ● +' + C.fmt(Math.max(0, S.cnt.oroTot - SESS.o0)) + ' oro · ⚔ ' + C.fmt(Math.max(0, S.cnt.kills - SESS.k0)) + ' enemigos</div>'; }
+function sessTick(dt) {
+  if (!ANIMA || !S || mode === 'off' || document.hidden) return; SESS.t += dt;
+  if (SESS.t >= SESS.nextBreak && mode === 'world' && !paused && !DLG.q && !MG.on) { SESS.nextBreak = SESS.t + 45 * 60; openPanel('pausa', { min: Math.round(SESS.t / 60) }); }
+}
 window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); installEv = e; var b = $('cvInst'); if (b) b.hidden = false; });
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(function () { });
-window.__bdp = {
+/* Ganchos de prueba solo para el bot de QA (?qa=1). En uso normal no se expone nada en window. */
+if (/[?&]qa=1(&|$)/.test(location.search)) window.__bdp = {
   C: C, errors: errors, get S() { return S; }, get mode() { return mode; }, get P() { return P; }, get MAP() { return MAP; }, get TR() { return TR; }, get paused() { return paused; },
   ents: function () { return ents; }, go: loadZone, tourStart: tourStart, mg: mgStart, mgAct: mgAct, mgEnd: mgEnd, panel: openPanel, close: closePanel, act: function (a, v) { ACTS[a](v); },
   loadDuelTest: function (pw) { TR = { buf: { atk: 1, hp: 1, au: 1 }, br: [] }; loadDuel({ type: 'duelo', eP: pw, name: 'Prueba', el: 'rayo', look: botLook(120) }); TR.cd = 0; TR.opp.frozen = 0; TR.duelTest = 1; },
   set rscale(v) { RSCALE = v; resize(); }, set ts(v) { TSCALE = Math.max(1, Math.min(8, v | 0)); }, chat: function (t) { quickChat(t); }, dlgNext: dlgNext, get dlg() { return !!DLG.q; }, interact: interact, storyCheck: storyCheck, start: startGame, inp: inp, keys: keys, save: save,
+  zoneOpen: zoneOpen, sess: SESS, storyCheck: storyCheck, ED: ED,
   draw: { avatar: drawAvatar, star: star, ctext: ctext, NPCL: NPCL },
   nightSkip: function () { if (mode === 'night') TR.t = TR.L.night - .1; }, cercoSkip: function () { if (mode === 'cerco') TR.ct = C.TOUR.cercoT - .1; }, killOpp: function () { if (mode === 'duel' && TR.opp) { TR.opp.hp = 0; TR.cd = 0; } }, hurtMe: function () { if (P) { P.iT = 0; hurtP(1e9); } }
 };
