@@ -8,7 +8,7 @@ Lee en este orden: este archivo → `docs/GUIA.md` (manual técnico) → `docs/B
 |---|---|
 | Juego web Original | https://juanfeliperico369-stack.github.io/RobloxPower/ (`dist/`) |
 | Juego web Ánima | https://juanfeliperico369-stack.github.io/RobloxPower/anima/ (`dist/anima/`) |
-| APK/AAB | Releases `v0.8.1` y `anima-v1.0.0` (y la anterior `apk-v0.8.0-13`) |
+| APK/AAB | Releases `v0.8.1` y `anima-v1.0.0` (CI: APK/AAB sin firmar + APK de prueba debug + web.zip). Los **firmados** se entregaron al autor; súbelos a esas Releases a mano o crea los secretos para que CI firme solo. Anterior: `apk-v0.8.0-13` |
 | Código | `src/` (core.js reglas · game.js motor · ui.js interfaz · style.css · shell.html) |
 | Roblox | `roblox/` (Rojo): Reglas.luau a mano; Datos/Golden generados; 3745 casos Luau = JS |
 | Herramientas | `tools/` (build, check, sim, bot, verify, assets, assets-anima, gen-roblox, luacheck, roblox-test.sh, mercado, biblia, evidencia, firmar.sh) |
@@ -31,7 +31,7 @@ Publicar: subir `VERSION` (core.js) y/o `ver` de Ánima (`tools/editions.js`) �
 
 ## 4. Seguridad aplicada en esta sesión
 Ver `SECURITY.md`. Resumen: `migrate()` endurecida (sin prototipos, listas blancas, números acotados, 512 KB), escape/`textContent` en la interfaz, CSP por hash, ganchos de QA solo con `?qa=1`, service worker que solo guarda su lista y no pisa otra edición, acciones de GitHub por SHA y con permisos mínimos, CodeQL, Dependabot, pruebas en CI, servidor de Roblox con validación de argumentos y tope de acciones.
-Ajustes del repositorio que la IA intentó/recomienda: escaneo de secretos + *push protection*, alertas de vulnerabilidades, protección de `main` contra *force-push* y borrado (ver BITÁCORA para lo que quedó activado).
+Ajustes del repositorio: **activados** escaneo de secretos y *push protection*. **Pendiente manual del autor** (el proxy de la IA no lo permite): *Settings → Code security*: Dependabot alerts y security updates, *Private vulnerability reporting*; *Settings → Branches*: regla para `main` sin *force-push* ni borrado; *Settings → Secrets*: los 4 secretos de firma (§3).
 
 ## 5. Pendiente (prioridad)
 1. **Roblox Studio:** mapas 3D de 8 zonas, combate con *hitboxes* en el servidor, la Noche multijugador, interfaz, bloqueo de sesión en DataStore, Developer Products reales.

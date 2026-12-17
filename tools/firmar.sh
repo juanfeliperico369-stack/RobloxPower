@@ -16,8 +16,8 @@ if [ ! -x "$BT/apksigner" ]; then
 fi
 case "$IN" in
   *.apk)
-    "$BT/zipalign" -c -P 16 4 "$IN" >/dev/null 2>&1 || { "$BT/zipalign" -f -P 16 4 "$IN" "$IN.alineado" && IN="$IN.alineado"; }
-    "$BT/apksigner" sign --ks "$KS" --ks-type PKCS12 --ks-pass env:BDP_CLAVE --ks-key-alias "$ALIAS" --out "$OUT" "$IN"
+    "$BT/zipalign" -c -p 4 "$IN" >/dev/null 2>&1 || { "$BT/zipalign" -f -p 4 "$IN" "$IN.alineado" && IN="$IN.alineado"; }
+    "$BT/apksigner" sign --ks "$KS" --ks-type PKCS12 --ks-pass env:BDP_CLAVE --ks-key-alias "$ALIAS" --v4-signing-enabled false --out "$OUT" "$IN"
     "$BT/apksigner" verify --verbose --print-certs "$OUT" | grep -E "Verified using|Signer #1 certificate (DN|SHA-256)" ;;
   *.aab)
     cp "$IN" "$OUT" && jarsigner -keystore "$KS" -storetype PKCS12 -storepass:env BDP_CLAVE "$OUT" "$ALIAS" >/dev/null

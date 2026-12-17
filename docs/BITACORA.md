@@ -10,7 +10,8 @@ Formato: una entrada por sesión, la más reciente arriba. Máximo ~10 líneas: 
 5. Repo: LICENSE (todos los derechos reservados), NOTICE, SECURITY.md, .gitignore de llaves, Dependabot, CodeQL, CI de pruebas, acciones por SHA con permisos mínimos.
 6. Documentos: BIBLIA (.md/.pdf generada del código), PATENTES, DERECHOS-DE-AUTOR (DNDA, EE. UU., DMCA/Roblox/Google), EVIDENCIA (SHA-256), MERCADO-Y-LANZAMIENTO (+ `tools/mercado.js` Monte Carlo), SEGUNDA-VERSION, RELEVO.
 7. Probado: check OK (2 ediciones, CSP); sim OK + 20 pruebas de partidas hostiles; Luau 3745/3745; bot Original y Ánima OK (partida manipulada neutralizada, sin ganchos, sin conexión, CPU 4× ≥ 34 fps).
-8. Falta: Roblox Studio (mapas 3D, combate en servidor, bloqueo de sesión), beta con jugadores reales, idiomas, registro DNDA/marca SIC.
+8. Publicado: `main` = rama de trabajo; gh-pages con Original (raíz) y Ánima (`/anima/`), `verify` OK en ambas; CI compiló las 2 ediciones (Releases `v0.8.1`, `anima-v1.0.0`) y CodeQL OK. Firmados localmente con `tools/firmar.sh` (v1+v2+v3, alineados) y entregados al autor: la sesión no puede editar Releases ni crear secretos. Activado: escaneo de secretos + push protection.
+9. Falta: subir los firmados a las Releases (o crear secretos), activar Dependabot alerts y proteger `main` (manual), Roblox Studio (mapas 3D, combate en servidor, bloqueo de sesión), beta con jugadores reales, idiomas, registro DNDA/marca SIC.
 
 ## 2026-11-12 · v0.8.0 · Todo lo que faltaba de la idea original
 1. Nuevo: **ligas del torneo** (Bronce, Plata, Oro, Leyendas): rivales más fuertes, Noche más larga y premios mayores; trofeos y títulos por liga.
