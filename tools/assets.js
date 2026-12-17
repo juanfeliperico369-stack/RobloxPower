@@ -5,7 +5,7 @@ const { chromium } = require('playwright'), path = require('path'), fs = require
 const OUT = path.join(__dirname, '../pwa');
 (async () => {
   const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
-  await p.goto('file://' + path.join(__dirname, '../dist/index.html')); await p.waitForTimeout(500);
+  await p.goto('file://' + path.join(__dirname, '../dist/index.html') + '?qa=1'); await p.waitForTimeout(500);
   await p.evaluate(() => document.fonts.ready);
   const icon = async (size, mask, opaque, file) => {
     const data = await p.evaluate(([size, mask, opaque]) => {

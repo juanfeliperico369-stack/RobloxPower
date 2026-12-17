@@ -1,2 +1,18 @@
 node_modules/
 .cache/
+# Nunca subir llaves de firma, credenciales ni variables de entorno
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+*credenciales*
+.env
+.env.*
+local.properties
+# Salidas de compilación de Android y archivos firmados locales
+app/
+out/
+*.apk
+*.aab

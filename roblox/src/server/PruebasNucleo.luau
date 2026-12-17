@@ -85,5 +85,29 @@ return function(Reglas, G)
 			if op.s then check(tag .. " → estado", snap(s), op.s) end
 		end
 	end
+	-- seguridad: una partida corrupta o manipulada se repara igual que en JS
+	do
+		local e = Reglas.newState({ name = "Ana", seed = 11 })
+		local nb3 = e.bots[1].n
+		e.origin = "nada"; e.zone = "x"; e.look = { skin = 999, shirt = -5, hair = "x" }
+		e.bots[4].n = "<img src=x onerror=alert(1)>"; e.bots[5] = { n = "Ok_1", p = "mucho", el = "fuego", h = 2 }
+		e.title = "<script>"; e.ending = "hack"; e.daily = { day = "2026-01-01", q = { { k = "kill", n = 15, p = 0, done = 0, t = "<b>" } } }
+		e.tours = { { d = 1, r = 5, pct = 10, lost = 1, p0 = 1, lg = "zzz" }, "basura" }; e.pend = { r = "x" }
+		e.clan = { id = "nope", since = -9, week = 0, pts = 0 / 0, last = { w = "<i>" } }; e.oro = -1e9; e.stats.fue = -5; e.cfg.dif = 99
+		e.friends = { { bi = 3.5, af = 1 }, { bi = 2, af = 1e9 } }
+		local m = Reglas.migrate(e)
+		check("hostil → válida", m and #Reglas.validate(m), 0)
+		check("hostil → origen", m.origin, "discipulo"); check("hostil → zona", m.zone, "plaza")
+		check("hostil → look", { m.look.skin, m.look.shirt, m.look.hair }, { #Reglas.D.LOOK.skin - 1, 0, 0 })
+		local botsOk = true
+		for _, b in ipairs(m.bots) do if not string.match(b.n, "^[%w_]+$") or not table.find(Reglas.D.ELK5, b.el) or type(b.p) ~= "number" then botsOk = false end end
+		check("hostil → bots seguros", botsOk, true); check("hostil → bot válido se conserva", m.bots[1].n, nb3)
+		check("hostil → título", m.title, ""); check("hostil → final", m.ending, "")
+		check("hostil → diaria", { #m.daily.q, m.daily.q[1].t }, { 1, "Derrota 15 enemigos" })
+		check("hostil → torneos", { #m.tours, m.tours[1].lg == nil }, { 1, true }); check("hostil → pend", m.pend == nil, true)
+		check("hostil → clan", { m.clan.id, m.clan.pts, m.clan.since, next(m.clan.last) == nil }, { "", 0, 0, true })
+		check("hostil → números", { m.oro, m.stats.fue, m.cfg.dif }, { 0, 0, 2 })
+		check("hostil → amigos", { #m.friends, m.friends[1].af }, { 1, 100 })
+	end
 	return okN, failN, fallas
 end

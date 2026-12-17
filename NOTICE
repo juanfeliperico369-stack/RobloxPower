@@ -1,0 +1,18 @@
+Componentes de terceros usados por Brazaletes del Poder
+========================================================
+
+Tipografías embebidas en el HTML (src/fonts/):
+- «Titulos» = TeX Gyre Heros Condensed Bold — © GUST e-foundry. GUST Font License (libre, permite incrustar).
+  https://www.gust.org.pl/projects/e-foundry/licenses
+- «Cuerpo» = Inter — © The Inter Project Authors. SIL Open Font License 1.1.
+  https://github.com/rsms/inter/blob/master/LICENSE.txt
+
+Empaquetado Android (solo en el APK/AAB, se descarga al compilar):
+- Capacitor (@capacitor/core, @capacitor/cli, @capacitor/android) — © Ionic. Licencia MIT.
+
+Herramientas de desarrollo (no se distribuyen con el juego):
+- acorn / acorn-walk — MIT. Playwright — Apache-2.0. Luau (luau-lang/luau) — MIT.
+- Android build-tools (apksigner/zipalign) — Apache-2.0 (descargadas solo para firmar).
+
+Todo lo demás (código, historia, personajes, arte procedural, textos y diseño) es obra original
+del titular: ver LICENSE.

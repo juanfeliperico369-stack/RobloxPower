@@ -1,9 +1,17 @@
 // Verificador estático: sintaxis (acorn) + llamadas/identificadores no declarados. Uso: node tools/check.js
 'use strict';
-const fs = require('fs'), path = require('path'), acorn = require('acorn'), walk = require('acorn-walk');
-let bad = 0;
-const html = fs.readFileSync(path.join(__dirname, '../dist/index.html'), 'utf8');
-const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]);
+const fs = require('fs'), path = require('path'), crypto = require('crypto'), acorn = require('acorn'), walk = require('acorn-walk');
+let bad = 0, nScripts = 0;
+const D = path.join(__dirname, '../dist');
+for (const dir of [D, path.join(D, 'anima')]) {
+const html = fs.readFileSync(path.join(dir, 'index.html'), 'utf8');
+const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]); nScripts += scripts.length;
+// CSP: cada script en línea debe estar autorizado por su hash, y no debe haber comodines peligrosos
+const csp = (html.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/) || [])[1] || '';
+if (!csp) { bad++; console.error('sin CSP en', dir); }
+if (/'unsafe-eval'|script-src[^;]*'unsafe-inline'|script-src[^;]*\*/.test(csp)) { bad++; console.error('CSP demasiado permisiva', dir); }
+scripts.forEach(src => { const h = "'sha256-" + crypto.createHash('sha256').update(src, 'utf8').digest('base64') + "'"; if (csp.indexOf(h) < 0) { bad++; console.error('script sin hash en la CSP', dir); } });
+if (/\son[a-z]+="/i.test(html.replace(/<script>[\s\S]*?<\/script>/g, ''))) { bad++; console.error('manejador en línea en el HTML', dir); }
 const GLOBALS = new Set(('window document navigator location console Math Date JSON Array Object String Number Boolean Promise Set Map Blob URL FileReader ' +
   'setTimeout clearTimeout setInterval clearInterval requestAnimationFrame performance localStorage confirm alert isFinite parseInt parseFloat isNaN ' +
   'matchMedia innerWidth innerHeight devicePixelRatio AudioContext caches self fetch module globalThis Uint8Array Error undefined NaN Infinity arguments ' +
@@ -29,7 +37,8 @@ scripts.forEach((src, i) => {
   } });
   if (miss.size) { bad++; console.error('NO DECLARADOS en script', i, [...miss].map(([k, l]) => k + '@' + l).join(', ')); }
 });
-try { acorn.parse(fs.readFileSync(path.join(__dirname, '../pwa/sw.js'), 'utf8'), { ecmaVersion: 2020 }); } catch (e) { bad++; console.error('sw.js', e.message); }
-try { JSON.parse(fs.readFileSync(path.join(__dirname, '../pwa/manifest.webmanifest'), 'utf8')); } catch (e) { bad++; console.error('manifest inválido', e.message); }
-console.log(bad ? 'CHECK: ' + bad + ' problema(s)' : 'CHECK OK · ' + scripts.length + ' scripts, sin identificadores sin declarar');
+try { acorn.parse(fs.readFileSync(path.join(dir, 'sw.js'), 'utf8'), { ecmaVersion: 2020 }); } catch (e) { bad++; console.error('sw.js', dir, e.message); }
+try { JSON.parse(fs.readFileSync(path.join(dir, 'manifest.webmanifest'), 'utf8')); } catch (e) { bad++; console.error('manifest inválido', dir, e.message); }
+}
+console.log(bad ? 'CHECK: ' + bad + ' problema(s)' : 'CHECK OK · 2 ediciones, ' + nScripts + ' scripts con hash CSP, sin identificadores sin declarar');
 process.exit(bad ? 1 : 0);

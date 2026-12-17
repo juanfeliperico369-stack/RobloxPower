@@ -160,7 +160,7 @@ function Reglas.newState(o)
 		cnt = { taps = 0, kills = 0, deaths = 0, oroTot = 0, play = 0, tours = 0, wins = 0, best = 0, cook = 0, harvest = 0, chest = 0 },
 		tours = {}, title = "", pend = nil,
 		bots = makeBots(seed),
-		cfg = { snd = 1, mus = 1, q = 1, vib = 1, big = 0, calm = 0 },
+		cfg = { snd = 1, mus = 1, q = 1, vib = 1, big = 0, calm = 0, dif = 1 },
 	}
 	for _, d in ipairs(D.BLD) do s.tyc[d.id] = 0 end
 	return s
@@ -177,6 +177,68 @@ local function merge(t, f)
 			elseif type(tv) == type(fv) then t[k] = fv end
 		end
 	end
+end
+local sanitize
+--- Validación campo por campo (igual que migrate en core.js): nada externo llega sin revisar a las reglas ni a la interfaz.
+local function nn(v) return (isNum(v) and v > 0) and v or 0 end
+local function onlyNums(m, ok) local r = {}; for k, v in pairs(m) do if type(k) == "string" and isNum(v) and (not ok or ok(k)) then r[k] = v end end; return r end
+local function keyOk(k) return #k <= 32 and string.match(k, "^[%w_%-]+$") ~= nil end
+local function botNameOk(n) return type(n) == "string" and #n >= 1 and #n <= 24 and string.match(n, "^[%w_]+$") ~= nil end
+local function titleOk(t)
+	if t == "" or t == "Corazón de Ánima" or t == "Nuevo Anfitrión" or t == "Guardián del Origen" then return true end
+	for _, l in ipairs(D.LEAGUES) do if l.title == t then return true end end
+	for _, q in ipairs(D.SIDE) do if q.title == t then return true end end
+	return false
+end
+local function cleanDaily(dl)
+	local empty = { day = "", q = {} }
+	if type(dl) ~= "table" or type(dl.day) ~= "string" or #dl.day > 12 or string.match(dl.day, "^[%d%-]*$") == nil or type(dl.q) ~= "table" or #dl.q > 3 then return empty end
+	local q = {}
+	for _, x in ipairs(dl.q) do
+		if type(x) ~= "table" or not isNum(x.n) or x.n < 0 or not isNum(x.p) then return empty end
+		local t = nil
+		for _, c in ipairs(D.DQ) do if c.k == x.k and c.st == x.st and c.z == x.z then t = c end end
+		if not t then return empty end
+		table.insert(q, { k = t.k, st = t.st, z = t.z, n = x.n, p = nn(x.p), done = T(x.done) and 1 or 0, t = t.k == "oro" and ("Gana " .. Reglas.fmt(x.n) .. " de oro") or t.t })
+	end
+	return { day = dl.day, q = q }
+end
+sanitize = function(d)
+	if not D.ORIG[d.origin] then d.origin = "discipulo" end
+	for _, k in ipairs({ "skin", "shirt", "hair" }) do d.look[k] = clamp(trunc(isNum(d.look[k]) and d.look[k] or 0), 0, #D.LOOK[k] - 1) end
+	for _, k in ipairs({ "oro", "gemas", "chispas", "legado", "elix", "caja" }) do d[k] = nn(d[k]) end
+	d.en = clamp(d.en, 0, 1e6); if d.hp ~= -1 then d.hp = nn(d.hp) end
+	for _, k in ipairs({ "fue", "tec", "esp" }) do d.stats[k] = nn(d.stats[k]); d.gear[k] = clamp(trunc(isNum(d.gear[k]) and d.gear[k] or 0), 0, 1e4) end
+	for k, v in pairs(d.cnt) do d.cnt[k] = nn(v) end
+	for k, v in pairs(d.cfg) do if k == "dif" then d.cfg[k] = clamp(math.floor(v + 0.5), 0, 2) else d.cfg[k] = T(v) and 1 or 0 end end
+	local B0 = nil
+	for i, b in ipairs(d.bots) do
+		if type(b) == "table" and botNameOk(b.n) and isNum(b.p) and b.p >= 0 and table.find(D.ELK5, b.el) and isNum(b.h) then d.bots[i] = { n = b.n, p = b.p, el = b.el, h = b.h }
+		else B0 = B0 or makeBots(d.seed); d.bots[i] = B0[i] end
+	end
+	for i, f in ipairs(d.friends) do d.friends[i] = { bi = f.bi, af = clamp(nn(f.af), 0, 100) } end
+	local sd = {}
+	for sid, v in pairs(d.side) do if (v.s == 1 or v.s == 2) then sd[sid] = { s = v.s, n = nn(v.n) }; if T(v.nt) then sd[sid].nt = 1 end end end
+	d.side = sd
+	d.frag = onlyNums(d.frag); d.ach = onlyNums(d.ach); d.trof = onlyNums(d.trof); d.house.f = onlyNums(d.house.f); d.styles = onlyNums(d.styles)
+	d.tips = onlyNums(d.tips, keyOk); d.unlock = onlyNums(d.unlock, keyOk); d.compras = onlyNums(d.compras, function(k) return #k <= 64 and string.match(k, "^[%w_%-]+$") ~= nil end)
+	for _, k in ipairs({ "since", "week", "pts" }) do d.clan[k] = nn(d.clan[k]) end
+	local cl = d.clan.last
+	d.clan.last = (type(cl) == "table" and isNum(cl.w) and isNum(cl.place) and isNum(cl.gems) and isNum(cl.pts)) and { w = cl.w, place = cl.place, gems = cl.gems, pts = cl.pts } or {}
+	d.story.n = nn(d.story.n)
+	if T(d.story.seen) and STI[d.story.seen] == nil then d.story.seen = "" end
+	if type(d.title) ~= "string" or not titleOk(d.title) then d.title = "" end
+	if d.ending ~= "compartir" and d.ending ~= "corona" then d.ending = "" end
+	d.daily = cleanDaily(d.daily)
+	local tr = {}
+	for _, x in ipairs(d.tours) do
+		if #tr < 20 and type(x) == "table" and isNum(x.d) and isNum(x.r) and isNum(x.pct) and isNum(x.lost) and isNum(x.p0) then
+			local r = { d = x.d, r = clamp(x.r, 1, 100), pct = x.pct, lost = x.lost, p0 = x.p0 }; if type(x.lg) == "string" and Reglas.LEAGUEI[x.lg] then r.lg = x.lg end
+			table.insert(tr, r)
+		end
+	end
+	d.tours = tr
+	if type(d.pend) == "table" and isNum(d.pend.r) and isNum(d.pend.t) then d.pend = { r = clamp(math.floor(d.pend.r + 0.5), 1, 100), t = d.pend.t } else d.pend = nil end
 end
 --- Repara/migra una partida (tabla ya decodificada de JSON). Devuelve estado válido o nil.
 function Reglas.migrate(o)
@@ -198,7 +260,7 @@ function Reglas.migrate(o)
 	d.nid = math.max(d.nid, maxId + 1)
 	if type(d.bots) ~= "table" or #d.bots ~= 99 then d.bots = makeBots(d.seed) end
 	local fr = {}
-	for _, f in ipairs(d.friends) do if type(f) == "table" and isNum(f.bi) and f.bi >= 0 and f.bi < 99 and #fr < 12 then table.insert(fr, f) end end
+	for _, f in ipairs(d.friends) do if type(f) == "table" and isNum(f.bi) and f.bi >= 0 and f.bi < 99 and f.bi == math.floor(f.bi) and #fr < 12 then table.insert(fr, f) end end
 	d.friends = fr
 	local pa = {}
 	for _, bi in ipairs(d.party) do
@@ -224,6 +286,7 @@ function Reglas.migrate(o)
 	if T(d.pet) and not Reglas.petOwned(d, d.pet) then d.pet = "" end
 	d.story.i = clamp(trunc(isNum(d.story.i) and d.story.i or 0), 0, #D.STORY - 1)
 	if not D.ZONES[d.zone] then d.zone = "plaza" end
+	sanitize(d)
 	local nm = Reglas.cleanName(d.name); d.name = nm ~= "" and nm or "Heroe"; d.v = 1; d.ver = D.VERSION
 	return d
 end

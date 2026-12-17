@@ -2,6 +2,16 @@
 
 Formato: una entrada por sesión, la más reciente arriba. Máximo ~10 líneas: qué cambió, qué se probó, qué falta.
 
+## 2026-12-17 · v0.8.1 + Ánima 1.0.0 · Seguridad, dos ediciones, firmas y documentos
+1. Seguridad: `migrate()` endurecida (sin `__proto__`/`constructor`, listas blancas de origen/zona/título/final/misiones/ligas, bots `^[A-Za-z0-9_]{1,24}$`, números acotados, importación ≤ 512 KB); banners con `textContent`, nombres escapados; CSP por hash SHA-256; `__bdp` solo con `?qa=1`; SW corregido (guardaba cualquier página como index y podía pisar otra edición). Igual en Luau + servidor Roblox con validación de argumentos y tope 25 acciones/s.
+2. Arreglos: `newState` aceptaba orígenes/elementos heredados (`toString`); el panel mostraba «Acto 3» en el Acto IV.
+3. Nuevo: **segunda edición «Brazalete del Poder: Ánima» 1.0.0** (`/anima/`, appId y firma propios): dificultad Relajado/Normal/Desafío, zonas guiadas por la historia, viñetas por acto, pausa saludable cada 45 min con resumen, paleta violeta/menta, «Traer de la Original».
+4. Android: workflow nuevo (matriz de 2 ediciones, release APK + AAB + web.zip + SHA256SUMS, versionCode desde la versión, firma con secretos o `tools/firmar.sh`); 2 llaves RSA-4096 entregadas al autor (fuera del repo).
+5. Repo: LICENSE (todos los derechos reservados), NOTICE, SECURITY.md, .gitignore de llaves, Dependabot, CodeQL, CI de pruebas, acciones por SHA con permisos mínimos.
+6. Documentos: BIBLIA (.md/.pdf generada del código), PATENTES, DERECHOS-DE-AUTOR (DNDA, EE. UU., DMCA/Roblox/Google), EVIDENCIA (SHA-256), MERCADO-Y-LANZAMIENTO (+ `tools/mercado.js` Monte Carlo), SEGUNDA-VERSION, RELEVO.
+7. Probado: check OK (2 ediciones, CSP); sim OK + 20 pruebas de partidas hostiles; Luau 3745/3745; bot Original y Ánima OK (partida manipulada neutralizada, sin ganchos, sin conexión, CPU 4× ≥ 34 fps).
+8. Falta: Roblox Studio (mapas 3D, combate en servidor, bloqueo de sesión), beta con jugadores reales, idiomas, registro DNDA/marca SIC.
+
 ## 2026-11-12 · v0.8.0 · Todo lo que faltaba de la idea original
 1. Nuevo: **ligas del torneo** (Bronce, Plata, Oro, Leyendas): rivales más fuertes, Noche más larga y premios mayores; trofeos y títulos por liga.
 2. Nuevo: **El Cerco**, fase 2 del torneo (supervivencia estratégica, 32 → 16): círculo de niebla que se cierra, Ecos, llamas que curan. El torneo ahora es Noche → Cerco → duelos.

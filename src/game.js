@@ -454,7 +454,7 @@ function drawPortal(g, o) {
   var c = o.to === 'plaza' ? '#f0b429' : o.to === 'tierras' ? '#e0262f' : o.to === 'coliseo' ? '#a42cff' : o.to === 'dojo' ? '#ff8fb8' : '#39c8ff', p = (time * 1.5) % 1;
   g.lineWidth = 4; g.strokeStyle = c; g.globalAlpha = .9; g.beginPath(); g.ellipse(o.x, o.y, 26, 12, 0, 0, TAU); g.stroke();
   g.globalAlpha = 1 - p; g.beginPath(); g.ellipse(o.x, o.y - p * 30, 26 * (1 - p * .4), 12 * (1 - p * .4), 0, 0, TAU); g.stroke(); g.globalAlpha = 1;
-  ctext(g, C.ZONES[o.to].n, o.x, o.y - 44, 14, c);
+  var lk = !zoneOpen(o.to); ctext(g, (lk ? '🔒 ' : '') + C.ZONES[o.to].n, o.x, o.y - 44, 14, lk ? '#9b917c' : c);
 }
 
 /* ---------- entidades ---------- */
@@ -540,7 +540,7 @@ function dmgFoe(f, d, big, kx, ky, kb) {
   var kf = f.boss ? .25 : f.pvp ? (f.st === 'wind' ? 0 : .4) : 1; /* los rivales no se interrumpen al cargar su golpe */
   var af = C.afin(C.eqB(S).el, f.el); d *= af;
   if (af !== 1 && time - (f.afT || -9) > 1.2) { f.afT = time; txt(f.x + 26, f.y - 88, af > 1 ? '¡EFICAZ!' : 'RESISTE', af > 1 ? '#2dffb3' : '#9b917c', 15, .8); }
-  d = Math.max(1, d); f.hp -= d; f.flash = .12; f.kbx = kx * kb * kf; f.kby = ky * kb * kf; f.kbT = kf ? .12 : 0;
+  d = Math.max(1, d * difM().o); f.hp -= d; f.flash = .12; f.kbx = kx * kb * kf; f.kby = ky * kb * kf; f.kbT = kf ? .12 : 0;
   if (f.st === 'idle' || f.st === 'home') f.st = 'chase';
   txt(f.x, f.y - 50, C.fmt(d), big ? '#f0b429' : '#fff', big ? 24 : 17);
   burst(f.x + rnd(-6, 6), f.y - 22, big ? '#f0b429' : '#fff', big);
@@ -558,7 +558,7 @@ function killFoe(f) {
       if (r.ch) txt(f.x - 30, f.y - 60, '+' + r.ch + ' ✧', '#39c8ff', 16, 1.2); if (r.gem) toast('¡Encontraste 1 gema! ◆', 'gold');
       sfx('coin'); orbs(f.x, f.y, '#2dffb3', 4); orbs(f.x, f.y, '#f0b429', 3); if (r.ch) orbs(f.x, f.y, '#39c8ff', 2);
       refreshCombat(); if (f.type === 'rival' && f.bi >= 0 && S.bots[f.bi]) S.bots[f.bi].p *= .97;
-      if (f.type === 'rival') feed('<b>' + S.name + '</b> venció a ' + f.name + ' en PvP');
+      if (f.type === 'rival') feed('<b>' + esc(S.name) + '</b> venció a ' + esc(f.name) + ' en PvP');
     }
     if (f.type === 'golem') MAP.golemT = 60;
     if (f.type === 'reyeco' || f.type === 'alfa') { MAP.bossT[f.type] = 90; banner('¡' + C.FOES[f.type].n.toUpperCase() + ' CAE!', '+chispas garantizadas'); }
@@ -569,7 +569,7 @@ function hurtP(d, src) {
   if (P.dead || mode === 'off') return;
   if (P.iT > 0) { if (P.dashT > 0) txt(P.x, P.y - 60, '¡ESQUIVA!', '#2dffb3', 18, .6); return; }
   d = d * (1 - P.cs.def) * (P.shieldT > 0 ? .4 : 1) * (src && src.el ? C.afin(src.el, C.eqB(S).el) : 1); tip('esquiva', 'Las zonas ROJAS avisan un ataque. Toca » ESQUIVA: eres invulnerable un instante.');
-  P.hp -= d; P.iT = .35; P.flash = .15; P.lastHurt = time; shake(6); vib(30); sfx('hurt');
+  d *= difM().i; P.hp -= d; P.iT = .35; P.flash = .15; P.lastHurt = time; shake(6); vib(30); sfx('hurt');
   txt(P.x, P.y - 56, '-' + C.fmt(d), '#e0262f', 19);
   if (src) { var dx = P.x - src.x, dy = P.y - src.y, l = Math.hypot(dx, dy) || 1; P.kbx = dx / l * 220; P.kby = dy / l * 220; P.kbT = .12; }
   if (P.hp <= 0) playerDown();
@@ -740,7 +740,7 @@ function stepTo(e, tx, ty, sp, dt) { var dx = tx - e.x, dy = ty - e.y, l = Math.
 function emoY(e) { if (!e.emo || e.mv) return 0; return e.emo.k === 'baile' ? Math.abs(Math.sin(time * 8)) * 6 : e.emo.k === 'sentar' ? -7 : 0; }
 function emoA(e) { if (!e.emo || e.mv) return 0; return (e.emo.k === 'saludo' || e.emo.k === 'baile') && Math.sin(time * (e.emo.k === 'baile' ? 9 : 14)) > 0 ? 1 : 0; }
 function emote(e, k) { e.emo = { k: k, t: k === 'sentar' ? 1e9 : 3.5 }; }
-function say(e, t) { e.bub = { t: t, life: 4 }; if (e.name) feed('<b>' + e.name + ':</b> ' + t); }
+function say(e, t) { e.bub = { t: t, life: 4 }; if (e.name) feed('<b>' + esc(e.name) + ':</b> ' + esc(t)); }
 function quickChat(t) {
   say(P, t); P.name = S.name;
   if (t.indexOf('Amigos') >= 0) {
@@ -871,6 +871,13 @@ function interact() { if (curInter && !P.dead && mode === 'world') { sfx('ui'); 
 
 /* ---------- objetivo (flecha guía) ---------- */
 var ZG = { plaza: ['coliseo', 'tierras', 'dojo', 'forja', 'villa'], dojo: ['plaza'], forja: ['plaza', 'huertos'], tierras: ['plaza', 'bosque'], coliseo: ['plaza'], huertos: ['forja'], bosque: ['tierras'], villa: ['plaza'] };
+/* ---------- edición Ánima: dificultad y zonas guiadas por la historia (en la Original todo queda como siempre) ---------- */
+var DIFS = [{ n: 'Relajado', d: 'Recibes menos daño y golpeas más fuerte. Ideal para disfrutar la historia.', i: .6, o: 1.25 }, { n: 'Normal', d: 'La experiencia pensada para todos.', i: 1, o: 1 }, { n: 'Desafío', d: 'Los enemigos pegan más y resisten. Para expertos.', i: 1.35, o: .9 }];
+function difM() { return ED.id === 'anima' && S ? DIFS[S.cfg.dif] || DIFS[1] : DIFS[1]; }
+var ZREQ = { tierras: 3, huertos: 5, coliseo: 7, bosque: 7, villa: 8 }; /* índice de la misión de historia que abre cada zona */
+function zoneOpen(z) { if (ED.id !== 'anima' || !S || !(z in ZREQ)) return true; return S.story.i >= ZREQ[z] || C.ORIG[S.origin].z === z || S.zone === z; }
+var lockMsgT = -9;
+function zoneLockedMsg(z) { if (time - lockMsgT < 2.5) return; lockMsgT = time; toast('🔒 ' + C.ZONES[z].n + ' se abre con la misión «' + C.STORY[ZREQ[z]].t + '»', 'bad'); sfx('ui'); }
 function hop(a, z) { /* siguiente zona en el camino más corto de a → z */
   var prev = {}, q = [a]; prev[a] = a;
   while (q.length) { var c = q.shift(); if (c === z) break; (ZG[c] || []).forEach(function (n) { if (!(n in prev)) { prev[n] = c; q.push(n); } }); }
@@ -900,7 +907,7 @@ function update(dt) {
     curInter = findInter();
     if (MAP.id === 'tierras') spawnFoes(dt);
     P.portCd -= dt;
-    if (P.portCd <= 0 && !P.dead) for (var i = 0; i < MAP.portals.length; i++) { var pt = MAP.portals[i]; if (Math.hypot(pt.x - P.x, pt.y - P.y) < 24) { P.portCd = 2; go(pt.to, MAP.id); return; } }
+    if (P.portCd <= 0 && !P.dead) for (var i = 0; i < MAP.portals.length; i++) { var pt = MAP.portals[i]; if (Math.hypot(pt.x - P.x, pt.y - P.y) < 24) { if (!zoneOpen(pt.to)) { P.portCd = 1.5; zoneLockedMsg(pt.to); continue; } P.portCd = 2; go(pt.to, MAP.id); return; } }
   } else curInter = null;
   updPlayer(dt);
   for (var j = 0; j < ents.length; j++) {
@@ -1104,7 +1111,7 @@ function updNight(dt) {
   TR.shT += dt; var want = Math.min(9 + TR.L.i, 3 + TR.L.i + Math.floor(TR.t / 11)), have = ents.filter(function (e) { return e.type === 'sombra'; }).length; if (have < want && TR.shT > 2) { TR.shT = 0; addShadow(); }
   var alive = C.aliveAt(TR.t, TR.L.night);
   while (99 - TR.out > alive && TR.out < TR.order.length) {
-    var fi = TR.order[TR.out++], b = TR.field[fi]; feed('✖ <b>' + b.n + '</b> cayó en la oscuridad');
+    var fi = TR.order[TR.out++], b = TR.field[fi]; feed('✖ <b>' + esc(b.n) + '</b> cayó en la oscuridad');
     ents.forEach(function (e) { if (e.k === 'cont' && e.fi === fi) { e.dead = 1; parts(e.x, e.y - 20, '#000', 12); txt(e.x, e.y - 60, '¡AAAH!', '#fff', 18); } });
   }
   TR.pendT -= dt; if (TR.pendT <= 0) { TR.pendT = 1; C.setPend(S, 99 - TR.out + 1); }
@@ -1159,7 +1166,7 @@ function updCerco(dt) {
   if (TR.cs <= 0 && nf < 5 + TR.L.i) { TR.cs = 3.2; var a2 = rnd(0, TAU), d2 = Math.min(r * .9, 260), fx2 = P.x + Math.cos(a2) * d2, fy2 = P.y + Math.sin(a2) * d2; if (!hitT(fx2, fy2, 12)) { var f = mkFoe(Math.random() < .6 ? 'eco' : 'lobo', fx2, fy2, TR.P * .5); f.st = 'chase'; f.aggro = 2000; ents.push(f); parts(fx2, fy2 - 10, '#a42cff', 8); } }
   ents.forEach(function (e) { if (e.k === 'cont') { var d3 = Math.hypot(e.x - cx, e.y - cy); if (d3 > r - 30) { e.tx = cx + (e.x - cx) / d3 * (r - 80) * Math.random(); e.ty = cy + (e.y - cy) / d3 * (r - 80) * Math.random(); } } });
   var alive = C.aliveAt2(TR.ct);
-  while (99 - TR.out > alive && TR.out < TR.order.length) { var fi = TR.order[TR.out++], b = TR.field[fi]; feed('✖ <b>' + b.n + '</b> quedó fuera del cerco'); ents.forEach(function (e) { if (e.k === 'cont' && e.fi === fi) { e.dead = 1; parts(e.x, e.y - 20, '#a42cff', 12); } }); }
+  while (99 - TR.out > alive && TR.out < TR.order.length) { var fi = TR.order[TR.out++], b = TR.field[fi]; feed('✖ <b>' + esc(b.n) + '</b> quedó fuera del cerco'); ents.forEach(function (e) { if (e.k === 'cont' && e.fi === fi) { e.dead = 1; parts(e.x, e.y - 20, '#a42cff', 12); } }); }
   TR.pendT -= dt; if (TR.pendT <= 0) { TR.pendT = 1; C.setPend(S, 99 - TR.out + 1); }
   var left = Math.max(0, C.TOUR.cercoT - TR.ct);
   tbar('CERCO · <b>' + Math.ceil(left) + 's</b> · QUEDAN <b>' + (99 - TR.out + (P.dead ? 0 : 1)) + '</b> · PASAN 16');
@@ -1196,10 +1203,10 @@ function loadDuel(o) {
 }
 function updDuel(dt) {
   var f = TR.opp;
-  if (TR.cd > 0) { var c0 = Math.ceil(TR.cd); TR.cd -= dt; if (Math.ceil(TR.cd) !== c0) { if (TR.cd > 0) banner(String(Math.ceil(TR.cd)), ''); else { banner('¡PELEA!', ''); f.frozen = 0; } sfx('ui'); } tbar('VS <b>' + f.name + '</b> · PODER <b>' + C.fmt(f.eP) + '</b>'); return; }
+  if (TR.cd > 0) { var c0 = Math.ceil(TR.cd); TR.cd -= dt; if (Math.ceil(TR.cd) !== c0) { if (TR.cd > 0) banner(String(Math.ceil(TR.cd)), ''); else { banner('¡PELEA!', ''); f.frozen = 0; } sfx('ui'); } tbar('VS <b>' + esc(f.name) + '</b> · PODER <b>' + C.fmt(f.eP) + '</b>'); return; }
   if (TR.ended) return;
   TR.dt += dt; var left = Math.max(0, (TR.boss ? 120 : 60) - TR.dt);
-  tbar('VS <b>' + f.name + '</b> · <b>' + Math.ceil(left) + 's</b> · TÚ ' + Math.round(P.hp / P.cs.maxHp * 100) + '% · ÉL ' + Math.round(Math.max(0, f.hp) / f.maxHp * 100) + '%');
+  tbar('VS <b>' + esc(f.name) + '</b> · <b>' + Math.ceil(left) + 's</b> · TÚ ' + Math.round(P.hp / P.cs.maxHp * 100) + '% · ÉL ' + Math.round(Math.max(0, f.hp) / f.maxHp * 100) + '%');
   if (f.hp <= 0 || f.dead) { TR.ended = 1; hitstop = .3; setTimeout(function () { duelEnd(true); }, 1200); }
   else if (left <= 0) { TR.ended = 1; duelEnd(P.hp / P.cs.maxHp >= f.hp / f.maxHp); }
 }

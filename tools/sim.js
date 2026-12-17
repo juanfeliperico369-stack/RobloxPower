@@ -130,6 +130,36 @@ eq(C.cleanName('  Nova<script>  '), 'Novascript', 'cleanName limpia'); eq(C.clea
   }
 }
 
+/* ---------- 1b. seguridad: partidas importadas hostiles ---------- */
+{
+  const base = JSON.parse(C.serialize(C.newState({ name: 'Ana', seed: 11 })));
+  const evil = JSON.parse(JSON.stringify(base));
+  evil.origin = 'toString'; evil.zone = 'constructor'; evil.look = { skin: 999, shirt: -5, hair: 'x' };
+  evil.bots[3].n = '<img src=x onerror=alert(1)>'; evil.bots[4] = { n: 'Ok_1', p: 'mucho', el: 'fuego', h: 2 }; evil.bots[5].el = 'hasOwnProperty';
+  evil.title = '<script>alert(1)</script>'; evil.ending = 'hack'; evil.daily = { day: '2026-01-01', q: [{ k: 'kill', n: 15, p: 0, done: 0, t: '<b onmouseover=x>' }] };
+  evil.tours = [{ d: 1, r: 5, pct: 10, lost: 1, p0: 1, lg: '__proto__' }, 'basura']; evil.pend = { r: 'x' };
+  evil.clan = { id: 'valueOf', since: -9, week: 0, pts: NaN, last: { w: '<i>' } }; evil.oro = -1e9; evil.stats.fue = -5; evil.cfg.dif = 99;
+  evil.friends = [{ bi: 3.5, af: 1 }, { bi: 2, af: 1e9 }]; evil.side = { gato: { s: 7, n: 1 }, toString: { s: 1, n: 0 } };
+  const txt = C.serialize(evil).replace('{', '{"__proto__":{"polluted":1},"constructor":{"prototype":{"polluted":2}},');
+  const m = C.deserialize(txt);
+  ok(m && C.validate(m).length === 0, 'partida hostil se repara: ' + (m && C.validate(m)));
+  ok(({}).polluted === undefined && Object.prototype.polluted === undefined, 'sin contaminación de prototipos');
+  eq(m.origin, 'discipulo', 'origen inválido → discípulo'); eq(m.zone, 'plaza', 'zona inválida → plaza');
+  ok(m.look.skin === C.LOOK.skin.length - 1 && m.look.shirt === 0 && m.look.hair === 0, 'apariencia acotada');
+  ok(m.bots.every(b => /^[A-Za-z0-9_]{1,24}$/.test(b.n) && C.ELK5.indexOf(b.el) >= 0 && isFinite(b.p)), 'nombres y datos de bots seguros');
+  eq(m.bots[0].n, base.bots[0].n, 'bots válidos se conservan'); eq(m.title, '', 'título fuera de lista → vacío'); eq(m.ending, '', 'final inválido');
+  ok(m.daily.q.length === 1 && m.daily.q[0].t === 'Derrota 15 enemigos', 'texto de misión diaria regenerado');
+  ok(m.tours.length === 1 && !('lg' in m.tours[0]), 'historial de torneos filtrado'); eq(m.pend, null, 'torneo pendiente inválido');
+  ok(m.clan.id === '' && m.clan.pts === 0 && m.clan.since === 0 && Object.keys(m.clan.last).length === 0, 'clan saneado');
+  ok(m.oro === 0 && m.stats.fue === 0 && m.cfg.dif === 2, 'números acotados');
+  ok(m.friends.length === 1 && m.friends[0].af === 100, 'amigos saneados'); ok(!m.side.gato && !Object.prototype.hasOwnProperty.call(m.side, 'toString'), 'secundarias saneadas');
+  eq(C.deserialize('[1,2]'), null, 'arreglo no es partida'); eq(C.deserialize('{"name":"x"}'), null, 'sin stats no es partida'); eq(C.deserialize('no json'), null, 'texto inválido');
+  let deep = {}; const root = deep; for (let i = 0; i < 5000; i++) { deep.a = {}; deep = deep.a; } root.name = 'Deep'; root.stats = { fue: 1, tec: 1, esp: 1 };
+  ok(C.migrate(root) && true, 'anidación profunda no rompe');
+  const big = JSON.parse(JSON.stringify(base)); big.tips = {}; for (let i = 0; i < 5000; i++) big.tips['t' + i] = 1; ok(Object.keys(C.migrate(big).tips).length <= 400, 'mapas acotados');
+  const rt = C.newState({ name: 'Rt', seed: 4 }); rt.cfg.dif = 0; eq(C.serialize(C.migrate(JSON.parse(C.serialize(rt)))), C.serialize(rt), 'ida y vuelta exacta con dificultad');
+}
+
 /* ---------- 2. partidas simuladas ---------- */
 const pk3 = R => ['llama', 'viento', 'marea'][Math.floor(R() * 3)];
 function fight(s, ring, R, sk) {

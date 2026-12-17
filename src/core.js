@@ -2,7 +2,7 @@
    Lo usan el juego (navegador) y tools/sim.js (Node). Todas las fórmulas viven aquí. */
 (function (root) {
 'use strict';
-var VERSION = '0.8.0';
+var VERSION = '0.8.1';
 var SAVE_KEY = 'bdp.save.v1';
 
 /* ---------- utilidades ---------- */
@@ -221,9 +221,9 @@ function makeBots(seed) {
 }
 function newState(o) {
   o = o || {};
-  var orig = ORIG[o.origin] ? o.origin : 'discipulo', O = ORIG[orig], now = o.now || Date.now();
+  var orig = has(ORIG, o.origin) ? o.origin : 'discipulo', O = ORIG[orig], now = o.now || Date.now();
   var seed = (o.seed >>> 0) || ((now ^ 0x5bd1e995) >>> 0) || 7;
-  var el = EL[o.el] && !EL[o.el].lock ? o.el : 'fuego';
+  var el = has(EL, o.el) && !EL[o.el].lock ? o.el : 'fuego';
   var s = {
     v: 1, ver: VERSION, seed: seed, created: now, last: now,
     name: cleanName(o.name) || 'Heroe', origin: orig,
@@ -237,19 +237,54 @@ function newState(o) {
     cnt: { taps: 0, kills: 0, deaths: 0, oroTot: 0, play: 0, tours: 0, wins: 0, best: 0, cook: 0, harvest: 0, chest: 0 },
     tours: [], title: '', pend: null,
     bots: makeBots(seed),
-    cfg: { snd: 1, mus: 1, q: 1, vib: 1, big: 0, calm: 0 }
+    cfg: { snd: 1, mus: 1, q: 1, vib: 1, big: 0, calm: 0, dif: 1 }
   };
   BLD.forEach(function (d) { s.tyc[d.id] = 0; });
   return s;
 }
 function isNum(v) { return typeof v === 'number' && isFinite(v); }
+function has(o, k) { return typeof k === 'string' && Object.prototype.hasOwnProperty.call(o, k); }
+function badKey(k) { return k === '__proto__' || k === 'constructor' || k === 'prototype'; }
+/* Limpia datos no confiables (archivo importado / localStorage): sin claves peligrosas, profundidad y tamaño acotados, solo tipos JSON. */
+function scrub(v, dep) {
+  if (v === null || typeof v === 'boolean') return v;
+  if (typeof v === 'number') return isFinite(v) ? v : 0;
+  if (typeof v === 'string') return v.slice(0, 200);
+  if (dep > 8 || typeof v !== 'object') return undefined;
+  if (Array.isArray(v)) return v.slice(0, 200).map(function (x) { var c = scrub(x, dep + 1); return c === undefined ? null : c; });
+  var r = {}, ks = Object.keys(v).slice(0, 400);
+  for (var i = 0; i < ks.length; i++) { var k = ks[i]; if (badKey(k) || k.length > 64) continue; var c = scrub(v[k], dep + 1); if (c !== undefined) r[k] = c; }
+  return r;
+}
+function nn(v) { return isNum(v) && v > 0 ? v : 0; } /* número no negativo */
+function onlyNums(m, ok) { var r = {}; for (var k in m) if (has(m, k) && isNum(m[k]) && (!ok || ok(k))) r[k] = m[k]; return r; }
+var BOTN = /^[A-Za-z0-9_]{1,24}$/;
+function titleOk(t) {
+  if (t === '' || t === 'Corazón de Ánima' || t === 'Nuevo Anfitrión' || t === 'Guardián del Origen') return true;
+  for (var i = 0; i < LEAGUES.length; i++) if (LEAGUES[i].title === t) return true;
+  for (var j = 0; j < SIDE.length; j++) if (SIDE[j].title === t) return true;
+  return false;
+}
+function cleanDaily(dl) {
+  if (!dl || typeof dl.day !== 'string' || !/^[0-9-]{0,12}$/.test(dl.day) || !Array.isArray(dl.q) || dl.q.length > 3) return { day: '', q: [] };
+  var q = [];
+  for (var i = 0; i < dl.q.length; i++) {
+    var x = dl.q[i], t = null;
+    if (!x || !isNum(x.n) || x.n < 0 || !isNum(x.p)) return { day: '', q: [] };
+    for (var j = 0; j < DQ.length; j++) if (DQ[j].k === x.k && DQ[j].st === x.st && DQ[j].z === x.z) t = DQ[j];
+    if (!t) return { day: '', q: [] };
+    q.push({ k: t.k, st: t.st, z: t.z, n: x.n, p: nn(x.p), done: x.done ? 1 : 0, t: t.k === 'oro' ? 'Gana ' + fmt(x.n) + ' de oro' : t.t });
+  }
+  return { day: dl.day, q: q };
+}
 /* Repara/migra un objeto cargado (de localStorage o de un archivo exportado). Devuelve estado válido o null. */
 function migrate(o) {
-  if (!o || typeof o !== 'object' || !o.stats || !o.name) return null;
-  var d = newState({ origin: o.origin, name: o.name, seed: o.seed, el: (o.brz && o.brz[0] && o.brz[0].el) || 'fuego', now: o.created });
+  o = scrub(o, 0);
+  if (!o || typeof o !== 'object' || Array.isArray(o) || !o.stats || typeof o.stats !== 'object' || !o.name) return null;
+  var d = newState({ origin: o.origin, name: o.name, seed: o.seed, el: (o.brz && o.brz[0] && o.brz[0].el) || 'fuego', now: isNum(o.created) ? o.created : undefined });
   (function merge(t, f) {
     for (var k in t) {
-      if (!(k in f)) continue;
+      if (!has(f, k)) continue;
       var tv = t[k], fv = f[k];
       if (Array.isArray(tv)) { if (Array.isArray(fv)) t[k] = fv; }
       else if (tv && typeof tv === 'object') { if (fv && typeof fv === 'object' && !Array.isArray(fv)) { if (Object.keys(tv).length === 0) t[k] = fv; else merge(tv, fv); } } /* mapas vacíos por defecto (side, tips, unlock): se copian enteros */
@@ -258,29 +293,49 @@ function migrate(o) {
       else if (tv === null && fv && typeof fv === 'object') t[k] = fv;
     }
   })(d, o);
+  /* --- validación campo por campo (nada externo llega sin revisar a la pantalla ni a las reglas) --- */
+  if (!has(ORIG, d.origin)) d.origin = 'discipulo';
+  ['skin', 'shirt', 'hair'].forEach(function (k) { d.look[k] = clamp(d.look[k] | 0, 0, LOOK[k].length - 1); });
+  ['oro', 'gemas', 'chispas', 'legado', 'elix', 'caja'].forEach(function (k) { d[k] = nn(d[k]); });
+  d.en = clamp(d.en, 0, 1e6); if (d.hp !== -1) d.hp = nn(d.hp);
+  ['fue', 'tec', 'esp'].forEach(function (k) { d.stats[k] = nn(d.stats[k]); d.gear[k] = clamp(d.gear[k] | 0, 0, 1e4); });
+  for (var ck in d.cnt) d.cnt[ck] = nn(d.cnt[ck]);
+  for (var fk in d.cfg) d.cfg[fk] = fk === 'dif' ? clamp(Math.round(d.cfg[fk]), 0, 2) : d.cfg[fk] ? 1 : 0;
   ['tyc', 'cos'].forEach(function (k) { for (var q in d[k]) if (!isNum(d[k][q]) || d[k][q] < 0) d[k][q] = 0; });
-  d.brz = (d.brz || []).filter(function (b) { return b && EL[b.el] && isNum(b.t) && isNum(b.id); }).map(function (b) { return { id: b.id | 0, el: b.el, t: clamp(b.t | 0, 0, 4), m: isNum(b.m) && b.m > 0 ? b.m : 0 }; });
+  d.brz = (d.brz || []).filter(function (b) { return b && has(EL, b.el) && isNum(b.t) && isNum(b.id); }).slice(0, 64).map(function (b) { return { id: b.id | 0, el: b.el, t: clamp(b.t | 0, 0, 4), m: isNum(b.m) && b.m > 0 ? b.m : 0 }; });
   if (!d.brz.length) d.brz = [{ id: 1, el: 'fuego', t: 0, m: 0 }];
   if (!d.brz.some(function (b) { return b.id === d.eq; })) d.eq = d.brz[0].id;
-  d.nid = Math.max(d.nid, d.brz.reduce(function (m, b) { return Math.max(m, b.id); }, 0) + 1);
+  d.nid = Math.max(d.nid | 0, d.brz.reduce(function (m, b) { return Math.max(m, b.id); }, 0) + 1);
   if (!Array.isArray(d.bots) || d.bots.length !== 99) d.bots = makeBots(d.seed);
-  d.friends = d.friends.filter(function (f) { return f && isNum(f.bi) && f.bi >= 0 && f.bi < 99; }).slice(0, 12);
+  else { var B0 = null; d.bots = d.bots.map(function (b, i) { if (b && typeof b.n === 'string' && BOTN.test(b.n) && isNum(b.p) && b.p >= 0 && ELK5.indexOf(b.el) >= 0 && isNum(b.h)) return { n: b.n, p: b.p, el: b.el, h: b.h }; B0 = B0 || makeBots(d.seed); return B0[i]; }); }
+  d.friends = d.friends.filter(function (f) { return f && isNum(f.bi) && f.bi >= 0 && f.bi < 99 && (f.bi | 0) === f.bi; }).slice(0, 12).map(function (f) { return { bi: f.bi, af: clamp(nn(f.af), 0, 100) }; });
   d.party = d.party.filter(function (bi) { return d.friends.some(function (f) { return f.bi === bi; }); }).slice(0, 2);
-  for (var sid in d.side) if (!SIDEI[sid] || !d.side[sid] || !isNum(d.side[sid].n)) delete d.side[sid];
-  for (var fid in d.frag) if (!FRAGI[fid]) delete d.frag[fid];
-  if (d.clan.id && !CLANI[d.clan.id]) d.clan.id = '';
-  if (d.evt && !EVENTI[d.evt]) d.evt = '';
-  for (var aid in d.ach) if (!ACHI[aid]) delete d.ach[aid];
-  for (var fid2 in d.fish) if (!FISHI[fid2] || !isNum(d.fish[fid2])) delete d.fish[fid2];
+  var sd = {}; for (var sid in d.side) { var sv = d.side[sid]; if (has(SIDEI, sid) && sv && typeof sv === 'object' && isNum(sv.n) && (sv.s === 1 || sv.s === 2)) { sd[sid] = { s: sv.s, n: nn(sv.n) }; if (sv.nt) sd[sid].nt = 1; } } d.side = sd;
+  d.frag = onlyNums(d.frag, function (k) { return has(FRAGI, k); });
+  if (d.clan.id && !has(CLANI, d.clan.id)) d.clan.id = '';
+  ['since', 'week', 'pts'].forEach(function (k) { d.clan[k] = nn(d.clan[k]); });
+  var cl = d.clan.last; d.clan.last = cl && isNum(cl.w) && isNum(cl.place) && isNum(cl.gems) && isNum(cl.pts) ? { w: cl.w, place: cl.place, gems: cl.gems, pts: cl.pts } : {};
+  if (d.evt && !has(EVENTI, d.evt)) d.evt = '';
+  d.ach = onlyNums(d.ach, function (k) { return has(ACHI, k); });
+  d.fish = onlyNums(d.fish, function (k) { return has(FISHI, k); });
+  d.tips = onlyNums(d.tips, function (k) { return /^[\w-]{1,32}$/.test(k); });
+  d.unlock = onlyNums(d.unlock, function (k) { return /^[\w-]{1,32}$/.test(k); });
+  d.compras = onlyNums(d.compras, function (k) { return /^[\w-]{1,64}$/.test(k); }); /* recibos de compra (PurchaseId) */
   d.farm.p = d.farm.p.filter(isNum).map(function (x) { return clamp(x, 0, 1); }).slice(0, 16); if (!d.farm.p.length) d.farm.p = [0];
   d.farm.lv = clamp(d.farm.lv | 0, 0, 15); d.farm.auto = clamp(d.farm.auto | 0, 0, 4);
-  for (var tk in d.trof) if (!LEAGUEI[tk] || !isNum(d.trof[tk])) delete d.trof[tk];
-  for (var hk in d.house.f) if (!FURNI[hk]) delete d.house.f[hk];
-  for (var sk2 in d.styles) if (!STYLES[sk2]) delete d.styles[sk2];
+  d.trof = onlyNums(d.trof, function (k) { return has(LEAGUEI, k); });
+  d.house.f = onlyNums(d.house.f, function (k) { return has(FURNI, k); });
+  d.styles = onlyNums(d.styles, function (k) { return has(STYLES, k); });
   if (d.style && !d.styles[d.style]) d.style = '';
-  if (d.pet && !petOwned(d, d.pet)) d.pet = '';
-  d.story.i = clamp(d.story.i | 0, 0, STORY.length - 1);
-  if (!ZONES[d.zone]) d.zone = 'plaza';
+  if (d.pet && !(has(PETI, d.pet) && petOwned(d, d.pet))) d.pet = '';
+  d.story.i = clamp(d.story.i | 0, 0, STORY.length - 1); d.story.n = nn(d.story.n);
+  if (d.story.seen && !has(STI, d.story.seen)) d.story.seen = '';
+  if (!has(ZONES, d.zone)) d.zone = 'plaza';
+  if (!titleOk(d.title)) d.title = '';
+  if (d.ending !== 'compartir' && d.ending !== 'corona') d.ending = '';
+  d.daily = cleanDaily(d.daily);
+  d.tours = d.tours.filter(function (x) { return x && isNum(x.d) && isNum(x.r) && isNum(x.pct) && isNum(x.lost) && isNum(x.p0); }).slice(0, 20).map(function (x) { var r = { d: x.d, r: clamp(x.r, 1, 100), pct: x.pct, lost: x.lost, p0: x.p0 }; if (has(LEAGUEI, x.lg)) r.lg = x.lg; return r; });
+  d.pend = d.pend && isNum(d.pend.r) && isNum(d.pend.t) ? { r: clamp(Math.round(d.pend.r), 1, 100), t: d.pend.t } : null;
   d.name = cleanName(d.name) || 'Heroe'; d.v = 1; d.ver = VERSION;
   return d;
 }

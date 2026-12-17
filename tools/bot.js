@@ -1,7 +1,7 @@
-// Bot de QA: juega el HTML real en Chromium (Playwright), recorre todo y caza errores. Uso: node tools/bot.js [partidas=3]
+// Bot de QA: juega el HTML real en Chromium (Playwright), recorre todo y caza errores. Uso: node tools/bot.js [partidas=3] [original|anima]
 'use strict';
 const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path');
-const RUNS = +process.argv[2] || 3, DIST = path.join(__dirname, '../dist'), SHOTS = process.env.SHOTS || '';
+const RUNS = +process.argv[2] || 3, EDN = process.argv[3] || 'original', BASEP = EDN === 'anima' ? '/anima/' : '/', DIST = path.join(__dirname, '../dist'), SHOTS = process.env.SHOTS || '';
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.json': 'application/json' };
 const srv = http.createServer((q, r) => {
   let f = path.join(DIST, decodeURIComponent(q.url.split('?')[0])); if (f.endsWith(path.sep) || f.endsWith('/')) f += 'index.html';
@@ -22,7 +22,7 @@ async function run(b, i, port) {
   const flush = async () => { for (let k = 0; k < 40 && await E(() => __bdp.dlg); k++) { await E(() => __bdp.dlgNext()); await sleep(20); } };
   const shot = async n => { if (SHOTS && i === 0) await p.screenshot({ path: path.join(SHOTS, n) }); };
 
-  await p.goto('http://localhost:' + port + '/'); await sleep(700);
+  await p.goto('http://localhost:' + port + BASEP + '?qa=1'); await sleep(700);
   const origin = ['discipulo', 'mercader', 'superviviente'][i % 3], el = ['fuego', 'agua', 'rayo', 'tierra', 'viento'][i % 5];
   await step('crear', async () => {
     await p.click('#cvNew'); await p.fill('#crName', 'Bot' + (i + 1));
@@ -125,14 +125,51 @@ async function run(b, i, port) {
   const b = await chromium.launch();
   for (let i = 0; i < RUNS; i++) await run(b, i, port);
   const ctx = await b.newContext(), p = await ctx.newPage();
-  await p.goto('http://localhost:' + port + '/'); await p.evaluate(() => navigator.serviceWorker.ready); await sleep(1000);
+  await p.goto('http://localhost:' + port + BASEP + '?qa=1'); await p.evaluate(() => navigator.serviceWorker.ready); await sleep(1000);
   await ctx.setOffline(true); await p.reload(); await sleep(600);
   const offOk = await p.evaluate(() => !!document.getElementById('cvNew'));
   console.log((offOk ? '✔' : '✖') + ' abre sin conexión (service worker)'); if (!offOk) problems.push('no abre offline');
+  // seguridad: sin ?qa=1 no hay ganchos de prueba; una partida manipulada no ejecuta código
+  {
+    const sc = await b.newContext(), sp = await sc.newPage(); let alerted = 0, perr = [];
+    sp.on('dialog', d => { if (d.type() === 'alert') alerted++; d.dismiss().catch(() => { }); }); sp.on('pageerror', e => perr.push(e.message));
+    await sp.goto('http://localhost:' + port + BASEP); await sleep(500);
+    const hooks = await sp.evaluate(() => typeof window.__bdp); console.log((hooks === 'undefined' ? '✔' : '✖') + ' sin ganchos de prueba en uso normal'); if (hooks !== 'undefined') problems.push('__bdp expuesto sin ?qa=1');
+    await sp.goto('http://localhost:' + port + BASEP + '?qa=1'); await sleep(400);
+    await sp.evaluate(() => { const C = __bdp.C, s = JSON.parse(C.serialize(C.newState({ name: 'Evil', seed: 5 }))); s.bots.forEach((b, i) => { b.n = '<img src=x onerror=alert(' + i + ')>'; b.p = 99999; }); s.title = '<img src=x onerror=alert(1)>'; s.origin = 'toString'; s.zone = 'valueOf';
+      s.daily = { day: '2000-01-01', q: [{ k: 'kill', n: 1, p: 0, done: 0, t: '<img src=x onerror=alert(2)>' }] }; s.__proto__ = { x: 1 };
+      localStorage.setItem(C.SAVE_KEY + (__bdp.ED.save || ''), JSON.stringify(s).replace('{', '{"__proto__":{"pwn":1},')); });
+    await sp.reload(); await sleep(500); await sp.click('#cvCont'); await sleep(600);
+    await sp.evaluate(() => { while (__bdp.dlg) __bdp.dlgNext(); __bdp.panel('rank'); }); await sleep(300); await sp.evaluate(() => { __bdp.close(); __bdp.panel('board'); }); await sleep(300);
+    await sp.evaluate(() => { __bdp.close(); __bdp.S.stats.fue += 300; __bdp.tourStart(); }); await sleep(300); await sp.click('#ov [data-a="cineOk"]').catch(() => { }); await sleep(2500);
+    const bad = await sp.evaluate(() => ({ img: document.querySelectorAll('img').length, pwn: ({}).pwn, names: __bdp.S.bots.filter(b => !/^[A-Za-z0-9_]{1,24}$/.test(b.n)).length, err: __bdp.errors.length }));
+    const okSec = !alerted && !bad.img && bad.pwn === undefined && !bad.names && !perr.length && !bad.err;
+    console.log((okSec ? '✔' : '✖') + ' partida manipulada neutralizada (sin scripts, sin prototipos, nombres saneados)'); if (!okSec) problems.push('partida hostil: ' + JSON.stringify({ alerted, bad, perr }));
+    await sc.close();
+  }
+  if (EDN === 'anima') {
+    const ac = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }), ap = await ac.newPage(), aerr = [];
+    ap.on('pageerror', e => aerr.push(e.message));
+    await ap.goto('http://localhost:' + port + BASEP + '?qa=1'); await sleep(500);
+    await ap.click('#cvNew'); await ap.fill('#crName', 'Anima'); await ap.click('[data-d="0"]'); await ap.click('#crGo'); await sleep(500);
+    const r = await ap.evaluate(async () => {
+      const o = {}; while (__bdp.dlg) __bdp.dlgNext();
+      o.ed = document.body.classList.contains('ed-anima'); o.dif = __bdp.S.cfg.dif; o.lock = !__bdp.zoneOpen('coliseo') && __bdp.zoneOpen('plaza');
+      __bdp.S.story.i = 7; o.unlock = __bdp.zoneOpen('coliseo');
+      __bdp.S.story.i = 10; __bdp.S.story.seen = 'b1'; __bdp.storyCheck(true); await new Promise(r => setTimeout(r, 200)); o.acto = !!document.querySelector('#ov .vins');
+      __bdp.act('actoOk'); await new Promise(r => setTimeout(r, 200));
+      __bdp.close(); while (__bdp.dlg) __bdp.dlgNext(); __bdp.sess.nextBreak = 0; await new Promise(r => setTimeout(r, 400)); o.pausa = /PAUSA SALUDABLE/.test(document.getElementById('ov').textContent);
+      __bdp.act('pausaOk'); __bdp.panel('menu', 'cfg'); o.cfg = /Dificultad/.test(document.getElementById('ov').textContent) && /Ánima/.test(document.getElementById('ov').textContent); __bdp.close();
+      return o;
+    });
+    const okA = r.ed && r.dif === 0 && r.lock && r.unlock && r.acto && r.pausa && r.cfg && !aerr.length;
+    console.log((okA ? '✔' : '✖') + ' Ánima: identidad, dificultad, zonas guiadas, viñetas, pausa saludable ' + JSON.stringify(r)); if (!okA) problems.push('ánima: ' + JSON.stringify(r) + ' ' + aerr.join(' | '));
+    await ac.close();
+  }
   // celular modesto: CPU 4× más lenta, calidad baja
   const pc = await b.newContext({ viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 }), pp = await pc.newPage();
   const cdp = await pc.newCDPSession(pp); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
-  await pp.goto('http://localhost:' + port + '/'); await sleep(800);
+  await pp.goto('http://localhost:' + port + BASEP + '?qa=1'); await sleep(800);
   await pp.click('#cvNew'); await pp.fill('#crName', 'Lento'); await pp.click('#crGo'); await sleep(600);
   const fpsOf = () => pp.evaluate(() => new Promise(r => { let n = 0; const t0 = performance.now(); (function f() { n++; if (performance.now() - t0 < 2000) requestAnimationFrame(f); else r(Math.round(n / 2)); })(); }));
   const perf = {};
@@ -143,6 +180,6 @@ async function run(b, i, port) {
   console.log('ℹ rendimiento con CPU 4× más lenta (fps): ' + JSON.stringify(perf));
   if (Math.min(...Object.values(perf)) < 24) problems.push('rendimiento bajo en celular modesto: ' + JSON.stringify(perf));
   await b.close(); srv.close();
-  console.log(problems.length ? 'BOT: ' + problems.length + ' problema(s)' : 'BOT OK · ' + RUNS + ' partidas jugadas sin errores');
+  console.log(problems.length ? 'BOT (' + EDN + '): ' + problems.length + ' problema(s)' : 'BOT OK (' + EDN + ') · ' + RUNS + ' partidas jugadas sin errores');
   process.exit(problems.length ? 1 : 0);
 })();

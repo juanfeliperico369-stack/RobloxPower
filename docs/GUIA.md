@@ -96,23 +96,30 @@ src/core.js     Reglas puras (sin DOM): datos, fórmulas, estado, guardado, hist
 src/game.js     Motor: mapas por zona, suelo pre-renderizado, dibujo cómic, entidades, IA, combate, la Noche, duelos.
 src/ui.js       Interfaz: portada, creación, HUD, diálogos, paneles, minijuegos, guardado/exportar, entrada táctil/teclado, bucle.
 src/style.css   Estilo revista-cómic (placeholders {{FONT_*}} se rellenan al construir).
-src/shell.html  Esqueleto HTML con metadatos PWA/Open Graph.
-pwa/            manifest, sw.js (caché "brazaletes-del-poder-v{versión}"), íconos y compartir.png.
-tools/build.js  Une todo en dist/index.html (≈270 KB, un solo archivo, sin internet).
-tools/check.js  Verificador estático (acorn): sintaxis + identificadores sin declarar.
+src/shell.html  Esqueleto HTML con metadatos PWA/Open Graph y CSP ({{CSP}}, {{NAME}}… los rellena build.js por edición).
+pwa/            sw.js (plantilla: caché "bdp-<edición>-v{versión}"), íconos y compartir.png de la Original (el manifest lo genera build.js).
+pwa-anima/      Íconos e imagen para compartir de Ánima (tools/assets-anima.js los deriva de pwa/).
+tools/editions.js Definición de las 2 ediciones (nombre, appId, colores, caché, sufijo de guardado, versión).
+tools/build.js  Construye dist/ (Original) y dist/anima/ (Ánima): un solo HTML offline cada una + CSP con hashes SHA-256 + manifest + sw + _headers.
+tools/check.js  Verificador estático (acorn) de ambas ediciones: sintaxis, identificadores sin declarar, CSP con el hash de cada script, sin manejadores en línea.
 tools/sim.js    Pruebas unitarias + 120 partidas simuladas con invariantes y métricas de balance.
 tools/bot.js    Bot QA en Chromium: juega el HTML real (todas las zonas, paneles, minijuegos, torneo, guardar/cargar, exportar, modo sin conexión).
 tools/assets.js Genera íconos y compartir.png con el propio motor de dibujo.
 tools/gen-roblox.js Genera roblox/src/shared/Datos.luau y roblox/src/server/Golden.luau desde core.js (verifica releyendo el literal).
 tools/luacheck.js Revisión estática de los .luau (bloques, paréntesis, JS colado, funciones faltantes).
-tools/verify.js Verifica el sitio publicado (carga, service worker, sin conexión, instalabilidad en Chrome, metas y archivos PWA).
-.github/workflows/apk.yml  Construye el APK (Capacitor) en GitHub Actions y lo publica como Release.
+tools/verify.js Verifica el sitio publicado (carga, service worker, sin conexión, instalabilidad en Chrome, metas y archivos PWA). Uso: node tools/verify.js [url].
+tools/mercado.js Simulación Monte Carlo de mercado (3 escenarios × 24 meses). tools/biblia.js genera docs/BIBLIA.md/.pdf desde core.js.
+tools/evidencia.js Huellas SHA-256 para derechos de autor (docs/EVIDENCIA.md). tools/firmar.sh firma APK/AAB con apksigner/jarsigner.
+.github/workflows/apk.yml  APK + AAB de las 2 ediciones (Capacitor, matriz), firma si hay secretos, Release con web.zip y SHA256SUMS.
+.github/workflows/pruebas.yml · codeql.yml · dependabot.yml  CI de pruebas, análisis de seguridad y actualizaciones. Acciones fijadas por SHA.
 ```
-- game.js y ui.js se concatenan dentro de un mismo IIFE (comparten variables). `window.__bdp` expone ganchos de prueba para el bot.
-- Guardado: `localStorage['bdp.save.v1']` cada 10 s, al ocultar la app y al salir. `migrate()` repara/actualiza partidas viejas o importadas.
+- game.js y ui.js se concatenan dentro de un mismo IIFE (comparten variables) que recibe `ED` (la edición). `window.__bdp` (ganchos de prueba) **solo existe con `?qa=1`**.
+- **Ediciones:** las diferencias de Ánima se activan con `ED.id === 'anima'`: `difM()` (dificultad), `zoneOpen()`/`ZREQ` (zonas por historia) en game.js; `ACTOS`/`actoCheck` (viñetas), `SESS`/`sessTick` (pausa saludable), `fromOrig` en ui.js. Ver `docs/SEGUNDA-VERSION.md`.
+- **Seguridad:** todo dato externo pasa por `migrate()` (core.js: `scrub`, `has`, listas blancas, `cleanDaily`, `titleOk`); textos de estado con `esc()` o `textContent`; CSP sin `unsafe-inline` para scripts. Ver `SECURITY.md`.
+- Guardado: `localStorage['bdp.save.v1']` (Ánima: `bdp.save.v1-anima`) cada 10 s, al ocultar la app y al salir. `migrate()` repara/actualiza partidas viejas o importadas.
 - Rendimiento: suelo pre-renderizado por zona, dibujo solo de lo visible, DPR máx 2 (1 en calidad baja), oscuridad a media resolución (0.35 en baja). Calidad baja automática en equipos con ≤3 GB de RAM o ≤4 núcleos, y un *gobernador* que la baja si el juego va a <38 fps durante 6 s.
 - Interfaz nueva v0.2: minimapa (toca para agrandar), consejos de Pip (`tip(id, texto)`, se muestran una sola vez y se guardan en `S.tips`), orbes que vuelan hacia ti al derrotar enemigos.
-- Service worker: la página va “red primero” (si hay internet siempre carga la versión nueva) y el resto “caché primero”.
+- Service worker: la página va “red primero” y solo se guarda si es la portada; el resto “caché primero” solo para los archivos de su lista. Cada edición tiene su caché y la Original ignora `/anima/`. Borra las cachés viejas `brazaletes-del-poder-*`.
 - Ganchos de prueba: `__bdp.ts = n` acelera el juego n veces; `__bdp.loadDuelTest(poder)` abre un duelo aislado.
 
 ## 8. Cómo trabajar
@@ -121,10 +128,12 @@ npm install                # solo herramientas (acorn); Playwright ya viene en e
 node tools/build.js        # construir dist/
 node tools/check.js        # verificación estática
 node tools/sim.js 120 480  # 120 partidas × 8 h de juego simulado
-node tools/bot.js 3        # 3 partidas reales en Chromium + prueba sin conexión
-node tools/assets.js       # (si cambia el arte) regenerar íconos → luego build otra vez
+node tools/bot.js 3 original   # 3 partidas reales en Chromium + sin conexión + seguridad + celular modesto
+node tools/bot.js 3 anima      # ídem para Ánima + dificultad, zonas guiadas, viñetas y pausa
+sh tools/roblox-test.sh        # paridad Luau = JS
+node tools/assets.js && node tools/assets-anima.js   # (si cambia el arte) íconos → luego build otra vez
 ```
-**Publicar:** copiar `dist/` a la rama `gh-pages` (incluye `.nojekyll`) y subir. Subir `VERSION` en `src/core.js` en cada publicación (cambia el nombre de la caché del service worker).
+**Publicar:** copiar `dist/` (incluye `anima/` y `.nojekyll`) a la rama `gh-pages` y subir; `main` recibe el mismo commit (fast-forward) y dispara los APK/AAB. Subir `VERSION` en `src/core.js` en cada publicación (cambia el nombre de la caché del service worker).
 
 ## 9. Port a Roblox (en marcha · carpeta `roblox/`)
 - **Hecho (v0.2.1):** proyecto Rojo con `Reglas.luau` (port fiel de core.js), `Datos.luau` y `Golden.luau` GENERADOS por `tools/gen-roblox.js` (918 casos calculados con JS), `Pruebas.server.luau` que los compara al dar Play en Studio, `Servidor.server.luau` (DataStore + acciones validadas + compras idempotentes) y un cliente mínimo. `tools/luacheck.js` revisa la estructura de los .luau sin ejecutarlos. Ver `roblox/README.md`.
@@ -136,7 +145,7 @@ node tools/assets.js       # (si cambia el arte) regenerar íconos → luego bui
 - Mapeo: `core.js` → ModuleScript `Rules` (mismas fórmulas en Luau, servidor autoritativo); guardado → DataStoreService (con reintentos y bloqueo de sesión); gemas → Robux vía MarketplaceService (Developer Products para consumibles, Game Passes para brazaletes permanentes); torneo → servidor dedicado por evento (TeleportService a un lugar “Coliseo”), 100 jugadores reales o rellenados con NPC; chat → TextChatService (filtro obligatorio de Roblox).
 - Zonas → Places o regiones del mismo Place con StreamingEnabled. La Noche → iluminación `Lighting` + linterna `SpotLight` + IA de sombras que se congela con raycast de visión.
 
-## 9 bis. Lista de control de la idea original (estado en v0.8.0)
+## 9 bis. Lista de control de la idea original (estado en v0.8.1)
 | Pedido en la idea original | Estado |
 |---|---|
 | RPG de fantasía, estilo cómic/anime crudo, acción con poderes de brazaletes | ✅ 7 elementos, afinidades, combos, esquiva, maestría |
@@ -150,10 +159,10 @@ node tools/assets.js       # (si cambia el arte) regenerar íconos → luego bui
 | Terror y supervivencia como géneros | ✅ la Noche + Bosque de la Niebla |
 | Historia seria que madura; villano central | ✅ 4 actos, 2 finales, Códice, 10 secundarias; Vant |
 | Mapa extenso por zonas según el origen | ✅ 8 zonas, 3 orígenes |
-| HTML sin internet, PWA, exportar partida, APK, bot de pruebas, bitácora, guía | ✅ |
+| HTML sin internet, PWA, exportar partida, APK, bot de pruebas, bitácora, guía | ✅ (+ APK/AAB release firmados, segunda edición Ánima, Biblia, seguridad) |
 | Versión Roblox | ⏳ reglas portadas y verificadas (Luau = JS); falta construir en Studio mapas 3D, combate e interfaz |
 
 ## 10. Pendiente / ideas
-- Port a Roblox: el intento de verificar el port a Luau descargando el ejecutable `luau` fue bloqueado por la política del entorno (código externo); hace falta que el autor lo autorice o hacerlo en su PC con Roblox Studio + Rojo.
+- Ver `docs/RELEVO.md` §5 (prioridades) y `docs/MERCADO-Y-LANZAMIENTO.md` §4 (futuro).
 - Clanes, intercambio, eventos de temporada sin FOMO, más fragmentos del Brazalete del Origen (expansión de historia), jefes por anillo, más minijuegos (cocina en la panadería, carreras en la plaza), accesibilidad (modo daltónico, texto grande), traducción.
 - Revisar con jugadores reales el ritmo (el simulador es más eficiente que una persona: multiplicar sus tiempos ×2–3).

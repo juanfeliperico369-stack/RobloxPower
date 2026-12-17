@@ -169,3 +169,13 @@ table.tb{width:100%;border-collapse:collapse;font-size:13px}
 .big .panel .say{font-size:19px}.big .panel .who{font-size:26px}.big #quest .qh{font-size:14.5px}.big #quest .qt{font-size:19px}.big #toast div{font-size:17px}.big #coach{font-size:16px}.big .it .ds,.big .card .ds{font-size:14px}.big .sheet p{font-size:17px}.big #feed div{font-size:14px}
 .calm #banner .mega,.calm #banner .kick{animation-duration:2.6s}.calm .ab,#bAct{animation:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ---------- edición Ánima: otra identidad visual sobre el mismo juego ---------- */
+body.ed-anima{--ink:#0a0b14;--red:#7b2cff;--red2:#3b0f7a;--mus:#2de2c4;--mus2:#128a78;--tea:#1e3a8a;--tea2:#0f1d4a;--mag:#ff5fd2}
+body.ed-anima .t1{text-shadow:5px 5px 0 var(--red),10px 10px 0 #000}
+.t3{font-size:clamp(40px,12vw,96px);color:var(--mus);text-shadow:4px 4px 0 var(--red),8px 8px 0 var(--ink);letter-spacing:.06em;margin-top:-.02em;position:relative;z-index:2}
+.vins{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.vin{border:3px solid var(--ink);background:var(--pap);box-shadow:var(--sh);display:flex;flex-direction:column;min-height:150px;transform:rotate(-1deg)}
+.vin.v1{transform:rotate(1deg);background:#fff}.vin.v2{transform:rotate(-.5deg)}
+.vic{flex:1;display:flex;align-items:center;justify-content:center;font-size:44px;background:var(--dots)}
+.vcap{background:var(--mus);color:var(--ink);font-weight:700;font-size:12px;padding:6px;border-top:3px solid var(--ink)}
+@media (max-width:420px){.vins{grid-template-columns:1fr}.vin{min-height:96px;flex-direction:row}.vic{font-size:34px;min-width:70px}.vcap{border-top:0;border-left:3px solid var(--ink);display:flex;align-items:center}}

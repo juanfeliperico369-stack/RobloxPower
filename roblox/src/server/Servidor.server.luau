@@ -4,7 +4,10 @@
 	- Carga/guarda la partida de cada jugador con DataStoreService (mismo formato JSON que la versión HTML).
 	- El servidor es la autoridad: el cliente solo PIDE acciones; aquí se validan y se aplican con Shared.Reglas.
 	- Ética del proyecto: nada comprado se pierde, sin cajas aleatorias pagadas, precios claros.
-	TODO en Studio: mapas de las 5 zonas, combate en el servidor (hitboxes), la Noche y los duelos, interfaz.
+	- Seguridad: argumentos remotos solo números/textos cortos, tope de 25 acciones/s por jugador, nada que dé
+	  recursos se acepta del cliente, compras idempotentes por PurchaseId, partidas cargadas pasan por Reglas.migrate.
+	TODO en Studio: bloqueo de sesión en DataStore (evitar dos servidores escribiendo la misma partida),
+	mapas de las 8 zonas, combate en el servidor (hitboxes), la Noche y los duelos, interfaz.
 ]]
 local Players = game:GetService("Players")
 local DataStoreService = game:GetService("DataStoreService")
@@ -92,6 +95,8 @@ local function limitar(p, accion, porSeg)
 	e[2] += 1
 	return e[2] <= porSeg
 end
+local function entero(v) v = tonumber(v); if not v or v ~= v or v < 0 or v > 1e6 then return -1 end return math.floor(v) end
+local function argOk(v) local t = type(v); return t == "nil" or t == "number" or (t == "string" and #v <= 64) end
 local CALIDAD = { [0] = true, [0.6] = true, [1] = true, [1.25] = true } -- únicas calidades válidas de los minijuegos
 local ACCIONES = {
 	train = function(s, act, q) if not Reglas.D.ACT[act] or not CALIDAD[q] then return nil end return Reglas.train(s, act, q) end,
@@ -109,14 +114,25 @@ local ACCIONES = {
 	sideAccept = function(s, id) return Reglas.sideAccept(s, tostring(id)) end,
 	sideFinish = function(s, id) return Reglas.sideFinish(s, tostring(id)) end,
 	giveChispas = function(s, id) return Reglas.giveChispas(s, tostring(id)) end,
-	-- NO expuestas al cliente: killReward, applyTour, ev('talk'/'boss'), choose. Las llama el servidor
-	-- cuando SU simulación confirma el combate, el diálogo o el resultado del torneo.
+	-- v0.6–0.8: granja, casa, estilos, apariencia, mascota y clan (las reglas ya validan ids y costos)
+	farmBuy = function(s, k) return Reglas.farmBuy(s, tostring(k)) end,
+	farmHarvest = function(s, i) return Reglas.farmHarvest(s, entero(i)) end,
+	farmWater = function(s, i) return Reglas.farmWater(s, entero(i)) end,
+	furnBuy = function(s, id) return Reglas.furnBuy(s, tostring(id)) end,
+	styleBuy = function(s, id) return Reglas.styleBuy(s, tostring(id)) end,
+	styleSet = function(s, id) return Reglas.styleSet(s, tostring(id)) end,
+	setLook = function(s, k, i) return Reglas.setLook(s, tostring(k), entero(i)) end,
+	setPet = function(s, id) return Reglas.setPet(s, tostring(id)) end,
+	clanJoin = function(s, id) return Reglas.clanJoin(s, tostring(id), Reglas.nowMs()) end,
+	-- NO expuestas al cliente: killReward, applyTour, chestLoot, bankBag, fishCatch, cookRound, ev('talk'/'boss'), choose.
+	-- Dan recursos: el servidor las llama solo cuando SU simulación confirma el combate, el cofre, la pesca o el torneo.
 }
 local LIMITE = { train = 8, tapOro = 10 }
 Accion.OnServerInvoke = function(p, nombre, ...)
 	local s = estados[p]; local f = ACCIONES[nombre]
-	if not s or not f then return nil end
-	if not limitar(p, nombre, LIMITE[nombre] or 4) then return nil end
+	if type(nombre) ~= "string" or not s or not f then return nil end
+	for i = 1, select("#", ...) do if not argOk((select(i, ...))) then return nil end end -- solo números o textos cortos
+	if not limitar(p, "*", 25) or not limitar(p, nombre, LIMITE[nombre] or 4) then return nil end -- tope global y por acción
 	local ok, r = pcall(f, s, ...)
 	if not ok then warn("Acción fallida " .. tostring(nombre) .. ": " .. tostring(r)) return nil end
 	Estado:FireClient(p, resumen(s))
@@ -132,7 +148,7 @@ MarketplaceService.ProcessReceipt = function(info)
 	if s.compras[info.PurchaseId] then return Enum.ProductPurchaseDecision.PurchaseGranted end -- idempotente
 	local gemas = PRODUCTOS[info.ProductId]
 	if not gemas or gemas <= 0 then return Enum.ProductPurchaseDecision.NotProcessedYet end
-	s.gemas += gemas; s.compras[info.PurchaseId] = true
+	s.gemas += gemas; s.compras[info.PurchaseId] = 1
 	if not guardar(p) then s.gemas -= gemas; s.compras[info.PurchaseId] = nil; return Enum.ProductPurchaseDecision.NotProcessedYet end
 	Estado:FireClient(p, resumen(s))
 	return Enum.ProductPurchaseDecision.PurchaseGranted
