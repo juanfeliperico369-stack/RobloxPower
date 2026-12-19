@@ -1,42 +1,60 @@
 # Evidencia de autoría · Brazaletes del Poder
 
-Generado: 2026-12-17T03:30:07.379Z · reglas 0.8.1 · Ánima 1.0.0
+Generado: 2026-12-19T14:04:34.223Z · reglas 0.9.0 · Ánima 1.1.0
 
 Cada línea es la huella SHA-256 de un archivo. Cualquier cambio en el archivo cambia la huella: sirve para demostrar qué versión existía en esta fecha.
 
+## Archivos publicados (APK/AAB/web)
+```
+ea327cfe5a7bc9d6d25be0f7d7624faead190ff380b96903ccedb0e8f1c0b1e8  brazalete-del-poder-anima-v1.1.0-PRUEBA.apk
+d1f142e34952ff8cc8f11b7e87b97b7a1b76e8c53533fd4bfd6e117de6561315  brazalete-del-poder-anima-v1.1.0-sin-firmar.apk
+9f2aaf582b6cb6b6e5f6a54f422bc192f161ea7f904b6e638525eec4817b9600  brazaletes-del-poder-v0.9.0-PRUEBA.apk
+00f1cbc6f86b0e1e96a2dfc3928c3ab47d8194db8baddac5c7ed24853a7e9fbf  brazaletes-del-poder-v0.9.0-sin-firmar.apk
+17d367029beb52049db94586b9681e23bdf8fa1e41622d9377922ada63e3186e  brazalete-del-poder-anima-v1.1.0-sin-firmar.aab
+1e6b6749ea9d7e5f8361b81785ab19c1c3db4367b897c8d0c065006629f9406f  brazaletes-del-poder-v0.9.0-sin-firmar.aab
+6691baf63daa0a5f70b5135b44d49ae067259efb131670b898c5e55379d3693c  brazalete-del-poder-anima-v1.1.0-web.zip
+73be6a7a55b39cdada5303a362c5407dfcdb4ae2a9737e5158b49c578a2d1ab8  brazaletes-del-poder-v0.9.0-web.zip
+```
+
 ## Archivos del proyecto
 ```
-3ed71d05a7a28f99d782592a59b1fe55edeb8adff06c658e82fa8a2da8e7ed72  src/core.js
+5ff4f0cd898466eefaf2e2bcf034a5c94e2adce0397eb733bcc1061c7fae240c  src/3d/juego3d.js
+c73ea2e80006977599253658e7fa2f6796480ae7b8e8a922fe635bf818c906a6  src/3d/shell.html
+cb8b8919602a22e4e8c4464db60a635c39415c87cc4d24f2953c2437c501f78a  src/core.js
 3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62  src/fonts/cuerpo.woff2
 1b04064ccb99b501826aab4a38f9fdf69f8b13b95010ace9b8fd44edb80514f4  src/fonts/titulos.woff
 428eadabd45d01f9354404d236895757fd5191cf3f30502e29d583c8badc0cbf  src/game.js
+fe1e21a798d3c43f28efd94bc828be4e7711133d0d207577e4f03b90f969da35  src/mundo3d.js
 afba994eb370e521f3eb05069defb61d97674cd83efc43d07a1b44033dadbd29  src/shell.html
 e01f2f945aa2a61f4f54c9513cfbce1e263bf4471be2071b12af9038df3b812c  src/style.css
-ae9f5319cad14cd73e2a29839168b5ab022401e23260af689a8e38303d056cdb  src/ui.js
+3408b61702402e705a3e0f69062b2e55eedf75d84d1e3cde7bf4e403b56d57b9  src/ui.js
 11f6bfe0dd4e9487beccb428a5c349b042a78a1cc67c13647bd4a876b2bf851e  tools/assets-anima.js
 22dfe8df3b31dec9a3584278e4de6bf75de9e91f3c6de65fa632a74021c38118  tools/assets.js
-9d764658e62a4e0fe3e13637dd824a0e5301db812d218070227517575298a69a  tools/biblia.js
+afd8a273bf730bbedd90d80e738e9f28e76e2439438b19d8fcdf077b808bb6b1  tools/biblia.js
 e1db9efe0858e1b4b18bc3154aebecaaab94b878d9b95f4c6251e76545faa642  tools/bot.js
-e6225ee8d70ef1560bf39c2d086683e4efeece617f5a498b04b3d409fca05558  tools/build.js
-2930a27192602517f99d27b36575b6c581f1c8582fc1f62baacdaf7bbc5cf7c0  tools/check.js
-aaaf58136e72852c5f8f5a9b99478d2576099a5c7063799b690714fd0bab659d  tools/editions.js
-249127540ef7bee6058918170f1bffccc730f1ad848960c1eaff8634d0fd78ed  tools/evidencia.js
-e054ba99045b4273b81bbf8c652ac9435d0625aea732f844b7037893c1804692  tools/firmar.sh
-bf8e4599b02b277e80cf539e8b8e065cc9e2c347c843e20a41f341e0d79aa9fd  tools/gen-roblox.js
+a84c926b6dd9b3eb37c1aae718484682482781af0f33c02e9bd5d314024430dc  tools/bot3d.js
+2711dd6417498598ec05677bb6a69300ef415877977372c7937a1c78f221543b  tools/build.js
+3edb536dbd036d0002143ceb82adad4844dbf1866559029868f950ebc1864db8  tools/check.js
+b4cac0de3f3eacf36903a6969002469cfacf68c6345605b901c8d69743f26a7c  tools/editions.js
+e57c7bdd9d6ed5f62492265a90b1579fd0cce4faf8c0a6086b0ac31e93b4736a  tools/evidencia.js
+598b376d495bdc001deb08e97d318b63fb47f6136597ad06a0fed67b732448eb  tools/firmar.sh
+fd269753ab77e74f3f78b81a0270eb0807da95bc8157b4a254b6ad1d078ebe1e  tools/gen-roblox.js
 a7d98b748d5f822942a2e556c6d0d13a910565c7669118ae254d25a3449a557d  tools/luacheck.js
-a61e69ff02927d275c06b9571fdfae45dd3729efe69494e635940cad99cf5f21  tools/mercado.js
+afc9fc6b56f26c5eff289f67fd48bfd52714749ae82e16c8f76832dff5c5d10b  tools/mercado.js
 03eac7a8db1119713440360d6d4de4610cc29462a8508dbb4c66b8bf3e6b977f  tools/roblox-test.sh
 bf8af922b2555827274030b96e994d0bc36193f08abf8ae7f2395da07046ed9d  tools/sim.js
 9ff62ebc8beea2c698e26458e9caf967b91436b07951e2c9700825cbdcde28ce  tools/verify.js
 26446bf162d0be22e5ee0c1df3c2b701c01aefce50a2fe39892e55472fe4ac64  roblox/.luaurc
-77e364e253c1729c09504b82a3d3cb1a5f3cae0b85c1841f6a41cd0102a47e6e  roblox/README.md
+e9825d3ddf0f009d4417660890ed762f392fabc6fe2564c9e37ac720abfe9615  roblox/README.md
 161db77e7ee59a4a6b1752878454d6af3f3c15f3fdb0436f0a7fcb9d0d09459c  roblox/default.project.json
-caa0c92534f18f6405dbecd681ad3009887ba917e7fb042ea50e8319bf6d7947  roblox/src/client/Cliente.client.luau
-d23ffb96b970a29d1c72c4d07489a077e44b0b5e41ac925e450efdd636345791  roblox/src/server/Golden.luau
+33c697ecfb179603cf67985a1155a11a39da167e0417f29e8a3ad38ef05460a5  roblox/src/client/Cliente.client.luau
+7c1d705eefde3ea5597ddcf2ffcf9543a16ea1da170f0d2c36429beeeac8c495  roblox/src/server/ConstruirMundo.server.luau
+862f9741fdc1fe2f5e005e845d578c3bbe15cb21c60e338451eb2406662f87de  roblox/src/server/Golden.luau
 7e0f472198c6e13ed6fd186e0aeb7dc990b9f8304d6af317650ae463007bb9c6  roblox/src/server/Pruebas.server.luau
 08f1bb47e4f60bbc93f0006bdd4191d3dc4b20bf64cce5b281383fd35d602c56  roblox/src/server/PruebasNucleo.luau
-93f2c6694af09e29a3baec8ddd0c30fcbb08107d5550e0a9d1e208679da730d2  roblox/src/server/Servidor.server.luau
-b60f167c704619ef39830aa66e3bbd6bfeaaaf4c02ff4ce3d9b90b2c32e45e4c  roblox/src/shared/Datos.luau
+deb52d2dbd799d77fee7d8ffe13f3db0e1f233289e435ce1c335a0a17893873c  roblox/src/server/Servidor.server.luau
+1ab9413fbdf67196d8dcf6902669d72d6490841a6ba4252a31450802c855d155  roblox/src/shared/Datos.luau
+88bdb44e6b80e1de50cb2a7c14570973ffcfd7d1eb3197848acfc8fc4e927f1c  roblox/src/shared/Mundo.luau
 bed312075af8ea305060aca42ad59f0e7b3e058a7a69e25f70e55d0cea4d2c4f  roblox/src/shared/Reglas.luau
 82d152972c3d7c672842ec0fec7800a4d5a3af9b1501cacb7805b8b545c8a3cc  roblox/tests/run.luau
 1ff4ba61b003829e1f39cf5901786b761b6168992fed8907325aa9563a6b572a  pwa/android/res/mipmap-hdpi/ic_launcher.png
@@ -82,12 +100,14 @@ ae5610824a5c79eeb155ea0cd76d9c129279ae962a07a2f47697aedf99205de7  pwa-anima/favi
 17f65a4d75f89190f4eff0a07cb4f1aaa05f5bbd5e09669699ac080d5fda4395  pwa-anima/icon-192.png
 14091bf26b5d4d653304a842e41476a9be1f0b3fda8518f5e22081bc21ef2fc3  pwa-anima/icon-512.png
 e9b15127bee2591f83d9150a621543b2abb13ee428ed5e351e1b8007b5ebf47a  pwa-anima/icon-maskable-512.png
-0068cff326c24df3f659ab7c33dfa9c3e640624063e46af3d8ea23e8d58f475f  dist/index.html
-7f4e2f98dda2b19a5a7364af6a82eb0a95ce2b786ff520a93d6c0f9469a468db  dist/anima/index.html
-de0e3e8edd1fa1991c19b5365ed16e5e71657be9744d394714a3bd96f9930c97  docs/BIBLIA.md
-db1fe89fc65e0e924ba614d4865858bcd0b8d2bdf9df03873b037423b67d9826  docs/BIBLIA.pdf
+0c4f31d438263a6688c1e6de38e0c1fd785fa8a5f112f65e00875f845e722930  dist/index.html
+cc9788797affb0aa2763d69e0d8d983307c6e35063852a5104473e1b3b9978a9  dist/anima/index.html
+0de9fe6610504c87ba10fe0798108f98eb65cd0fe12a19432add34228cc07005  dist/3d/index.html
+170a80009a5a624df93151687821dabe80fd1a7b20aa8956393a3e845dd5db90  dist/anima/3d/index.html
+0d256ccca25d48704b55add0b97628d1563b265f26416308611f9c90fd4861f3  docs/BIBLIA.md
+6db220de59b5c310103ac2aa120895b99b6e35fb1345f63ef1f28191a34b769b  docs/BIBLIA.pdf
 1bd40f99a137f666432e59aa5c32a0eeeca17255c39036b6edbdd73b9e5f5ceb  LICENSE
-cadc45fe2810569ec9afd878bef0df1d8518ab67354e3213e15fdbd4a235e336  README.md
+747731926934ee768d2c6da10c2f2870da028da6fd39b3aef6eebf9f7907f8b5  README.md
 ```
 
 ## Historial (commits)
@@ -108,6 +128,10 @@ e49ff59 2026-11-04T13:22:26+00:00 v0.2.1: port a Roblox (Rojo + Luau) con casos 
 909a066 2026-11-05T12:51:16+00:00 v0.6.0: Acto IV, pesca y cocina; port Luau 3271/3271
 f9c534f 2026-11-10T15:26:56+00:00 v0.7.0: Bosque de la Niebla (terror/supervivencia), Huertos del Valle (tycoon de granja), gestos de roleplay; port Luau 3342/3342
 d737dd5 2026-11-12T00:13:14+00:00 v0.8.0: ligas, fase El Cerco, Villa Serena (casa, muebles, mascotas), maestría y estilos marciales; port Luau 3731/3731
+e4a24fa 2026-12-17T03:30:07+00:00 v0.8.1 + Ánima 1.0.0: seguridad, segunda edición, APK/AAB release, Biblia y documentos legales
+7b1f0d0 2026-12-17T09:28:52+00:00 Relevo: estado de publicación y firmas; firmar.sh compatible con build-tools 34
+781b441 2026-12-17T09:29:08+00:00 CI: corrige YAML del flujo de pruebas
+a2f9c73 2026-12-19T14:01:30+00:00 v0.9.0 + Ánima 1.1.0: vista 3D propia y el mismo mundo en Roblox
 ```
 
-Huella de este listado (sin esta línea): 892265a03c88975fcd901b700141ce7abcbe21512c8292980b4e3c4611b31cf2
+Huella de este listado (sin esta línea): 73de084be384d25335845f362fa78eabcd308ef25c0f03f900fe9c387aa06cb8
