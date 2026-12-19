@@ -39,7 +39,20 @@ function build(e) {
   if (e.id === 'original') fs.writeFileSync(path.join(out, '.nojekyll'), '');
   // Encabezados de seguridad para hostings que los soporten (Netlify/Cloudflare Pages). GitHub Pages los ignora; la CSP va en <meta>.
   fs.writeFileSync(path.join(out, '_headers'), '/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: no-referrer\n  X-Frame-Options: DENY\n  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()\n  Content-Security-Policy: ' + csp + "; frame-ancestors 'none'\n");
+  build3d(e, ver);
   console.log(path.relative(R('.'), path.join(out, 'index.html')), (html.length / 1024).toFixed(0) + ' KB · ' + e.name + ' ' + ver + (e.ver ? ' (núcleo ' + VER + ')' : ''));
+}
+// Vista 3D (beta): mismo núcleo de reglas + mundo compartido (src/mundo3d.js) + motor WebGL propio. Sale en <edición>/3d/.
+function build3d(e, ver) {
+  const edition = { id: e.id, ver: ver, core: VER, name: e.name, short: e.short, save: e.saveSuffix };
+  const coreJs = '\n' + core + '\n', mundoJs = '\n' + rd('src/mundo3d.js') + '\n';
+  const juegoJs = "\n(function(){'use strict';\nvar ED = " + JSON.stringify(edition) + ";\n" + rd('src/3d/juego3d.js') + '\n})();\n';
+  const csp = ["default-src 'none'", 'script-src ' + sha(coreJs) + ' ' + sha(mundoJs) + ' ' + sha(juegoJs), "style-src 'unsafe-inline'", "img-src 'self' data:",
+    "connect-src 'none'", "base-uri 'none'", "form-action 'none'", "object-src 'none'"].join('; ');
+  const html = rd('src/3d/shell.html').split('{{NAME}}').join(e.name).replace('{{THEME}}', e.theme).replace('{{ACCENT}}', e.accent).replace('{{ED}}', e.id)
+    .replace('{{CSP}}', csp).replace('{{CORE}}', () => coreJs).replace('{{MUNDO}}', () => mundoJs).replace('{{JUEGO}}', () => juegoJs);
+  const out = R(e.out + '/3d'); fs.mkdirSync(out, { recursive: true }); fs.writeFileSync(path.join(out, 'index.html'), html);
+  console.log(path.relative(R('.'), path.join(out, 'index.html')), (html.length / 1024).toFixed(0) + ' KB · ' + e.name + ' 3D (beta)');
 }
 const only = process.argv[2];
 for (const k of Object.keys(ED)) if (!only || only === k) build(ED[k]);

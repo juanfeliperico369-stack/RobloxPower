@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pjzpVOA1CIKDwDyiEaXM28U+mtU8ga8BIkNEw0uGFJw=' 'sha256-6zUPJ+TxRty9Mqp31qjKmGLHz1LRCO2tHxfSwg+LxnQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; media-src 'self' data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-eaU8ZodlX6NV7bhlmD5Fqj74/g8SUR6AhreAeJ9REOY=' 'sha256-2/mVQjewPseWazlXZ3DRSr0wJBDJWNGLtlMD7dlP31g='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; media-src 'self' data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#0b0b0f"><meta name="color-scheme" content="dark">
@@ -239,7 +239,7 @@ body.ed-anima .t1{text-shadow:5px 5px 0 var(--red),10px 10px 0 #000}
    Lo usan el juego (navegador) y tools/sim.js (Node). Todas las fórmulas viven aquí. */
 (function (root) {
 'use strict';
-var VERSION = '0.8.1';
+var VERSION = '0.9.0';
 var SAVE_KEY = 'bdp.save.v1';
 
 /* ---------- utilidades ---------- */
@@ -1136,7 +1136,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = API;
 </script>
 <script>
 (function(){'use strict';
-var ED = {"id":"original","ver":"0.8.1","core":"0.8.1","name":"Brazaletes del Poder","short":"Brazaletes","save":"","site":"https://juanfeliperico369-stack.github.io/RobloxPower/"};
+var ED = {"id":"original","ver":"0.9.0","core":"0.9.0","name":"Brazaletes del Poder","short":"Brazaletes","save":"","site":"https://juanfeliperico369-stack.github.io/RobloxPower/"};
 /* BRAZALETES DEL PODER · motor: mapas, entidades, render cómic, combate, torneo.
    Se concatena con ui.js dentro de un mismo IIFE (ver tools/build.js). */
 var C = window.BDP, S = null, $ = function (id) { return document.getElementById(id); };
@@ -2992,7 +2992,7 @@ function coverHTML(st) {
     '<p class="kick" style="font-size:19px;color:#ff2fb3;margin:6px 0">¿Cuánto vale tu poder?</p>' +
     '<div class="ctag">Entrena. Forja.<br>Sobrevive a la Noche.</div><div class="cbtns">' +
     (st ? '<button class="btn red" id="cvCont">Continuar · ' + esc(st.name) + ' · ⚡' + C.fmt(C.poder(st)) + '</button>' : '') +
-    '<button class="btn" id="cvNew">' + (st ? 'Nueva partida' : '¡Jugar!') + '</button><button class="btn pap" id="cvImp">Importar partida</button>' +
+    '<button class="btn" id="cvNew">' + (st ? 'Nueva partida' : '¡Jugar!') + '</button><button class="btn pap" id="cvImp">Importar partida</button><a class="btn tea" id="cv3d" href="3d/index.html">Probar en 3D (beta)</a>' +
     '<button class="btn blk" id="cvInst" hidden>Instalar app</button></div></div>' +
     '<div class="cfoot"><div class="mega">Revista de aventuras de Ánima</div><div class="adv">Para<b>7 a 25</b>años</div></div>';
 }

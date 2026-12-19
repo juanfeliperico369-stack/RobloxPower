@@ -1,6 +1,30 @@
 # RELEVO · estado del proyecto para quien continúe (persona o IA)
 
-**Fecha:** 2026-12-17 · **Rama de trabajo:** `ccr-c09a962e-axs1lp` (fusionada en `main`) · **Versiones:** Original 0.8.1 · Ánima 1.0.0 · reglas 0.8.1.
+**Fecha:** 2026-12-19 · **Rama de trabajo:** `claude/lucid-albattani-hnk0pk` (pendiente de unir a `main` con PR; ver §0) · **Versiones:** Original 0.9.0 · Ánima 1.1.0 · reglas 0.9.0.
+
+## 0. Lo último (19-dic-2026, para quien siga)
+- **Nuevo:**
+  - **la vista 3D (beta):** `src/3d/` → `dist/3d/`, `dist/anima/3d/`. Motor WebGL propio, mismo `core.js`, misma partida;
+  - **el mundo 3D único:** `src/mundo3d.js`, que se traduce a Roblox (`Mundo.luau` + `ConstruirMundo.server.luau`).
+  - Todo explicado en `docs/3D-Y-ROBLOX.md`.
+- **Pruebas:**
+  - nuevo `node tools/bot3d.js original|anima`: 19/20 comprobaciones;
+  - `check.js` ahora cubre las 4 páginas;
+  - Luau 3745/3745 con el análisis de `ConstruirMundo` incluido.
+- **PR de otras IA:**
+  - #1 (acorn 8.19.2): incluido en esta rama, se puede cerrar;
+  - #2 y #3 (aclarar que las Releases no tienen APK firmadas): incluidos en README y SECURITY, se pueden cerrar.
+- **APK de esta sesión:** las llaves oficiales del 17-dic **no estaban en el entorno** (se entregaron al autor). Por eso se entregaron:
+  - APK/AAB **sin firmar** de 0.9.0 y Ánima 1.1.0, para firmarlas con `tools/firmar.sh` y las llaves oficiales;
+  - APK de **prueba**, firmadas con una llave desechable, que no es oficial.
+  - Para que no vuelva a pasar, el autor debe crear los 4 secretos de §3: así GitHub firma solo.
+- **Publicar:** unir el PR a `main` → copiar `dist/` (con `3d/` y `anima/3d/`) a `gh-pages` → `node tools/verify.js`. El APK de CI se dispara solo al cambiar `dist/` en `main`.
+- **Lo siguiente, en orden:**
+  1. probar `ConstruirMundo` en Roblox Studio con Rojo;
+  2. en el 3D, el Torneo (la Noche), el Bosque y los Huertos;
+  3. medir en la beta la retención del 2D frente al 3D;
+  4. llevar al 3D de Roblox los edificios que crecen y los Ecos con combate en el servidor.
+
 Lee en este orden: este archivo → `docs/GUIA.md` (manual técnico) → `docs/BITACORA.md` (historial) → `docs/BIBLIA.md` (diseño completo).
 
 ## 1. Dónde está todo
@@ -8,6 +32,7 @@ Lee en este orden: este archivo → `docs/GUIA.md` (manual técnico) → `docs/B
 |---|---|
 | Juego web Original | https://juanfeliperico369-stack.github.io/RobloxPower/ (`dist/`) |
 | Juego web Ánima | https://juanfeliperico369-stack.github.io/RobloxPower/anima/ (`dist/anima/`) |
+| Vista 3D (beta) | `…/RobloxPower/3d/` y `…/anima/3d/` (`src/3d/`, mundo en `src/mundo3d.js`) |
 | APK/AAB | Releases `v0.8.1` y `anima-v1.0.0` (CI: APK/AAB sin firmar + APK de prueba debug + web.zip). Los **firmados** se entregaron al autor; súbelos a esas Releases a mano o crea los secretos para que CI firme solo. Anterior: `apk-v0.8.0-13` |
 | Código | `src/` (core.js reglas · game.js motor · ui.js interfaz · style.css · shell.html) |
 | Roblox | `roblox/` (Rojo): Reglas.luau a mano; Datos/Golden generados; 3745 casos Luau = JS |
@@ -19,6 +44,7 @@ Lee en este orden: este archivo → `docs/GUIA.md` (manual técnico) → `docs/B
 npm install
 node tools/build.js && node tools/check.js && node tools/sim.js
 node tools/bot.js 3 original && node tools/bot.js 3 anima
+node tools/bot3d.js original && node tools/bot3d.js anima   # vista 3D
 sh tools/roblox-test.sh            # paridad Luau (descarga Luau 0.745 la primera vez)
 node tools/biblia.js && node tools/evidencia.js   # documentos generados
 ```
@@ -34,11 +60,12 @@ Ver `SECURITY.md`. Resumen: `migrate()` endurecida (sin prototipos, listas blanc
 Ajustes del repositorio: **activados** escaneo de secretos y *push protection*. **Pendiente manual del autor** (el proxy de la IA no lo permite): *Settings → Code security*: Dependabot alerts y security updates, *Private vulnerability reporting*; *Settings → Branches*: regla para `main` sin *force-push* ni borrado; *Settings → Secrets*: los 4 secretos de firma (§3).
 
 ## 5. Pendiente (prioridad)
-1. **Roblox Studio:** mapas 3D de 8 zonas, combate con *hitboxes* en el servidor, la Noche multijugador, interfaz, bloqueo de sesión en DataStore, Developer Products reales.
+1. **Roblox Studio:** comprobar `ConstruirMundo` (ya levanta Plaza, Dojo, Forja, Coliseo, Tierras y Villa); faltan Bosque y Huertos en `mundo3d.js`, combate con *hitboxes* en el servidor, la Noche multijugador, interfaz, bloqueo de sesión en DataStore, Developer Products reales.
 2. Pruebas con jugadores reales (beta 50–200 personas) y ajustar ritmo (el simulador es más eficiente que una persona).
 3. Idiomas EN/PT. 4. Temporadas. 5. Registro DNDA y marca SIC (ver documentos). 6. Llevar a la Original lo mejor de Ánima si el autor lo aprueba.
 
 ## 6. Respuesta técnica: ¿3D sin Roblox y «copiar y pegar» a Roblox?
+> Actualizado el 19-dic: ya está hecho el primer paso (vista 3D + mundo compartido). La versión completa está en `docs/3D-Y-ROBLOX.md`; lo de abajo es el razonamiento original.
 - **Lo que sí se copia tal cual:** las **reglas** (`core.js`: fórmulas, economía, historia, torneo, guardado). Ya están traducidas a Luau y verificadas con 3745 casos idénticos; en otro motor JS (Motor City / three.js) se usan sin cambios.
 - **Lo que hay que rehacer:** el **render** (hoy Canvas 2D 2.5D), la **cámara**, la **física/colisiones**, la **interfaz** y el **combate en tiempo real**. Para un 3D propio fuera de Roblox lo natural es montar `core.js` sobre la vista three.js o WebGL de Motor City (que ya tiene cámaras en tercera/primera persona): estimado 4–8 semanas para un corte jugable de Plaza + Dojo + Tierras + Torneo.
 - **Roblox no ejecuta JavaScript ni nuestro Canvas**: todo allí es Luau con su motor. Pero **no hace falta verse genérico**: mallas, texturas, iluminación, partículas, contornos (`Highlight`) y la interfaz se hacen con el arte y la paleta propios. El estilo es nuestro; el motor es de Roblox.

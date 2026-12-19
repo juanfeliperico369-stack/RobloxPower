@@ -7,6 +7,7 @@ const RUNS = +process.argv[2] || 4000, MESES = 24, DEVEX = 0.0038, CORTE = 0.70;
 const ESC = {
   conservador: { nuevos: 400, crece: 0.06, d1: 0.18, d30: 0.025, pago: 0.006, arppu: 250, ads: 0, nota: 'solo descubrimiento orgánico, sin comunidad previa' },
   base: { nuevos: 4000, crece: 0.12, d1: 0.26, d30: 0.05, pago: 0.015, arppu: 380, ads: 60, nota: 'TikTok/Shorts constantes + anuncios patrocinados pequeños + actualizaciones cada 2 semanas' },
+  base_3d: { nuevos: 4000, crece: 0.12, d1: 0.28, d30: 0.06, pago: 0.016, arppu: 400, ads: 60, nota: 'HIPÓTESIS (v0.9): como «base» pero con el mundo 3D propio en Roblox; +2 pts D1 y +1 pt D30 por presentación, sin evidencia todavía' },
   optimista: { nuevos: 40000, crece: 0.20, d1: 0.32, d30: 0.09, pago: 0.025, arppu: 480, ads: 400, nota: 'un video o creador grande lo empuja y el algoritmo de Roblox lo recomienda' }
 };
 function rng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
@@ -37,6 +38,6 @@ for (const [k, p] of Object.entries(ESC)) {
   out[k] = { p10: pct(u, .1), p50: pct(u, .5), p90: pct(u, .9), mau: pct(mau, .5), robux: pct(rb, .5), mes1k: pct(m1, .5) };
   console.log('| ' + k + ' | ' + f(out[k].p10) + ' · **' + f(out[k].p50) + '** · ' + f(out[k].p90) + ' | ' + f(out[k].mau) + ' | ' + f(out[k].robux) + ' | ' + (out[k].mes1k > MESES ? 'no llega' : out[k].mes1k) + ' |');
 }
-console.log('\nSupuestos: ' + Object.entries(ESC).map(([k, p]) => k + ' = ' + p.nuevos + ' nuevos/mes, +' + p.crece * 100 + '%/mes, D1 ' + p.d1 * 100 + '%, D30 ' + p.d30 * 100 + '%, pagan ' + p.pago * 100 + '%, gasto medio ' + p.arppu + ' R$, anuncios ' + p.ads + ' USD/mes (' + p.nota + ')').join('; '));
+console.log('\nSupuestos: ' + Object.entries(ESC).map(([k, p]) => k + ' = ' + p.nuevos + ' nuevos/mes, +' + p.crece * 100 + '%/mes, D1 ' + +(p.d1 * 100).toFixed(1) + '%, D30 ' + +(p.d30 * 100).toFixed(1) + '%, pagan ' + +(p.pago * 100).toFixed(1) + '%, gasto medio ' + p.arppu + ' R$, anuncios ' + p.ads + ' USD/mes (' + p.nota + ')').join('; '));
 if (require.main === module && process.argv.includes('--json')) console.log(JSON.stringify(out));
 module.exports = { ESC, corrida, rng };

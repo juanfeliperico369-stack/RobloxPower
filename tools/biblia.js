@@ -87,12 +87,15 @@ ${T(['Liga', 'Poder mínimo', 'Rivales', 'Premios', 'Título del campeón'], C.L
 ## 8. Tecnología
 - **Un solo núcleo de reglas** (\`src/core.js\`, sin DOM) usado por el juego, el simulador, el bot y la generación de datos para Roblox.
 - **Juego web:** \`src/game.js\` (motor, mapas, combate, torneo) + \`src/ui.js\` (interfaz) + \`src/style.css\` → un solo HTML offline por edición (\`tools/build.js\`), PWA con service worker y CSP por hash.
+- **Vista 3D (beta, v0.9):** \`src/3d/juego3d.js\`, un motor WebGL 1 propio y sin librerías (tonos de cómic + contorno de tinta), sobre el MISMO \`core.js\` y la MISMA partida. El mundo 3D se describe una sola vez en \`src/mundo3d.js\` (${require('../src/mundo3d.js').PIEZAS.length} piezas, ${require('../src/mundo3d.js').ESTACIONES.length} estaciones) y se traduce a Roblox (\`Mundo.luau\` + \`ConstruirMundo\`). Detalle: \`docs/3D-Y-ROBLOX.md\`.
 - **Roblox:** \`roblox/\` (Rojo). \`Reglas.luau\` es la traducción del núcleo; \`Datos.luau\` y \`Golden.luau\` se generan desde JS; ${'3745'} casos verifican que Luau = JS.
 - **Calidad:** verificador estático, simulador (120 partidas), bot de navegador (todas las zonas y modos, sin conexión, celular modesto con CPU 4× más lenta), verificación del sitio publicado.
 - **Android:** Capacitor 6, dos apps con firmas distintas.
 
 ## 9. Ediciones
-${T(['', 'Original', 'Ánima'], [['Nombre', ED.original.name, ED.anima.name], ['Versión', C.VERSION, ED.anima.ver + ' (reglas ' + C.VERSION + ')'], ['Web', ED.original.site, ED.anima.site], ['Android', ED.original.appId, ED.anima.appId], ['Firma', 'Llave «bdp-original»', 'Llave «bdp-anima»'], ['Partida', 'Mismo formato (se puede exportar/importar entre ediciones)', 'Ídem; además «Traer de la Original»'], ['Diferencias', 'La idea del autor tal cual', 'Dificultad, zonas guiadas por la historia, viñetas por acto, pausas saludables, otra identidad visual']])}
+${T(['', 'Original', 'Ánima'], [['Nombre', ED.original.name, ED.anima.name], ['Versión', C.VERSION, ED.anima.ver + ' (reglas ' + C.VERSION + ')'], ['Web', ED.original.site, ED.anima.site], ['Android', ED.original.appId, ED.anima.appId], ['Firma', 'Llave «bdp-original»', 'Llave «bdp-anima»'], ['Partida', 'Mismo formato (se puede exportar/importar entre ediciones)', 'Ídem; además «Traer de la Original»'], ['Vista 3D (beta)', ED.original.site + '3d/', ED.anima.site + '3d/'], ['Diferencias', 'La idea del autor tal cual', 'Dificultad, zonas guiadas por la historia, viñetas por acto, pausas saludables, otra identidad visual']])}
+### 9.1 El mundo en 3D (de \`src/mundo3d.js\`, el mismo en la web y en Roblox)
+${T(['Estación', 'Zona', 'Qué hace', 'Regla que usa'], require('../src/mundo3d.js').ESTACIONES.map(e => [e.id, C.ZONES[e.zona].n, e.txt, ({ entrenar: 'train(' + (e.act || '') + ')', oro: 'tapOro + buyB', pelea: 'combat · foeStats · killReward', info: 'texto', torneo: 'enlace al Torneo (2D)' })[e.k]]))}
 ## 10. Hoja de ruta
 Ver \`docs/MERCADO-Y-LANZAMIENTO.md\` (futuro, mercado y lanzamiento), \`docs/RELEVO.md\` (estado y próximos pasos) y \`docs/GUIA.md\` (manual técnico).
 `;

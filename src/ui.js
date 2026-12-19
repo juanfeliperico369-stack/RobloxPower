@@ -609,7 +609,7 @@ function coverHTML(st) {
     '<p class="kick" style="font-size:19px;color:#ff2fb3;margin:6px 0">¿Cuánto vale tu poder?</p>' +
     '<div class="ctag">Entrena. Forja.<br>Sobrevive a la Noche.</div><div class="cbtns">' +
     (st ? '<button class="btn red" id="cvCont">Continuar · ' + esc(st.name) + ' · ⚡' + C.fmt(C.poder(st)) + '</button>' : '') +
-    '<button class="btn" id="cvNew">' + (st ? 'Nueva partida' : '¡Jugar!') + '</button><button class="btn pap" id="cvImp">Importar partida</button>' +
+    '<button class="btn" id="cvNew">' + (st ? 'Nueva partida' : '¡Jugar!') + '</button><button class="btn pap" id="cvImp">Importar partida</button><a class="btn tea" id="cv3d" href="3d/index.html">Probar en 3D (beta)</a>' +
     '<button class="btn blk" id="cvInst" hidden>Instalar app</button></div></div>' +
     '<div class="cfoot"><div class="mega">Revista de aventuras de Ánima</div><div class="adv">Para<b>7 a 25</b>años</div></div>';
 }

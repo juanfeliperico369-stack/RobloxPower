@@ -3,7 +3,7 @@
 > **No es asesoría legal.** Plantillas y pasos generales; confirma requisitos y costos vigentes en las entidades oficiales.
 
 ## 1. Qué está protegido y de quién es
-- **Obra:** «Brazaletes del Poder» y su segunda edición «Brazalete del Poder: Ánima»: código fuente (`src/`, `tools/`, `roblox/`), historia, personajes, mundo de Ánima, diálogos, textos, diseño de juego, arte procedural, interfaz y documentación.
+- **Obra:** «Brazaletes del Poder» y su segunda edición «Brazalete del Poder: Ánima»: código fuente (`src/`, incluida la vista 3D `src/3d/` y el mundo 3D `src/mundo3d.js`; `tools/`, `roblox/`), historia, personajes, mundo de Ánima, diálogos, textos, diseño de juego, arte procedural, interfaz y documentación.
 - **Titular:** el creador del proyecto (cuenta de GitHub `juanfeliperico369-stack`), quien concibió la idea, el mundo, los personajes, las reglas (torneo de 100, pérdida por puesto, brazaletes, zonas), la estética (derivada de su revista «Evolución Musical» y su juego «Doc Element») y dirigió cada versión.
 - **Uso de IA:** el código y parte de los textos se produjeron con un asistente de IA **bajo la dirección, selección, corrección y aprobación del autor**. En Colombia el derecho de autor protege la creación humana; en EE. UU. la Oficina de Derechos de Autor exige **declarar** el material generado por IA y describir el aporte humano ([guía 2023](https://www.federalregister.gov/documents/2023/03/16/2023-05321/copyright-registration-guidance-works-containing-material-generated-by-artificial-intelligence), [informe 2025](https://www.Copyright.Gov/ai/ai_policy_guidance.pdf)). Declararlo con honestidad **protege** el registro; ocultarlo puede anularlo.
 - En Colombia los derechos nacen con la creación (no hace falta registro), pero **registrar da fecha cierta y prueba** ante disputas.
@@ -11,7 +11,7 @@
 ## 2. Registro en Colombia (Dirección Nacional de Derecho de Autor, DNDA)
 1. Entra a **derechodeautor.gov.co** → *Registro en línea* (el trámite de registro ha sido gratuito y en línea; verifica en la página oficial).
 2. Registra por separado (recomendado):
-   - **Soporte lógico (software):** «Brazaletes del Poder — v0.8.1» y «Brazalete del Poder: Ánima — v1.0.0». El Decreto 1360 de 1989 regula este registro ([texto](https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=10575)). Datos: solicitante, autor(es), productor, título, año de creación (2026), país (Colombia), descripción del programa y, como anexo, una copia del código o un extracto + el hash SHA-256 (ver §4).
+   - **Soporte lógico (software):** «Brazaletes del Poder — v0.9.0» y «Brazalete del Poder: Ánima — v1.1.0» (antes, v0.8.1 y 1.0.0; registra la versión más reciente: cada registro cubre lo que existía hasta ese día). El Decreto 1360 de 1989 regula este registro ([texto](https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=10575)). Datos: solicitante, autor(es), productor, título, año de creación (2026), país (Colombia), descripción del programa y, como anexo, una copia del código o un extracto + el hash SHA-256 (ver §4).
    - **Obra literaria** (inédita o publicada): la Biblia del proyecto (`docs/BIBLIA.pdf`) con historia, personajes y mundo.
    - **Obra artística** (opcional): portada, íconos, arte de personajes.
 3. Descripción sugerida del aporte humano: *«Idea, mundo, personajes, historia, reglas, estética y dirección creativa del autor; implementación de software realizada con asistencia de herramientas de IA bajo instrucciones, revisión, selección y aprobación del autor.»*

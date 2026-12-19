@@ -5,17 +5,18 @@ Abre un *issue* **sin detalles explotables** pidiendo un canal privado, o usa «
 (GitHub Security Advisories) en la pestaña *Security* del repositorio. Respuesta objetivo: 7 días.
 No publiques datos de jugadores ni pruebas contra cuentas reales.
 
-## Qué protege el juego (v0.8.1 / Ánima 1.0.0)
+## Qué protege el juego (v0.9.0 / Ánima 1.1.0)
 | Riesgo | Defensa |
 |---|---|
 | Partida importada o `localStorage` manipulado (XSS, *prototype pollution*, números imposibles) | `migrate()` limpia todo dato externo: sin claves `__proto__/constructor/prototype`, profundidad ≤ 8, tamaños acotados, cada campo validado contra listas (orígenes, zonas, títulos, finales, misiones, ligas…), nombres de bots `^[A-Za-z0-9_]{1,24}$`, números finitos y no negativos. Archivo máx. 512 KB. Pruebas: `tools/sim.js` (1b), bot de navegador y `PruebasNucleo.luau`. |
 | Inyección en la interfaz | Textos de estado se escapan (`esc`) o se insertan con `textContent` (avisos, susurros, banners). |
 | Scripts ajenos | CSP estricta en `<meta>`: `default-src 'none'`, scripts solo por **hash SHA-256** calculado al compilar, sin `eval`, `object-src 'none'`, `base-uri 'none'`, `form-action 'none'`, `connect-src 'self'`. `tools/check.js` falla si un script no está en la CSP. |
-| Ganchos de prueba expuestos | `window.__bdp` solo existe con `?qa=1` (bot de QA). |
+| Vista 3D (beta) | Página aparte con su propia CSP por hash y **`connect-src 'none'`** (no se conecta a nada); lee y escribe la partida solo con `deserialize`/`serialize` del núcleo (pasa por `migrate()`); textos de personajes con `textContent`; sin partida entra en modo visita y no escribe nada. `tools/check.js` y `tools/bot3d.js` lo comprueban. |
+| Ganchos de prueba expuestos | `window.__bdp` y `window.__bdp3d` solo existen con `?qa=1` (bots de QA). |
 | Caché del service worker | Solo guarda la portada y los archivos de su lista; cada edición tiene su caché y su alcance (`bdp-original-v*`, `bdp-anima-v*`); no toca otras rutas ni orígenes. |
 | Cadena de suministro | Sin librerías en el juego. Acciones de GitHub fijadas por SHA, permisos mínimos (`contents: read`, escritura solo para publicar releases), Dependabot y CodeQL. |
 | Firmas del APK | Dos llaves RSA-4096 distintas (Original y Ánima), **fuera del repositorio**. `.gitignore` bloquea `*.p12`, `*.jks`, `*.keystore`, `.env`. |
-| Roblox (servidor) | El servidor es la autoridad: acciones remotas solo con números/textos cortos, tope 25 acciones/s + tope por acción, nada que dé recursos se acepta del cliente (combate, cofres, pesca, torneo), compras idempotentes por `PurchaseId`, partidas cargadas pasan por `Reglas.migrate`. |
+| Roblox (servidor) | El servidor es la autoridad: las estaciones del mundo 3D (`ProximityPrompt`) las aplica el servidor, que comprueba la distancia y el mismo tope de ritmo; acciones remotas solo con números/textos cortos, tope 25 acciones/s + tope por acción, nada que dé recursos se acepta del cliente (combate, cofres, pesca, torneo), compras idempotentes por `PurchaseId`, partidas cargadas pasan por `Reglas.migrate`. |
 
 ## Pendiente conocido
 - Roblox: bloqueo de sesión en DataStore (evitar que dos servidores escriban la misma partida) y combate con *hitboxes* en el servidor.
@@ -26,4 +27,4 @@ No publiques datos de jugadores ni pruebas contra cuentas reales.
 - Original `com.juanfeliperico.brazaletes`: `90:0B:49:9E:5E:B7:13:0A:A6:4C:9F:25:B0:FF:B1:C8:46:3A:20:71:EA:7F:90:55:C9:67:AA:27:58:84:22:4E`
 - Ánima `com.juanfeliperico.brazalete.anima`: `DD:E2:35:6B:9A:EF:73:09:43:7F:EB:F2:6D:EC:0F:12:A1:13:94:59:02:B5:C6:48:17:14:E2:79:6F:AE:84:60`
 
-Un APK con otra huella **no es oficial**.
+Un APK con otra huella **no es oficial**. Los APK marcados «prueba» (firmados con una llave de prueba para instalar y probar) tampoco lo son: antes de publicar, firma con las llaves oficiales (`tools/firmar.sh`).

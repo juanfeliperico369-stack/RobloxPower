@@ -103,6 +103,9 @@ tools/editions.js Definición de las 2 ediciones (nombre, appId, colores, caché
 tools/build.js  Construye dist/ (Original) y dist/anima/ (Ánima): un solo HTML offline cada una + CSP con hashes SHA-256 + manifest + sw + _headers.
 tools/check.js  Verificador estático (acorn) de ambas ediciones: sintaxis, identificadores sin declarar, CSP con el hash de cada script, sin manejadores en línea.
 tools/sim.js    Pruebas unitarias + 120 partidas simuladas con invariantes y métricas de balance.
+src/mundo3d.js  Mundo 3D único (zonas, piezas, estaciones): lo dibuja la vista 3D y se traduce a Roblox (Mundo.luau).
+src/3d/         Vista 3D (beta): shell.html + juego3d.js (motor WebGL 1 propio, mismo core.js, misma partida) → dist/3d/ y dist/anima/3d/.
+tools/bot3d.js  Bot QA de la vista 3D: camina, entrena, gana oro, construye, pelea, guarda y comprueba que el 2D abre la misma partida.
 tools/bot.js    Bot QA en Chromium: juega el HTML real (todas las zonas, paneles, minijuegos, torneo, guardar/cargar, exportar, modo sin conexión).
 tools/assets.js Genera íconos y compartir.png con el propio motor de dibujo.
 tools/gen-roblox.js Genera roblox/src/shared/Datos.luau y roblox/src/server/Golden.luau desde core.js (verifica releyendo el literal).
@@ -130,6 +133,7 @@ node tools/check.js        # verificación estática
 node tools/sim.js 120 480  # 120 partidas × 8 h de juego simulado
 node tools/bot.js 3 original   # 3 partidas reales en Chromium + sin conexión + seguridad + celular modesto
 node tools/bot.js 3 anima      # ídem para Ánima + dificultad, zonas guiadas, viñetas y pausa
+node tools/bot3d.js original   # vista 3D (19 comprobaciones)  ·  node tools/bot3d.js anima (20, con zonas guiadas)
 sh tools/roblox-test.sh        # paridad Luau = JS
 node tools/assets.js && node tools/assets-anima.js   # (si cambia el arte) íconos → luego build otra vez
 ```
@@ -144,6 +148,9 @@ node tools/assets.js && node tools/assets-anima.js   # (si cambia el arte) ícon
 - Herramientas: Roblox Studio + **Rojo** (sincroniza archivos `.luau` del repo con Studio). Opcional: el conector MCP oficial de Roblox Studio para que una IA opere Studio desde el PC del autor.
 - Mapeo: `core.js` → ModuleScript `Rules` (mismas fórmulas en Luau, servidor autoritativo); guardado → DataStoreService (con reintentos y bloqueo de sesión); gemas → Robux vía MarketplaceService (Developer Products para consumibles, Game Passes para brazaletes permanentes); torneo → servidor dedicado por evento (TeleportService a un lugar “Coliseo”), 100 jugadores reales o rellenados con NPC; chat → TextChatService (filtro obligatorio de Roblox).
 - Zonas → Places o regiones del mismo Place con StreamingEnabled. La Noche → iluminación `Lighting` + linterna `SpotLight` + IA de sombras que se congela con raycast de visión.
+
+### Mundo 3D en Roblox (v0.9)
+`src/mundo3d.js` → `tools/gen-roblox.js` → `roblox/src/shared/Mundo.luau` (verificado al releerlo) → `ConstruirMundo.server.luau` levanta piezas, contornos (`Highlight` por zona), luz de tarde y estaciones (`ProximityPrompt`); `Servidor.server.luau` aplica `train`/`tapOro` al activarlas. Ver `docs/3D-Y-ROBLOX.md`.
 
 ## 9 bis. Lista de control de la idea original (estado en v0.8.1)
 | Pedido en la idea original | Estado |

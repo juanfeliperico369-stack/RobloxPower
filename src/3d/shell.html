@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="{{CSP}}">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="{{THEME}}"><meta name="color-scheme" content="dark">
+<meta name="description" content="{{NAME}} en 3D (beta): el mismo juego, las mismas reglas y tu misma partida, ahora en un mundo 3D con trazo de cómic.">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon.png">
+<title>{{NAME}} · 3D beta</title>
+<style>
+:root{--ink:#0b0b0f;--pap:#f2e8d5;--red:#e0262f;--mus:#f0b429;--tea:#0f5c66;--neo:#39c8ff;--pur:#a42cff;--grn:#2dffb3;--acc:{{ACCENT}};
+--fd:Impact,"Arial Narrow","Arial Black",sans-serif;--fb:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:var(--ink);color:var(--pap);font-family:var(--fb);overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:3px solid var(--mus);outline-offset:2px}
+#cv{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#tone{position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle,rgba(0,0,0,.18) 1.1px,transparent 1.6px) 0 0/7px 7px;-webkit-mask:radial-gradient(ellipse at center,transparent 58%,#000 100%);mask:radial-gradient(ellipse at center,transparent 58%,#000 100%)}
+.top{position:fixed;left:calc(8px + var(--sal));right:calc(8px + var(--sar));top:calc(8px + var(--sat));display:flex;gap:6px;align-items:flex-start;flex-wrap:wrap;pointer-events:none}
+.zb{background:var(--ink);border:3px solid var(--pap);padding:4px 10px;box-shadow:4px 4px 0 var(--acc);pointer-events:auto}
+.zb small{display:block;font-weight:800;letter-spacing:.3em;font-size:10px;color:var(--mus)}
+.zb b{font-family:var(--fd);font-size:22px;text-transform:uppercase;letter-spacing:.02em}
+.chip{background:var(--pap);color:var(--ink);border:3px solid var(--ink);font-weight:900;padding:3px 8px;font-size:14px;box-shadow:3px 3px 0 var(--ink)}
+.chip.pw{background:var(--mus)}
+.bars{position:fixed;left:calc(8px + var(--sal));top:calc(70px + var(--sat));width:170px;display:grid;gap:4px;pointer-events:none}
+.bar{height:14px;background:#000;border:2px solid var(--pap);position:relative;overflow:hidden}
+.bar i{position:absolute;inset:0;transform-origin:left;background:var(--red)}
+.bar.en i{background:var(--neo)}
+.bar span{position:absolute;left:4px;top:-1px;font-size:10px;font-weight:900;letter-spacing:.12em;color:#fff;text-shadow:1px 1px 0 #000}
+.side{position:fixed;right:calc(8px + var(--sar));top:calc(70px + var(--sat));display:grid;gap:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:6px 12px;border:3px solid var(--ink);background:var(--mus);color:var(--ink);font-family:var(--fd);font-size:18px;text-transform:uppercase;box-shadow:4px 4px 0 var(--ink);text-decoration:none}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn.blk{background:var(--ink);color:var(--pap);border-color:var(--pap)}.btn.red{background:var(--red);color:#fff}.btn.tea{background:var(--tea);color:#fff}
+.acts{position:fixed;right:calc(14px + var(--sar));bottom:calc(18px + var(--sab));display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+#bHit{width:84px;height:84px;border-radius:50%;font-size:22px}
+#bAct,#bBuy{max-width:58vw;font-size:16px}
+#joy{position:fixed;left:calc(22px + var(--sal));bottom:calc(26px + var(--sab));width:128px;height:128px;border-radius:50%;border:3px dashed rgba(242,232,213,.55);pointer-events:none}
+#joy i{position:absolute;left:39px;top:39px;width:50px;height:50px;border-radius:50%;background:var(--pap);border:3px solid var(--ink)}
+#msg{position:fixed;left:50%;top:calc(120px + var(--sat));transform:translateX(-50%);max-width:min(92vw,520px);background:var(--pap);color:var(--ink);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--acc);padding:10px 14px;font-weight:700;font-size:15px;line-height:1.35}
+#msg b{display:block;font-family:var(--fd);font-weight:400;font-size:18px;text-transform:uppercase;color:var(--red)}
+#msg a{color:var(--tea);font-weight:900}
+#meter{position:fixed;left:50%;bottom:calc(170px + var(--sab));transform:translateX(-50%);width:min(80vw,360px);height:30px;background:#000;border:3px solid var(--pap)}
+#meter .g{position:absolute;top:0;bottom:0;background:var(--grn);opacity:.8}
+#meter .k{position:absolute;top:-6px;bottom:-6px;width:6px;margin-left:-3px;background:var(--mus);border:2px solid var(--ink)}
+#meter span{position:absolute;left:0;right:0;top:-24px;text-align:center;font-weight:900;font-size:13px;text-shadow:1px 1px 0 #000}
+#toasts{position:fixed;left:50%;top:calc(64px + var(--sat));transform:translateX(-50%);display:grid;gap:4px;pointer-events:none;justify-items:center}
+.t{background:var(--ink);border:2px solid var(--mus);padding:4px 10px;font-weight:800;font-size:13px;animation:tt 2.6s forwards}
+.t.bad{border-color:var(--red)}
+@keyframes tt{0%{opacity:0;transform:translateY(-6px)}10%,80%{opacity:1;transform:none}100%{opacity:0}}
+#fl{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.f{position:absolute;font-family:var(--fd);font-size:20px;color:var(--mus);-webkit-text-stroke:1px var(--ink);transform:translate(-50%,-50%);white-space:nowrap}
+.f.r{color:#ff4d2e}.f.g{color:var(--grn)}
+#cover{position:fixed;inset:0;display:grid;place-items:center;background:rgba(11,11,15,.82)}
+#cover .card{max-width:min(92vw,460px);background:var(--pap);color:var(--ink);border:4px solid var(--ink);box-shadow:8px 8px 0 var(--acc);padding:18px}
+#cover h1{font-family:var(--fd);font-weight:400;font-size:38px;line-height:.9;margin:0 0 6px;text-transform:uppercase}
+#cover p{margin:6px 0;font-size:14px;line-height:1.4}
+#cover .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.calm .f,.calm .t{animation:none}
+@media (prefers-reduced-motion:reduce){.t{animation:none}}
+</style></head><body class="ed-{{ED}}"><noscript>La vista 3D necesita JavaScript y WebGL.</noscript>
+<canvas id="cv" aria-label="Mundo 3D"></canvas><div id="tone"></div><div id="fl"></div>
+<div class="top"><div class="zb"><small>3D BETA</small><b id="zN">Plaza Ágora</b></div>
+  <span class="chip pw">⚡ <b id="cP">0</b></span><span class="chip">● <b id="cO">0</b></span></div>
+<div class="bars"><div class="bar"><i id="bHp"></i><span>VIDA</span></div><div class="bar en"><i id="bEn"></i><span>ENERGÍA</span></div></div>
+<div class="side"><a class="btn blk" id="b2d" href="../index.html" aria-label="Volver al juego 2D">2D</a>
+  <button class="btn blk" id="bZin" aria-label="Acercar la cámara">＋</button><button class="btn blk" id="bZout" aria-label="Alejar la cámara">－</button></div>
+<div id="joy" aria-hidden="true"><i></i></div>
+<div class="acts"><button class="btn tea" id="bBuy" hidden></button><button class="btn" id="bAct" hidden></button><button class="btn red" id="bHit" aria-label="Golpe">GOLPE</button></div>
+<div id="meter" hidden><span id="mtT">¡PEGA EN LO VERDE!</span><div class="g" id="mtG"></div><div class="k" id="mtK"></div></div>
+<div id="msg" hidden></div><div id="toasts" aria-live="polite"></div>
+<div id="cover"><div class="card"><h1>{{NAME}}<br>3D</h1>
+  <p id="cvTxt">Cargando…</p>
+  <p><b>Mover:</b> joystick o WASD · <b>Cámara:</b> arrastra, rueda o ＋/－ · <b>Golpe:</b> J o espacio · <b>Acción:</b> E</p>
+  <div class="row"><button class="btn" id="cvGo">JUGAR EN 3D</button><a class="btn blk" href="../index.html">VOLVER AL 2D</a></div></div></div>
+<script>{{CORE}}</script>
+<script>{{MUNDO}}</script>
+<script>{{JUEGO}}</script>
+</body></html>

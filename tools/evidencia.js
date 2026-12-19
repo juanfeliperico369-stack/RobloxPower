@@ -7,7 +7,7 @@ const h = f => crypto.createHash('sha256').update(fs.readFileSync(f)).digest('he
 const files = [];
 (function walk(d) { for (const f of fs.readdirSync(path.join(ROOT, d)).sort()) { const r = path.join(d, f); if (fs.statSync(path.join(ROOT, r)).isDirectory()) walk(r); else files.push(r); } })('src');
 for (const d of ['tools', 'roblox', 'pwa', 'pwa-anima']) (function walk(x) { for (const f of fs.readdirSync(path.join(ROOT, x)).sort()) { const r = path.join(x, f); if (fs.statSync(path.join(ROOT, r)).isDirectory()) walk(r); else files.push(r); } })(d);
-for (const f of ['dist/index.html', 'dist/anima/index.html', 'docs/BIBLIA.md', 'docs/BIBLIA.pdf', 'LICENSE', 'README.md']) if (fs.existsSync(path.join(ROOT, f))) files.push(f);
+for (const f of ['dist/index.html', 'dist/anima/index.html', 'dist/3d/index.html', 'dist/anima/3d/index.html', 'docs/BIBLIA.md', 'docs/BIBLIA.pdf', 'LICENSE', 'README.md']) if (fs.existsSync(path.join(ROOT, f))) files.push(f);
 let log = ''; try { log = execSync('git log --reverse --format="%h %ad %s" --date=iso-strict', { cwd: ROOT }).toString().trim(); } catch (e) { }
 const extra = process.argv.slice(2).filter(f => fs.existsSync(f));
 let md = '# Evidencia de autoría · Brazaletes del Poder\n\nGenerado: ' + new Date().toISOString() + ' · reglas ' + C.VERSION + ' · Ánima ' + ED.anima.ver + '\n\n';

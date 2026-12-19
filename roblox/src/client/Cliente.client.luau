@@ -28,3 +28,12 @@ UIS.InputBegan:Connect(function(i, gp)
 	elseif i.KeyCode == Enum.KeyCode.G then Accion:InvokeServer("tapOro")
 	elseif i.KeyCode == Enum.KeyCode.B then Accion:InvokeServer("buyB", "pan") end
 end)
+
+-- Estaciones del mundo 3D: los textos de los personajes salen de Shared.Mundo (el mismo de la web)
+local Mundo = require(RS:WaitForChild("Shared"):WaitForChild("Mundo"))
+local TXT = {}
+for _, e in Mundo.ESTACIONES do TXT[e.id] = e.txt end
+game:GetService("ProximityPromptService").PromptTriggered:Connect(function(prompt)
+	local t = prompt:GetAttribute("Tipo")
+	if t == "info" or t == "torneo" then txt.Text = TXT[prompt:GetAttribute("Estacion")] or "" end
+end)

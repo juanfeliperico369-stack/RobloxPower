@@ -15,6 +15,11 @@
 | 3 | **Gobernador de calidad adaptativo**: baja efectos y luego resolución dinámica según los fps reales | `src/ui.js` (`governor`) | Uso eficiente de hardware | Débil: hay técnicas similares |
 | 4 | **Validación endurecida de partidas portables** entre web, APK y Roblox con el mismo formato | `src/core.js` (`migrate`) | Seguridad de datos | Débil |
 
+| 5 | **Mundo único para varios motores** (v0.9): una descripción del mundo 3D independiente del motor (`src/mundo3d.js`) se dibuja en WebGL y se traduce a Luau para Roblox, con verificación de ida y vuelta (el literal generado se relee idéntico) | `src/mundo3d.js`, `tools/gen-roblox.js`, `ConstruirMundo.server.luau` | Coherencia multiplataforma verificable | Débil: los formatos de escena intercambiables (glTF, USD) son conocidos |
+| 6 | **Render de cómic ligero** (v0.9): sombreado en 3 tonos + contorno por casco invertido horneado en un solo búfer estático, sin librerías, para celulares modestos | `src/3d/juego3d.js` | Rendimiento (≈36–50 fps con CPU 4× y sin GPU) | Muy débil: el *cel shading* y el contorno por casco invertido se usan desde hace más de 20 años |
+
+**Evaluación antes de publicar el motor 3D (19-dic-2026):** la guía pedía revisar si el motor 3D propio merecía una solicitud provisional **antes** de hacerlo público. Revisado: sus técnicas (tonos planos, contorno por casco invertido, niebla lineal, cámara orbital) son estado de la técnica antiguo y conocido, y el «mundo único» se parece a formatos de escena existentes. **No hay novedad patentable que se pierda al publicarlo**, así que se publicó. Lo valioso (el mundo, los personajes, la historia y el estilo) se protege con derecho de autor y marca.
+
 **Conclusión:** no recomiendo gastar en patentes ahora. La relación costo/beneficio es mala y la divulgación ya ocurrió. Si algún día se desarrolla una técnica nueva (por ejemplo, el motor 3D propio), **documentarla y presentar una solicitud provisional en EE. UU. ANTES de publicarla**.
 
 ## 3. Lo que sí conviene (en este orden)

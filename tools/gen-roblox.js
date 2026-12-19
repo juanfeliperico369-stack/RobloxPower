@@ -56,6 +56,14 @@ const back = parseLua(datosSrc.slice(datosSrc.indexOf('return ') + 7));
 if (JSON.stringify(norm(back)) !== JSON.stringify(norm(DATA))) { console.error('✖ Datos.luau no coincide al releerlo'); process.exit(1); }
 fs.writeFileSync(OUT('shared/Datos.luau'), datosSrc);
 
+/* ---------- 1b. Mundo.luau: el MISMO mundo 3D de la vista web (src/mundo3d.js) ---------- */
+const MUNDO = require('../src/mundo3d.js');
+const mundoSrc = '--!nonstrict\n-- ARCHIVO GENERADO por tools/gen-roblox.js desde src/mundo3d.js — NO EDITAR A MANO.\n-- Es la misma descripción del mundo que dibuja la vista 3D web. Unidades: metros (× escalaRoblox = studs).\nreturn ' + lua(MUNDO) + '\n';
+const backM = parseLua(mundoSrc.slice(mundoSrc.indexOf('return ') + 7));
+if (JSON.stringify(norm(backM)) !== JSON.stringify(norm(MUNDO))) { console.error('✖ Mundo.luau no coincide al releerlo'); process.exit(1); }
+fs.writeFileSync(OUT('shared/Mundo.luau'), mundoSrc);
+console.log('Mundo.luau ' + (mundoSrc.length / 1024).toFixed(0) + ' KB (verificado) · ' + MUNDO.PIEZAS.length + ' piezas · ' + MUNDO.ESTACIONES.length + ' estaciones');
+
 /* ---------- 2. Golden.luau: casos de prueba ---------- */
 const NOW = Date.UTC(2026, 10, 4, 12, 0, 0);
 const snap = s => {

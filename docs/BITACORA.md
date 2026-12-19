@@ -2,6 +2,16 @@
 
 Formato: una entrada por sesión, la más reciente arriba. Máximo ~10 líneas: qué cambió, qué se probó, qué falta.
 
+## 2026-12-19 · v0.9.0 + Ánima 1.1.0 · El 3D propio y el mismo mundo en Roblox
+1. Nuevo: **vista 3D (beta)** en `/3d/` y `/anima/3d/`. Motor WebGL 1 propio y sin librerías (tonos de cómic + contorno de tinta, bruma, trama de puntos) y una sola cámara que se acerca hasta casi tercera persona. Joystick y teclado. Dojo (saco, katas y cascada con barra de tiempo), Forja (oro y edificios que crecen con tu negocio real), Tierras Rotas (Ecos), NPC y el Heraldo con enlace al Torneo 2D.
+2. Mismas reglas y misma partida: el 3D usa las funciones de `core.js`, guarda con `serialize` (pasa `migrate()` sin cambios) y el 2D la abre igual; sin partida entra en modo visita. Ánima: dificultad y zonas guiadas por la historia también en 3D.
+3. Nuevo: **mundo 3D único** (`src/mundo3d.js`, 219 piezas, 10 estaciones) → `Mundo.luau` generado y verificado → `ConstruirMundo.server.luau` lo levanta con estilo propio (paleta, `Highlight` por zona, luz de tarde, bruma y color de cómic); el servidor aplica las estaciones (`ProximityPrompt`) con el tope de ritmo.
+4. Arreglo encontrado por el bot: la portada 3D tapaba los botones aunque estuviera oculta (`display:grid` sobre `[hidden]`).
+5. Probado: check OK (2 ediciones + 2 vistas 3D, 10 scripts con hash, `connect-src 'none'` en 3D); sim OK; Luau 3745/3745 + análisis OK; bot3d Original 19/19 y Ánima 20/20 (≈36–50 fps con CPU 4× y sin GPU); bot 2D de las dos ediciones.
+6. Repo: acorn 8.19.2 (PR #1 de Dependabot), README corregido sobre APK firmadas (PR #2 y #3), nueva `docs/3D-Y-ROBLOX.md`; Biblia, GUIA, PATENTES (evaluación del motor 3D antes de publicarlo), DERECHOS, SEGUNDA-VERSION, SECURITY, MERCADO (datos Q3-2026, R15 y escenario `base_3d`) y EVIDENCIA actualizados.
+7. Android: APK/AAB release de las 2 ediciones compiladas localmente (Capacitor 6, JDK 17, SDK 34); entregadas **sin firmar** para las llaves oficiales y **de prueba** con una llave desechable, porque las llaves del 17-dic no estaban en el entorno.
+8. Falta: unir a `main` y publicar en `gh-pages`, probar ConstruirMundo en Studio, el Torneo/Bosque/Huertos en 3D, 3D sin conexión en la web, beta con jugadores reales.
+
 ## 2026-12-17 · v0.8.1 + Ánima 1.0.0 · Seguridad, dos ediciones, firmas y documentos
 1. Seguridad: `migrate()` endurecida (sin `__proto__`/`constructor`, listas blancas de origen/zona/título/final/misiones/ligas, bots `^[A-Za-z0-9_]{1,24}$`, números acotados, importación ≤ 512 KB); banners con `textContent`, nombres escapados; CSP por hash SHA-256; `__bdp` solo con `?qa=1`; SW corregido (guardaba cualquier página como index y podía pisar otra edición). Igual en Luau + servidor Roblox con validación de argumentos y tope 25 acciones/s.
 2. Arreglos: `newState` aceptaba orígenes/elementos heredados (`toString`); el panel mostraba «Acto 3» en el Acto IV.

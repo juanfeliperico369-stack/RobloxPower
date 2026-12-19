@@ -139,6 +139,22 @@ Accion.OnServerInvoke = function(p, nombre, ...)
 	return r
 end
 
+---------------------------------------------------------------- estaciones del mundo 3D (ConstruirMundo)
+-- Roblox comprueba la distancia del ProximityPrompt en el servidor; aquí además pasan por el mismo tope de ritmo.
+-- Sin minijuego en el prompt, el entrenamiento usa la calidad media (0.6), una de las calidades válidas.
+local PPS = game:GetService("ProximityPromptService")
+PPS.PromptTriggered:Connect(function(prompt, p)
+	local s = estados[p]; if not s then return end
+	local tipo, nombre, a1, a2 = prompt:GetAttribute("Tipo"), nil, nil, nil
+	if tipo == "entrenar" then nombre, a1, a2 = "train", prompt:GetAttribute("Act"), 0.6
+	elseif tipo == "oro" then nombre = "tapOro"
+	else return end
+	if not limitar(p, "*", 25) or not limitar(p, nombre, LIMITE[nombre] or 4) then return end
+	local ok, r = pcall(ACCIONES[nombre], s, a1, a2)
+	if not ok then warn("Estación fallida " .. tostring(nombre) .. ": " .. tostring(r)) return end
+	Estado:FireClient(p, resumen(s))
+end)
+
 ---------------------------------------------------------------- compras con Robux (gemas)
 -- TODO: crear los Developer Products en el Creator Dashboard y poner aquí sus IDs reales.
 local PRODUCTOS = { [0] = 0 } -- [productId] = gemas
