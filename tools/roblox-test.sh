@@ -14,5 +14,6 @@ fi
 TZ=UTC node tools/gen-roblox.js
 node tools/luacheck.js
 "$BIN/luau" roblox/tests/run.luau
-"$BIN/luau-analyze" roblox/src/shared/*.luau roblox/src/server/*.luau roblox/src/client/*.luau roblox/tests/run.luau
+"$BIN/luau" roblox/tests/gemas.luau
+"$BIN/luau-analyze" roblox/src/shared/*.luau roblox/src/server/*.luau roblox/src/client/*.luau roblox/tests/*.luau
 echo "ANÁLISIS LUAU OK"

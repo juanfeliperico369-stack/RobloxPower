@@ -6,6 +6,8 @@
 	- HUD (poder, oro, gemas, chispas, energía y vida), misión, crónica, avisos y diálogos.
 	- Paneles: Armario (cosméticos: ponerse, comprar con gemas o con Robux), Torneo (ligas), la Decisión y el cierre de crónica.
 	- Combate: [F] o botón GOLPE (combo de 3) · [Q] o botón AURA (golpe a todos alrededor, cada 4 s).
+	- Creación del personaje (origen y elemento), minijuego del Dojo ([R] o ¡AHORA!; el servidor mide el tiempo)
+	  y chat con frases seguras (CHAT de las reglas; Roblox además filtra todo texto).
 ]]
 local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")
@@ -16,6 +18,10 @@ local remotos = RS:WaitForChild("Remotos")
 local Accion, Estado = remotos:WaitForChild("Accion"), remotos:WaitForChild("Estado")
 local Dialogo, Aviso, Golpe = remotos:WaitForChild("Dialogo"), remotos:WaitForChild("Aviso"), remotos:WaitForChild("Golpe")
 local Mundo = require(RS:WaitForChild("Shared"):WaitForChild("Mundo"))
+local D = require(RS:WaitForChild("Shared"):WaitForChild("Datos"))
+local Dojo = remotos:WaitForChild("Dojo")
+local TextChatService = game:GetService("TextChatService")
+local RunService = game:GetService("RunService")
 local yo = Players.LocalPlayer
 
 -- paleta de la marca
@@ -196,6 +202,81 @@ local menu = Instance.new("Frame"); menu.Size = UDim2.fromOffset(130, 160); menu
 menu.BackgroundTransparency = 1; menu.Parent = gui
 boton(menu, "ARMARIO", UDim2.fromOffset(122, 44), UDim2.fromOffset(0, 0), C.mostaza, abrirArmario)
 boton(menu, "TORNEO", UDim2.fromOffset(122, 44), UDim2.fromOffset(0, 54), C.rojo, abrirTorneo)
+local function abrirChat()
+	limpiar("FRASES")
+	texto(fila(34), "Frases seguras para hablar con todos. Toca una para decirla.", UDim2.fromScale(1, 1), UDim2.new(), 13, C.piedra2)
+	for _, f in ipairs(D.CHAT) do
+		boton(fila(50), f, UDim2.new(1, -8, 0, 44), UDim2.new(), C.papel2, function()
+			panel.Visible = false
+			local canales = TextChatService:FindFirstChild("TextChannels")
+			local general = canales and canales:FindFirstChild("RBXGeneral")
+			if general then pcall(function() general:SendAsync(f) end) end
+		end)
+	end
+end
+boton(menu, "FRASES", UDim2.fromOffset(122, 44), UDim2.fromOffset(0, 108), C.verde, abrirChat)
+
+---------------------------------------------------------------- creación del personaje
+local eleccion = { origen = nil, el = nil }
+local function abrirCreacion()
+
+	limpiar("TU PERSONAJE")
+	texto(fila(22), "1 · ¿De dónde vienes?", UDim2.fromScale(1, 1), UDim2.new(), 16, C.rojo, FUENTE)
+	for id, o in pairs(D.ORIG) do
+		local f = fila(64)
+		boton(f, o.ic .. " " .. o.n, UDim2.new(1, -8, 0, 26), UDim2.new(), eleccion.origen == id and C.mostaza or C.papel2, function() eleccion.origen = id; abrirCreacion() end)
+		texto(f, o.d, UDim2.new(1, -8, 0, 32), UDim2.fromOffset(0, 30), 12, C.piedra2)
+	end
+	texto(fila(22), "2 · Tu elemento", UDim2.fromScale(1, 1), UDim2.new(), 16, C.rojo, FUENTE)
+	for id, e in pairs(D.EL) do
+		if not e.lock then
+			local f = fila(64)
+			boton(f, e.ic .. " " .. e.n, UDim2.new(1, -8, 0, 26), UDim2.new(), eleccion.el == id and Color3.fromHex(string.sub(e.c, 2)) or C.papel2, function() eleccion.el = id; abrirCreacion() end)
+			texto(f, e.d, UDim2.new(1, -8, 0, 32), UDim2.fromOffset(0, 30), 12, C.piedra2)
+		end
+	end
+	if eleccion.origen and eleccion.el then
+		boton(fila(52), "¡EMPEZAR!", UDim2.new(1, -8, 0, 46), UDim2.new(), C.rojo, function()
+			if Accion:InvokeServer("crear", eleccion.origen, eleccion.el) then panel.Visible = false end
+		end)
+	end
+end
+
+---------------------------------------------------------------- minijuego del Dojo
+local dojoCaja = caja(gui, UDim2.fromOffset(360, 132), UDim2.new(0.5, -180, 1, -300), C.papel); dojoCaja.Visible = false
+local tDojo = texto(dojoCaja, "", UDim2.new(1, -70, 0, 22), UDim2.fromOffset(10, 6), 16, C.tinta, FUENTE)
+local pista = Instance.new("Frame"); pista.Size = UDim2.new(1, -20, 0, 22); pista.Position = UDim2.fromOffset(10, 36)
+pista.BackgroundColor3 = C.papel2; pista.BorderSizePixel = 0; pista.Parent = dojoCaja
+local function franja(ancho, color)
+	local f = Instance.new("Frame"); f.Size = UDim2.fromScale(ancho, 1); f.Position = UDim2.fromScale(0.5 - ancho / 2, 0)
+	f.BackgroundColor3 = color; f.BorderSizePixel = 0; f.Parent = pista
+end
+franja(0.64, C.mostaza2); franja(0.32, C.mostaza); franja(0.12, C.rojo)
+local marca = Instance.new("Frame"); marca.Size = UDim2.new(0, 6, 1, 8); marca.Position = UDim2.new(0, -3, 0, -4)
+marca.BackgroundColor3 = C.tinta; marca.BorderSizePixel = 0; marca.Parent = pista
+local tCal = texto(dojoCaja, "", UDim2.new(1, -150, 0, 20), UDim2.fromOffset(10, 66), 15, C.rojo, FUENTE)
+local dojoT0, dojoP, NOMBRE_ACT = 0, 1.6, { saco = "SACO DE ARENA", kata = "KATAS", medita = "RESPIRACIÓN" }
+local CAL = { [1.25] = "¡PERFECTO!", [1] = "¡Bien!", [0.6] = "Regular", [0] = "Fallaste" }
+local function golpeDojo()
+	if not dojoCaja.Visible then return end
+	local q = Accion:InvokeServer("dojoGolpe")
+	if q == nil then dojoCaja.Visible = false return end
+	tCal.Text = CAL[q] or (q == -1 and "Sin energía" or "")
+end
+boton(dojoCaja, "¡AHORA!", UDim2.fromOffset(120, 44), UDim2.new(1, -132, 0, 70), C.rojo, golpeDojo)
+boton(dojoCaja, "✕", UDim2.fromOffset(44, 44), UDim2.new(1, -54, 0, -2), C.papel2, function() dojoCaja.Visible = false end)
+Dojo.OnClientEvent:Connect(function(d)
+	if not d then dojoCaja.Visible = false return end
+	dojoT0, dojoP = os.clock(), d.periodo; tDojo.Text = NOMBRE_ACT[d.act] or "DOJO"; tCal.Text = "Toca cuando la marca esté en el centro"
+	dojoCaja.Visible = true
+end)
+RunService.RenderStepped:Connect(function()
+	if not dojoCaja.Visible then return end
+	local x = ((os.clock() - dojoT0) / dojoP) % 1
+	x = x < 0.5 and x * 2 or (1 - x) * 2
+	marca.Position = UDim2.new(x, -3, 0, -4)
+end)
+CAS:BindAction("DojoBDP", function(_, e) if e == Enum.UserInputState.Begin then golpeDojo() end return Enum.ContextActionResult.Pass end, false, Enum.KeyCode.R, Enum.KeyCode.ButtonA)
 
 ---------------------------------------------------------------- estado del servidor
 local ultimo = nil
@@ -220,7 +301,8 @@ task.spawn(function()
 	while true do
 		task.wait(1)
 		local r = ultimo
-		if r and not hablando and not panel.Visible then
+		if r and r.nuevo then if not panel.Visible then abrirCreacion() end
+		elseif r and not hablando and not panel.Visible then
 			if r.eleccion then
 				abrirDecision("LA DECISIÓN", "El Brazalete del Origen está en tus manos. Lo que elijas cambia Ánima.",
 					{ { t = "Romperlo y devolver la luz a todos", v = "compartir" }, { t = "Quedártelo", v = "corona" } }, "elegir")
