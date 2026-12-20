@@ -2,6 +2,45 @@
 
 **Fecha:** 2026-12-19 · **Rama de trabajo:** `claude/lucid-albattani-hnk0pk` (pendiente de unir a `main` con PR; ver §0) · **Versiones:** Original 0.9.0 · Ánima 1.1.0 · reglas 0.9.0.
 
+## 00. Reglas de trabajo del autor (20-dic-2026) · mandan sobre todo lo demás
+1. **Ágil y sin desperdicio:** leer el código a fondo y confiar en la buena sintaxis y la conexión entre archivos (`check.js`, `sim.js`). Las pruebas largas (bots, APK) solo cuando el autor lo pida o en la auditoría final. Pocos mensajes de avance y casi ninguna captura.
+2. **Tres propósitos de cada versión:**
+   - **profesional y completa**, nada de demos a medias;
+   - **diseño gráfico original**: los documentos del autor inspiran, no se copian;
+   - **divertida, atractiva, intuitiva y profunda**.
+3. **Investigar proyectos parecidos** para inspirarse: ingeniería inversa de ideas, nunca usar sus materiales.
+4. **Plan por fases flexible** (abajo): se reordena cuando llegan fallas o ideas.
+5. **Registro breve de cada pedido**, con su estado: Completado · En proceso · No completado.
+6. **Al cerrar cada sesión:**
+   - actualizar este relevo y la bitácora;
+   - compartir las skills y plugins con los otros repositorios, con instrucciones para cada IA.
+7. **Las cuatro IA son un solo equipo.** No se auditan entre sí: el autor reporta los fallos y se corrigen de inmediato. La auditoría completa (documentos, HTML, APK y links) se hace solo cuando el proyecto esté casi terminado.
+8. Si una tarea necesita más esfuerzo o un modelo mayor, **decírselo al autor**.
+
+### Pedidos y estado
+| Pedido | Estado |
+|---|---|
+| Seguridad, dos ediciones, Biblia, patentes, derechos, mercado (17-dic) | Completado |
+| 3D propio + el mismo mundo en Roblox (v0.9 / Ánima 1.1) | Completado (beta: faltan Torneo, Bosque y Huertos en 3D) |
+| APK y web de las dos ediciones (19-dic) | Completado (las de prueba se instalan ya; las oficiales esperan las llaves del autor) |
+| Estabilizar el proyecto para los siguientes pasos (20-dic) | En proceso |
+| Compartir skills y plugins con los otros repositorios + instrucciones por IA | No completado (siguiente) |
+| Unir la rama a `main` y publicar en `gh-pages` | No completado (falta el visto bueno del autor) |
+
+### Fases (flexibles)
+- **F1 · Estabilizar:**
+  - unir a `main` y publicar;
+  - secretos de firma en GitHub (el autor);
+  - probar `ConstruirMundo` en Roblox Studio;
+  - skills compartidas.
+- **F2 · 3D completo:** Torneo (la Noche), Bosque, Huertos y paneles en 3D; 3D sin conexión en la web.
+- **F3 · Roblox jugable:**
+  - combate en el servidor y avatar R15;
+  - interfaz propia;
+  - bloqueo de sesión en DataStore.
+- **F4 · Beta con jugadores:** medir retención 2D frente a 3D; idiomas EN/PT.
+- **F5 · Auditoría y lanzamiento:** prueba completa, tiendas, DNDA y SIC, campaña.
+
 ## 0. Lo último (19-dic-2026, para quien siga)
 - **Nuevo:**
   - **la vista 3D (beta):** `src/3d/` → `dist/3d/`, `dist/anima/3d/`. Motor WebGL propio, mismo `core.js`, misma partida;
