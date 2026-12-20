@@ -1,6 +1,6 @@
 # RELEVO · estado del proyecto para quien continúe (persona o IA)
 
-**Fecha:** 2026-12-19 · **Rama de trabajo:** `claude/lucid-albattani-hnk0pk` (pendiente de unir a `main` con PR; ver §0) · **Versiones:** Original 0.9.0 · Ánima 1.1.0 · reglas 0.9.0.
+**Fecha:** 2026-12-20 · **Ramas:** A `claude/sleepy-ritchie-zihp05` (incluye todo lo de B) · B `claude/lucid-albattani-hnk0pk` · **Versiones:** Original 0.10.0 · Ánima 1.2.0 · reglas 0.10.0.
 
 ## 00. Reglas de trabajo del autor (20-dic-2026) · mandan sobre todo lo demás
 1. **Ágil y sin desperdicio:** leer el código a fondo y confiar en la buena sintaxis y la conexión entre archivos (`check.js`, `sim.js`). Las pruebas largas (bots, APK) solo cuando el autor lo pida o en la auditoría final. Pocos mensajes de avance y casi ninguna captura.
@@ -40,6 +40,13 @@
   - bloqueo de sesión en DataStore.
 - **F4 · Beta con jugadores:** medir retención 2D frente a 3D; idiomas EN/PT.
 - **F5 · Auditoría y lanzamiento:** prueba completa, tiendas, DNDA y SIC, campaña.
+
+## 0a. Lo último (20-dic-2026, Claude A) · v0.10.0 + Ánima 1.2.0
+- **Manda el plan único:** `docs/PLAN-UNICO.md` (fases, reparto A/B y pedidos con estado). Diseño: `docs/DISENO-VIVO.md`.
+- **Hecho:** Huertos, Bosque de la Niebla y pesca en 3D (y Huertos/pesca en Roblox); el 3D funciona sin conexión; `_headers` con CSP por página; **Crónicas del Valle** (historia procedural con memoria, lazos y ánimo del valle; pestaña «Crónicas» del 2D); catálogo de cosméticos de Roblox (`roblox/catalogo-cosmeticos.json`).
+- **Para B (F1 → F3):** unir a `main` y publicar; luego port Luau de Crónicas (`cron*` de core.js; hoy `gen-roblox.js` las excluye del Golden con `delete o.cron`), cosméticos en `Servidor.server.luau`.
+- **Para A (F2/F2b):** Crónicas y Torneo dentro del 3D, viñetas de cómic al cerrar capítulos, temporadas.
+- **Prompt de relevo (cópialo):** «Eres Claude [A|B] en Brazaletes del Poder (repo RobloxPower). Lee `docs/RELEVO.md` §00 y §0a y `docs/PLAN-UNICO.md`; toma tu fase, trabaja en tu rama, verifica con `node tools/build.js && node tools/check.js && node tools/sim.js`, une sin auditar al otro, y al cerrar marca el estado de cada pedido en PLAN-UNICO, una entrada en BITACORA y este §0a.»
 
 ## 0. Lo último (19-dic-2026, para quien siga)
 - **Nuevo:**

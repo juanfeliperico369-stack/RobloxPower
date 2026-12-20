@@ -2,6 +2,14 @@
 
 Formato: una entrada por sesión, la más reciente arriba. Máximo ~10 líneas: qué cambió, qué se probó, qué falta.
 
+## 2026-12-20 · v0.10.0 + Ánima 1.2.0 · Mundo vivo (Claude A)
+1. Nuevo: **Crónicas del Valle**, historia procedural escrita a mano por piezas (10 temas, giros, dilemas sin castigo), memoria de decisiones, lazos por vecino y ánimo del valle; pestaña «Crónicas» con el libro del jugador. Guardado validado en `migrate()` (`cronClean`).
+2. Nuevo en 3D: Huertos (16 parcelas que crecen con `s.farm.p`, regar/cosechar/comprar), Bosque de la Niebla (la bruma se cierra, cofres, sombras que quitan la bolsa) y pesca en la fuente (lanzar → picada → tirar). En Roblox: estaciones de huerto y pesca (tirada en el servidor) y parcelas.
+3. Seguridad/PWA: el 3D se guarda para jugar sin conexión; `_headers` con CSP por página (la regla `/*` rompía el 3D en hostings que la aplican), COOP y más permisos negados.
+4. Plan único con Claude B (`PLAN-UNICO.md`) y diseño (`DISENO-VIVO.md`): cosméticos de Roblox decididos (`roblox/catalogo-cosmeticos.json`), enganches y estilo «Tinta Viva». Unidos el relevo de B y el kit de skills del 20-dic.
+5. Verificado: check OK (4 páginas), sim OK (5,7 capítulos de media), Luau 3745/3745, bot3d Original 29/29.
+6. Falta: Crónicas y Torneo en 3D (A), port Luau de Crónicas y cosméticos en el servidor (B), publicar en `main`/`gh-pages`.
+
 ## 2026-12-19 · v0.9.0 + Ánima 1.1.0 · El 3D propio y el mismo mundo en Roblox
 1. Nuevo: **vista 3D (beta)** en `/3d/` y `/anima/3d/`. Motor WebGL 1 propio y sin librerías (tonos de cómic + contorno de tinta, bruma, trama de puntos) y una sola cámara que se acerca hasta casi tercera persona. Joystick y teclado. Dojo (saco, katas y cascada con barra de tiempo), Forja (oro y edificios que crecen con tu negocio real), Tierras Rotas (Ecos), NPC y el Heraldo con enlace al Torneo 2D.
 2. Mismas reglas y misma partida: el 3D usa las funciones de `core.js`, guarda con `serialize` (pasa `migrate()` sin cambios) y el 2D la abre igual; sin partida entra en modo visita. Ánima: dificultad y zonas guiadas por la historia también en 3D.

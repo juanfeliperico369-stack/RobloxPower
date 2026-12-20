@@ -68,7 +68,7 @@ console.log('Mundo.luau ' + (mundoSrc.length / 1024).toFixed(0) + ' KB (verifica
 const NOW = Date.UTC(2026, 10, 4, 12, 0, 0);
 const snap = s => {
   const o = JSON.parse(JSON.stringify(s));
-  delete o.bots; delete o.look; delete o.cfg; delete o.tips; if (o.pend) delete o.pend.t; (o.tours || []).forEach(t => delete t.d);
+  delete o.bots; delete o.cron; /* Crónicas: aún sin port Luau (pendiente F3) */ delete o.look; delete o.cfg; delete o.tips; if (o.pend) delete o.pend.t; (o.tours || []).forEach(t => delete t.d);
   o.botsP = s.bots.reduce((a, b) => a + b.p, 0); o.bots3 = s.bots.slice(0, 3).map(b => b.n + '|' + b.el + '|' + b.h);
   return o;
 };

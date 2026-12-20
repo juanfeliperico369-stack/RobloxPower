@@ -286,7 +286,7 @@ var PANELS = {
   },
   chat: function () { var h = '<h2 class="mega">Chat rápido</h2><p class="m">Gestos de roleplay:</p><div class="row">' + bt('emote', 'saludo', '👋 Saludar', undefined, '', 'tea') + bt('emote', 'baile', '💃 Bailar', undefined, '', 'tea') + bt('emote', 'sentar', '🪑 Sentarse', undefined, '', 'tea') + '</div><p class="m">Frases seguras para saludar y hacer amigos.</p><div class="row">'; C.CHAT.forEach(function (t, i) { h += bt('say', i, esc(t), undefined, '', 'pap'); }); return h + '</div>'; },
   menu: function () {
-    var tabs = [['perfil', 'Perfil'], ['mis', 'Misiones'], ['amigos', 'Amigos'], ['clan', 'Clan'], ['logros', 'Logros'], ['codice', 'Códice'], ['brz', 'Brazaletes'], ['rank', 'Ranking'], ['shop', 'Tienda'], ['cfg', 'Ajustes'], ['guia', 'Guía']], t = PANEL.tab || 'perfil';
+    var tabs = [['perfil', 'Perfil'], ['mis', 'Misiones'], ['cron', 'Crónicas' + (S.cron.cur && S.cron.cur.ph === 1 ? ' ❗' : '')], ['amigos', 'Amigos'], ['clan', 'Clan'], ['logros', 'Logros'], ['codice', 'Códice'], ['brz', 'Brazaletes'], ['rank', 'Ranking'], ['shop', 'Tienda'], ['cfg', 'Ajustes'], ['guia', 'Guía']], t = PANEL.tab || 'perfil';
     var h = '<div class="tabs">' + tabs.map(function (x) { return '<button class="' + (x[0] === t ? 'on' : '') + '" data-a="tab" data-v="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>';
     if (t === 'rank') return h + PANELS.rank(); if (t === 'shop') return h + PANELS.shop(); if (t === 'brz') return h + PANELS.forge().replace(/data-a="(up|newb)"[^>]*>/g, 'disabled>');
     if (t === 'perfil') {
@@ -304,6 +304,20 @@ var PANELS = {
       C.SIDE.forEach(function (q) { var x = S.side[q.id]; if (!x && S.story.i < C.STI[q.req]) return; h += item(x && x.s === 2 ? '✅' : x ? '📜' : '❔', q.t + ' · ' + C.NPC[q.who].n, x && x.s === 2 ? 'Completada' : x ? q.h + ' · ' + Math.min(x.n, q.o.n) + '/' + q.o.n + (C.sideReady(S, q.id) ? ' · ¡vuelve con ' + C.NPC[q.who].n + '!' : '') : 'Habla con ' + C.NPC[q.who].n + ' (' + C.ZONES[NPCZ[q.who]].n + ')'); });
       h += '</div><div class="spaced gold" style="margin:12px 0 6px">Historia completada</div><div class="list">' + C.STORY.slice(0, S.story.i).map(function (x) { return '<div class="m">✔ ' + x.t + '</div>'; }).join('') + '</div>';
       return h + '<div style="margin-top:12px">' + PANELS.board().replace(/<div class="band">.*?<\/div>/, '') + '</div>';
+    }
+    if (t === 'cron') {
+      h += '<h2 class="mega">Crónicas del Valle</h2>';
+      if (!C.cronOn(S)) return h + '<p class="kick">Los vecinos todavía no te conocen. Sigue la historia: desde la misión «' + C.STORY[C.CRON_REQ].t + '» empezarán a pedirte ayuda.</p>';
+      C.cronNew(S); var cv = C.cronView(S), rw = function (r) { return (r.oro ? '+' + C.fmt(r.oro) + ' ● ' : '') + (r.gemas ? '+' + r.gemas + ' ◆ ' : '') + (r.chispas ? '+' + r.chispas + ' ✧' : ''); };
+      h += '<p class="m">Historias que el valle escribe contigo. Cada decisión se recuerda. Ánimo del valle: <b class="gold">' + C.cronMood(S) + '</b> · capítulos: ' + S.cron.n + '</p>';
+      if (cv) {
+        h += '<div class="film"><b style="color:#f0b429">' + esc(cv.t) + '</b> · ' + esc(cv.who) + ' (' + C.ZONES[cv.z].n + ')<br>' + cv.d.map(esc).join('<br>') + '</div>';
+        if (cv.ph === 0) h += '<p>' + C.fmt(cv.p) + ' / ' + C.fmt(cv.n) + '</p><div class="bar" style="height:8px"><i style="width:' + (cv.p / cv.n * 100) + '%;background:#f0b429"></i></div><div class="row" style="margin-top:8px">' + bt('cronSkip', '', 'Pedir otro encargo', undefined, '', 'pap') + '</div>';
+        else h += '<div class="film" style="margin-top:8px"><b style="color:#2dffb3">Giro</b><br>' + esc(cv.giro) + '</div><div class="row">' + bt('cronPick', 0, esc(cv.A) + ' · ' + rw(cv.rA), undefined, '', 'tea') + bt('cronPick', 1, esc(cv.B) + ' · ' + rw(cv.rB), undefined, '', 'pap') + '</div><p class="m">Las dos salidas son válidas: una da reputación, la otra oro. El valle recordará lo que elijas.</p>';
+      }
+      var lb = C.cronLibro(S);
+      if (lb.length) { h += '<div class="spaced gold" style="margin:12px 0 6px">Tu libro</div><div class="list">'; lb.slice().reverse().forEach(function (x) { h += item(x.c ? '🪙' : '🤝', 'Cap. ' + x.cap + ' · ' + esc(x.t) + ' · ' + esc(x.who), esc(x.txt)); }); h += '</div>'; }
+      return h;
     }
     if (t === 'amigos') {
       h += '<h2 class="mega">Amigos</h2><p class="m">Cerca de otros jugadores, abre 💬 y di «¿Amigos?». Hasta 2 amigos pueden ir en tu grupo: te siguen y pelean contigo en las Tierras Rotas. Cada 25 de amistad te regalan 3 ◆.</p><div class="list">';
@@ -337,6 +351,8 @@ var PANELS = {
 var ACTS = {
   close: function () { closePanel(); },
   tab: function (v) { PANEL.tab = v; renderPanel(); },
+  cronSkip: function () { if (C.cronSkip(S)) { sfx('up'); save(); } renderPanel(); },
+  cronPick: function (v) { var r = C.cronChoose(S, +v); if (r) { sfx('win'); toast('Capítulo escrito en tu libro', 'ok'); save(); } renderPanel(); },
   buyB: function (v) { if (C.buyB(S, v)) { sfx('coin'); refreshForja(); burstUI(); } renderPanel(); },
   caja: function () { C.buyCaja(S); renderPanel(); },
   gear: function (v) { if (C.buyGear(S, v)) sfx('up'); renderPanel(); },

@@ -206,6 +206,7 @@ for (let g = 0; g < N; g++) {
       if (ob.k === 'talk' || ob.k === 'boss') C.ev(s, ob.k === 'boss' ? 'boss' : 'talk', { who: C.who(s, ob.who) });
       if (ob.k === 'give' && s.oro >= ob.oro) { s.oro -= ob.oro; C.ev(s, 'give', { who: C.who(s, ob.who) }); }
       if (ob.k === 'choice') C.choose(s, R() < .7 ? 'compartir' : 'corona');
+      C.cronNew(s); if (s.cron.cur && s.cron.cur.ph === 1) { const n0 = s.cron.n; C.cronChoose(s, s.cron.n % 2); ok(s.cron.n === n0 + 1, 'crónica escrita'); }
       for (const w of Object.keys(C.NPC)) { const f = C.sideFor(s, w); if (!f) continue; if (!f.st) C.sideAccept(s, f.q.id); else { if (f.q.o.k === 'giveCh') C.giveChispas(s, f.q.id); C.sideFinish(s, f.q.id); } }
       if (!s.clan.id && R() < .3) C.clanJoin(s, pk3(R), 1e12 + sec * 1000); C.eventSync(s, 1e12 + sec * 1000 * 300); C.achCheck(s); if (sec % 3600 < 60) C.clanWeek(s, 1e12 + sec * 1000 * 400);
       if (R() < .1) { const bi = Math.floor(R() * 99); if (C.addFriend(s, bi) && s.party.length < 2) C.setParty(s, bi, true); }
@@ -245,7 +246,7 @@ for (let g = 0; g < N; g++) {
     mark(stats.act2, C.STORY[s.story.i].act >= 2, 'c'); mark(stats.act3, C.STORY[s.story.i].act >= 3, 'd'); mark(stats.fin, C.STORY[s.story.i].id === 'ep', 'e');
   }
   stats.ach += Object.keys(s.ach).length;
-  stats.side += Object.values(s.side).filter(x => x.s === 2).length; stats.friends += s.friends.length;
+  stats.side += Object.values(s.side).filter(x => x.s === 2).length; stats.friends += s.friends.length; stats.cron = (stats.cron || 0) + s.cron.n;
   stats.story.push(s.story.i); stats.maxP = Math.max(stats.maxP, C.poder(s)); if (s.ending) stats.ending++;
   const v = C.validate(s); if (v.length) fail('partida ' + g + ' final inválida: ' + v.join('; '));
 }
@@ -258,6 +259,7 @@ console.log('Torneos jugados:', stats.tours, '· mejor puesto:', stats.minRank, 
 console.log('Torneos por liga:', JSON.stringify(stats.lg));
 console.log('Logros (media):', (stats.ach / N).toFixed(1), 'de', C.ACH.length);
 console.log('Secundarias completadas (media):', (stats.side / N).toFixed(1), 'de', C.SIDE.length, '· amigos (media):', (stats.friends / N).toFixed(1));
+console.log('Crónicas del Valle (capítulos de media):', ((stats.cron || 0) / N).toFixed(1));
 console.log('Misión media alcanzada:', (stats.story.reduce((a, b) => a + b, 0) / N).toFixed(1), 'de', C.STORY.length);
 // equilibrio: el primer torneo debe llegar entre 3 y 25 minutos de juego
 const m120 = stats.p120.slice().sort((a, b) => a - b)[stats.p120.length >> 1];

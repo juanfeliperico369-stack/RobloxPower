@@ -1,0 +1,27 @@
+{
+  "nota": "Catálogo de cosméticos de pago para Roblox (decisión del 20-dic-2026, docs/DISENO-VIVO.md §3). Llenar 'id' al crear cada producto en el Creator Dashboard. Sin cajas de botín: todo se ve antes de comprar y no se pierde.",
+  "gamePasses": [
+    { "clave": "pase_tinta", "nombre": "Pase de Tinta", "robux": 99, "id": 0, "da": "aura de trazos de cómic y marco de viñeta en el nombre" },
+    { "clave": "capa_eclipse", "nombre": "Capa del Eclipse", "robux": 149, "id": 0, "da": "capa ondeante" },
+    { "clave": "estudio_vinetas", "nombre": "Estudio de Viñetas", "robux": 199, "id": 0, "da": "poses y bocadillos para fotos de roleplay" },
+    { "clave": "casa_grande", "nombre": "Casa grande en Villa Serena", "robux": 249, "id": 0, "da": "segundo piso y jardín" }
+  ],
+  "developerProducts": [
+    { "clave": "estela_fuego", "nombre": "Estela de Fuego", "robux": 49, "id": 0 },
+    { "clave": "estela_agua", "nombre": "Estela de Agua", "robux": 49, "id": 0 },
+    { "clave": "estela_tierra", "nombre": "Estela de Tierra", "robux": 49, "id": 0 },
+    { "clave": "estela_viento", "nombre": "Estela de Viento", "robux": 49, "id": 0 },
+    { "clave": "estela_rayo", "nombre": "Estela de Rayo", "robux": 49, "id": 0 },
+    { "clave": "estela_sombra", "nombre": "Estela de Sombra", "robux": 49, "id": 0 },
+    { "clave": "estela_luz", "nombre": "Estela de Luz", "robux": 49, "id": 0 },
+    { "clave": "emote_tigre", "nombre": "Emote del Tigre", "robux": 39, "id": 0 },
+    { "clave": "emote_grulla", "nombre": "Emote de la Grulla", "robux": 39, "id": 0 },
+    { "clave": "emote_dragon", "nombre": "Emote del Dragón", "robux": 39, "id": 0 },
+    { "clave": "tinte_brazalete", "nombre": "Tinte de brazalete", "robux": 29, "id": 0, "da": "color, nunca poder" },
+    { "clave": "mascota_vitrina", "nombre": "Mascota de vitrina", "robux": 59, "id": 0, "da": "variante de color de una mascota ya ganada" },
+    { "clave": "gemas_150", "nombre": "150 gemas", "robux": 80, "id": 0, "gemas": 150 },
+    { "clave": "gemas_400", "nombre": "400 gemas", "robux": 200, "id": 0, "gemas": 400 },
+    { "clave": "gemas_1200", "nombre": "1200 gemas", "robux": 550, "id": 0, "gemas": 1200 }
+  ],
+  "noSeVende": ["poder directo", "saltarse el torneo", "ventaja en duelos", "cajas sorpresa"]
+}

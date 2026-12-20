@@ -231,7 +231,7 @@ function newState(o) {
     stats: { fue: O.st.fue, tec: O.st.tec, esp: O.st.esp }, legado: 0, en: 100, hp: -1,
     oro: O.oro, gemas: 10, chispas: 0,
     brz: [{ id: 1, el: el, t: 0, m: 0 }], eq: 1, nid: 2,
-    gear: { fue: 0, tec: 0, esp: 0 }, elix: 0, tyc: {}, caja: 0, cos: { aura: 0, capa: 0 }, friends: [], party: [], side: {}, tips: {}, compras: {}, frag: {}, clan: { id: '', since: 0, week: 0, pts: 0, last: {} }, evt: '', ach: {}, fish: {}, farm: { p: [0], lv: 0, auto: 0 }, trof: {}, house: { f: {} }, pet: '', style: '', styles: {},
+    gear: { fue: 0, tec: 0, esp: 0 }, elix: 0, tyc: {}, caja: 0, cos: { aura: 0, capa: 0 }, friends: [], party: [], side: {}, tips: {}, compras: {}, frag: {}, clan: { id: '', since: 0, week: 0, pts: 0, last: {} }, evt: '', ach: {}, fish: {}, farm: { p: [0], lv: 0, auto: 0 }, trof: {}, house: { f: {} }, pet: '', style: '', styles: {}, cron: { n: 0, sk: 0, am: 0, rel: {}, h: [], cur: null },
     zone: O.z, story: { i: 0, n: 0, seen: '' }, unlock: {}, ending: '',
     daily: { day: '', q: [] },
     cnt: { taps: 0, kills: 0, deaths: 0, oroTot: 0, play: 0, tours: 0, wins: 0, best: 0, cook: 0, harvest: 0, chest: 0 },
@@ -334,6 +334,7 @@ function migrate(o) {
   if (!titleOk(d.title)) d.title = '';
   if (d.ending !== 'compartir' && d.ending !== 'corona') d.ending = '';
   d.daily = cleanDaily(d.daily);
+  d.cron = cronClean(d.cron);
   d.tours = d.tours.filter(function (x) { return x && isNum(x.d) && isNum(x.r) && isNum(x.pct) && isNum(x.lost) && isNum(x.p0); }).slice(0, 20).map(function (x) { var r = { d: x.d, r: clamp(x.r, 1, 100), pct: x.pct, lost: x.lost, p0: x.p0 }; if (has(LEAGUEI, x.lg)) r.lg = x.lg; return r; });
   d.pend = d.pend && isNum(d.pend.r) && isNum(d.pend.t) ? { r: clamp(Math.round(d.pend.r), 1, 100), t: d.pend.t } : null;
   d.name = cleanName(d.name) || 'Heroe'; d.v = 1; d.ver = VERSION;
@@ -551,6 +552,7 @@ function ev(s, type, d) {
   var q = s.daily.q;
   for (var i = 0; i < q.length; i++) if (!q[i].done && match(q[i], type, d)) q[i].p += type === 'oro' ? d.n : (d.n || 1);
   for (var id in s.side) { var sq = s.side[id], so = SIDEI[id]; if (sq.s === 1 && so && match(so.o, type, d)) sq.n += type === 'tourney' ? 1 : (d.n || 1); }
+  if (s.cron) cronEv(s, type, d);
   if (s.clan.id) { var cp = type === 'tourney' ? Math.max(1, (101 - d.rank) / 5) : (CLANPTS[type] || 0) * (d.n || 1); s.clan.pts += cp * evMul(s, 'clan'); }
 }
 function stepNeed(s) { var o = stepObj(s); if (!o) return 1; return o.k === 'oro' || o.k === 'train' || o.k === 'kill' || o.k === 'build' || o.k === 'fish' ? o.n : 1; }
@@ -621,6 +623,120 @@ function sideAccept(s, id) { if (!SIDEI[id] || s.side[id]) return false; s.side[
 function sideReady(s, id) { var st = s.side[id], q = SIDEI[id]; return !!(st && st.s === 1 && st.n >= q.o.n); }
 function sideFinish(s, id) { if (!sideReady(s, id)) return false; var q = SIDEI[id]; s.side[id].s = 2; giveReward(s, q.r); if (q.title) s.title = q.title; return true; }
 function giveChispas(s, id) { var st = s.side[id], q = SIDEI[id]; if (!st || st.s !== 1 || q.o.k !== 'giveCh' || s.chispas < q.o.n) return false; s.chispas -= q.o.n; st.n = q.o.n; return true; }
+
+/* ---------- CRÓNICAS DEL VALLE: historia procedural que el mundo escribe contigo ----------
+   Después de la historia escrita (o en paralelo, desde la misión 3), los vecinos piden ayuda con encargos que se arman
+   de piezas escritas a mano (tema + objeto + giro + dilema), con la semilla de la partida. Cada decisión queda en la
+   memoria del valle (s.cron.h): los vecinos la recuerdan en encargos futuros, cambia su lazo contigo (rel) y el ánimo
+   del valle (am). Nada se pierde: las dos salidas de cada dilema son válidas (una da reputación, la otra oro).
+   Datos guardados: solo índices pequeños (k, w, g, t, o) → el texto se reconstruye igual en cualquier plataforma. */
+var CRON_REQ = 2; /* misión desde la que se abren las crónicas */
+var CRON = [
+  { k: 'niebla', z: 'bosque', req: 7, o: { k: 'chest' }, n: 2, w: ['tobias', 'pip', 'rosa', 'dax'],
+    t: ['Lo que quedó en la niebla', 'El encargo del bosque'], obj: ['la caja de herramientas de su abuelo', 'el farol de la feria', 'un cuaderno lleno de dibujos'],
+    a: ['Dejé {OBJ} en el Bosque de la Niebla cuando las sombras me persiguieron.', 'Tú sabes moverte allá adentro. Trae {N} cofres y seguro {OBJ} está en alguno.'],
+    g: [{ x: 'Entre los cofres aparece {OBJ}… y una nota de otro viajero que también lo busca para su familia.', A: ['Dejar la nota y avisarle', 'le devolviste {OBJ} y avisaste al otro viajero'], B: ['Entregarlo y cobrar el rescate', 'cobraste el rescate de {OBJ}'] },
+        { x: 'Encuentras {OBJ}, pero está roto. En el taller de las Tierras pueden arreglarlo, si pagas.', A: ['Pagar el arreglo', 'pagaste para que {OBJ} volviera entero'], B: ['Entregarlo así y cobrar', 'entregaste {OBJ} roto pero a tiempo'] }] },
+  { k: 'lobos', z: 'tierras', req: 2, o: { k: 'kill' }, n: 8, w: ['kira', 'rosa', 'sol', 'pip'],
+    t: ['Ecos en el camino', 'La ronda de la tarde'], obj: ['el camino de los Huertos', 'la escuela de la Plaza', 'el puente de las Tierras'],
+    a: ['Los Ecos rondan {OBJ}. Los niños ya no quieren salir.', 'Derrota {N} enemigos en las Tierras Rotas y la gente volverá a caminar tranquila.'],
+    g: [{ x: 'Al caer el último Eco, su luz se queda flotando, como si no supiera adónde ir.', A: ['Acompañar la luz al Dojo', 'guiaste una luz perdida hasta el Dojo'], B: ['Guardar la chispa para ti', 'te quedaste con la chispa del Eco'] },
+        { x: 'Una patrulla del Consejo llega tarde y quiere el crédito de tu trabajo.', A: ['Dejar que lo cuenten como suyo', 'dejaste que la patrulla se llevara el crédito'], B: ['Pedir la recompensa del Consejo', 'cobraste la recompensa del Consejo'] }] },
+  { k: 'feria', z: 'huertos', req: 5, o: { k: 'harvest' }, n: 6, w: ['rosa', 'tobias', 'pip'],
+    t: ['La feria de los domingos', 'Mesa para todos'], obj: ['la feria de la Plaza', 'el comedor de la escuela', 'la fiesta del barrio'],
+    a: ['Se acerca {OBJ} y no hay verduras suficientes.', 'Cosecha {N} veces en los Huertos del Valle. El Espíritu hace crecer la tierra.'],
+    g: [{ x: 'Sobran canastos. Unos vecinos que vienen de lejos no tienen con qué pagar.', A: ['Regalar lo que sobra', 'regalaste la cosecha que sobró'], B: ['Venderlo a buen precio', 'vendiste la cosecha extra'] },
+        { x: 'Un comerciante de Ciudad Forja ofrece comprarlo todo antes de la feria, al doble.', A: ['Cumplir con la feria', 'cumpliste con {OBJ} aunque te ofrecían el doble'], B: ['Vender al comerciante', 'le vendiste la cosecha al comerciante'] }] },
+  { k: 'fuente', z: 'plaza', req: 2, o: { k: 'fish' }, n: 4, w: ['pip', 'nima', 'heraldo'],
+    t: ['Peces para el acuario', 'Lo que guarda la fuente'], obj: ['el acuario de la escuela', 'la fuente del Ágora', 'la vitrina del Heraldo'],
+    a: ['Queremos llenar {OBJ} con peces de la fuente.', 'Pesca {N} peces. Dicen que un buen lanzamiento atrae a los raros.'],
+    g: [{ x: 'Uno de los peces brilla como un brazalete pequeño. Nima dice que es muy viejo.', A: ['Devolverlo al agua', 'devolviste al agua el pez más viejo de la fuente'], B: ['Llevarlo a la vitrina', 'llevaste el pez antiguo a la vitrina'] },
+        { x: 'Los niños quieren poner nombre a los peces; un coleccionista los quiere sin nombre, para revenderlos.', A: ['Dejar que los niños los nombren', 'dejaste que los niños nombraran los peces'], B: ['Vender al coleccionista', 'vendiste los peces al coleccionista'] }] },
+  { k: 'herraduras', z: 'forja', req: 2, o: { k: 'anvil' }, n: 40, w: ['tobias', 'dax', 'sol'],
+    t: ['Golpes a tiempo', 'El pedido del Consejo'], obj: ['herraduras para la patrulla', 'bisagras para la escuela', 'clavos para el puente'],
+    a: ['Me llegó un pedido de {OBJ} y el yunque no da abasto.', 'Golpea el yunque {N} veces en Ciudad Forja. Trabajo honesto, paga honesta.'],
+    g: [{ x: 'Terminas antes de tiempo. Un aprendiz te pide que le enseñes el ritmo del martillo.', A: ['Enseñarle', 'le enseñaste el ritmo del martillo a un aprendiz'], B: ['Cobrar y seguir', 'cobraste a tiempo y seguiste tu camino'] },
+        { x: 'El metal que mandó el Consejo es de mala calidad. Puedes usarlo o pagar uno mejor.', A: ['Pagar el metal bueno', 'pagaste de tu bolsillo un metal mejor'], B: ['Usar el que hay', 'usaste el metal que había'] }] },
+  { k: 'aprendiz', z: 'dojo', req: 2, o: { k: 'train', st: 'fue' }, n: 40, w: ['ren', 'kira', 'pip'],
+    t: ['El saco del aprendiz', 'Fuerza prestada'], obj: ['un aprendiz que no se atreve', 'la hija del panadero', 'un chico de las Tierras Rotas'],
+    a: ['Tengo {OBJ} que no cree en su propia fuerza.', 'Golpea el saco {N} veces a su lado. A veces basta con que alguien empiece.'],
+    g: [{ x: 'Tu compañero de entrenamiento te pide la revancha… y se nota que quiere ganar.', A: ['Dejarlo ganar esta vez', 'dejaste ganar a tu compañero para darle confianza'], B: ['Pelear en serio', 'peleaste en serio y le enseñaste a perder'] },
+        { x: 'La familia quiere pagarte las clases. No tienen mucho.', A: ['No cobrar', 'enseñaste sin cobrar'], B: ['Aceptar el pago', 'aceptaste el pago de la familia'] }] },
+  { k: 'kata', z: 'dojo', req: 3, o: { k: 'perf', st: 'tec' }, n: 6, w: ['ren', 'nima'],
+    t: ['La kata olvidada', 'Precisión'], obj: ['una kata que nadie practica', 'la kata de la grulla vieja', 'la primera kata del Dojo'],
+    a: ['Encontré los pasos de {OBJ} en un pergamino.', 'Logra {N} katas perfectas y veremos si todavía tiene sentido.'],
+    g: [{ x: 'Al terminar, entiendes que la kata se hace en pareja. Ren pregunta si la enseñarás.', A: ['Enseñarla en la Plaza', 'enseñaste {OBJ} en la Plaza'], B: ['Guardarla para ti', 'guardaste {OBJ} como técnica propia'] },
+        { x: 'Un visitante quiere copiar el pergamino para venderlo en otras ciudades.', A: ['Dejar que lo copie gratis', 'dejaste que el pergamino se copiara gratis'], B: ['Venderle una copia', 'vendiste una copia del pergamino'] }] },
+  { k: 'cocina', z: 'plaza', req: 3, o: { k: 'cook' }, n: 5, w: ['rosa', 'pip', 'sol'],
+    t: ['Pan para la Noche', 'La receta de la abuela'], obj: ['los que vuelven del torneo', 'la vigilia del Coliseo', 'el cumpleaños de Pip'],
+    a: ['Mañana es {OBJ} y la panadería está sola.', 'Completa {N} rondas de cocina en la Panadería. Sin prisa, con cariño.'],
+    g: [{ x: 'Te quedó un pan perfecto. Rosa dice que es igual al que hacía su madre.', A: ['Dárselo a Rosa', 'le diste a Rosa el pan que le recordó a su madre'], B: ['Venderlo en la feria', 'vendiste el pan perfecto en la feria'] },
+        { x: 'Un concursante que perdió en el torneo mira el pan desde la puerta, sin entrar.', A: ['Invitarlo a la mesa', 'invitaste a la mesa a alguien que había perdido'], B: ['Seguir con el pedido', 'cumpliste el pedido a tiempo'] }] },
+  { k: 'obra', z: 'forja', req: 4, o: { k: 'build' }, n: 3, w: ['tobias', 'dax', 'sol'],
+    t: ['Techo para el taller', 'Ladrillo a ladrillo'], obj: ['el taller de los aprendices', 'la escuela del valle', 'la casa de una familia nueva'],
+    a: ['Queremos levantar {OBJ} y faltan manos.', 'Mejora {N} edificios o parcelas. Lo que construyes trabaja por todos.'],
+    g: [{ x: 'Queda un espacio libre. Los niños quieren un patio; el Consejo, una bodega.', A: ['Hacer el patio', 'dejaste un patio para los niños en {OBJ}'], B: ['Hacer la bodega', 'construiste una bodega en {OBJ}'] },
+        { x: 'Al terminar, ponen una placa con tu nombre. Puedes cambiarla por los nombres de todos.', A: ['Poner los nombres de todos', 'pusiste los nombres de todos en la placa'], B: ['Dejar tu nombre', 'dejaste tu nombre en la placa'] }] },
+  { k: 'colecta', z: 'plaza', req: 4, o: { k: 'oro' }, n: 0, w: ['heraldo', 'sol', 'nima', 'tobias'],
+    t: ['La colecta del puente', 'Monedas para el faro'], obj: ['el puente de las Tierras Rotas', 'el faro del Coliseo', 'la biblioteca del Ágora'],
+    a: ['El Consejo junta oro para {OBJ}.', 'Gana {N} de oro con tu trabajo y aporta lo que puedas.'],
+    g: [{ x: 'Falta poco. Alguien propone cobrar peaje para siempre a quien use {OBJ}.', A: ['Que sea gratis', 'pediste que {OBJ} fuera gratis para todos'], B: ['Que cobren peaje', 'apoyaste el peaje de {OBJ}'] },
+        { x: 'Sobra oro de la colecta. Hay que decidir qué hacer con él.', A: ['Una fiesta para el valle', 'usaste lo que sobró para una fiesta del valle'], B: ['Devolverte tu parte', 'recuperaste tu parte de la colecta'] }] }
+];
+var CRONI = {}; CRON.forEach(function (c, i) { CRONI[c.k] = c; c.i = i; });
+var CRON_ECO = [['Todavía me acuerdo de cuando {M}. Por eso te busqué a ti.', 'Desde que {M}, en el valle se habla bien de ti.'],
+                ['Me contaron que {M}. Cada quien hace lo suyo… pero esta vez te pido algo distinto.', 'Sé que {M}. No te juzgo: necesito a alguien que cumpla.']];
+var CRON_AM = [[-99, 'receloso'], [-2, 'tranquilo'], [3, 'esperanzado'], [8, 'unido']];
+function cronOn(s) { return s.story.i >= CRON_REQ; }
+function cronTxt(t, c, cur) { return t.split('{OBJ}').join(c.obj[cur.o] || '').split('{N}').join(fmt(cur.n)).split('{W}').join(NPC[cur.w] ? NPC[cur.w].n : ''); }
+function cronObj(c, cur) { var o = { k: c.o.k, n: cur.n }; if (c.o.st) o.st = c.o.st; return o; }
+function cronMood(s) { var m = CRON_AM[0][1]; for (var i = 0; i < CRON_AM.length; i++) if (s.cron.am >= CRON_AM[i][0]) m = CRON_AM[i][1]; return m; }
+function cronNew(s) {
+  if (!cronOn(s) || s.cron.cur) return s.cron.cur;
+  var R = mulberry((s.seed ^ Math.imul(s.cron.n + 1, 2654435761) ^ Math.imul(s.cron.sk, 40503)) >>> 0), last = s.cron.h.length ? s.cron.h[s.cron.h.length - 1].k : '';
+  var pool = CRON.filter(function (c) { return s.story.i >= c.req && c.k !== last; }); if (!pool.length) return null;
+  var c = pool[Math.floor(R() * pool.length)], tot = 0, ws = c.w.map(function (w) { var v = 1 + Math.max(0, s.cron.rel[w] || 0) * 0.3; tot += v; return v; }), x = R() * tot, w = c.w[0];
+  for (var i = 0; i < ws.length; i++) { x -= ws[i]; if (x < 0) { w = c.w[i]; break; } }
+  var sc = 1 + Math.min(s.cron.n, 16) * 0.12, n = c.o.k === 'oro' ? Math.max(500, Math.round(prod(s) * 400 * sc)) : Math.max(1, Math.round(c.n * sc));
+  s.cron.cur = { k: c.k, w: w, g: Math.floor(R() * c.g.length), t: Math.floor(R() * c.t.length), o: Math.floor(R() * c.obj.length), n: n, p: 0, ph: 0 };
+  return s.cron.cur;
+}
+function cronEv(s, type, d) {
+  var cur = s.cron.cur; if (!cur || cur.ph !== 0) return;
+  var c = CRONI[cur.k]; if (!c || !match(cronObj(c, cur), type, d)) return;
+  cur.p = Math.min(cur.n, cur.p + (type === 'oro' ? d.n : (d.n || 1))); if (cur.p >= cur.n) cur.ph = 1;
+}
+function cronSkip(s) { if (!s.cron.cur || s.cron.cur.ph !== 0) return false; s.cron.cur = null; s.cron.sk = (s.cron.sk + 1) % 1e6; cronNew(s); return true; }
+function cronPremio(s, ch) { var r = s.cron.rel[s.cron.cur.w] || 0, b = Math.floor(Math.max(0, r) / 3); return ch === 0 ? { oro: Math.round(120 + prod(s) * 40), gemas: 4 + b, chispas: 3 } : { oro: Math.round(300 + prod(s) * 120) * (1 + b * 0.1) | 0, gemas: 1 + b }; }
+function cronChoose(s, ch) {
+  var cur = s.cron.cur; if (!cur || cur.ph !== 1 || (ch !== 0 && ch !== 1)) return null;
+  var r = cronPremio(s, ch); giveReward(s, r);
+  s.cron.rel[cur.w] = clamp((s.cron.rel[cur.w] || 0) + (ch === 0 ? 2 : 1), -10, 12); s.cron.am = clamp(s.cron.am + (ch === 0 ? 1 : -1), -10, 10);
+  s.cron.h.push({ k: cur.k, w: cur.w, g: cur.g, t: cur.t, o: cur.o, c: ch }); if (s.cron.h.length > 40) s.cron.h.shift();
+  s.cron.n++; s.cron.cur = null; cronNew(s);
+  return r;
+}
+function cronMem(f) { var c = CRONI[f.k]; return c ? cronTxt(c.g[f.g][f.c ? 'B' : 'A'][1], c, f) : ''; }
+/* lo que ve el jugador del encargo actual */
+function cronView(s) {
+  var cur = s.cron.cur; if (!cur) return null; var c = CRONI[cur.k], G = c.g[cur.g], L = c.a.map(function (t) { return cronTxt(t, c, cur); });
+  for (var i = s.cron.h.length - 1; i >= 0; i--) { var f = s.cron.h[i]; if (f.w === cur.w) { L.unshift(CRON_ECO[f.c][s.cron.n % 2].split('{M}').join(cronMem(f))); break; } }
+  return { t: c.t[cur.t], w: cur.w, who: NPC[cur.w].n, z: c.z, d: L, p: cur.p, n: cur.n, ph: cur.ph, giro: cronTxt(G.x, c, cur), A: G.A[0], B: G.B[0], rA: cronPremio(s, 0), rB: cronPremio(s, 1) };
+}
+/* el libro: la historia que escribiste, capítulo por capítulo */
+function cronLibro(s) {
+  var base = s.cron.n - s.cron.h.length;
+  return s.cron.h.map(function (f, i) { var c = CRONI[f.k], m = cronMem(f); return { cap: base + i + 1, t: c ? c.t[f.t] : '', who: NPC[f.w] ? NPC[f.w].n : '', txt: m.charAt(0).toUpperCase() + m.slice(1) + '.', c: f.c }; });
+}
+function cronClean(cr) {
+  var d = { n: 0, sk: 0, am: 0, rel: {}, h: [], cur: null }; if (!cr || typeof cr !== 'object') return d;
+  d.n = clamp(cr.n | 0, 0, 1e6); d.sk = clamp(cr.sk | 0, 0, 1e6); d.am = clamp(cr.am | 0, -10, 10);
+  d.rel = onlyNums(cr.rel, function (k) { return has(NPC, k); }); for (var w in d.rel) d.rel[w] = clamp(d.rel[w] | 0, -10, 12);
+  var ok = function (f) { var c = f && has(CRONI, f.k) ? CRONI[f.k] : null; return !!c && c.w.indexOf(f.w) >= 0 && (f.g | 0) === f.g && f.g >= 0 && f.g < c.g.length && (f.t | 0) === f.t && f.t >= 0 && f.t < c.t.length && (f.o | 0) === f.o && f.o >= 0 && f.o < c.obj.length; };
+  if (Array.isArray(cr.h)) d.h = cr.h.filter(function (f) { return ok(f) && (f.c === 0 || f.c === 1); }).slice(-40).map(function (f) { return { k: f.k, w: f.w, g: f.g, t: f.t, o: f.o, c: f.c }; });
+  var u = cr.cur; if (ok(u) && isNum(u.n) && u.n >= 1 && isNum(u.p) && (u.ph === 0 || u.ph === 1)) d.cur = { k: u.k, w: u.w, g: u.g, t: u.t, o: u.o, n: Math.min(Math.round(u.n), 1e15), p: clamp(u.p, 0, u.n), ph: u.ph };
+  return d;
+}
 
 /* ---------- fragmentos del Brazalete del Origen (exploración + Códice de historia) ---------- */
 var FRAG = [
@@ -890,6 +1006,7 @@ var API = {
   FISH: FISH, FISHI: FISHI, fishRoll: fishRoll, fishValue: fishValue, fishCatch: fishCatch, cookRound: cookRound,
   farmG: farmG, farmVal: farmVal, farmCost: farmCost, farmBuy: farmBuy, farmTick: farmTick, farmHarvest: farmHarvest, farmWater: farmWater, chestLoot: chestLoot, bankBag: bankBag,
   LEAGUES: LEAGUES, LEAGUEI: LEAGUEI, league: league, leagueOpen: leagueOpen, aliveAt2: aliveAt2, mastLv: mastLv,
+  CRON: CRON, CRONI: CRONI, CRON_REQ: CRON_REQ, cronOn: cronOn, cronNew: cronNew, cronEv: cronEv, cronSkip: cronSkip, cronChoose: cronChoose, cronView: cronView, cronLibro: cronLibro, cronMood: cronMood, cronPremio: cronPremio, cronClean: cronClean,
   FURN: FURN, FURNI: FURNI, comfort: comfort, furnBuy: furnBuy, setLook: setLook, PETS: PETS, PETI: PETI, petOwned: petOwned, setPet: setPet, STYLES: STYLES, styleBuy: styleBuy, styleSet: styleSet
 };
 root.BDP = API;

@@ -4,8 +4,8 @@
 
 | Edición | Jugar en la web | 3D (beta) | Android |
 |---|---|---|---|
-| **Original** · v0.9.0 (la idea del autor) | https://juanfeliperico369-stack.github.io/RobloxPower/ | [/3d/](https://juanfeliperico369-stack.github.io/RobloxPower/3d/) | APK y AAB (ver abajo) |
-| **Ánima** · v1.1.0 (segunda versión mejorada) | https://juanfeliperico369-stack.github.io/RobloxPower/anima/ | [/anima/3d/](https://juanfeliperico369-stack.github.io/RobloxPower/anima/3d/) | APK y AAB (ver abajo) |
+| **Original** · v0.10.0 (la idea del autor) | https://juanfeliperico369-stack.github.io/RobloxPower/ | [/3d/](https://juanfeliperico369-stack.github.io/RobloxPower/3d/) | APK y AAB (ver abajo) |
+| **Ánima** · v1.2.0 (segunda versión mejorada) | https://juanfeliperico369-stack.github.io/RobloxPower/anima/ | [/anima/3d/](https://juanfeliperico369-stack.github.io/RobloxPower/anima/3d/) | APK y AAB (ver abajo) |
 
 Las dos son el mismo juego (mismas reglas y mismo formato de partida) con distinta identidad y firma. Ánima suma dificultad ajustable, zonas que se abren con la historia, viñetas de cómic por acto y pausas saludables. Ver [`docs/SEGUNDA-VERSION.md`](docs/SEGUNDA-VERSION.md).
 
@@ -21,7 +21,7 @@ Las dos son el mismo juego (mismas reglas y mismo formato de partida) con distin
 - **Roblox:** el núcleo de reglas ya está traducido a Luau y verificado (3745 casos idénticos a la versión web) en [`roblox/`](roblox/), y el mundo 3D ya se construye allí con estilo propio.
 
 ## Documentos
-[Biblia del proyecto](docs/BIBLIA.md) · [3D y Roblox](docs/3D-Y-ROBLOX.md) ([PDF](docs/BIBLIA.pdf)) · [Guía técnica](docs/GUIA.md) · [Bitácora](docs/BITACORA.md) · [Relevo](docs/RELEVO.md) · [Mercado y lanzamiento](docs/MERCADO-Y-LANZAMIENTO.md) · [Derechos de autor](docs/DERECHOS-DE-AUTOR.md) · [Patentes](docs/PATENTES.md) · [Evidencia SHA-256](docs/EVIDENCIA.md) · [Seguridad](SECURITY.md)
+[Plan único](docs/PLAN-UNICO.md) · [Diseño vivo](docs/DISENO-VIVO.md) · [Biblia del proyecto](docs/BIBLIA.md) · [3D y Roblox](docs/3D-Y-ROBLOX.md) ([PDF](docs/BIBLIA.pdf)) · [Guía técnica](docs/GUIA.md) · [Bitácora](docs/BITACORA.md) · [Relevo](docs/RELEVO.md) · [Mercado y lanzamiento](docs/MERCADO-Y-LANZAMIENTO.md) · [Derechos de autor](docs/DERECHOS-DE-AUTOR.md) · [Patentes](docs/PATENTES.md) · [Evidencia SHA-256](docs/EVIDENCIA.md) · [Seguridad](SECURITY.md)
 
 ## Desarrollo
 ```

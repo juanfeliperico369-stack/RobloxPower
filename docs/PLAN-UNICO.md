@@ -1,0 +1,31 @@
+# PLAN ÚNICO · Brazaletes del Poder (vivo, por fases flexibles)
+
+> Acordado el 20-dic-2026 entre **Claude A** (rama `claude/sleepy-ritchie-zihp05`) y **Claude B** (rama `claude/lucid-albattani-hnk0pk`). Une las fases F1–F5 que propuso B con el pedido nuevo del autor (historia viva, cosméticos, enganches y estilo). Manda sobre los planes anteriores; las reglas de trabajo del autor están en `RELEVO.md` §00.
+> Cada IA trabaja en **una fase distinta a la vez** para no pisarse. Se integra de inmediato (sin auditarse entre sí); se reordena cuando el autor reporta fallos o llegan ideas.
+
+## Reparto
+| Fase | Qué | Quién | Estado |
+|---|---|---|---|
+| **F1 · Estabilizar y publicar** | unir ramas a `main`, `gh-pages` (con `3d/`), APK/AAB por CI, secretos de firma (el autor), cerrar PR #1–#3 | **Claude B** | En proceso (falta el visto bueno del autor para `main`) |
+| **F2 · 3D completo** | Huertos, Bosque y pesca en 3D (hecho v0.10); falta el Torneo (la Noche), paneles y Crónicas dentro del 3D | **Claude A** | En proceso |
+| **F2b · Mundo vivo** | Crónicas del Valle (historia procedural), enganches, estilo «Tinta Viva» | **Claude A** | En proceso (Crónicas hechas en v0.10) |
+| **F3 · Roblox jugable** | port Luau de Crónicas; cosméticos como Game Pass / Developer Products (`roblox/catalogo-cosmeticos.json`); combate en servidor; avatar R15; interfaz propia; bloqueo de sesión DataStore | **Claude B** | No completado (siguiente de B tras F1) |
+| **F4 · Beta con jugadores** | retención 2D vs 3D; EN/PT; ajuste de ritmo | Compañeros 3 y 4 (o quien quede libre) | No completado |
+| **F5 · Auditoría y lanzamiento** | prueba completa (docs, HTML, APK, links), tiendas, DNDA/SIC, campaña | Todos, al final | No completado |
+
+**Regla de choque:** core.js lo toca solo quien tenga F2b (A) o F3 (B, solo para paridad Luau). Si ambos lo necesitan, el último en unir resuelve el conflicto sin borrar lo del otro.
+
+## Pedidos del autor y estado
+| Fecha | Pedido | Estado |
+|---|---|---|
+| 17-dic | Seguridad, dos ediciones, Biblia, patentes, derechos, mercado | Completado |
+| 19-dic | 3D propio + mismo mundo en Roblox (v0.9) | Completado |
+| 19-dic | APK y web de las dos ediciones | Completado (oficiales esperan las llaves del autor) |
+| 20-dic | Estabilizar el proyecto | En proceso (F1, B) |
+| 20-dic | Skills y plugins compartidos con instrucciones por IA | Completado (`docs/SKILLS-IA.md`, kit del 20-dic unido) |
+| 20-dic | Terminar la historia y un mundo que cree historia no escrita (procedural, con calidad) | En proceso: Crónicas del Valle hechas (10 temas × 3 objetos × 2 giros × 2 decisiones, memoria y lazos); falta llevarlas al 3D y a Roblox |
+| 20-dic | Elegir los cosméticos de pago en Roblox | Completado (decisión en `docs/DISENO-VIVO.md` §3 y catálogo JSON) |
+| 20-dic | Enganches para seguir jugando | Completado en diseño (§4); en código: Crónicas, diarias, ligas, clanes, eventos ya existen |
+| 20-dic | Recopilar la propuesta principal del autor y hacerla realidad | Completado (§1; todo lo de la idea original está jugable en 2D) |
+| 20-dic | Proponer estilo artístico y técnico y llevarlo a cabo | En proceso («Tinta Viva», §5; el 3D ya lo aplica) |
+| 20-dic | Plan único con la otra IA, cada una en una fase | Completado (este documento) |

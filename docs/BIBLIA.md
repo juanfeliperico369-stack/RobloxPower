@@ -1,7 +1,7 @@
 # Biblia del proyecto · Brazaletes del Poder
 
 > Documento maestro del videojuego: visión, mundo, historia, personajes, sistemas, economía, ética, estética, tecnología y ediciones.
-> Las tablas de datos se generan del código real (`src/core.js`, versión de reglas **0.9.0**) con `node tools/biblia.js`, así que no se desactualizan.
+> Las tablas de datos se generan del código real (`src/core.js`, versión de reglas **0.10.0**) con `node tools/biblia.js`, así que no se desactualizan.
 > Autor y titular: el creador del proyecto (GitHub `juanfeliperico369-stack`). Desarrollo asistido por IA bajo su dirección (ver `docs/DERECHOS-DE-AUTOR.md`).
 
 ## 1. Identidad
@@ -174,7 +174,7 @@ Daño ×1,25 si eres fuerte contra el rival, ×0,8 si eres débil.
 ## 8. Tecnología
 - **Un solo núcleo de reglas** (`src/core.js`, sin DOM) usado por el juego, el simulador, el bot y la generación de datos para Roblox.
 - **Juego web:** `src/game.js` (motor, mapas, combate, torneo) + `src/ui.js` (interfaz) + `src/style.css` → un solo HTML offline por edición (`tools/build.js`), PWA con service worker y CSP por hash.
-- **Vista 3D (beta, v0.9):** `src/3d/juego3d.js`, un motor WebGL 1 propio y sin librerías (tonos de cómic + contorno de tinta), sobre el MISMO `core.js` y la MISMA partida. El mundo 3D se describe una sola vez en `src/mundo3d.js` (219 piezas, 10 estaciones) y se traduce a Roblox (`Mundo.luau` + `ConstruirMundo`). Detalle: `docs/3D-Y-ROBLOX.md`.
+- **Vista 3D (beta, v0.9):** `src/3d/juego3d.js`, un motor WebGL 1 propio y sin librerías (tonos de cómic + contorno de tinta), sobre el MISMO `core.js` y la MISMA partida. El mundo 3D se describe una sola vez en `src/mundo3d.js` (333 piezas, 15 estaciones) y se traduce a Roblox (`Mundo.luau` + `ConstruirMundo`). Detalle: `docs/3D-Y-ROBLOX.md`.
 - **Roblox:** `roblox/` (Rojo). `Reglas.luau` es la traducción del núcleo; `Datos.luau` y `Golden.luau` se generan desde JS; 3745 casos verifican que Luau = JS.
 - **Calidad:** verificador estático, simulador (120 partidas), bot de navegador (todas las zonas y modos, sin conexión, celular modesto con CPU 4× más lenta), verificación del sitio publicado.
 - **Android:** Capacitor 6, dos apps con firmas distintas.
@@ -183,7 +183,7 @@ Daño ×1,25 si eres fuerte contra el rival, ×0,8 si eres débil.
 |  | Original | Ánima |
 |---|---|---|
 | Nombre | Brazaletes del Poder | Brazalete del Poder: Ánima |
-| Versión | 0.9.0 | 1.1.0 (reglas 0.9.0) |
+| Versión | 0.10.0 | 1.2.0 (reglas 0.10.0) |
 | Web | https://juanfeliperico369-stack.github.io/RobloxPower/ | https://juanfeliperico369-stack.github.io/RobloxPower/anima/ |
 | Android | com.juanfeliperico.brazaletes | com.juanfeliperico.brazalete.anima |
 | Firma | Llave «bdp-original» | Llave «bdp-anima» |
@@ -194,6 +194,7 @@ Daño ×1,25 si eres fuerte contra el rival, ×0,8 si eres débil.
 ### 9.1 El mundo en 3D (de `src/mundo3d.js`, el mismo en la web y en Roblox)
 | Estación | Zona | Qué hace | Regla que usa |
 |---|---|---|---|
+| pesca | Plaza Ágora | Fuente del Ágora: lanza el anzuelo, espera la picada y tira a tiempo. Un buen lanzamiento atrae peces raros. |  |
 | fuente | Plaza Ágora | Fuente del Ágora: aquí empieza todo. Las zonas están al oeste (Dojo), este (Forja), norte (Coliseo) y sur (Tierras Rotas). | texto |
 | saco | Dojo de la Cumbre | Saco de arena: pega a tiempo para ganar Fuerza. | train(saco) |
 | kata | Dojo de la Cumbre | Postes de kata: precisión para ganar Técnica. | train(kata) |
@@ -204,6 +205,10 @@ Daño ×1,25 si eres fuerte contra el rival, ×0,8 si eres débil.
 | heraldo | Coliseo del Eclipse | El Heraldo: el Torneo Mundial (La Noche, El Cerco y los duelos) se juega en la versión completa. | enlace al Torneo (2D) |
 | anillo | Tierras Rotas | Tierras Rotas: los Ecos atacan. Pelea para ganar poder, oro y chispas. | combat · foeStats · killReward |
 | casa | Villa Serena | Villa Serena: tu casa. Los muebles y las mascotas se manejan en la versión completa. | texto |
+| huerto | Huertos del Valle | Huertos del Valle: riega tus parcelas, cosecha lo maduro y compra más tierra. Los ayudantes cosechan aunque no juegues. |  |
+| rosa | Huertos del Valle | Abuela Rosa: «El Espíritu hace crecer la tierra. Riega con calma y la cosecha llega sola.» | texto |
+| bosque | Bosque de la Niebla | Bosque de la Niebla: busca cofres en la niebla. Lo que llevas solo es tuyo si sales con vida; si te alcanza una sombra, lo pierdes. |  |
+| elio | Bosque de la Niebla | Guardabosques Elio: «El miedo avisa, pero no manda. Mira bien antes de correr.» | texto |
 
 ## 10. Hoja de ruta
 Ver `docs/MERCADO-Y-LANZAMIENTO.md` (futuro, mercado y lanzamiento), `docs/RELEVO.md` (estado y próximos pasos) y `docs/GUIA.md` (manual técnico).
