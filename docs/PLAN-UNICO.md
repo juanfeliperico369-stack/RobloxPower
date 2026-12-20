@@ -34,7 +34,7 @@ Cada fase tiene un dueño. Las IA trabajan **al mismo tiempo en fases distintas*
 | **H · Historia viva** | Crónicas procedurales, temporadas narrativas, Anales, rival que recuerda, armario de cosméticos, enganches y guía de estilo | **Claude A** (esta sesión) | Completado en 0.10.0 / Ánima 1.2.0 |
 | **F1 · Estabilizar** | Unir a `main` y publicar; secretos de firma (los crea el autor); skills compartidas con los otros repos | **Claude B** (rama `claude/sleepy-ritchie-zihp05`, por orden del autor el 20-dic: «Tú haces la fase 01») | Completado el 20-dic: ramas unidas, `main` y `gh-pages` publicados, APK por CI. Falta solo lo manual del autor (secretos de firma) |
 | **F2 · 3D completo** | Torneo (la Noche), Bosque, Huertos, paneles y Crónicas en la vista 3D; 3D sin conexión | Claude A | Completado en 0.11.0 / Ánima 1.3.0 (`docs/3D-Y-ROBLOX.md` §0) |
-| **F3 · Roblox jugable** | Ver §2.1 | **Claude B** (la otra IA) | En proceso: Huertos y pesca en el servidor; siguiente tras F1 |
+| **F3 · Roblox jugable** | Ver §2.1 | **Claude B** (la otra IA) | **En proceso, casi completo en código** (20-dic): combate, historia, Crónicas, torneo, cofres, armario, venta con Robux, bloqueo de sesión e interfaz. Falta probar en Studio |
 | **F4 · Beta** | Medir retención (2D, 3D y Roblox), idiomas EN/PT, pruebas con personas | Las dos | No empezado |
 | **F5 · Auditoría y lanzamiento** | Prueba completa, tiendas, DNDA y SIC, campaña | Las dos, al final | No empezado |
 
@@ -43,6 +43,8 @@ Lo que ya está listo para usar:
 - `Reglas.luau`: las reglas son iguales a las de JS, 5.573 casos, incluidas las Crónicas y el armario.
 - `Datos.luau`, con `COSM`, `TEMPS` y `HILOS`.
 - `Mundo.luau` y `ConstruirMundo.server.luau`.
+
+Estado al 20-dic (Claude B): **Completado** en código: puntos 2 (combate en el servidor, `Combate.luau`; R15 se activa en Game Settings), 3 (interfaz propia), 4 (Crónicas), 5 (venta: faltan solo los IDs de los Developer Products) y 7 (bloqueo de sesión). **En proceso:** 6 (PolicyService oculta Robux; faltan TextChatService con frases seguras y el cuestionario). **No completado:** 1 (probar en Studio) y 8. Además: historia completa, torneo simulado en el servidor y cofres del Bosque. Detalle en `roblox/README.md`.
 
 Lo que falta:
 1. **Probar `ConstruirMundo` en Roblox Studio** y ajustar escala y luz.

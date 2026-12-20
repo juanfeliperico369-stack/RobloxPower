@@ -28,10 +28,17 @@ roblox/
 ```
 sh tools/roblox-test.sh   # regenera Datos/Golden, corre las pruebas con Luau oficial y luau-analyze
 ```
-Estado actual (v0.9.0): **3745/3745 casos idénticos a la versión HTML**, análisis de Luau sin errores. Al dar Play debe salir también `🌍 Mundo 3D construido: 219 piezas, 10 estaciones`: camina a la Fuente, al Saco o a la Mesa de la Forja y usa el aviso (E) para entrenar o ganar oro.
+Estado actual (v0.11.0 + F3): **5573/5573 casos idénticos a la versión HTML**, análisis de Luau sin errores. Al dar Play debe salir también `🌍 Mundo 3D construido: 287 piezas, 25 estaciones`. Camina a las estaciones y usa el aviso (E); pelea en las Tierras Rotas con [F] o GOLPE y [Q] o AURA.
 Si cambias una fórmula en `core.js`, cámbiala igual en `Reglas.luau`: las pruebas de Studio te dirán si quedó distinta.
 
 ## Qué ya está y qué falta
 - ✅ Reglas completas, guardado con DataStore (reintentos, guardado cada 60 s y al salir), acciones con límite de clics, compras idempotentes.
-- ⏳ En Studio: mapas 3D de las 5 zonas, combate con hitboxes en el servidor, la Noche (iluminación + sombras que se congelan con la luz), duelos, interfaz estilo revista, minijuegos, chat con TextChatService.
+- ✅ F3 (20-dic): **bloqueo de sesión** (candado por jugador que se renueva cada minuto y caduca a los 2 min), **combate en el servidor** (`Combate.luau`: Ecos, Lobos, Bandidos, Gólem, Rey Eco y Vant; vida en fracción escalada a cada atacante; recompensa a todos los que pegaron), **historia completa** (hablar, dar, jefe, decisión), **Crónicas de Ánima**, **torneo simulado en el servidor**, **cofres del Bosque** (bolsa que se pierde si caes), visitas por zona, yunque y cocina, **armario** con capa, aura y rastro visibles, **venta de cosméticos con Robux** y una **interfaz propia** con el estilo de `docs/ESTILO.md` §5.
+- ⏳ Lo que falta: probar en Studio (escala, luz y ritmo del combate), la Noche y los duelos jugados de verdad (hoy el torneo se simula), minijuegos del Dojo, pantalla de creación de personaje, chat con frases seguras en TextChatService.
+
+## Lo que hace el autor antes de publicar en Roblox
+1. **Avatar R15:** Game Settings → Avatar → R15 (no se puede poner por script).
+2. **Developer Products:** crea uno por cosmético con `rbx > 0` (precio = `rbx` de `COSM`) y uno por paquete de gemas, y pon sus IDs en `PRODUCTOS_COSM` y `PRODUCTOS_GEMAS`, arriba de `Servidor.server.luau`. Los trofeos (`rbx = 0`) no se venden.
+3. **DataStore:** Game Settings → Security → *Enable Studio Access to API Services* para probar el guardado en Studio.
+4. **Cuestionario de madurez** (Minimal/Mild) y revisión de políticas antes de abrir el juego.
 - Regla de oro: el cliente solo **pide**; el servidor decide (killReward, applyTour y la historia nunca los llama el cliente).

@@ -50,6 +50,11 @@
 - **F4 · Beta con jugadores:** medir retención 2D frente a 3D; idiomas EN/PT.
 - **F5 · Auditoría y lanzamiento:** prueba completa, tiendas, DNDA y SIC, campaña.
 
+## 0·F3. Roblox jugable en código (20-dic-2026, Claude B)
+- Hecho: `roblox/src/server/Combate.luau`, `Servidor.server.luau` (bloqueo de sesión, historia, Crónicas, torneo, cofres, armario, Robux), `Cliente.client.luau` (interfaz propia) y cofres en `ConstruirMundo`. Detalle en `roblox/README.md` y PLAN-UNICO §2.1.
+- Siguiente para quien siga la F3: abrir en Studio con Rojo, ajustar la escala y el ritmo del combate, poner los IDs de los productos, R15 en Game Settings, chat con frases seguras (`CHAT`) en TextChatService y la pantalla de creación de personaje.
+- Prompt corto: «Eres Claude B. Lee docs/RELEVO.md §00 y §0·F3, PLAN-UNICO §2.1 y roblox/README.md; sigue la F3 en roblox/src/server y client; deja `sh tools/roblox-test.sh` en verde y actualiza BITACORA, RELEVO y el buzón».
+
 ## 0·F1. Publicado (20-dic-2026, Claude B por orden del autor)
 - `main` = todo lo de las dos IA (v0.11.0 + Ánima 1.3.0). `gh-pages` actualizado (con 3D). APK/AAB: Releases que crea la CI.
 - Reparto vigente: **Claude A** terminó F2; sigue con la historia viva y lo que el autor reporte; **Claude B** pasa a F3 (Roblox jugable).

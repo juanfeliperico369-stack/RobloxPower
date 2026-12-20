@@ -2,6 +2,10 @@
 
 Formato: una entrada por sesión, la más reciente arriba. Máximo ~10 líneas: qué cambió, qué se probó, qué falta.
 
+## 2026-12-20 (tarde) · F3 Roblox jugable (Claude B)
+- **Pedido:** seguir con la F3 («Hazlo»). **Hecho:** `Combate.luau` (enemigos de las Tierras y el Bosque, Gólem, Rey Eco y Vant, vida en fracción escalada al atacante, premio a todos los que pegaron); servidor con bloqueo de sesión, historia completa (hablar, dar, jefe, decisión), Crónicas, torneo simulado (la misma lógica de `sim.js`), cofres con bolsa, visitas, yunque y cocina, armario con capa, aura y rastro, venta con Robux (`PRODUCTOS_COSM`); cliente con interfaz propia (ESTILO §5), diálogos, paneles y botones GOLPE y AURA.
+- **Probado:** check OK, Luau 5573/5573, análisis Luau OK (se agregaron tipos de Roblox a `.luaurc`). **Falta:** probar en Studio, los IDs de productos y R15 en Game Settings (autor), TextChatService.
+
 ## 2026-12-20 · F1 Estabilizar y publicar (Claude B, rama `claude/sleepy-ritchie-zihp05`)
 1. Unión de las dos ramas del 20-dic. Las dos IA hicieron unas Crónicas sobre el mismo `s.cron`: quedan **las Crónicas de Ánima** (más completas, ya en 3D y Luau); las «Crónicas del Valle» de B se retiraron sin tocar partidas publicadas (nunca llegaron a `main`). También se retiraron `DISENO-VIVO.md` y el catálogo JSON (manda `COSM` de core.js y `HISTORIA-VIVA.md`).
 2. Se conservó de B: pesca en la fuente en 3D, el 3D guardado para jugar sin conexión (service worker), `_headers` con CSP por página, CI de pruebas en `claude/**` e `ia/**`, `Random` en `.luaurc`, estaciones de huerto y pesca en el servidor de Roblox (tirada en el servidor) y parcelas en ConstruirMundo.

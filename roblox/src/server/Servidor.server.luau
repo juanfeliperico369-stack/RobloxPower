@@ -1,13 +1,16 @@
 --!nonstrict
 --[[
-	SERVIDOR · Brazaletes del Poder
-	- Carga/guarda la partida de cada jugador con DataStoreService (mismo formato JSON que la versión HTML).
+	SERVIDOR · Brazaletes del Poder (F3 · Roblox jugable)
+	- Partida de cada jugador en DataStoreService, en el mismo JSON que la versión HTML, con BLOQUEO DE SESIÓN:
+	  un candado por jugador (servidor + hora) que se renueva cada minuto; otro servidor no carga la partida mientras
+	  el candado esté vivo (2 min), así nunca hay dos servidores escribiendo la misma partida.
 	- El servidor es la autoridad: el cliente solo PIDE acciones; aquí se validan y se aplican con Shared.Reglas.
-	- Ética del proyecto: nada comprado se pierde, sin cajas aleatorias pagadas, precios claros.
-	- Seguridad: argumentos remotos solo números/textos cortos, tope de 25 acciones/s por jugador, nada que dé
-	  recursos se acepta del cliente, compras idempotentes por PurchaseId, partidas cargadas pasan por Reglas.migrate.
-	TODO en Studio: bloqueo de sesión en DataStore (evitar dos servidores escribiendo la misma partida),
-	mapas de las 8 zonas, combate en el servidor (hitboxes), la Noche y los duelos, interfaz.
+	- Historia (talk, give, boss, choice), Crónicas de Ánima (cronNew/Step/Finish), torneo del Coliseo simulado en el
+	  servidor, cofres del Bosque con bolsa que se pierde si caes, combate (Combate.luau), visitas por zona y cosméticos.
+	- Ética del proyecto: nada comprado se pierde, sin cajas aleatorias pagadas, precios claros, los cosméticos no dan poder,
+	  los trofeos (rbx = 0) no se venden.
+	- Seguridad: argumentos remotos solo números/textos cortos, tope de 25 acciones/s por jugador, nada que dé recursos se
+	  acepta del cliente, compras idempotentes por PurchaseId, partidas cargadas pasan por Reglas.migrate.
 ]]
 local Players = game:GetService("Players")
 local DataStoreService = game:GetService("DataStoreService")
@@ -15,19 +18,67 @@ local HttpService = game:GetService("HttpService")
 local MarketplaceService = game:GetService("MarketplaceService")
 local RS = game:GetService("ReplicatedStorage")
 local Reglas = require(RS:WaitForChild("Shared"):WaitForChild("Reglas"))
+local Mundo = require(RS:WaitForChild("Shared"):WaitForChild("Mundo"))
+local Combate = require(script.Parent:WaitForChild("Combate"))
+local D, K = Reglas.D, Mundo.escalaRoblox
 
 local store = DataStoreService:GetDataStore("BrazaletesDelPoder_v1")
+local candado = DataStoreService:GetDataStore("BrazaletesDelPoder_candado")
+local JOB = game.JobId ~= "" and game.JobId or ("studio-" .. HttpService:GenerateGUID(false))
 local estados = {} -- [Player] = estado
 local ritmo = {} -- [Player] = { [accion] = {t0, n} } para limitar clics
+local respiro, bolsa, zonaDe, torneoT, cofreT = {}, {}, {}, {}, {}
+local rng = Random.new()
+
+-- ===================== TIENDA CON ROBUX =====================
+-- El autor crea los Developer Products en el Creator Dashboard y pone aquí sus IDs reales (0 = sin vender todavía).
+-- Precio sugerido de cada cosmético: D.COSM[i].rbx. Los de rbx = 0 son trofeos: no se venden.
+local PRODUCTOS_GEMAS = {} -- [productId] = gemas
+local PRODUCTOS_COSM = {} -- [productId] = id del cosmético (p. ej. [123456] = "aura")
+-- =============================================================
+
+local COSMI, HILOI, NPCDE, COFRE = {}, {}, {}, {}
+for _, c in D.COSM do COSMI[c.id] = c end
+for _, h in D.HILOS do HILOI[h.id] = h end
+for _, e in Mundo.ESTACIONES do if e.npc then NPCDE[e.id] = e.npc end end
+for _, c in Mundo.COFRES or {} do COFRE[c.i] = c end
+local productoDe = {}
+for pid, id in PRODUCTOS_COSM do productoDe[id] = pid end
 
 -- Remotos
 local carpeta = Instance.new("Folder"); carpeta.Name = "Remotos"; carpeta.Parent = RS
 local Accion = Instance.new("RemoteFunction"); Accion.Name = "Accion"; Accion.Parent = carpeta
 local Estado = Instance.new("RemoteEvent"); Estado.Name = "Estado"; Estado.Parent = carpeta
+local Dialogo = Instance.new("RemoteEvent"); Dialogo.Name = "Dialogo"; Dialogo.Parent = carpeta -- { titulo, lineas = {{nombre, texto}} }
+local Aviso = Instance.new("RemoteEvent"); Aviso.Name = "Aviso"; Aviso.Parent = carpeta -- (texto, tono)
+local Golpe = Instance.new("RemoteEvent"); Golpe.Name = "Golpe"; Golpe.Parent = carpeta -- ("golpe" | "aura")
 
----------------------------------------------------------------- guardado
+---------------------------------------------------------------- guardado con bloqueo de sesión
 local function clave(p) return "j_" .. p.UserId end
+local VIDA_CANDADO = 120
+-- true si este servidor queda (o sigue) con la partida; con soltar = true la libera
+local function candadoAsync(p, soltar)
+	local mio = false
+	local ok = pcall(function()
+		candado:UpdateAsync(clave(p), function(v)
+			local ahora = os.time()
+			local ajeno = type(v) == "table" and v.job ~= JOB and ahora - (tonumber(v.t) or 0) < VIDA_CANDADO
+			if ajeno then mio = false; return nil end -- nil: no escribe nada
+			mio = true
+			if soltar then return { job = "", t = 0 } end
+			return { job = JOB, t = ahora }
+		end)
+	end)
+	return ok and mio
+end
 local function cargar(p)
+	local tengo = false
+	for _ = 1, 8 do -- hasta ~24 s: el otro servidor está guardando y soltando el candado
+		if candadoAsync(p) then tengo = true break end
+		if not p.Parent then return nil end
+		task.wait(3)
+	end
+	if not tengo then return nil end
 	for intento = 1, 4 do
 		local ok, data = pcall(function() return store:GetAsync(clave(p)) end)
 		if ok then
@@ -37,17 +88,23 @@ local function cargar(p)
 				if okj then s = Reglas.migrate(t) end
 			end
 			if not s then
-				-- Partida nueva. TODO: pantalla de creación (origen, elemento, colores) antes de esto.
+				-- Partida nueva. Pendiente: pantalla de creación (origen, elemento, colores).
 				s = Reglas.newState({ name = p.DisplayName, origin = "discipulo", el = "fuego", seed = p.UserId })
 			end
 			return s
 		end
 		task.wait(2 ^ intento)
 	end
+	candadoAsync(p, true)
 	return nil -- DataStore caído: no se juega sin poder guardar (evita perder progreso)
 end
 local function guardar(p)
-	local s = estados[p]; if not s then return end
+	local s = estados[p]; if not s then return true end
+	if not candadoAsync(p) then -- otro servidor tomó la partida (no debería pasar): no se pisa su progreso
+		estados[p] = nil
+		p:Kick("Tu partida se abrió en otro servidor. Vuelve a entrar.")
+		return false
+	end
 	s.last = Reglas.nowMs()
 	local json = HttpService:JSONEncode(s)
 	for intento = 1, 4 do
@@ -59,32 +116,188 @@ local function guardar(p)
 	return false
 end
 
-local function resumen(s)
+---------------------------------------------------------------- lo que ve el cliente
+local function nombreDe(k)
+	if k == "nar" then return "" end
+	local n = D.NPC[k]; return n and n.n or tostring(k)
+end
+local function hablar(p, lineas, titulo)
+	if not lineas then return end
+	local l = {}
+	for _, x in ipairs(lineas) do table.insert(l, { nombreDe(x[1]), x[2] }) end
+	Dialogo:FireClient(p, { titulo = titulo, lineas = l })
+end
+local function resumen(p, s)
+	local st = D.STORY[s.story.i + 1]
+	local u = s.cron.cur
+	local cron = nil
+	if u then
+		local pr = Reglas.cronProg(s)
+		cron = { t = HILOI[u.h].t, cap = u.c + 1, pista = Reglas.cronHint(s), prog = pr, fin = (u.c == 2 and Reglas.cronDone(s)) and Reglas.cronOpts(s) or nil }
+	end
+	local b = bolsa[p]
 	return { poder = Reglas.poder(s), oro = s.oro, gemas = s.gemas, chispas = s.chispas, en = s.en, enMax = Reglas.enMax(s),
-		rango = Reglas.D.RANKS[Reglas.rankOf(Reglas.poder(s)) + 1][2], mision = Reglas.D.STORY[s.story.i + 1].t, pista = Reglas.stepHint(s),
-		prog = Reglas.stepProg(s), prod = Reglas.prod(s) }
+		rango = D.RANKS[Reglas.rankOf(Reglas.poder(s)) + 1][2], mision = st.t, pista = Reglas.stepHint(s),
+		prog = Reglas.stepProg(s), prod = Reglas.prod(s), vida = Combate.vida(p), cron = cron,
+		eleccion = st.id == "c6" and s.ending == "", bolsa = b and b.n or 0, torneo = torneoT[p] and torneoT[p] > os.clock() or false }
+end
+local function avisar(p) local s = estados[p]; if s then Estado:FireClient(p, resumen(p, s)) end end
+
+---------------------------------------------------------------- cosméticos visibles (no dan poder)
+local function colorCosm(s, cat)
+	local c = Reglas.visColor(s, cat)
+	if c == "" then return nil end
+	if c == "el" then c = D.EL[Reglas.eqB(s).el].c end
+	return Color3.fromHex(string.sub(c, 2))
+end
+local function vestir(p)
+	local s, ch = estados[p], p.Character
+	if not s or not ch then return end
+	local torso = ch:FindFirstChild("UpperTorso") or ch:FindFirstChild("Torso")
+	local raiz = ch:FindFirstChild("HumanoidRootPart")
+	if not torso or not raiz then return end
+	for _, x in ch:GetDescendants() do if x:GetAttribute("CosmBDP") then x:Destroy() end end
+	local cRastro, cAura, cCapa = colorCosm(s, "rastro"), colorCosm(s, "aura"), colorCosm(s, "capa")
+	if cRastro then
+		local a0 = Instance.new("Attachment"); a0.Position = Vector3.new(0, 0.8, 0); a0:SetAttribute("CosmBDP", 1); a0.Parent = raiz
+		local a1 = Instance.new("Attachment"); a1.Position = Vector3.new(0, -0.8, 0); a1:SetAttribute("CosmBDP", 1); a1.Parent = raiz
+		local t = Instance.new("Trail"); t.Attachment0 = a0; t.Attachment1 = a1; t.Color = ColorSequence.new(cRastro); t.Lifetime = 0.35
+		t.Transparency = NumberSequence.new(0.1, 1); t.LightEmission = 0.2; t:SetAttribute("CosmBDP", 1); t.Parent = raiz
+	end
+	if cAura then
+		local e = Instance.new("ParticleEmitter"); e.Color = ColorSequence.new(cAura); e.Rate = 14; e.Lifetime = NumberRange.new(0.6, 1)
+		e.Speed = NumberRange.new(1, 2); e.Size = NumberSequence.new(0.5, 0); e.LightEmission = 0.6; e:SetAttribute("CosmBDP", 1); e.Parent = raiz
+	end
+	if cCapa then
+		local capa = Instance.new("Part"); capa.Name = "Capa"; capa.Size = Vector3.new(1.8, 2.6, 0.12); capa.Color = cCapa
+		capa.Material = Enum.Material.SmoothPlastic; capa.CanCollide = false; capa.Massless = true; capa:SetAttribute("CosmBDP", 1)
+		capa.CFrame = torso.CFrame * CFrame.new(0, -0.6, 0.62) * CFrame.Angles(math.rad(8), 0, 0)
+		local w = Instance.new("WeldConstraint"); w.Part0 = torso; w.Part1 = capa; w.Parent = capa
+		capa.Parent = ch
+	end
 end
 
+---------------------------------------------------------------- historia y Crónicas
+local CRW = 20 -- respiro entre crónicas (segundos)
+local function revisar(p)
+	local s = estados[p]; if not s then return end
+	for _ = 1, 3 do
+		local st = D.STORY[s.story.i + 1]
+		if s.story.seen ~= st.id then
+			s.story.seen = st.id
+			hablar(p, Reglas.stepDialog(s, "i"), st.t)
+		end
+		if not Reglas.stepDone(s) then break end
+		hablar(p, Reglas.stepDialog(s, "e"), st.t)
+		Reglas.advance(s)
+		Aviso:FireClient(p, "¡MISIÓN COMPLETA! " .. st.t, "oro")
+	end
+	local u = s.cron.cur
+	if not u then
+		if Reglas.cronOpen(s) and os.clock() >= (respiro[p] or 0) then
+			Reglas.tempSync(s, Reglas.nowMs())
+			u = Reglas.cronNew(s)
+			if u then hablar(p, Reglas.cronText(s), "Nueva crónica · " .. HILOI[u.h].t) end
+		end
+	elseif u.c < 2 and Reglas.cronDone(s) then
+		Reglas.cronStep(s)
+		hablar(p, Reglas.cronText(s), "¡Capítulo completo! " .. HILOI[u.h].t .. " · " .. u.c .. "/3")
+	end
+	avisar(p)
+end
+
+---------------------------------------------------------------- entrar y salir
 Players.PlayerAdded:Connect(function(p)
 	local s = cargar(p)
+	if not p.Parent then if s then candadoAsync(p, true) end return end
 	if not s then p:Kick("No pudimos cargar tu partida. Intenta en unos minutos (tu progreso está a salvo).") return end
 	local now = Reglas.nowMs()
 	Reglas.offline(s, now)
 	Reglas.dailyCheck(s, now)
-	if s.pend then Reglas.applyTour(s, s.pend.r) end -- abandonó un torneo: se aplica el peor puesto que tenía
-	estados[p] = s; ritmo[p] = {}
-	Estado:FireClient(p, resumen(s))
+	if s.pend then Reglas.applyTour(s, s.pend.r) end -- abandonó un torneo: se aplica el puesto que ya tenía
+	estados[p] = s; ritmo[p] = {}; respiro[p] = os.clock() + CRW; bolsa[p] = { o = 0, ch = 0, gem = 0, n = 0 }; cofreT[p] = {}
+	Combate.entrar(p)
+	p.CharacterAdded:Connect(function() Combate.entrar(p); task.wait(0.5); vestir(p) end)
+	if p.Character then vestir(p) end
+	revisar(p)
 end)
-Players.PlayerRemoving:Connect(function(p) guardar(p); estados[p] = nil; ritmo[p] = nil end)
-game:BindToClose(function() for _, p in ipairs(Players:GetPlayers()) do guardar(p) end end)
-task.spawn(function() while true do task.wait(60) for _, p in ipairs(Players:GetPlayers()) do guardar(p) end end end)
+Players.PlayerRemoving:Connect(function(p)
+	if estados[p] and guardar(p) then candadoAsync(p, true) end
+	Combate.salir(p)
+	estados[p] = nil; ritmo[p] = nil; respiro[p] = nil; bolsa[p] = nil; zonaDe[p] = nil; torneoT[p] = nil; cofreT[p] = nil
+end)
+game:BindToClose(function()
+	local faltan = 0
+	for _, p in ipairs(Players:GetPlayers()) do
+		faltan += 1
+		task.spawn(function() if estados[p] and guardar(p) then candadoAsync(p, true) end faltan -= 1 end)
+	end
+	local t0 = os.clock()
+	while faltan > 0 and os.clock() - t0 < 25 do task.wait(0.5) end
+end)
+task.spawn(function() while true do task.wait(60) for _, p in ipairs(Players:GetPlayers()) do if estados[p] then guardar(p) end end end end)
 
--- reloj del mundo: producción del tycoon, energía, jugadores-bot
+---------------------------------------------------------------- zonas: visitas y la bolsa del Bosque
+local function zonaEn(pos)
+	local mejor, md = nil, math.huge
+	for _, z in Mundo.ZONAS do
+		local d = Vector2.new(pos.X / K - z.x, pos.Z / K - z.z).Magnitude
+		if d <= z.r and d < md then mejor, md = z.id, d end
+	end
+	return mejor
+end
+local function cobrarBolsa(p, s)
+	local b = bolsa[p]
+	if b and b.n > 0 then
+		Reglas.bankBag(s, b)
+		Aviso:FireClient(p, ("¡Saliste con vida! +● %s +✧%d%s · %d cofre(s)"):format(Reglas.fmt(b.o), b.ch, b.gem > 0 and (" +◆" .. b.gem) or "", b.n), "oro")
+		bolsa[p] = { o = 0, ch = 0, gem = 0, n = 0 }
+	end
+end
+
+-- reloj del mundo: producción del tycoon, energía, jugadores-bot, zonas e historia
 task.spawn(function()
 	while true do
 		local dt = task.wait(1)
-		for p, s in pairs(estados) do Reglas.tick(s, dt); Estado:FireClient(p, resumen(s)) end
+		for p, s in pairs(estados) do
+			Reglas.tick(s, dt)
+			local h = p.Character and p.Character:FindFirstChild("HumanoidRootPart")
+			if h and Combate.vida(p) > 0 then
+				local z = zonaEn(h.Position)
+				if z ~= zonaDe[p] then
+					if zonaDe[p] == "bosque" then cobrarBolsa(p, s) end
+					zonaDe[p] = z
+					if z then Reglas.ev(s, "visit", { z = z }) end
+				end
+			end
+			revisar(p)
+		end
 	end
+end)
+-- reloj del combate
+task.spawn(function()
+	while true do
+		local dt = task.wait(0.1)
+		Combate.paso(dt, estados)
+	end
+end)
+Combate.alGanar = function(p, tipo, r)
+	if r then Aviso:FireClient(p, ("%s vencido · +● %s%s"):format(D.FOES[tipo].n, Reglas.fmt(r.o), r.ch > 0 and (" +✧" .. Reglas.fmt(r.ch)) or ""), "ok") end
+	if tipo == "vant" then Aviso:FireClient(p, "¡VENCISTE A VANT!", "oro") end
+	revisar(p)
+end
+Combate.alMorir = function(p, e)
+	local b = bolsa[p]
+	if b and b.n > 0 then bolsa[p] = { o = 0, ch = 0, gem = 0, n = 0 }; Aviso:FireClient(p, "Caíste en el Bosque: perdiste la bolsa de cofres.", "mal")
+	else Aviso:FireClient(p, "Caíste. Vuelves a la Plaza; tu progreso está intacto.", "mal") end
+	if e.tipo == "vant" then Aviso:FireClient(p, "Vant te venció. Gana otro torneo para volver a enfrentarlo.", "mal") end
+	avisar(p)
+end
+Golpe.OnServerEvent:Connect(function(p, tipo)
+	local s = estados[p]
+	if not s or (tipo ~= "golpe" and tipo ~= "aura") then return end
+	if not ritmo[p] then return end
+	Combate.atacar(p, s, tipo, estados)
 end)
 
 ---------------------------------------------------------------- acciones (validadas en el servidor)
@@ -99,7 +312,7 @@ local function entero(v) v = tonumber(v); if not v or v ~= v or v < 0 or v > 1e6
 local function argOk(v) local t = type(v); return t == "nil" or t == "number" or (t == "string" and #v <= 64) end
 local CALIDAD = { [0] = true, [0.6] = true, [1] = true, [1.25] = true } -- únicas calidades válidas de los minijuegos
 local ACCIONES = {
-	train = function(s, act, q) if not Reglas.D.ACT[act] or not CALIDAD[q] then return nil end return Reglas.train(s, act, q) end,
+	train = function(s, act, q) if not D.ACT[act] or not CALIDAD[q] then return nil end return Reglas.train(s, act, q) end,
 	tapOro = function(s) return Reglas.tapOro(s) end,
 	buyB = function(s, id) return Reglas.buyB(s, tostring(id)) end,
 	buyGear = function(s, st) return Reglas.buyGear(s, tostring(st)) end,
@@ -124,68 +337,194 @@ local ACCIONES = {
 	setLook = function(s, k, i) return Reglas.setLook(s, tostring(k), entero(i)) end,
 	setPet = function(s, id) return Reglas.setPet(s, tostring(id)) end,
 	clanJoin = function(s, id) return Reglas.clanJoin(s, tostring(id), Reglas.nowMs()) end,
-	-- NO expuestas al cliente: killReward, applyTour, chestLoot, bankBag, fishCatch, cookRound, ev('talk'/'boss'), choose.
+	-- F3: armario (las reglas comprueban que el cosmético sea tuyo) y la decisión final de la historia
+	cosmBuy = function(s, id) return Reglas.cosmBuy(s, tostring(id)) end,
+	visSet = function(s, cat, id) return Reglas.visSet(s, tostring(cat), tostring(id or "")) end,
+	elegir = function(s, c) if c ~= "compartir" and c ~= "corona" then return false end return Reglas.choose(s, c) end,
+	-- NO expuestas al cliente: killReward, applyTour, chestLoot, bankBag, fishCatch, cookRound, ev(...), cronStep.
 	-- Dan recursos: el servidor las llama solo cuando SU simulación confirma el combate, el cofre, la pesca o el torneo.
 }
 local LIMITE = { train = 8, tapOro = 10 }
+local VISTE = { cosmBuy = true, visSet = true, equip = true, elegir = true }
+
+-- consultas de solo lectura para los paneles
+local CONSULTAS = {
+	cosmeticos = function(_, s)
+		local l = {}
+		for _, c in D.COSM do
+			table.insert(l, { id = c.id, n = c.n, cat = c.cat, c = c.c, g = c.g or 0, rbx = c.rbx, ach = c.ach, t = c.t, s = c.s,
+				tiene = Reglas.cosmOwned(s, c.id), puesto = s.vis[c.cat] == c.id, prod = productoDe[c.id] or 0 })
+		end
+		return l
+	end,
+	ligas = function(p, s)
+		local l = {}
+		for _, L in D.LEAGUES do table.insert(l, { id = L.id, n = L.n, req = L.req, abierta = Reglas.leagueOpen(s, L.id) }) end
+		return { ligas = l, poder = Reglas.poder(s), espera = math.max(0, math.ceil((torneoT[p] or 0) - os.clock())) }
+	end,
+}
+
+---------------------------------------------------------------- torneo del Coliseo (simulado en el servidor)
+-- La misma lógica que la simulación de balance (tools/sim.js): la Noche, el Cerco y los duelos, con la habilidad media.
+local function correrTorneo(p, s, L)
+	local R = Reglas.mulberry(rng:NextInteger(1, 2 ^ 31 - 1))
+	local P = Reglas.poder(s)
+	local field = Reglas.makeField(s, R, L.id)
+	local order = Reglas.nightOrder(field, P * L.pw, R)
+	local sk, rk, fase = 0.6, 1, "final"
+	if R() > 0.3 + sk * 0.6 then rk = Reglas.aliveAt(3 + R() * (L.night - 3), L.night) + 1; fase = "noche"
+	elseif R() > 0.45 + sk * 0.5 then rk = Reglas.aliveAt2(R() * D.TOUR.cercoT) + 1; fase = "cerco"
+	else
+		local pool = {}
+		for i = #order - 14, #order do table.insert(pool, field[order[i] + 1].p) end
+		for ronda = 1, 4 do
+			local opp = pool[math.floor(R() * #pool) + 1] * (1 + ronda * 0.08)
+			if R() > Reglas.duelP(P * (0.7 + sk * 0.6), opp) then rk = Reglas.rankLoss(ronda, R()); fase = "duelo"; break end
+		end
+	end
+	Reglas.setPend(s, rk) -- si se va a mitad, el puesto ya está decidido
+	local guion = { "LA NOCHE · 100 jugadores en el Coliseo del Eclipse…" }
+	if fase ~= "noche" then table.insert(guion, "Sobreviviste a la Noche. EL CERCO: la niebla se cierra…") end
+	if fase == "duelo" or fase == "final" then table.insert(guion, "¡Pasaste el Cerco! Top 16 · empiezan los DUELOS…") end
+	for _, t in ipairs(guion) do Aviso:FireClient(p, t, "info"); task.wait(3); if estados[p] ~= s then return end end
+	local r = Reglas.applyTour(s, rk, L.id)
+	Aviso:FireClient(p, ("Puesto %d · pierdes %d%% de poder · +● %s +◆%d"):format(r.rank, r.pct, Reglas.fmt(r.oro), r.gem), r.rank <= 10 and "oro" or "info")
+	if r.rank == 1 and D.STORY[s.story.i + 1].id == "c5" then
+		hablar(p, { { "vant", "Felicidades, campeón. Sube a mi palco… y veamos cuánto vale tu poder contra el de miles." } }, "El palco del Anfitrión")
+		Combate.vant(p, s)
+	end
+	revisar(p)
+end
+
+local ESPECIALES = {
+	torneo = function(p, s, lg)
+		local L = D.LEAGUES[1]
+		for _, x in D.LEAGUES do if x.id == lg then L = x end end
+		if not Reglas.leagueOpen(s, L.id) then return "falta" end
+		if (torneoT[p] or 0) > os.clock() then return "espera" end
+		torneoT[p] = os.clock() + 90
+		task.spawn(correrTorneo, p, s, L)
+		return "ok"
+	end,
+	cronFin = function(p, s, o)
+		local r = Reglas.cronFinish(s, entero(o))
+		if not r then return false end
+		respiro[p] = os.clock() + CRW
+		hablar(p, { { "nar", Reglas.cronAnal(s, r.e) } }, "Crónica cerrada")
+		for _, id in r.got do Aviso:FireClient(p, "Cosmético de temporada: " .. COSMI[id].n, "oro") end
+		return true
+	end,
+}
+
 Accion.OnServerInvoke = function(p, nombre, ...)
-	local s = estados[p]; local f = ACCIONES[nombre]
-	if type(nombre) ~= "string" or not s or not f then return nil end
+	local s = estados[p]
+	if type(nombre) ~= "string" or not s then return nil end
 	for i = 1, select("#", ...) do if not argOk((select(i, ...))) then return nil end end -- solo números o textos cortos
-	if not limitar(p, "*", 25) or not limitar(p, nombre, LIMITE[nombre] or 4) then return nil end -- tope global y por acción
-	local ok, r = pcall(f, s, ...)
+	if not limitar(p, "*", 25) then return nil end
+	local q = CONSULTAS[nombre]
+	if q then return q(p, s) end
+	local f, esp = ACCIONES[nombre], ESPECIALES[nombre]
+	if not f and not esp then return nil end
+	if not limitar(p, nombre, LIMITE[nombre] or 4) then return nil end -- tope por acción
+	local ok, r
+	if esp then ok, r = pcall(esp, p, s, ...) else ok, r = pcall(f, s, ...) end
 	if not ok then warn("Acción fallida " .. tostring(nombre) .. ": " .. tostring(r)) return nil end
-	Estado:FireClient(p, resumen(s))
+	if VISTE[nombre] then vestir(p) end
+	revisar(p)
 	return r
 end
 
 ---------------------------------------------------------------- estaciones del mundo 3D (ConstruirMundo)
 -- Roblox comprueba la distancia del ProximityPrompt en el servidor; aquí además pasan por el mismo tope de ritmo.
 -- Sin minijuego en el prompt, el entrenamiento usa la calidad media (0.6), una de las calidades válidas.
--- v0.10: Huertos (granja) y pesca. Los cofres del Bosque necesitan simular las sombras en el servidor (pendiente): su prompt no se crea.
 local PPS = game:GetService("ProximityPromptService")
-local pesca, rng = {}, Random.new() -- próxima pesca permitida por jugador (os.clock)
+local pesca = {} -- próxima pesca permitida por jugador (os.clock)
 Players.PlayerRemoving:Connect(function(p) pesca[p] = nil end)
+local function hablarConNpc(p, s, npc)
+	local o = Reglas.stepObj(s)
+	if not o or Reglas.who(s, o.who) ~= npc then return false end
+	if o.k == "talk" then
+		hablar(p, Reglas.stepDialog(s, "d") or { { npc, "…" } })
+		Reglas.ev(s, "talk", { who = npc })
+		return true
+	elseif o.k == "give" then
+		if s.oro >= o.oro then
+			hablar(p, Reglas.stepDialog(s, "d"))
+			s.oro -= o.oro; Reglas.ev(s, "give", { who = npc })
+			Aviso:FireClient(p, ("Diste %d de oro a %s 💛"):format(o.oro, nombreDe(npc)), "ok")
+		else
+			Aviso:FireClient(p, ("%s necesita %d de oro."):format(nombreDe(npc), o.oro), "info")
+		end
+		return true
+	end
+	return false
+end
 PPS.PromptTriggered:Connect(function(prompt, p)
 	local s = estados[p]; if not s then return end
-	local tipo, nombre, a1, a2 = prompt:GetAttribute("Tipo"), nil, nil, nil
-	if tipo == "entrenar" then nombre, a1, a2 = "train", prompt:GetAttribute("Act"), 0.6
-	elseif tipo == "oro" then nombre = "tapOro"
-	elseif tipo == "huerto" then -- Huertos: cosecha lo maduro; si nada está maduro, riega la primera parcela que falte (como la vista 3D web)
-		if not limitar(p, "*", 25) or not limitar(p, "granja", 4) then return end
-		local ok, r = pcall(function()
+	if not limitar(p, "*", 25) then return end
+	local tipo, est = prompt:GetAttribute("Tipo"), prompt:GetAttribute("Estacion")
+	local ok, r = pcall(function()
+		local npc = NPCDE[est]
+		if npc and hablarConNpc(p, s, npc) then return true end
+		if tipo == "entrenar" then
+			if not limitar(p, "train", 8) then return false end
+			return Reglas.train(s, prompt:GetAttribute("Act"), 0.6)
+		elseif tipo == "oro" then
+			if not limitar(p, "tapOro", 10) then return false end
+			return Reglas.tapOro(s)
+		elseif tipo == "yunque" then
+			if not limitar(p, "yunque", 6) then return false end
+			local o = Reglas.tapOro(s); Reglas.ev(s, "anvil", {}); return o
+		elseif tipo == "cocina" then
+			local t = os.clock(); if (pesca[p] or 0) > t then return false end
+			pesca[p] = t + 3
+			return Reglas.cookRound(s, 1)
+		elseif tipo == "huerto" then -- cosecha lo maduro; si nada está maduro, riega la primera parcela que falte (como la vista 3D web)
+			if not limitar(p, "granja", 4) then return false end
 			local tot = 0
 			for i = 1, #s.farm.p do if s.farm.p[i] >= 1 then tot += Reglas.farmHarvest(s, i - 1) end end
 			if tot > 0 then return tot end
 			for i = 1, #s.farm.p do if s.farm.p[i] < 1 then return Reglas.farmWater(s, i - 1) end end
 			return false
-		end)
-		if not ok then warn("Huerto fallido: " .. tostring(r)) end
-		Estado:FireClient(p, resumen(s)); return
-	elseif tipo == "pesca" then -- la tirada la hace EL SERVIDOR (fishCatch no está expuesta): una pesca cada 4 s, calidad media
-		local t = os.clock(); if (pesca[p] or 0) > t then return end
-		pesca[p] = t + 4
-		local ok, r = pcall(function() return Reglas.fishCatch(s, Reglas.fishRoll(function() return rng:NextNumber() end, 0.5)) end)
-		if not ok then warn("Pesca fallida: " .. tostring(r)) end
-		Estado:FireClient(p, resumen(s)); return
-	else return end
-	if not limitar(p, "*", 25) or not limitar(p, nombre, LIMITE[nombre] or 4) then return end
-	local ok, r = pcall(ACCIONES[nombre], s, a1, a2)
-	if not ok then warn("Estación fallida " .. tostring(nombre) .. ": " .. tostring(r)) return end
-	Estado:FireClient(p, resumen(s))
+		elseif tipo == "pesca" then -- la tirada la hace EL SERVIDOR: una pesca cada 4 s, calidad media
+			local t = os.clock(); if (pesca[p] or 0) > t then return false end
+			pesca[p] = t + 4
+			return Reglas.fishCatch(s, Reglas.fishRoll(function() return rng:NextNumber() end, 0.5))
+		elseif tipo == "cofre" then -- cofres del Bosque: van a la bolsa; se cobran al salir vivo del Bosque
+			local i = prompt:GetAttribute("Cofre"); local c = COFRE[i]
+			local t = os.clock(); if not c or (cofreT[p][i] or 0) > t then Aviso:FireClient(p, "Este cofre está vacío. Vuelve en un minuto.", "info") return false end
+			cofreT[p][i] = t + 60
+			local L = Reglas.chestLoot(s, Reglas.mulberry(rng:NextInteger(1, 2 ^ 31 - 1)), c.d)
+			local b = bolsa[p]; b.o += L.o; b.ch += L.ch; b.gem += L.gem; b.n += 1
+			Aviso:FireClient(p, ("Cofre a la bolsa (%d). ¡Sal del Bosque con vida para cobrarla!"):format(b.n), "oro")
+			return true
+		end
+		return false
+	end)
+	if not ok then warn("Estación fallida " .. tostring(tipo) .. ": " .. tostring(r)) end
+	revisar(p)
 end)
 
----------------------------------------------------------------- compras con Robux (gemas)
--- TODO: crear los Developer Products en el Creator Dashboard y poner aquí sus IDs reales.
-local PRODUCTOS = { [0] = 0 } -- [productId] = gemas
+---------------------------------------------------------------- compras con Robux (gemas y cosméticos)
 MarketplaceService.ProcessReceipt = function(info)
 	local p = Players:GetPlayerByUserId(info.PlayerId); local s = p and estados[p]
 	if not s then return Enum.ProductPurchaseDecision.NotProcessedYet end
 	if s.compras[info.PurchaseId] then return Enum.ProductPurchaseDecision.PurchaseGranted end -- idempotente
-	local gemas = PRODUCTOS[info.ProductId]
-	if not gemas or gemas <= 0 then return Enum.ProductPurchaseDecision.NotProcessedYet end
-	s.gemas += gemas; s.compras[info.PurchaseId] = 1
-	if not guardar(p) then s.gemas -= gemas; s.compras[info.PurchaseId] = nil; return Enum.ProductPurchaseDecision.NotProcessedYet end
-	Estado:FireClient(p, resumen(s))
+	local gemas, cid = PRODUCTOS_GEMAS[info.ProductId], PRODUCTOS_COSM[info.ProductId]
+	local c = cid and COSMI[cid]
+	local deshacer
+	if gemas and gemas > 0 then
+		s.gemas += gemas; deshacer = function() s.gemas -= gemas end
+	elseif c and (c.rbx or 0) > 0 then -- los trofeos (rbx = 0) no se venden
+		local tenia, vis = s.cos[cid], s.vis[c.cat]
+		s.cos[cid] = 1; if not vis or vis == "" then s.vis[c.cat] = cid end
+		deshacer = function() s.cos[cid] = tenia; s.vis[c.cat] = vis end
+	else
+		return Enum.ProductPurchaseDecision.NotProcessedYet
+	end
+	s.compras[info.PurchaseId] = 1
+	if not guardar(p) then deshacer(); s.compras[info.PurchaseId] = nil; return Enum.ProductPurchaseDecision.NotProcessedYet end
+	vestir(p); avisar(p)
+	Aviso:FireClient(p, "¡Gracias por tu compra! Ya está en tu armario.", "oro")
 	return Enum.ProductPurchaseDecision.PurchaseGranted
 end
