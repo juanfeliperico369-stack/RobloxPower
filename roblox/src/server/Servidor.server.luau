@@ -142,12 +142,32 @@ end
 ---------------------------------------------------------------- estaciones del mundo 3D (ConstruirMundo)
 -- Roblox comprueba la distancia del ProximityPrompt en el servidor; aquí además pasan por el mismo tope de ritmo.
 -- Sin minijuego en el prompt, el entrenamiento usa la calidad media (0.6), una de las calidades válidas.
+-- v0.10: Huertos (granja) y pesca. Los cofres del Bosque necesitan simular las sombras en el servidor (pendiente): su prompt no se crea.
 local PPS = game:GetService("ProximityPromptService")
+local pesca, rng = {}, (Random :: any).new() -- próxima pesca permitida por jugador (os.clock)
+Players.PlayerRemoving:Connect(function(p) pesca[p] = nil end)
 PPS.PromptTriggered:Connect(function(prompt, p)
 	local s = estados[p]; if not s then return end
 	local tipo, nombre, a1, a2 = prompt:GetAttribute("Tipo"), nil, nil, nil
 	if tipo == "entrenar" then nombre, a1, a2 = "train", prompt:GetAttribute("Act"), 0.6
 	elseif tipo == "oro" then nombre = "tapOro"
+	elseif tipo == "granja" then -- Huertos: cosecha lo maduro; si nada está maduro, riega la primera parcela que falte (como la vista 3D web)
+		if not limitar(p, "*", 25) or not limitar(p, "granja", 4) then return end
+		local ok, r = pcall(function()
+			local tot = 0
+			for i = 1, #s.farm.p do if s.farm.p[i] >= 1 then tot += Reglas.farmHarvest(s, i - 1) end end
+			if tot > 0 then return tot end
+			for i = 1, #s.farm.p do if s.farm.p[i] < 1 then return Reglas.farmWater(s, i - 1) end end
+			return false
+		end)
+		if not ok then warn("Huerto fallido: " .. tostring(r)) end
+		Estado:FireClient(p, resumen(s)); return
+	elseif tipo == "pesca" then -- la tirada la hace EL SERVIDOR (fishCatch no está expuesta): una pesca cada 4 s, calidad media
+		local t = os.clock(); if (pesca[p] or 0) > t then return end
+		pesca[p] = t + 4
+		local ok, r = pcall(function() return Reglas.fishCatch(s, Reglas.fishRoll(function() return rng:NextNumber() end, 0.5)) end)
+		if not ok then warn("Pesca fallida: " .. tostring(r)) end
+		Estado:FireClient(p, resumen(s)); return
 	else return end
 	if not limitar(p, "*", 25) or not limitar(p, nombre, LIMITE[nombre] or 4) then return end
 	local ok, r = pcall(ACCIONES[nombre], s, a1, a2)

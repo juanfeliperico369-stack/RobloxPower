@@ -56,6 +56,29 @@ const until = async (p, f, ms) => { const t0 = Date.now(); while (Date.now() - t
   for (let i = 0; i < 80 && !(await E(k0 => __bdp3d.S.cnt.kills > k0, k0)); i++) { await E(() => { const f = __bdp3d.foes.find(q => q.hp > 0); if (f) __bdp3d.tp(f.x + 1, f.z); }); await p.click('#bHit'); await sleep(120); }
   check(await E(k0 => __bdp3d.S.cnt.kills > k0, k0), 'derrota un Eco con killReward');
   if (SHOTS) { await E(() => { __bdp3d.CAM.tz = 0.9; }); await sleep(600); await p.screenshot({ path: path.join(SHOTS, '3d-tierras-' + EDN + '.png') }); }
+  // Huertos (v0.10): cosechar, regar y comprar parcela con farmHarvest / farmWater / farmBuy
+  await E(() => { const S = __bdp3d.S; S.farm.p[0] = 1; S.oro += 5000; S.en = 20; __bdp3d.tp(__bdp3d.W.PARCELAS[0].x, __bdp3d.W.PARCELAS[0].z + 1.3); }); await sleep(150);
+  check(await E(() => __bdp3d.near && __bdp3d.near.k === 'granja' && __bdp3d.plotNear() === 0), 'llega a la parcela 1 de los Huertos');
+  const h0 = await E(() => __bdp3d.S.cnt.harvest); await p.click('#bAct'); await sleep(100);
+  check(await E(h0 => __bdp3d.S.cnt.harvest > h0, h0), 'cosecha una parcela madura');
+  await p.click('#bAct'); await sleep(100); check(await E(() => __bdp3d.S.farm.p[0] > 0.1), 'riega la parcela');
+  await p.click('#bBuy'); await sleep(150); check(await E(() => __bdp3d.S.farm.p.length === 2), 'compra una parcela nueva');
+  // pesca en la fuente (v0.10): lanzar → esperar la picada → tirar
+  await E(() => __bdp3d.tp(0, -4.6)); await sleep(150);
+  check(await E(() => __bdp3d.near && __bdp3d.near.k === 'pesca'), 'llega a la fuente para pescar');
+  const fc = await E(() => Object.values(__bdp3d.S.fish).reduce((a, b) => a + b, 0));
+  await p.click('#bAct'); await sleep(300); await p.click('#bAct');
+  check(await until(p, () => __bdp3d.pesca && __bdp3d.pesca.ph === 'bite', 6000), 'el pez pica');
+  await p.click('#bAct'); await sleep(100);
+  check(await E(fc => Object.values(__bdp3d.S.fish).reduce((a, b) => a + b, 0) > fc, fc), 'pesca un pez con fishRoll/fishCatch');
+  // Bosque de la Niebla (v0.10): cofre → salir con vida → bankBag
+  const c0 = await E(() => __bdp3d.S.cnt.chest);
+  await E(() => __bdp3d.tp(-32, 32)); await sleep(200);
+  check(await E(() => __bdp3d.bosque.on && __bdp3d.bosque.ch.length > 0), 'la niebla se cierra y aparecen cofres');
+  await E(() => { const c = __bdp3d.bosque.ch[0]; __bdp3d.tp(c.x, c.z); }); await sleep(150);
+  check(await E(() => __bdp3d.bosque.bag.n === 1), 'recoge un cofre (va en la bolsa)');
+  await E(() => { __bdp3d.bosque.sh.length = 0; __bdp3d.tp(-14, 14); }); await sleep(200);
+  check(await E(c0 => __bdp3d.S.cnt.chest === c0 + 1 && !__bdp3d.bosque.on, c0), 'al salir con vida se cobra la bolsa');
   // Ánima: una zona cerrada por la historia no deja entrar (se camina de verdad hacia ella)
   if (EDN === 'anima') {
     await E(() => { const S = __bdp3d.S; S.story.i = 0; S.zone = 'dojo'; __bdp3d.CAM.yaw = 0; __bdp3d.tp(-30, -18); });

@@ -37,9 +37,8 @@ function build(e) {
   }, null, 2) + '\n');
   for (const f of fs.readdirSync(R(e.icons))) if (/\.png$/.test(f)) fs.copyFileSync(R(e.icons + '/' + f), path.join(out, f));
   if (e.id === 'original') fs.writeFileSync(path.join(out, '.nojekyll'), '');
-  // Encabezados de seguridad para hostings que los soporten (Netlify/Cloudflare Pages). GitHub Pages los ignora; la CSP va en <meta>.
-  fs.writeFileSync(path.join(out, '_headers'), '/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: no-referrer\n  X-Frame-Options: DENY\n  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()\n  Content-Security-Policy: ' + csp + "; frame-ancestors 'none'\n");
-  build3d(e, ver);
+  const csp3d = build3d(e, ver);
+  CSPS.push({ e: e, csp: csp, csp3d: csp3d });
   console.log(path.relative(R('.'), path.join(out, 'index.html')), (html.length / 1024).toFixed(0) + ' KB · ' + e.name + ' ' + ver + (e.ver ? ' (núcleo ' + VER + ')' : ''));
 }
 // Vista 3D (beta): mismo núcleo de reglas + mundo compartido (src/mundo3d.js) + motor WebGL propio. Sale en <edición>/3d/.
@@ -53,6 +52,21 @@ function build3d(e, ver) {
     .replace('{{CSP}}', csp).replace('{{CORE}}', () => coreJs).replace('{{MUNDO}}', () => mundoJs).replace('{{JUEGO}}', () => juegoJs);
   const out = R(e.out + '/3d'); fs.mkdirSync(out, { recursive: true }); fs.writeFileSync(path.join(out, 'index.html'), html);
   console.log(path.relative(R('.'), path.join(out, 'index.html')), (html.length / 1024).toFixed(0) + ' KB · ' + e.name + ' 3D (beta)');
+  return csp;
 }
+// Encabezados de seguridad para hostings que los soporten (Netlify/Cloudflare Pages). GitHub Pages los ignora; la CSP va también en <meta>.
+// Cada página lleva SU CSP (la del 2D bloquearía los scripts del 3D, y una regla /* se suma a las demás). El _headers de la raíz cubre también /anima/.
+const COMUN = '/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: no-referrer\n  X-Frame-Options: DENY\n  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), bluetooth=()\n  Cross-Origin-Opener-Policy: same-origin\n';
+function paginas(pre, c) {
+  const fa = "; frame-ancestors 'none'";
+  return [pre, pre + 'index.html'].map(u => u + '\n  Content-Security-Policy: ' + c.csp + fa + '\n').join('') +
+    [pre + '3d/', pre + '3d/index.html'].map(u => u + '\n  Content-Security-Policy: ' + c.csp3d + fa + '\n').join('');
+}
+const CSPS = [];
 const only = process.argv[2];
 for (const k of Object.keys(ED)) if (!only || only === k) build(ED[k]);
+for (const c of CSPS) {
+  let h = COMUN + paginas('/', c);
+  if (c.e.id === 'original') for (const o of CSPS) if (o.e.id !== 'original') h += paginas('/' + path.relative(R(c.e.out), R(o.e.out)).split(path.sep).join('/') + '/', o);
+  fs.writeFileSync(path.join(R(c.e.out), '_headers'), h);
+}

@@ -18,7 +18,9 @@ var ZONAS = [ /* centro y radio del piso de cada zona; las mismas zonas de core.
   { id: 'forja',   x: 38,  z: 0,   r: 14, c: PAL.piedra },
   { id: 'coliseo', x: 0,   z: -40, r: 16, c: '#4a3b5c' },
   { id: 'tierras', x: 0,   z: 42,  r: 17, c: PAL.ceniza },
-  { id: 'villa',   x: -32, z: -32, r: 10, c: '#d9c59a' }
+  { id: 'villa',   x: -32, z: -32, r: 10, c: '#d9c59a' },
+  { id: 'huertos', x: 32,  z: -32, r: 12, c: '#9a7448' },
+  { id: 'bosque',  x: -32, z: 32,  r: 13, c: '#3d4a3a' }
 ];
 var ISLA = { r: 66, c: PAL.pasto, borde: PAL.pasto2 };
 var P = [], EST = [];
@@ -32,12 +34,13 @@ function camino(x0, z0, x1, z1) { /* losas de camino entre zonas */
 }
 /* ---------- pisos ---------- */
 ZONAS.forEach(function (Z) { cil(Z.id, Z.x, 0, Z.z, Z.r, 0.1, Z.c, 0); });
-camino(0, 0, -38, 0); camino(0, 0, 38, 0); camino(0, 0, 0, -40); camino(0, 0, 0, 42); camino(0, 0, -32, -32);
+camino(0, 0, -38, 0); camino(0, 0, 38, 0); camino(0, 0, 0, -40); camino(0, 0, 0, 42); camino(0, 0, -32, -32); camino(0, 0, 32, -32); camino(0, 0, -32, 32);
 /* ---------- Plaza Ágora: fuente, bancas, faroles, tablón ---------- */
 cil('plaza', 0, 0, 0, 3.4, 0.7, PAL.piedra, 1); cil('plaza', 0, 0.7, 0, 2.9, 0.05, PAL.agua, 0); cil('plaza', 0, 0.7, 0, 0.6, 2.2, PAL.papel, 1); cil('plaza', 0, 2.9, 0, 1.3, 0.25, PAL.mostaza, 0);
 [[-7, -6], [7, -6], [-7, 6], [7, 6]].forEach(function (b) { caja('plaza', b[0], 0, b[1], 3, 0.5, 1, PAL.madera, 1); caja('plaza', b[0], 0.5, b[1] + 0.4, 3, 0.7, 0.2, PAL.madera, 0); });
 [[-11, -11], [11, -11], [-11, 11], [11, 11]].forEach(function (f) { cil('plaza', f[0], 0, f[1], 0.18, 3.6, PAL.tinta, 1); cil('plaza', f[0], 3.6, f[1], 0.45, 0.6, PAL.mostaza, 0); });
 caja('plaza', 5, 0, -11.5, 3.6, 2.6, 0.3, PAL.madera, 1); caja('plaza', 5, 1, -11.3, 3, 1.4, 0.1, PAL.papel, 0);
+est('pesca', 'plaza', 0, -4.4, 2.2, 'pesca', 'Fuente del Ágora: lanza el anzuelo, espera la picada y tira a tiempo. Un buen lanzamiento atrae peces raros.');
 est('fuente', 'plaza', 0, 3.6, 2.6, 'info', 'Fuente del Ágora: aquí empieza todo. Las zonas están al oeste (Dojo), este (Forja), norte (Coliseo) y sur (Tierras Rotas).');
 /* ---------- Dojo de la Cumbre: pagoda, saco, postes de kata, cascada ---------- */
 caja('dojo', -44, 0, -6, 9, 0.6, 7, PAL.madera, 1); caja('dojo', -44, 0.6, -6, 8, 3.4, 6, PAL.rojo, 1); cono('dojo', -44, 4, -6, 7, 2.6, PAL.tinta, 0); caja('dojo', -44, 6.6, -6, 0.4, 0.8, 0.4, PAL.mostaza, 0);
@@ -71,6 +74,27 @@ est('anillo', 'tierras', 0, 42, 9, 'pelea', 'Tierras Rotas: los Ecos atacan. Pel
 caja('villa', -33, 0, -34, 7, 3.4, 5.5, PAL.papel, 1); cono('villa', -33, 3.4, -34, 5.4, 2.4, PAL.rojo, 0); caja('villa', -33, 0, -31.2, 1.4, 2.2, 0.2, PAL.madera, 0);
 cil('villa', -27, 0, -36, 0.3, 1.6, PAL.madera, 1); cil('villa', -27, 1.4, -36, 1.4, 2, PAL.hoja, 0);
 est('casa', 'villa', -33, -30, 2.4, 'info', 'Villa Serena: tu casa. Los muebles y las mascotas se manejan en la versión completa.');
+/* ---------- Huertos del Valle: 16 parcelas (4 × 4), granero, pozo y espantapájaros ----------
+   Las parcelas se dibujan según la partida (s.farm.p): las tuyas con tierra y cultivo que crece; las que faltan, como solar. */
+var PARCELAS = [];
+for (i = 0; i < 16; i++) { var px = 32 - 4.5 + (i % 4) * 3, pz = -32 - 3 + Math.floor(i / 4) * 3; PARCELAS.push({ i: i, x: px, z: pz }); caja('huertos', px, 0, pz, 2.5, 0.06, 2.5, PAL.pasto2, 0); }
+caja('huertos', 32, 0, -42.5, 7, 4, 4, PAL.rojo2, 1); cono('huertos', 32, 4, -42.5, 5, 2.2, PAL.tinta, 0); caja('huertos', 32, 0, -40.4, 2.2, 2.6, 0.2, PAL.madera, 0); /* granero */
+cil('huertos', 41, 0, -30, 1.1, 1, PAL.piedra, 1); cil('huertos', 41, 1, -30, 0.9, 0.05, PAL.agua, 0); caja('huertos', 41, 1, -30, 2.4, 0.15, 0.15, PAL.madera, 0); /* pozo */
+cil('huertos', 23.5, 0, -27, 0.1, 2, PAL.madera, 1); caja('huertos', 23.5, 1.4, -27, 1.4, 0.12, 0.12, PAL.madera, 0); caja('huertos', 23.5, 1, -27, 0.6, 0.8, 0.35, PAL.mostaza, 0); /* espantapájaros */
+for (i = 0; i < 12; i++) { var fa = i / 12 * Math.PI * 2; var gap = Math.abs(((fa - Math.PI * 1.75) % (Math.PI * 2) + Math.PI * 3) % (Math.PI * 2) - Math.PI); if (gap < 0.5 || (Math.cos(fa) < -0.8)) continue; /* entrada hacia la Plaza; detrás, el granero */ caja('huertos', 32 + Math.sin(fa) * 11.2, 0, -32 + Math.cos(fa) * 11.2, 5.6, 0.9, 0.2, PAL.madera, 1, fa + Math.PI / 2); }
+est('huerto', 'huertos', 32, -30, 7.5, 'granja', 'Huertos del Valle: riega tus parcelas, cosecha lo maduro y compra más tierra. Los ayudantes cosechan aunque no juegues.');
+est('rosa', 'huertos', 38.5, -36, 2, 'info', 'Abuela Rosa: «El Espíritu hace crecer la tierra. Riega con calma y la cosecha llega sola.»', { npc: 'rosa' });
+/* ---------- Bosque de la Niebla: árboles altos y cerrados, claro central, piedras con musgo ----------
+   La niebla se cierra al entrar (la vista 3D acerca la bruma). Los cofres y las sombras son de cada visita. */
+var sb = 11; function rb() { sb = (sb * 16807) % 2147483647; return sb / 2147483647; }
+for (i = 0; i < 34; i++) {
+  var ba = rb() * Math.PI * 2, br = 4.5 + rb() * 8, bx = -32 + Math.cos(ba) * br, bz = 32 + Math.sin(ba) * br, bh = 4 + rb() * 3;
+  if (Math.abs(Math.atan2(bx + 32, bz - 32) - Math.atan2(32, -32)) < 0.32) continue; /* sendero hacia la Plaza */
+  cil('bosque', +bx.toFixed(2), 0, +bz.toFixed(2), 0.32, bh * 0.5, '#3a2a20', 1); cono('bosque', +bx.toFixed(2), bh * 0.35, +bz.toFixed(2), 1.3 + rb() * 0.5, bh, i % 2 ? '#1f3b2c' : '#2b4a33', 0);
+}
+[[-29, 30, 0.9], [-35, 35, 1.2], [-30, 37, 0.7]].forEach(function (r) { caja('bosque', r[0], 0, r[1], r[2] * 1.5, r[2], r[2] * 1.2, PAL.piedra2, 1, r[2]); caja('bosque', r[0], r[2], r[1], r[2] * 1.3, 0.12, r[2], '#4f7a3a', 0, r[2]); });
+est('bosque', 'bosque', -32, 32, 13, 'cofres', 'Bosque de la Niebla: busca cofres en la niebla. Lo que llevas solo es tuyo si sales con vida; si te alcanza una sombra, lo pierdes.');
+est('elio', 'bosque', -24.5, 25.5, 2, 'info', 'Guardabosques Elio: «El miedo avisa, pero no manda. Mira bien antes de correr.»', { npc: 'elio' });
 /* ---------- árboles alrededor (deterministas) ---------- */
 var sd = 7; function rnd() { sd = (sd * 16807) % 2147483647; return sd / 2147483647; }
 for (i = 0; i < 46; i++) {
@@ -80,8 +104,8 @@ for (i = 0; i < 46; i++) {
   cil('arbol', +tx.toFixed(2), 0, +tz.toFixed(2), 0.3, h * 0.45, PAL.madera, 1); cono('arbol', +tx.toFixed(2), h * 0.35, +tz.toFixed(2), 1.4 + rnd() * 0.6, h, i % 3 ? PAL.hoja : PAL.pasto2, 0);
 }
 /* inicio del jugador por zona de origen (ORIG.z de core.js) */
-var INICIO = { plaza: [0, 6], dojo: [-34, 0], forja: [34, 4], tierras: [0, 30], coliseo: [0, -28], villa: [-30, -27] };
-var M = { version: 1, escalaRoblox: 3, PAL: PAL, ZONAS: ZONAS, ISLA: ISLA, PIEZAS: P, ESTACIONES: EST, LOTES: LOTES, INICIO: INICIO };
+var INICIO = { plaza: [0, 6], dojo: [-34, 0], forja: [34, 4], tierras: [0, 30], coliseo: [0, -28], villa: [-30, -27], huertos: [27, -24], bosque: [-24, 24] };
+var M = { version: 2, escalaRoblox: 3, PAL: PAL, ZONAS: ZONAS, ISLA: ISLA, PIEZAS: P, ESTACIONES: EST, LOTES: LOTES, PARCELAS: PARCELAS, INICIO: INICIO };
 root.MUNDO3D = M;
 if (typeof module !== 'undefined' && module.exports) module.exports = M;
 })(typeof window !== 'undefined' ? window : globalThis);

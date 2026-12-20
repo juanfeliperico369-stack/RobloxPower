@@ -7,7 +7,8 @@
 	  y corrección de color de cómic. Los techos son conos escalonados (el mismo cono de la web, en 3 pisos).
 	- Las estaciones son ProximityPrompt con atributos (Estacion, Tipo, Act). El servidor (Servidor.server.luau)
 	  es quien aplica las reglas cuando se activan; el cliente solo muestra los textos.
-	TODO en Studio: Ecos con combate en el servidor (hitboxes), edificios del tycoon que crecen con s.tyc, NPC con avatar.
+	TODO en Studio: Ecos con combate en el servidor (hitboxes), edificios del tycoon que crecen con s.tyc, NPC con avatar,
+	  cofres y sombras del Bosque simulados en el servidor, cultivo visible por jugador en las parcelas.
 ]]
 local RS = game:GetService("ReplicatedStorage")
 local Lighting = game:GetService("Lighting")
@@ -67,9 +68,9 @@ for i, p in M.PIEZAS do
 end
 
 -- estaciones: ProximityPrompt (el servidor decide qué pasa)
-local TEXTO = { entrenar = "Entrenar", oro = "Ganar oro", info = "Hablar", torneo = "Hablar" }
+local TEXTO = { entrenar = "Entrenar", oro = "Ganar oro", info = "Hablar", torneo = "Hablar", granja = "Cuidar el huerto", pesca = "Pescar" }
 for _, e in M.ESTACIONES do
-	if e.k ~= "pelea" then
+	if e.k ~= "pelea" and e.k ~= "cofres" then
 		local ancla = parte("Estacion_" .. e.id, Vector3.new(1, 1, 1), CFrame.new(e.x * K, 1.5 * K, e.z * K), "#f0b429", false, grupo(e.zona))
 		ancla.Transparency = 1; ancla.CastShadow = false
 		local pp = Instance.new("ProximityPrompt"); pp.ActionText = TEXTO[e.k] or "Usar"; pp.ObjectText = e.id
@@ -82,6 +83,12 @@ end
 -- punto de aparición en la Plaza
 local sp = Instance.new("SpawnLocation"); sp.Anchored = true; sp.Size = Vector3.new(6, 0.4, 6); sp.Transparency = 1; sp.CanCollide = false
 sp.CFrame = CFrame.new(M.INICIO.plaza[1] * K, 0.4, M.INICIO.plaza[2] * K); sp.Neutral = true; sp.Parent = raiz
+
+-- parcelas de los Huertos: los 16 solares (el cultivo de cada jugador lo muestra su cliente según s.farm.p)
+for _, q in M.PARCELAS or {} do
+	local t = parte("Parcela" .. q.i, Vector3.new(2.2 * K, 0.3, 2.2 * K), CFrame.new(q.x * K, 0.25, q.z * K), "#5a3a22", false, grupo("huertos"))
+	t:SetAttribute("Parcela", q.i)
+end
 
 raiz.Parent = workspace
 local base = workspace:FindFirstChild("Baseplate"); if base then base:Destroy() end

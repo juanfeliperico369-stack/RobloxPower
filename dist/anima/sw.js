@@ -1,9 +1,9 @@
 /* Service worker: guarda el juego en caché para jugar sin internet.
    - Solo atiende archivos propios de su carpeta (nunca otras ediciones ni otros sitios).
-   - La página se pide primero a la red (siempre la versión nueva) y solo se guarda si es la portada del juego.
+   - La página se pide primero a la red (siempre la versión nueva) y solo se guarda si es la portada del juego (2D o 3D).
    - Los demás archivos se sirven de caché únicamente si están en la lista FILES. */
-var PFX = 'bdp-anima-v', CACHE = PFX + '1.1.0', LEGACY = '', EXCL = ["3d/"];
-var FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './favicon.png', './compartir.png'];
+var PFX = 'bdp-anima-v', CACHE = PFX + '1.2.0', LEGACY = '', EXCL = [];
+var FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './favicon.png', './compartir.png', './3d/index.html'];
 var BASE = new URL('./', self.location.href).href;
 var OWN = FILES.map(function (f) { return new URL(f, BASE).href; });
 function rel(u) { return u.indexOf(BASE) === 0 ? u.slice(BASE.length) : null; }
@@ -18,11 +18,11 @@ self.addEventListener('fetch', function (e) {
   var req = e.request; if (req.method !== 'GET') return;
   var u = req.url.split('#')[0].split('?')[0]; if (!mine(u)) return;
   if (req.mode === 'navigate') {
-    var page = rel(u) === '' || rel(u) === 'index.html';
+    var r = rel(u), key = r === '' || r === 'index.html' ? './index.html' : r === '3d/' || r === '3d/index.html' ? './3d/index.html' : null;
     e.respondWith(fetch(req).then(function (res) {
-      if (page && res && res.ok && res.type === 'basic') { var cp = res.clone(); caches.open(CACHE).then(function (c) { c.put('./index.html', cp); }); }
+      if (key && res && res.ok && res.type === 'basic') { var cp = res.clone(); caches.open(CACHE).then(function (c) { c.put(key, cp); }); }
       return res;
-    }).catch(function () { return caches.match('./index.html'); }));
+    }).catch(function () { return caches.match(key || './index.html'); }));
     return;
   }
   if (OWN.indexOf(u) < 0) return; /* fuera de la lista: directo a la red, sin guardar */
