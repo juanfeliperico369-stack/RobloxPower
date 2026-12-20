@@ -97,8 +97,25 @@ const until = async (p, f, ms) => { const t0 = Date.now(); while (Date.now() - t
   await p.click('#pc [data-a=cosm]'); await sleep(80); check(await E(() => !!(__bdp3d.S.vis.capa || __bdp3d.S.vis.aura || __bdp3d.S.vis.rastro)), 'Armario: comprar un cosmético lo pone en el avatar');
   if (SHOTS) { await p.screenshot({ path: path.join(SHOTS, '3d-armario-' + EDN + '.png') }); }
   await p.keyboard.press('Escape'); check(await E(() => !__bdp3d.pan), 'Esc cierra el menú');
+  // Torneo en 3D: la Noche, el Cerco y los duelos, con applyTour real
+  await E(() => { const S = __bdp3d.S; S.stats.fue += 3000; S.stats.tec += 3000; S.stats.esp += 3000; __bdp3d.tp(0, -33.5); });
+  await sleep(150); await p.click('#bAct'); check(await E(() => __bdp3d.pan === 'tour'), 'el Heraldo abre el Torneo');
+  const t0 = await E(() => __bdp3d.S.cnt.tours);
+  await p.click('#pc [data-a=tourGo]'); await p.click('#pc [data-a=cineOk]');
+  check(await until(p, () => __bdp3d.tr && __bdp3d.tr.sh.length > 0, 9000), 'la Noche: aparecen Sombras y cae la oscuridad');
+  if (SHOTS) await p.screenshot({ path: path.join(SHOTS, '3d-noche-' + EDN + '.png') });
+  await E(() => { __bdp3d.tr.t = __bdp3d.tr.L.night - 0.3; }); check(await until(p, () => __bdp3d.pan === 'cine', 3000), 'sobrevive la Noche: top 32');
+  await p.click('#pc [data-a=cineOk]'); check(await until(p, () => __bdp3d.tr.ph === 'cerco' && __bdp3d.tr.out >= 67, 3000), 'el Cerco empieza con 32');
+  await E(() => { __bdp3d.tr.ct = 59.7; }); check(await until(p, () => __bdp3d.pan === 'strat', 3000), 'pasa el Cerco: duelos');
+  for (let r = 0; r < 6 && await E(() => __bdp3d.pan === 'strat'); r++) {
+    await p.click('#pc [data-a=strat]');
+    for (let i = 0; i < 160 && await E(() => __bdp3d.tr && __bdp3d.tr.ph === 'duel' && __bdp3d.tr.go); i++) { await E(() => { const f = __bdp3d.tr.opp; if (__bdp3d.tr.cd <= 0) { __bdp3d.tp(f.x - 1, f.z); __bdp3d.hit(); } }); await sleep(90); }
+  }
+  check(await until(p, () => __bdp3d.pan === 'tres', 3000), 'el torneo termina con resultados');
+  check(await E(t0 => __bdp3d.S.cnt.tours === t0 + 1 && !__bdp3d.S.pend, t0), 'applyTour registra el torneo (puesto ' + await E(() => __bdp3d.S.tours[0] && __bdp3d.S.tours[0].r) + ')');
+  await p.click('#pc [data-a=resOk]'); await flush(); await E(() => __bdp3d.closePan());
+  check(await E(() => !__bdp3d.tr || !__bdp3d.tr.ph), 'vuelve al Coliseo');
   // NPC
-  await E(() => __bdp3d.tp(0, -33.5)); await sleep(150); await p.click('#bAct'); check(await E(() => !document.getElementById('msg').hidden), 'habla con el Heraldo');
   // guardar y abrir en 2D
   await E(() => __bdp3d.save()); const pw = await E(() => __bdp3d.C.poder(__bdp3d.S));
   const valid = await E(() => { const C = __bdp3d.C, raw = localStorage.getItem(C.SAVE_KEY + (location.pathname.includes('/anima/') ? '-anima' : '')), s = C.deserialize(raw); return !!s && C.serialize(C.migrate(JSON.parse(raw))) === C.serialize(s); });

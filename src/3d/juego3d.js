@@ -45,10 +45,10 @@ function prim(f, seg) {
 var UNIT = { caja: prim('caja'), cil: prim('cil'), cono: prim('cono', 8) };
 
 /* ---------------- WebGL ---------------- */
-var VS = 'attribute vec3 aP;attribute vec3 aN;attribute vec3 aC;uniform mat4 uVP;uniform mat4 uM;uniform vec3 uT;uniform vec3 uCam;varying vec3 vN;varying vec3 vC;varying float vD;' +
-  'void main(){vec4 w=uM*vec4(aP,1.0);vN=mat3(uM)*aN;vC=aC*uT;vD=distance(w.xyz,uCam);gl_Position=uVP*w;}';
-var FS = 'precision mediump float;uniform vec3 uL;uniform vec3 uSky;uniform vec3 uF;uniform float uInk;uniform float uGlow;varying vec3 vN;varying vec3 vC;varying float vD;' +
-  'void main(){float fog=clamp((vD-uF.x)/uF.y,0.0,uF.z);if(uInk>0.5){gl_FragColor=vec4(mix(vec3(0.043,0.043,0.06),uSky,fog),1.0);return;}' +
+var VS = 'attribute vec3 aP;attribute vec3 aN;attribute vec3 aC;uniform mat4 uVP;uniform mat4 uM;uniform vec3 uT;uniform vec3 uCam;varying vec3 vN;varying vec3 vC;varying float vD;varying vec2 vW;' +
+  'void main(){vec4 w=uM*vec4(aP,1.0);vN=mat3(uM)*aN;vC=aC*uT;vD=distance(w.xyz,uCam);vW=w.xz;gl_Position=uVP*w;}';
+var FS = 'precision mediump float;uniform vec3 uL;uniform vec3 uSky;uniform vec3 uF;uniform float uInk;uniform float uGlow;uniform vec4 uN;varying vec3 vN;varying vec3 vC;varying float vD;varying vec2 vW;' +
+  'void main(){float fog=max(clamp((vD-uF.x)/uF.y,0.0,uF.z),uN.w*clamp((distance(vW,uN.xy)-uN.z)/2.5,0.0,1.0));if(uInk>0.5){gl_FragColor=vec4(mix(vec3(0.043,0.043,0.06),uSky,fog),1.0);return;}' +
   'vec3 n=normalize(vN);float d=max(dot(n,uL),0.0);float t=d>0.62?1.0:(d>0.22?0.8:0.6);vec3 c=vC*mix(t,1.0,uGlow);gl_FragColor=vec4(mix(c,uSky,fog),1.0);}';
 var prog, A = {}, U = {}, STAT = null, INK = null, UB = {}, SKY = [0.97, 0.78, 0.55];
 function sh(t, s) { var o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; }
@@ -70,7 +70,7 @@ function initGL() {
   if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error('programa');
   gl.useProgram(prog);
   ['aP', 'aN', 'aC'].forEach(function (k) { A[k] = gl.getAttribLocation(prog, k); });
-  ['uVP', 'uM', 'uT', 'uCam', 'uL', 'uSky', 'uInk', 'uGlow', 'uF'].forEach(function (k) { U[k] = gl.getUniformLocation(prog, k); });
+  ['uVP', 'uM', 'uT', 'uCam', 'uL', 'uSky', 'uInk', 'uGlow', 'uF', 'uN'].forEach(function (k) { U[k] = gl.getUniformLocation(prog, k); });
   var st = { P: [], N: [], C: [] }, ink = { P: [], N: [], C: [] };
   bake(st, 'cil', 0, -0.6, 0, W.ISLA.r, 0.6, W.ISLA.r, 0, hexRGB(W.ISLA.c), 0); bake(ink, 'cil', 0, -0.6, 0, W.ISLA.r, 0.6, W.ISLA.r, 0, [0, 0, 0], 0.25);
   bake(st, 'cil', 0, -3.2, 0, W.ISLA.r - 1, 2.6, W.ISLA.r - 1, 0, hexRGB('#6b4a3a'), 0);
@@ -108,13 +108,14 @@ var COLS = W.PIEZAS.filter(function (p) { return p.sol; }).map(function (p) {
   return p.f === 'caja' ? { x: p.p[0], z: p.p[2], r: Math.max(0.35, Math.min(p.s[0], p.s[2]) / 2 + 0.05), box: p } : { x: p.p[0], z: p.p[2], r: p.s[0] + 0.05 };
 });
 function look3() { return S.look || { skin: 0, shirt: 0, hair: 0 }; }
-function stats() { return C.combat(S); }
+function stats() { var s = C.combat(S); if (TR && TR.buf) { s = Object.assign({}, s); s.atk *= TR.buf.atk; s.maxHp *= TR.buf.hp; } return s; }
 function load() {
   var raw = null; try { raw = localStorage.getItem(SKEY); } catch (e) { }
   S = raw ? C.deserialize(raw) : null;
   if (!S) { VISITA = true; S = C.newState({ name: 'Visitante', origin: 'discipulo', now: Date.now() }); }
   var st = stats(); PL.max = st.maxHp; PL.hp = S.hp > 0 ? Math.min(S.hp, PL.max) : PL.max;
   var ini = W.INICIO[S.zone] || W.INICIO.plaza; PL.x = ini[0]; PL.z = ini[1];
+  if (!VISITA && S.pend) { var rp = C.applyTour(S, S.pend.r); setTimeout(function () { toast('Abandonaste el torneo: puesto #' + rp.rank + ' (−' + rp.pct + '% de poder)', true); }, 600); localStorage.setItem(SKEY, C.serialize(S)); }
   if (!VISITA) { var off = C.offline(S, Date.now()); if (off && off.oro > 0) toast('Mientras no jugabas tu negocio ganó ● ' + C.fmt(off.oro)); }
   $('cvTxt').innerHTML = VISITA ? 'No hay partida en este dispositivo: juegas en <b>modo visita</b> (no se guarda). Crea tu personaje en el juego 2D y vuelve: aquí estará tu mismo personaje.'
     : 'Hola, <b>' + esc(S.name) + '</b>. Es tu misma partida (⚡ ' + C.fmt(C.poder(S)) + '): lo que ganes aquí también vale en el 2D.';
@@ -141,7 +142,7 @@ function hud() {
   var z = zonaDe(PL.x, PL.z); if (z !== zonaAct) { zonaAct = z; if (z && !VISITA) C.ev(S, 'visit', { z: z }); $('zN').textContent = z ? C.ZONES[z].n : 'Camino'; }
   var a = $('bAct'), by = $('bBuy');
   if (zonaAct === 'bosque' && BAG.n) $('zN').textContent = C.ZONES.bosque.n + ' · bolsa ● ' + C.fmt(BAG.o) + ' ✧' + BAG.ch;
-  if (near && !ARENA[near.k]) { a.hidden = false; a.textContent = near.k === 'cofre' ? (CT[near.cofre] > 0 ? 'VACÍO · ' + Math.ceil(CT[near.cofre]) + ' s' : 'ABRIR COFRE') : near.k === 'huerto' ? (S.farm.p.some(function (x) { return x >= 1; }) ? 'COSECHAR' : 'REGAR') : ({ entrenar: 'ENTRENAR', oro: 'GANAR ORO', info: 'HABLAR', torneo: 'HABLAR' })[near.k] || 'ACCIÓN'; } else a.hidden = true;
+  if (near && !ARENA[near.k]) { a.hidden = false; a.textContent = near.k === 'cofre' ? (CT[near.cofre] > 0 ? 'VACÍO · ' + Math.ceil(CT[near.cofre]) + ' s' : 'ABRIR COFRE') : near.k === 'huerto' ? (S.farm.p.some(function (x) { return x >= 1; }) ? 'COSECHAR' : 'REGAR') : ({ entrenar: 'ENTRENAR', oro: 'GANAR ORO', info: 'HABLAR', torneo: 'TORNEO' })[near.k] || 'ACCIÓN'; } else a.hidden = true;
   if (near && near.k === 'oro') { var nb = nextBuy(); by.hidden = !nb; if (nb) { by.textContent = 'COMPRAR ' + nb.b.n + ' · ● ' + C.fmt(nb.c); by.disabled = nb.c > S.oro; } }
   else if (near && near.k === 'huerto') { var fc = C.farmCost(S, 'plot'); by.hidden = !fc; if (fc) { by.textContent = 'COMPRAR PARCELA · ● ' + C.fmt(fc); by.disabled = fc > S.oro; } } else by.hidden = true;
 }
@@ -170,18 +171,20 @@ function act() {
   }
   if (near.k === 'oro') { var o = C.tapOro(S); float('+● ' + C.fmt(o), 38, 2.4, 1.6); PL.hitT = 0.2; return; }
   if (near.npc && talk(near.npc)) return;
-  if (near.k === 'info' || near.k === 'torneo') { var n = near.npc && C.NPC[near.npc] ? C.NPC[near.npc].n : C.ZONES[near.zona].n; say(n, near.txt.replace(/^[^:]+: ?/, ''), near.k === 'torneo'); }
+  if (near.k === 'torneo') { openPan('tour'); return; }
+  if (near.k === 'info') { var n = near.npc && C.NPC[near.npc] ? C.NPC[near.npc].n : C.ZONES[near.zona].n; say(n, near.txt.replace(/^[^:]+: ?/, ''), near.k === 'torneo'); }
 }
 function buy() { if (near && near.k === 'huerto') { if (C.farmBuy(S, 'plot')) { toast('¡Parcela nueva! Ya tienes ' + S.farm.p.length); save(); } return; } var nb = nextBuy(); if (nb && C.buyB(S, nb.b.id)) { var pr = C.prod(S); toast('¡' + nb.b.n + ' construido! Ahora produce ● ' + (pr < 10 ? pr.toFixed(1) : C.fmt(pr)) + '/s'); save(); } }
 function hit() {
   if (PL.cd > 0 || PL.dead) return; var st = stats(); PL.cd = st.cd; PL.hitT = 0.22; var el = C.eqB(S).el, any = false;
+  PL.combo = time - (PL.lastHit || -9) < 0.9 ? (PL.combo || 0) + 1 : 1; PL.lastHit = time; var c3 = PL.combo % 3 === 0 ? st.combo3 || 1 : 1;
   FOE.forEach(function (f) {
     if (f.hp <= 0) return; var dx = f.x - PL.x, dz = f.z - PL.z, d = Math.hypot(dx, dz); if (d > 2.3) return;
-    var crit = Math.random() < st.crit, dm = st.atk * (crit ? 2 : 1) * C.afin(el, C.FOE_EL[f.t]);
+    var crit = Math.random() < st.crit, dm = st.atk * (crit ? 2 : 1) * c3 * C.afin(el, f.el || C.FOE_EL[f.t]);
     f.hp -= dm; f.kb = 0.25; f.x += dx / (d || 1) * 0.6; f.z += dz / (d || 1) * 0.6; any = true;
-    float(Math.round(dm) + (crit ? '!' : ''), f.x, 2, f.z, 'r');
+    float(Math.round(dm) + (crit ? '!' : '') + (c3 > 1 ? ' COMBO' : ''), f.x, 2, f.z, 'r'); if (f.wd > 0 && c3 > 1) f.wd = 0;
     if (f.hp <= 0 && f.t === 'sombra') float('se desvanece…', f.x, 2.6, f.z);
-    else if (f.hp <= 0) { var r = C.killReward(S, 'eco', f.eP); if (r) float('+' + r.g.toFixed(1) + ' poder  +● ' + r.o + (r.ch ? '  +✧' : ''), f.x, 2.8, f.z, 'g'); }
+    else if (f.hp <= 0 && !f.duel) { var r = C.killReward(S, f.t, f.eP); if (r) float('+' + r.g.toFixed(1) + ' poder  +● ' + r.o + (r.ch ? '  +✧' : ''), f.x, 2.8, f.z, 'g'); }
   });
   if (!any && near && near.k === 'entrenar') act();
 }
@@ -207,15 +210,18 @@ function bolsa(dt) {
 }
 function soltarBolsa(why) { if (!BAG.n) return; toast(why + ': se te cayó la bolsa (● ' + C.fmt(BAG.o) + ')', true); BAG = { o: 0, ch: 0, gem: 0, n: 0 }; }
 var DIF = ED.id === 'anima' ? [0.7, 1, 1.3] : [1, 1, 1];
+function golpeRival(f, st) { var dm = f.dmg * (1 - st.def) * (DIF[S.cfg ? S.cfg.dif | 0 : 1] || 1) * (f.el ? C.afin(f.el, C.eqB(S).el) : 1); PL.hp -= dm; float('-' + Math.round(dm), PL.x, 2.4, PL.z, 'r'); }
 function foes(dt) {
   var st = stats();
   FOE.forEach(function (f) {
-    if (f.hp <= 0) return; var dx = PL.x - f.x, dz = PL.z - f.z, d = Math.hypot(dx, dz); f.a = Math.atan2(dx, dz); f.cd -= dt; f.kb = Math.max(0, f.kb - dt);
-    if (d > 1.3 && !f.kb) { f.x += dx / d * f.sp * dt; f.z += dz / d * f.sp * dt; }
+    if (f.hp <= 0 || (f.duel && TR && TR.cd > 0)) return; var dx = PL.x - f.x, dz = PL.z - f.z, d = Math.hypot(dx, dz); f.a = Math.atan2(dx, dz); f.cd -= dt; f.kb = Math.max(0, f.kb - dt);
+    if (f.wd > 0) { if ((f.wd -= dt) <= 0) { f.wd = 0; f.cd = C.FOES[f.t].cd; if (d <= 1.7 && !PL.dead) golpeRival(f, st); else float('¡FALLÓ!', f.x, 2.4, f.z, 'g'); } }
+    else if (d > 1.3 && !f.kb) { f.x += dx / d * f.sp * dt; f.z += dz / d * f.sp * dt; }
     else if (d <= 1.4 && f.cd <= 0 && !PL.dead && f.t === 'sombra') { f.cd = 2.5; soltarBolsa('Una Sombra te asustó'); PL.x -= dx / (d || 1) * -2.2; PL.z -= dz / (d || 1) * -2.2; collide(); }
+    else if (d <= 1.4 && f.cd <= 0 && !PL.dead && C.FOES[f.t].pvp) { f.wd = C.FOES[f.t].wind; }
     else if (d <= 1.4 && f.cd <= 0 && !PL.dead) {
-      f.cd = C.FOES.eco.cd; var dm = f.dmg * (1 - st.def) * (DIF[S.cfg ? S.cfg.dif | 0 : 1] || 1); PL.hp -= dm; float('-' + Math.round(dm), PL.x, 2.4, PL.z, 'r');
-      if (PL.hp <= 0) { PL.dead = 1.5; S.cnt.deaths++; soltarBolsa('Caíste en el Bosque'); toast('Caíste. Vuelves a la Plaza sin perder nada.', true); }
+      f.cd = C.FOES[f.t].cd; var dm = f.dmg * (1 - st.def) * (DIF[S.cfg ? S.cfg.dif | 0 : 1] || 1) * (f.el ? C.afin(f.el, C.eqB(S).el) : 1); PL.hp -= dm; float('-' + Math.round(dm), PL.x, 2.4, PL.z, 'r');
+      if (PL.hp <= 0 && !TR) { PL.dead = 1.5; S.cnt.deaths++; soltarBolsa('Caíste en el Bosque'); toast('Caíste. Vuelves a la Plaza sin perder nada.', true); }
     }
   });
 }
@@ -278,7 +284,7 @@ function questBox() {
   if ((!o || o.k === 'none') && u) { pr = C.cronProg(S); A = 'CRÓNICA Nº ' + (S.cron.n + 1) + ' · CAPÍTULO ' + (u.c + 1) + '/3'; T = C.HILOI[u.h].t; H = C.cronHint(S); }
   else { pr = C.stepProg(S); A = (st.act <= 4 ? 'ACTO ' + ['I', 'II', 'III', 'IV'][st.act - 1] : 'EPÍLOGO') + ' · MISIÓN ' + (S.story.i + 1); T = st.t; H = C.stepHint(S); }
   $('qA').textContent = A; $('qT').textContent = T; $('qH').textContent = H + (pr[1] > 1 ? ' · ' + C.fmt(pr[0]) + '/' + C.fmt(pr[1]) : '');
-  $('qP').style.width = Math.min(100, pr[0] / pr[1] * 100) + '%'; $('qc').hidden = false;
+  $('qP').style.width = Math.min(100, pr[0] / pr[1] * 100) + '%'; $('qc').hidden = !!TR;
 }
 function storyCheck() {
   if (busy() || VISITA || QUIET) return;
@@ -379,8 +385,8 @@ var ACTS = {
 };
 $('pc').addEventListener('click', function (e) { var b = e.target.closest('[data-a]'); if (b && !b.disabled && ACTS[b.dataset.a]) ACTS[b.dataset.a](b.dataset.v || ''); });
 $('dlg').addEventListener('pointerdown', function (e) { e.preventDefault(); dlgNext(); });
-$('bMenu').addEventListener('click', function () { if (!DLG) openPan('mision'); });
-$('qc').addEventListener('click', function () { if (!DLG) openPan(S.cron.cur && C.stepObj(S).k === 'none' ? 'cron' : 'mision'); });
+$('bMenu').addEventListener('click', function () { if (!busy()) openPan('mision'); });
+$('qc').addEventListener('click', function () { if (!busy()) openPan(S.cron.cur && C.stepObj(S).k === 'none' ? 'cron' : 'mision'); });
 /* cosméticos visibles: capa, aura y rastro (los mismos del 2D) */
 var RASTRO = [];
 function visRGB(cat) { var c = C.visColor(S, cat); return c === 'el' ? hexRGB(C.EL[C.eqB(S).el].c) : c ? hexRGB(c) : null; }
@@ -391,6 +397,145 @@ function cosmeticos(dt) {
   if (ra && PL.walk !== RASTRO.w) { RASTRO.w = PL.walk; if (!RASTRO.length || Math.hypot(RASTRO[0].x - PL.x, RASTRO[0].z - PL.z) > 0.5) RASTRO.unshift({ x: PL.x, z: PL.z, l: 1 }); }
   RASTRO.forEach(function (r) { r.l -= dt * 1.6; if (ra && r.l > 0) part('caja', r.x, 0.08, r.z, 0.32 * r.l, 0.05, 0.32 * r.l, r.l * 3, ra, 1); });
   while (RASTRO.length && RASTRO[RASTRO.length - 1].l <= 0) RASTRO.pop();
+}
+
+/* ---------------- Torneo Mundial en 3D: la Noche, el Cerco y los duelos (makeField, nightOrder, aliveAt, duelP, rankLoss y applyTour de core.js) ---------------- */
+var TR = null, COL = { x: 0, z: -40, r: 12 }, RONDAS = ['DIECISEISAVOS', 'OCTAVOS', 'CUARTOS DE FINAL', 'SEMIFINAL', 'GRAN FINAL'];
+function rnd(a, b) { return a + Math.random() * (b - a); }
+function sitio(lejos, r) { for (var k = 0; k < 30; k++) { var a = rnd(0, 6.283), d = rnd(2, r || COL.r), x = COL.x + Math.cos(a) * d, z = COL.z + Math.sin(a) * d; if (Math.hypot(x - PL.x, z - PL.z) >= (lejos || 0)) return { x: x, z: z }; } return { x: COL.x, z: COL.z + 6 }; }
+function tb(t) { $('tb').textContent = t; $('tb').hidden = !t; }
+function tourStart(lg) {
+  var L = C.league(lg);
+  if (C.poder(S) < L.req) { toast('Necesitas ' + C.fmt(L.req) + ' de Poder para la ' + L.n, true); return; }
+  TR = { L: L, field: C.makeField(S, Math.random, L.id), P: Math.max(C.poder(S), C.TOUR.req) * L.pw, ph: 'night', go: 0, t: 0, out: 0, round: 0, buf: { atk: 1, hp: 1 }, fuel: 100, shT: 0, pendT: 0, ll: [], sh: [], bots: [], feed: '' };
+  TR.order = C.nightOrder(TR.field, TR.P, Math.random); C.setPend(S, 100); save();
+  FOE = []; BAG = { o: 0, ch: 0, gem: 0, n: 0 }; PL.x = COL.x; PL.z = COL.z + 8; PL.hp = stats().maxHp; CAM.tz = Math.max(CAM.tz, 0.75);
+  for (var i = 0; i < 6; i++) TR.ll.push(sitio(3));
+  TR.order.slice(TR.order.length - 9).forEach(function (fi) { var p = sitio(3); TR.bots.push({ fi: fi, x: p.x, z: p.z, tx: p.x, tz: p.z, t: 0, a: 0, w: 0 }); });
+  openPan('cine', { t: 'LA NOCHE DEL ECLIPSE', s: L.ic + ' ' + L.n + ' · Fase 1 de 3 · Sobrevive ' + L.night + ' segundos. Tu luz congela a las Sombras: mírales de frente y recoge llamas para que no se apague.', cb: function () { TR.go = 1; } });
+}
+function caer(n) {
+  while (99 - TR.out > n && TR.out < TR.order.length) { var fi = TR.order[TR.out++]; TR.feed = '✖ ' + TR.field[fi].n + (TR.ph === 'night' ? ' cayó en la oscuridad' : ' quedó fuera del cerco'); TR.bots = TR.bots.filter(function (b) { return b.fi !== fi; }); }
+  if ((TR.pendT -= DT) <= 0) { TR.pendT = 1; C.setPend(S, 99 - TR.out + 1); }
+}
+function luzR() { return (60 + TR.fuel * 1.1) / 40; }
+function iluminada(e) {
+  var dx = e.x - PL.x, dz = e.z - PL.z, d = Math.hypot(dx, dz); if (d < luzR() * 0.85) return true;
+  if (TR.fuel <= 0 || d > 6.75) return false; return (dx * Math.sin(PL.a) + dz * Math.cos(PL.a)) / (d || 1) > Math.cos(0.5);
+}
+function vagar(dt) { TR.bots.forEach(function (b) { if ((b.t -= dt) <= 0) { var p = sitio(0, TR.ph === 'cerco' ? cercoR() * 0.8 : COL.r); b.tx = p.x; b.tz = p.z; b.t = rnd(2, 5); } var dx = b.tx - b.x, dz = b.tz - b.z, d = Math.hypot(dx, dz); if (d > 0.3) { b.x += dx / d * 2.4 * dt; b.z += dz / d * 2.4 * dt; b.a = Math.atan2(dx, dz); b.w += dt * 9; } }); }
+function cercoR() { return (13.2 - 8.4 * C.clamp(TR.ct / C.TOUR.cercoT, 0, 1)) * 0.8; }
+function tourStep(dt) {
+  if (!TR.go) return;
+  var d = Math.hypot(PL.x - COL.x, PL.z - COL.z); if (d > COL.r) { PL.x = COL.x + (PL.x - COL.x) / d * COL.r; PL.z = COL.z + (PL.z - COL.z) / d * COL.r; }
+  var st = stats();
+  if (TR.ph === 'night') {
+    TR.t += dt; TR.fuel = Math.max(0, TR.fuel - 1.45 * dt); vagar(dt);
+    TR.ll.forEach(function (l, i) { if (Math.hypot(l.x - PL.x, l.z - PL.z) < 1.2) { TR.fuel = Math.min(100, TR.fuel + 38); float('+LUZ', PL.x, 2.6, PL.z, 'g'); TR.ll[i] = sitio(4); } });
+    TR.shT += dt; var want = Math.min(9 + TR.L.i, 3 + TR.L.i + Math.floor(TR.t / 11)); if (TR.sh.length < want && TR.shT > 2) { TR.shT = 0; var p = sitio(9.5); TR.sh.push({ x: p.x, z: p.z, burn: 0, lit: 0, a: 0 }); }
+    TR.sh.forEach(function (e) {
+      e.lit = iluminada(e);
+      if (e.lit) { e.burn += dt; if (e.burn > 1.3) { var q = sitio(9.5); e.x = q.x; e.z = q.z; e.burn = 0; } return; }
+      e.burn = Math.max(0, e.burn - dt * 0.5);
+      var sp = 2.2 * (TR.fuel <= 0 ? 1.35 : 1) * (1 + TR.t / 150), dx = PL.x - e.x, dz = PL.z - e.z, l = Math.hypot(dx, dz) || 1; e.a = Math.atan2(dx, dz);
+      e.x += dx / l * sp * dt; e.z += dz / l * sp * dt;
+      if (l < 0.6) { var dm = st.maxHp * 0.21; PL.hp -= dm; float('-' + Math.round(dm), PL.x, 2.4, PL.z, 'r'); var q2 = sitio(9.5); e.x = q2.x; e.z = q2.z; }
+    });
+    caer(C.aliveAt(TR.t, TR.L.night));
+    var left = Math.max(0, TR.L.night - TR.t);
+    tb('NOCHE · ' + Math.ceil(left) + ' s · QUEDAN ' + (99 - TR.out + 1) + ' · LUZ ' + Math.round(TR.fuel) + '%' + (TR.feed ? '\n' + TR.feed : ''));
+    if (PL.hp <= 0) { tourLose(); return; }
+    if (left <= 0) { TR.go = 0; TR.sh = []; C.setPend(S, 32); save(); toast('¡SOBREVIVISTE! Top 32'); openPan('cine', { t: 'EL CERCO', s: 'Fase 2 de 3 · La niebla se cierra durante 60 s. Quédate dentro del círculo, esquiva a los Ecos y usa las llamas para curarte. Pasan 16.', cb: cercoGo }); }
+    return;
+  }
+  if (TR.ph === 'cerco') {
+    TR.ct += dt; vagar(dt); var r = cercoR();
+    TR.ll.forEach(function (l, i) { if (Math.hypot(l.x - PL.x, l.z - PL.z) < 1.2) { PL.hp = Math.min(st.maxHp, PL.hp + st.maxHp * 0.15); float('+15% VIDA', PL.x, 2.6, PL.z, 'g'); TR.ll[i] = sitio(0, cercoR() * 0.8); } });
+    TR.cd2 -= dt; if (Math.hypot(PL.x - COL.x, PL.z - COL.z) > r && TR.cd2 <= 0) { TR.cd2 = 0.5; PL.hp -= st.maxHp * 0.07; float('¡VUELVE AL CÍRCULO!', PL.x, 2.8, PL.z, 'r'); }
+    TR.cs -= dt; var nf = FOE.filter(function (f) { return f.hp > 0; }).length;
+    if (TR.cs <= 0 && nf < 5 + TR.L.i) { TR.cs = 3.2; var a = rnd(0, 6.283), t = Math.random() < 0.6 ? 'eco' : 'lobo', eP = TR.P * 0.5, fs = C.foeStats(t, eP); FOE.push({ t: t, ar: 'tour', x: COL.x + Math.cos(a) * r * 0.9, z: COL.z + Math.sin(a) * r * 0.9, hp: fs.hp, max: fs.hp, dmg: fs.dmg, sp: C.FOES[t].sp / 40, eP: eP, cd: 1.5, die: 0.6, kb: 0, a: 0 }); }
+    caer(C.aliveAt2(TR.ct));
+    var left2 = Math.max(0, C.TOUR.cercoT - TR.ct);
+    tb('CERCO · ' + Math.ceil(left2) + ' s · QUEDAN ' + (99 - TR.out + 1) + ' · PASAN 16' + (TR.feed ? '\n' + TR.feed : ''));
+    if (PL.hp <= 0) { tourLose(); return; }
+    if (left2 <= 0) cercoWin();
+    return;
+  }
+  if (TR.ph === 'duel') {
+    var f = TR.opp;
+    if (TR.cd > 0) { TR.cd -= dt; f.cd = 1; tb('VS ' + f.n + ' · PODER ' + C.fmt(f.eP) + ' · ' + (TR.cd > 0 ? Math.ceil(TR.cd) : '¡PELEA!')); return; }
+    TR.dt += dt; var left3 = Math.max(0, (TR.boss ? 120 : 60) - TR.dt);
+    tb('VS ' + f.n + ' · ' + Math.ceil(left3) + ' s · TÚ ' + Math.round(Math.max(0, PL.hp) / st.maxHp * 100) + '% · RIVAL ' + Math.round(Math.max(0, f.hp) / f.max * 100) + '%');
+    if (f.hp <= 0) duelEnd(true); else if (PL.hp <= 0) duelEnd(false); else if (left3 <= 0) duelEnd(PL.hp / st.maxHp >= f.hp / f.max);
+  }
+}
+function cercoGo() { TR.ph = 'cerco'; TR.ct = 0; TR.cs = 0; TR.cd2 = 0; TR.pendT = 0; TR.feed = ''; TR.ll = []; for (var i = 0; i < 4; i++) TR.ll.push(sitio(2, 8)); PL.hp = Math.max(PL.hp, stats().maxHp * 0.6); TR.go = 1; }
+function cercoWin() {
+  TR.go = 0; FOE = []; TR.bots = []; TR.ll = [];
+  var surv = TR.order.slice(TR.out).map(function (i) { return { i: i, p: TR.field[i].p }; }); surv.push({ i: -1, p: C.poder(S) }); surv.sort(function (a, b) { return b.p - a.p; });
+  var br = []; for (var k = 0; k < surv.length / 2; k++) { br.push(surv[k]); br.push(surv[surv.length - 1 - k]); }
+  TR.br = br; TR.round = 1; C.setPend(S, 16); save(); toast('¡PASASTE EL CERCO! Top 16'); nextDuel();
+}
+function nextDuel() { var me = 0; TR.br.forEach(function (x, i) { if (x.i === -1) me = i; }); var o = TR.br[me ^ 1]; TR.vs = { b: TR.field[o.i], p: o.p }; openPan('strat'); }
+function duelGo(o) {
+  var fs = C.foeStats(o.t, o.eP, o.el); TR.ph = 'duel'; TR.go = 1; TR.cd = 3; TR.dt = 0; TR.boss = o.t === 'vant'; FOE = [];
+  PL.x = COL.x - 4; PL.z = COL.z + 4; PL.hp = stats().maxHp; PL.dead = 0;
+  TR.opp = { t: o.t, ar: 'tour', duel: 1, n: o.n, el: o.el, h: o.h, x: COL.x + 4, z: COL.z + 4, hp: fs.hp, max: fs.hp, dmg: fs.dmg, sp: C.FOES[o.t].sp / 40, eP: o.eP, cd: 3, die: 0.6, kb: 0, a: 0 };
+  FOE.push(TR.opp); tb('');
+}
+function duelEnd(won) {
+  var f = TR.opp, frac = 1 - Math.max(0, f.hp) / f.max; TR.go = 0; FOE = [];
+  if (TR.boss) { var w = won; TR = null; tb(''); PL.hp = stats().maxHp; PL.x = COL.x; PL.z = COL.z + 8; if (w) { C.ev(S, 'boss', { who: 'vant' }); save(); storyCheck(); } else toast('Vant te venció. Gana otro torneo para volver a enfrentarlo.', true); return; }
+  if (!won) { tourEnd(C.rankLoss(TR.round, frac)); return; }
+  toast('¡VICTORIA!');
+  var nb = []; for (var i = 0; i < TR.br.length; i += 2) { var a = TR.br[i], b = TR.br[i + 1]; nb.push(a.i === -1 ? a : b.i === -1 ? b : Math.random() < C.duelP(a.p, b.p) ? a : b); }
+  TR.round++; if (nb.length === 1) { tourEnd(1); return; }
+  var r2 = []; for (i = 0; i < nb.length / 2; i++) { r2.push(nb[i]); r2.push(nb[nb.length - 1 - i]); }
+  TR.br = r2; C.setPend(S, nb.length); save(); nextDuel();
+}
+function tourLose() { tourEnd(TR.ph === 'duel' ? C.rankLoss(TR.round, 0) : 99 - TR.out + 1); }
+function tourEnd(rk) {
+  var lg = TR.L.id; TR.go = 0; FOE = []; tb('');
+  var res = C.applyTour(S, rk, lg); S.bots.forEach(function (b) { if (Math.random() < 0.3) b.p *= 1 - Math.random() * 0.3; }); save();
+  openPan('tres', res);
+}
+function tourBack(res) {
+  TR = null; PL.dead = 0; PL.hp = stats().maxHp; PL.x = COL.x; PL.z = COL.z + 8;
+  if (res.rank === 1 && C.STORY[S.story.i].id === 'c5') dialog([['vant', 'Felicidades, campeón. Sube a mi palco… y veamos cuánto vale tu poder contra el de miles.']], function () {
+    TR = { buf: { atk: 1.1, hp: 1.1 }, L: C.league('') }; openPan('cine', { t: 'EL PALCO DEL ANFITRIÓN', s: 'Vant pelea con el poder robado de miles. No te quedes quieto.', cb: function () { duelGo({ t: 'vant', eP: C.poder(S) * 1.25, n: 'VANT', el: 'sombra', h: 280 }); } });
+  });
+  else storyCheck();
+}
+PANS.tour = function () {
+  var p = C.poder(S), h = '<span class="k">COLISEO DEL ECLIPSE · 100 JUGADORES</span><h2>Torneo Mundial</h2><div class="vin">FASE 1 · LA NOCHE: sobrevive a las Sombras con tu luz (100 → 32).<br>FASE 2 · EL CERCO: la niebla se cierra; quédate dentro (32 → 16).<br>FASE 3 · DUELOS: hasta la final, con una ventaja antes de cada uno.<br>REGLA: pierdes el % de tu poder igual a tu puesto. Campeón = 0%.</div>';
+  h += '<p>El 25% de lo que pierdas vuelve como Legado. Tus brazaletes, equipo, casa y negocios nunca se pierden.' + (S.cnt.tours === 0 ? ' <b>Primer torneo: el amuleto de Pip limita la pérdida al 25%.</b>' : '') + '</p><p class="k">TU PODER ⚡ ' + C.fmt(p) + '</p>';
+  C.LEAGUES.forEach(function (L) { var ok = p >= L.req, tr = S.trof[L.id]; h += '<div class="it"><span class="tx"><b>' + L.ic + ' ' + L.n + '</b>Requiere ' + C.fmt(L.req) + ' ⚡ · premios ×' + L.rw + ' · Noche ' + L.night + ' s' + (tr ? ' · tu mejor: #' + tr : '') + '</span>' + (ok && !VISITA ? bt('tourGo', L.id, 'Inscribirme', 'red') : '<span class="tag">🔒</span>') + '</div>'; });
+  return h + bt('close', '', 'Ahora no', 'blk');
+};
+PANS.cine = function (a) { return '<span class="k">' + esc(ED.name.toUpperCase()) + '</span><h2>' + esc(a.t) + '</h2><p>' + esc(a.s) + '</p>' + bt('cineOk', '', '¡Comenzar!', 'red'); };
+PANS.strat = function () {
+  var b = TR.vs.b, me = C.eqB(S).el, af = C.afin(me, b.el), ad = C.afin(b.el, me), h = '<span class="k">TORNEO · ' + RONDAS[Math.min(TR.round, 4)] + ' · PAUSA ESTRATÉGICA</span><h2>VS ' + esc(b.n) + '</h2>';
+  h += '<p>' + C.EL[b.el].ic + ' ' + C.EL[b.el].n + ' · Poder ' + C.fmt(TR.vs.p) + ' · Tú: ' + C.fmt(C.poder(S)) + '</p><div class="vin">Tú haces ' + (af > 1 ? '×1.25 ✔' : af < 1 ? '×0.8 ✖' : 'daño normal') + ' · te hace ' + (ad > 1 ? '×1.25 ✖' : ad < 1 ? '×0.8 ✔' : 'daño normal') + '</div>';
+  if (S.brz.length > 1) { h += '<p class="k">CAMBIA DE BRAZALETE</p>'; S.brz.forEach(function (x) { var a2 = C.afin(x.el, b.el); h += bt('stratEq', x.id, C.EL[x.el].ic + ' ' + C.TIERS[x.t].n + (a2 > 1 ? ' ✔' : a2 < 1 ? ' ✖' : ''), x.id === S.eq ? 'red' : 'blk') + ' '; }); }
+  return h + '<p class="k">ELIGE UNA VENTAJA (SE ACUMULA)</p>' + '<button class="opt" data-a="strat" data-v="atk">🎯 Concentración<small>Daño +12% (llevas ×' + TR.buf.atk.toFixed(2) + ')</small></button><button class="opt b" data-a="strat" data-v="hp">🛡️ Guardia<small>Vida máxima +15% (llevas ×' + TR.buf.hp.toFixed(2) + ')</small></button>';
+};
+PANS.tres = function (r) {
+  var q = r.rank === 1 ? 'Ganaste sin quitarle nada a nadie… ¿o no? Mira quién aplaude en el palco.' : r.rank <= 10 ? 'Tan cerca. El poder vuelve; la experiencia se queda.' : r.rank <= 32 ? 'Sobreviviste a la Noche. Eso ya es mucho.' : 'Caer es parte del camino. Lo que perdiste lo puedes recuperar; lo que aprendiste, no se pierde.';
+  return '<span class="k">' + esc(C.league(r.liga).n.toUpperCase()) + ' · RESULTADO</span><h2>Puesto #' + r.rank + '</h2><p><b>' + (r.rank === 1 ? '¡Campeón! No pierdes nada.' : '−' + r.pct + '% de tu poder' + (r.capped ? ' (amuleto de Pip)' : '')) + '</b></p>' +
+    '<p>Poder: ' + C.fmt(r.p0) + ' → ' + C.fmt(r.p1) + '<br>Legado: +' + r.lg.toFixed(1) + ' · Premio: +' + C.fmt(r.oro) + ' ● · +' + r.gem + ' ◆</p><div class="vin">“' + q + '”</div>' + bt('resOk', '', 'Continuar', 'red');
+};
+ACTS.tourGo = function (v) { closePan(); tourStart(v); };
+ACTS.cineOk = function () { var cb = PAN.a.cb; closePan(); cb(); };
+ACTS.stratEq = function (v) { C.equip(S, +v); renderPan(); };
+ACTS.strat = function (v) { if (v === 'atk') TR.buf.atk *= 1.12; else TR.buf.hp *= 1.15; closePan(); var b = TR.vs.b; duelGo({ t: 'duelo', eP: TR.vs.p, n: b.n, el: b.el, h: b.h }); };
+ACTS.resOk = function () { var r = PAN.a; closePan(); tourBack(r); };
+function drawTour() {
+  if (!TR || !TR.ph) return;
+  TR.ll.forEach(function (l, i) { part('cono', l.x, 0, l.z, 0.35, 0.9 + Math.sin(time * 8 + i) * 0.15, 0.35, time, hexRGB(TR.ph === 'cerco' ? '#2dffb3' : '#ffb02e'), 1); });
+  TR.sh.forEach(function (e) { var k = e.lit ? 0.85 : 1; part('cono', e.x, 0, e.z, 0.7 * k, 2.4 * k, 0.7 * k, 0, e.lit ? [0.36, 0.33, 0.44] : hexRGB('#0b0b0f')); part('caja', e.x + Math.sin(e.a) * 0.4, 1.7 * k, e.z + Math.cos(e.a) * 0.4, 0.45 * k, 0.1, 0.1, e.a, hexRGB('#f2e8d5'), 1); });
+  TR.bots.forEach(function (b) { var B = TR.field[b.fi]; person(b.x, b.z, b.a, { skin: B.h % 5, shirt: B.h % 8, hair: B.h % 6 }, hexRGB(C.EL[B.el].c), b.w, 0, 1); });
+  if (TR.ph === 'cerco') { var r = cercoR(); for (var i = 0; i < 28; i++) { var a = i / 28 * 6.283 + time * 0.2; part('caja', COL.x + Math.cos(a) * r, 0.6 + Math.sin(time * 3 + i) * 0.2, COL.z + Math.sin(a) * r, 0.5, 1.2, 0.18, -a, hexRGB('#c77dff'), 1); } }
+  if (TR.ph === 'duel' && TR.opp && TR.opp.hp > 0) { var f = TR.opp, vt = f.t === 'vant'; if (f.wd > 0) part('cil', f.x, 0.05, f.z, 1.7, 0.03, 1.7, 0, hexRGB('#e0262f'), 1); person(f.x, f.z, f.a, { skin: f.h % 5, shirt: vt ? 4 : f.h % 8, hair: vt ? 0 : f.h % 6 }, hexRGB(C.EL[f.el] ? C.EL[f.el].c : '#a42cff'), time * (f.kb ? 0 : 9), f.cd > (C.FOES[f.t].cd - 0.2) ? 0.2 : 0, vt ? 1.25 : 1); part('caja', f.x, vt ? 3.1 : 2.6, f.z, 1.4 * C.clamp(f.hp / f.max, 0.02, 1), 0.14, 0.14, CAM.yaw + 1.5708, hexRGB('#e0262f'), 1); }
 }
 
 /* ---------------- simulación ---------------- */
@@ -422,10 +567,11 @@ function step(dt) {
     var px = PL.x, pz = PL.z; PL.x += mx * sp * dt; PL.z += mz * sp * dt; PL.a = Math.atan2(mx, mz); PL.walk += dt * 9 * l; collide(); cerrojo(px, pz);
   }
   PL.cd = Math.max(0, PL.cd - dt); PL.hitT = Math.max(0, PL.hitT - dt);
-  if (!FOE.some(function (f) { return f.hp > 0 && Math.hypot(f.x - PL.x, f.z - PL.z) < 6; })) PL.hp = Math.min(PL.max, PL.hp + st.regen * PL.max * dt * 3);
+  if (!TR && !FOE.some(function (f) { return f.hp > 0 && Math.hypot(f.x - PL.x, f.z - PL.z) < 6; })) PL.hp = Math.min(PL.max, PL.hp + st.regen * PL.max * dt * 3);
   near = null; var bd = 1e9;
   W.ESTACIONES.forEach(function (e) { var d = Math.hypot(e.x - PL.x, e.z - PL.z); if (d < e.r && d < bd && !ARENA[e.k]) { bd = d; near = e; } });
   if (!near) W.ESTACIONES.forEach(function (e) { if (ARENA[e.k] && Math.hypot(e.x - PL.x, e.z - PL.z) < e.r) near = e; });
+  if (TR) { near = null; tourStep(dt); }
   if (meter && (!near || near.k !== 'entrenar' || near.act !== meter.act)) { meter = null; $('meter').hidden = true; }
   if (meter) { meter.t += dt; $('mtK').style.left = ((Math.sin(meter.t * 2.6) + 1) / 2 * 100) + '%'; }
   spawnFoes(dt); foes(dt); bolsa(dt);
@@ -458,7 +604,8 @@ function draw() {
   var z = CAM.zoom, dist = 30 - 24 * z, B = W.ZONAS.filter(function (q) { return q.id === 'bosque'; })[0], nb = C.clamp(1 - (Math.hypot(PL.x - B.x, PL.z - B.z) - B.r + 2) / 8, 0, 1);
   NIEBLA += (nb - NIEBLA) * 0.05; var k = NIEBLA, sky = [SKY[0] + (0.36 - SKY[0]) * k, SKY[1] + (0.42 - SKY[1]) * k, SKY[2] + (0.45 - SKY[2]) * k];
   gl.viewport(0, 0, w, h); gl.clearColor(sky[0], sky[1], sky[2], 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-  gl.uniform3fv(U.uSky, sky); gl.uniform3f(U.uF, 60 - (57 - dist) * k, 80 - 66 * k, 0.85 + 0.07 * k);
+  var noche = TR && TR.ph === 'night'; if (noche) sky = [0.05, 0.04, 0.1];
+  gl.uniform3fv(U.uSky, sky); gl.uniform3f(U.uF, 60 - (57 - dist) * k, 80 - 66 * k, 0.85 + 0.07 * k); gl.uniform4f(U.uN, PL.x, PL.z, noche ? luzR() : 0, noche ? 1 : 0);
   var pitch = 1.08 - 0.78 * z, tx = PL.x, ty = 1.2, tz = PL.z;
   var eye = [tx + Math.sin(CAM.yaw) * Math.cos(pitch) * dist, ty + Math.sin(pitch) * dist, tz + Math.cos(CAM.yaw) * Math.cos(pitch) * dist];
   var VP = mul(persp(0.9, w / h, 0.3, 260), look(eye, [tx, ty, tz])); VPm = VP;
@@ -481,6 +628,7 @@ function draw() {
   W.COFRES.forEach(function (c, i) { if (CT[i] <= 0) part('caja', c.x, 1 + Math.sin(time * 3 + i) * 0.1, c.z, 0.3, 0.3, 0.3, time, hexRGB('#f0b429'), 1); else part('caja', c.x, 0.82, c.z - 0.35, 1.25, 0.7, 0.12, 0, hexRGB('#a8740c')); });
   /* NPC */
   NPCPOS.forEach(function (e, i) { var c = hexRGB(C.NPC[e.npc].c); person(e.x, e.z, Math.atan2(PL.x - e.x, PL.z - e.z), { skin: i % 5, shirt: 0, hair: 0 }, null, 0, 0, 1); part('cil', e.x, 2.6, e.z, 0.12, 0.5 + Math.sin(time * 3 + i) * 0.1, 0.12, 0, c, 1); });
+  drawTour();
   /* enemigos */
   FOE.forEach(function (f) {
     var k = f.hp > 0 ? 1 : Math.max(0.01, f.die / 0.6), bob = Math.sin(time * 6 + f.x) * 0.08;
@@ -522,6 +670,6 @@ function boot() {
 }
 if (QA) window.__bdp3d = {
   C: C, W: W, get S() { return S; }, PL: PL, CAM: CAM, get near() { return near; }, get foes() { return FOE; }, get draws() { return DRAWS; }, get fps() { return FPS; }, get visita() { return VISITA; },
-  start: start, act: act, hit: hit, buy: buy, save: save, get bag() { return BAG; }, get ct() { return CT; }, tp: function (x, z) { PL.x = x; PL.z = z; }, talk: talk, dlgNext: dlgNext, openPan: openPan, closePan: closePan, acts: ACTS, get dlg() { return DLG; }, get pan() { return PAN && PAN.n; }, set crw(v) { CRW = v; }, set quiet(v) { QUIET = v; }, storyCheck: storyCheck
+  start: start, act: act, hit: hit, buy: buy, save: save, get bag() { return BAG; }, get ct() { return CT; }, tp: function (x, z) { PL.x = x; PL.z = z; }, talk: talk, dlgNext: dlgNext, openPan: openPan, closePan: closePan, acts: ACTS, get dlg() { return DLG; }, get pan() { return PAN && PAN.n; }, set crw(v) { CRW = v; }, set quiet(v) { QUIET = v; }, storyCheck: storyCheck, get tr() { return TR; }, tourStart: tourStart
 };
 boot();
