@@ -2,7 +2,7 @@
 -- ARCHIVO GENERADO por tools/gen-roblox.js desde src/core.js — NO EDITAR A MANO.
 -- Índices: BLD[i].i y STI son base 0 (igual que en la versión HTML) para que las partidas sean compatibles.
 return {
-	VERSION = "0.9.0",
+	VERSION = "0.10.0",
 	SAVE_KEY = "bdp.save.v1",
 	M = "@m",
 	EL = {
@@ -1462,6 +1462,27 @@ return {
 			v = "styles",
 			n = 3,
 			g = 15
+		}, {
+			id = "cronica",
+			t = "Primera crónica",
+			d = "Termina una Crónica de Ánima",
+			v = "cron",
+			n = 1,
+			g = 5
+		}, {
+			id = "cronista",
+			t = "Cronista",
+			d = "Termina 10 Crónicas de Ánima",
+			v = "cron",
+			n = 10,
+			g = 15
+		}, {
+			id = "paz",
+			t = "De rival a amigo",
+			d = "Dale la mano a tu rival en una crónica",
+			v = "paz",
+			n = 1,
+			g = 10
 		}},
 	FISH = {{
 			id = "linterna",
@@ -1668,5 +1689,460 @@ return {
 			c = 9000,
 			d = "El aura fluye: +50% de aura por golpe y poder especial +10%."
 		}
+	},
+	TEMPS = {{
+			id = "marea",
+			n = "La Marea de Ecos",
+			ic = "🌊",
+			hilo = "amenaza",
+			c = "#39c8ff",
+			d = "Los Ecos se juntan en las Tierras Rotas. Las crónicas de peligro llegan más seguido.",
+			it = {"Rastro de Espuma", "Aura de Marea", "Capa de Marea"},
+			i = 0
+		}, {
+			id = "brasas",
+			n = "Brasas de la Forja",
+			ic = "⚒️",
+			hilo = "encargo",
+			c = "#ff7a2e",
+			d = "Llueven pedidos raros en la Forja. Las crónicas de encargos llegan más seguido.",
+			it = {"Rastro de Chispas", "Aura de Brasa", "Capa de Herrero"},
+			i = 1
+		}, {
+			id = "niebla",
+			n = "La Niebla Larga",
+			ic = "🌫️",
+			hilo = "perdido",
+			c = "#9fb3c8",
+			d = "La niebla baja del bosque y alguien siempre se pierde.",
+			it = {"Rastro de Bruma", "Aura de Linterna", "Capa de Niebla"},
+			i = 2
+		}, {
+			id = "cosecha",
+			n = "Cosecha de Luces",
+			ic = "🌾",
+			hilo = "fiesta",
+			c = "#f0b429",
+			d = "Tiempo de fiestas en el valle. Todos quieren una mano.",
+			it = {"Rastro de Pétalos", "Aura de Trigo", "Capa de la Cosecha"},
+			i = 3
+		}, {
+			id = "eclipse",
+			n = "El Eco del Coliseo",
+			ic = "🌑",
+			hilo = "rival",
+			c = "#a42cff",
+			d = "Los rivales vuelven a buscarte. Las crónicas de duelo llegan más seguido.",
+			it = {"Rastro de Sombra", "Aura de Eclipse", "Capa del Retador"},
+			i = 4
+		}, {
+			id = "cumbre",
+			n = "Vientos de la Cumbre",
+			ic = "🏔️",
+			hilo = "rumor",
+			c = "#2dffb3",
+			d = "El viento trae rumores del Códice. Las crónicas de misterio llegan más seguido.",
+			it = {"Rastro de Hojas", "Aura de Viento", "Capa del Cronista"},
+			i = 5
+		}},
+	TEMPSEL = {2, 4, 6},
+	ZOBJ = {
+		tierras = {{
+				k = "kill",
+				type = "eco",
+				n = 12
+			}, {
+				k = "kill",
+				type = "lobo",
+				n = 6
+			}, {
+				k = "kill",
+				type = "bandido",
+				n = 5
+			}, {
+				k = "kill",
+				n = 15
+			}},
+		dojo = {{
+				k = "train",
+				st = "fue",
+				n = 60
+			}, {
+				k = "perf",
+				st = "tec",
+				n = 6
+			}, {
+				k = "train",
+				st = "esp",
+				n = 4
+			}},
+		forja = {{
+				k = "anvil",
+				n = 30
+			}, {
+				k = "build",
+				n = 2
+			}, {
+				k = "cook",
+				n = 4
+			}},
+		plaza = {{
+				k = "fish",
+				n = 3
+			}},
+		huertos = {{
+				k = "harvest",
+				n = 12
+			}},
+		bosque = {{
+				k = "chest",
+				n = 2
+			}},
+		villa = {{
+				k = "cook",
+				n = 4
+			}, {
+				k = "visit",
+				z = "villa",
+				n = 1
+			}},
+		coliseo = {{
+				k = "tourney",
+				r = 60,
+				n = 1
+			}}
+	},
+	COSAS = {"una campana de tinta", "un farol que no se apaga", "una pluma de grulla", "un mapa dibujado a mano", "una semilla de luz", "un brazalete sin elemento", "una flauta de hueso", "una piedra que canta", "un tambor del Festival", "una cometa roja"},
+	FALL = {"Tico, el aprendiz", "Mara, la de la panadería", "el pequeño Ilo", "Nube, la cartera"},
+	HILOS = {{
+			id = "amenaza",
+			t = "La marea de Ecos",
+			m = "v",
+			w = {"kira", "elio", "sol", "dax"},
+			z = {{"tierras", "bosque"}, {"dojo", "forja"}, {"tierras"}},
+			lab = "la marea de {lugar}",
+			cap = {{{{"{quien}", "{yo}, algo está mal en {lugar}: los Ecos se juntan como si alguien los llamara."}, {"{quien}", "Ve y calma a los más cercanos. Quiero ver si vuelven."}}, {{"{quien}", "Anoche vi brillar {cosa} entre los Ecos de {lugar}. No es normal."}, {"{quien}", "Despeja la zona y mira de cerca. Con cuidado."}}}, {{{"{quien}", "Vuelven. Y cada vez son más. Hay que estar listos."}, {"{quien}", "Prepárate en {lugar}: lo que viene no se gana a la carrera."}}, {{"{quien}", "{amigo} dice que se puede pelear sin miedo si uno se prepara bien."}, {"{quien}", "Ve a {lugar}. Yo vigilo mientras tanto."}}}, {{{"{quien}", "Ahí está: el corazón de la marea, en {lugar}."}, {"{quien}", "Si lo calmas, los Ecos descansarán. Si no… volverán más fuertes."}}, {{"{quien}", "Todo apunta a {lugar}. Es ahora o nunca."}, {"{quien}", "No estás sola ni solo: mira a tu alrededor."}}}},
+			op = {{
+					t = "Liberar a los Ecos con calma",
+					m = "b",
+					an = "{yo} calmó la marea de Ecos de {lugar}, con {quien} vigilando. Los Ecos por fin descansaron."
+				}, {
+					t = "Romper la marea de un golpe",
+					m = "v",
+					an = "{yo} rompió la marea de Ecos de {lugar} de un solo golpe. {quien} todavía lo cuenta en las fogatas."
+				}},
+			i = 0
+		}, {
+			id = "perdido",
+			t = "Alguien no ha vuelto",
+			m = "b",
+			w = {"pip", "rosa", "nima", "elio"},
+			z = {{"plaza", "villa"}, {"bosque", "huertos"}, {"bosque", "tierras"}},
+			lab = "la búsqueda de {amigo}",
+			cap = {{{{"{quien}", "¿Has visto a {amigo}? Salió hacia {lugar} y no ha vuelto."}, {"{quien}", "Pregunta por ahí y ayuda a quien te encuentres. La gente habla más cuando le das una mano."}}, {{"{quien}", "{amigo} perdió {cosa}. Dice que no importa, pero lleva dos días sin sonreír."}, {"{quien}", "Empieza por {lugar}. Alguien tuvo que verlo."}}}, {{{"{quien}", "Encontraron huellas cerca de {lugar}. Pequeñas, como de alguien con prisa."}, {"{quien}", "Sigue el rastro. Sin hacer ruido."}}, {{"{quien}", "Una pista: {cosa} brilla de noche. Por eso lo buscan los Ecos."}, {"{quien}", "Ve a {lugar}. Si está ahí, lo verás."}}}, {{{"{quien}", "¡Ya sé dónde está! {amigo} está en {lugar} y no encuentra la salida."}, {"{quien}", "Ve por {amigo}. Yo preparo algo caliente para cuando vuelvan."}}, {{"{quien}", "{amigo} mandó una señal desde {lugar}. Está bien, pero tiene miedo."}, {"{quien}", "Una voz amiga vale más que cualquier brazalete. Ve."}}}},
+			op = {{
+					t = "Acompañar a {amigo} hasta su casa",
+					m = "b",
+					an = "{yo} encontró a {amigo} en {lugar} y caminó a su lado hasta la casa. {quien} lloró de alegría."
+				}, {
+					t = "Enseñarle a {amigo} el camino de vuelta",
+					m = "i",
+					an = "{yo} encontró a {amigo} en {lugar} y le enseñó a leer las estrellas para no perderse nunca más."
+				}},
+			i = 1
+		}, {
+			id = "encargo",
+			t = "Un encargo imposible",
+			m = "i",
+			w = {"tobias", "rosa", "dax", "ren"},
+			z = {{"forja", "huertos"}, {"tierras", "plaza"}, {"forja", "dojo"}},
+			lab = "el encargo de {cosa}",
+			cap = {{{{"{quien}", "Me llegó un pedido raro: {cosa} para el Festival. Nadie en Ánima lo ha hecho nunca."}, {"{quien}", "Empecemos por lo básico en {lugar}. Las manos aprenden antes que la cabeza."}}, {{"{quien}", "{amigo} quiere {cosa} y yo ya no tengo la fuerza de antes."}, {"{quien}", "Ven a {lugar} y trabajemos juntos."}}}, {{{"{quien}", "Falta un material que solo se consigue en {lugar}."}, {"{quien}", "Tráelo y no le digas a nadie para qué es: es sorpresa."}}, {{"{quien}", "El encargo necesita algo de valor. Y el valor se gana en {lugar}."}, {"{quien}", "Ve con calma. Yo sigo con lo mío."}}}, {{{"{quien}", "Último paso: terminarlo en {lugar}. Tú das los golpes finales."}, {"{quien}", "Un trabajo bien hecho lleva el nombre de quien lo hizo."}}, {{"{quien}", "Casi está. Lo terminamos en {lugar}, con paciencia."}, {"{quien}", "Lo que se hace con cariño se nota de lejos."}}}},
+			op = {{
+					t = "Firmar la obra con tu nombre",
+					m = "v",
+					an = "{yo} terminó {cosa} en {lugar} y firmó la obra con su nombre. Hoy se exhibe en la Plaza."
+				}, {
+					t = "Dejar la firma de {quien}",
+					m = "b",
+					an = "{yo} terminó {cosa} en {lugar} y le dejó la firma a {quien}. Nadie supo quién lo hizo… salvo {quien}."
+				}},
+			i = 2
+		}, {
+			id = "fiesta",
+			t = "Una fiesta para todos",
+			m = "b",
+			w = {"rosa", "pip", "sol", "tobias"},
+			z = {{"huertos", "plaza"}, {"forja", "plaza"}, {"villa"}},
+			lab = "la fiesta de {lugar}",
+			cap = {{{{"{quien}", "¡Se viene la fiesta de {lugar}! Y como siempre, falta de todo."}, {"{quien}", "¿Me ayudas? Empezamos aquí mismo."}}, {{"{quien}", "{amigo} cumple años y quiere una fiesta sencilla en {lugar}. Sencilla… dice."}, {"{quien}", "Manos a la obra."}}}, {{{"{quien}", "Falta lo más importante: comida para todos."}, {"{quien}", "En {lugar} se consigue. ¡Corre!"}}, {{"{quien}", "La música ya está. Falta {cosa} para la mesa principal."}, {"{quien}", "Búscalo en {lugar}."}}}, {{{"{quien}", "Ya casi. Solo queda lo último en {lugar}."}, {"{quien}", "Y luego… ¡a bailar!"}}, {{"{quien}", "Los invitados ya vienen en camino a {lugar}."}, {"{quien}", "Un empujón más y será la mejor fiesta del año."}}}},
+			op = {{
+					t = "Invitar a todo Ánima",
+					m = "b",
+					an = "{yo} ayudó a {quien} con la fiesta de {lugar}. Vino todo Ánima, incluso quien nunca va a ninguna parte."
+				}, {
+					t = "Organizar un concurso de talentos",
+					m = "i",
+					an = "{yo} organizó un concurso de talentos en la fiesta de {lugar}. {amigo} ganó con un baile que nadie olvidará."
+				}},
+			i = 3
+		}, {
+			id = "rival",
+			t = "El rival que recuerda",
+			m = "v",
+			w = {"heraldo", "ren", "kira", "vant"},
+			z = {{"coliseo", "tierras"}, {"dojo"}, {"coliseo"}},
+			lab = "tu duelo con {rival}",
+			cap = {{{{"{quien}", "Alguien pregunta por ti: {rival}. Dice que te vio en el torneo y que no le impresionaste."}, {"{quien}", "Si quieres que cambie de opinión, empieza en {lugar}."}}, {{"{quien}", "{rival} dejó un mensaje en el muro del Coliseo: «{yo}, te espero»."}, {"{quien}", "No tienes que aceptar. Pero si aceptas, prepárate en {lugar}."}}}, {{{"{quien}", "{rival} entrena día y noche en {lugar}."}, {"{quien}", "Haz lo mismo y veremos quién llega mejor."}}, {{"{quien}", "Me dicen que {rival} pelea con {el}, como tú."}, {"{quien}", "Aprende a pelear contra tu reflejo. El sitio para eso es {lugar}."}}}, {{{"{quien}", "Llegó el día. {rival} te espera en {lugar}."}, {"{quien}", "Ganes o pierdas, termina con la cabeza en alto."}}, {{"{quien}", "Todo {lugar} sabe que {rival} y tú se van a ver las caras."}, {"{quien}", "Respira. El miedo avisa, pero no manda."}}}},
+			op = {{
+					t = "Darle la mano a {rival}",
+					m = "b",
+					an = "{yo} y {rival} se enfrentaron en {lugar}. Al final se dieron la mano: hoy entrenan juntos."
+				}, {
+					t = "Prometer la revancha",
+					m = "v",
+					an = "{yo} y {rival} se enfrentaron en {lugar} y se prometieron revancha. Esta historia no ha terminado."
+				}},
+			i = 4
+		}, {
+			id = "rumor",
+			t = "Un rumor en la noche",
+			m = "i",
+			w = {"nima", "heraldo", "pip", "ren"},
+			z = {{"plaza", "dojo"}, {"bosque", "huertos"}, {"tierras", "bosque"}},
+			lab = "el secreto de {cosa}",
+			cap = {{{{"{quien}", "Hay una página del Códice que nadie ha leído. Habla de {cosa}."}, {"{quien}", "Dicen que la pista empieza en {lugar}."}}, {{"{quien}", "Escuché un rumor: en {lugar} se oye cantar a alguien de noche. Ahí no vive nadie."}, {"{quien}", "¿Me ayudas a averiguarlo?"}}}, {{{"{quien}", "La pista dice: «donde el agua no se mueve y el viento no habla»."}, {"{quien}", "Creo que es {lugar}. Ve a ver."}}, {{"{quien}", "Otra pista: {cosa} aparece en un dibujo antiguo… de {lugar}."}, {"{quien}", "Revisa bien. Lo pequeño importa."}}}, {{{"{quien}", "Ya entiendo: el secreto está en {lugar}."}, {"{quien}", "Lo que encuentres ahí, decide tú qué hacer con ello."}}, {{"{quien}", "Todas las pistas llevan a {lugar}."}, {"{quien}", "Hay secretos que pesan y secretos que alivian. Ya verás cuál es este."}}}},
+			op = {{
+					t = "Contarlo en la Plaza",
+					m = "i",
+					an = "{yo} descubrió el secreto de {cosa} en {lugar} y lo contó en la Plaza. Desde entonces lo cantan los niños."
+				}, {
+					t = "Guardar el secreto",
+					m = "b",
+					an = "{yo} descubrió el secreto de {cosa} en {lugar} y lo guardó. {quien} dice que fue lo más sabio."
+				}},
+			i = 5
+		}},
+	CRONLV = {
+		b = "Sé que eres de las personas que ayudan. Aquí eso vale más que el poder.",
+		v = "Dicen que no te echas para atrás. Hoy lo vamos a necesitar.",
+		i = "Siempre encuentras otra forma. Úsala."
+	},
+	COSM = {{
+			id = "aura",
+			cat = "aura",
+			n = "Aura de Tinta",
+			c = "",
+			g = 40,
+			rbx = 99,
+			i = 0
+		}, {
+			id = "capa",
+			cat = "capa",
+			n = "Capa del Eclipse",
+			c = "#a42cff",
+			g = 60,
+			rbx = 149,
+			i = 1
+		}, {
+			id = "capa_tinta",
+			cat = "capa",
+			n = "Capa de Tinta Roja",
+			c = "#e0262f",
+			g = 120,
+			rbx = 149,
+			i = 2
+		}, {
+			id = "rastro_tinta",
+			cat = "rastro",
+			n = "Rastro de Tinta",
+			c = "#0b0b0f",
+			g = 30,
+			rbx = 49,
+			i = 3
+		}, {
+			id = "aura_oro",
+			cat = "aura",
+			n = "Aura de Campeón",
+			c = "#f0b429",
+			ach = "campeon",
+			rbx = 0,
+			i = 4
+		}, {
+			id = "capa_cronista",
+			cat = "capa",
+			n = "Capa de Papel Viejo",
+			c = "#f2e8d5",
+			ach = "cronista",
+			rbx = 0,
+			i = 5
+		}, {
+			id = "rastro_marea",
+			cat = "rastro",
+			n = "Rastro de Espuma",
+			c = "#39c8ff",
+			t = "marea",
+			s = 2,
+			rbx = 49,
+			i = 6
+		}, {
+			id = "aura_marea",
+			cat = "aura",
+			n = "Aura de Marea",
+			c = "#39c8ff",
+			t = "marea",
+			s = 4,
+			rbx = 99,
+			i = 7
+		}, {
+			id = "capa_marea",
+			cat = "capa",
+			n = "Capa de Marea",
+			c = "#39c8ff",
+			t = "marea",
+			s = 6,
+			rbx = 149,
+			i = 8
+		}, {
+			id = "rastro_brasas",
+			cat = "rastro",
+			n = "Rastro de Chispas",
+			c = "#ff7a2e",
+			t = "brasas",
+			s = 2,
+			rbx = 49,
+			i = 9
+		}, {
+			id = "aura_brasas",
+			cat = "aura",
+			n = "Aura de Brasa",
+			c = "#ff7a2e",
+			t = "brasas",
+			s = 4,
+			rbx = 99,
+			i = 10
+		}, {
+			id = "capa_brasas",
+			cat = "capa",
+			n = "Capa de Herrero",
+			c = "#ff7a2e",
+			t = "brasas",
+			s = 6,
+			rbx = 149,
+			i = 11
+		}, {
+			id = "rastro_niebla",
+			cat = "rastro",
+			n = "Rastro de Bruma",
+			c = "#9fb3c8",
+			t = "niebla",
+			s = 2,
+			rbx = 49,
+			i = 12
+		}, {
+			id = "aura_niebla",
+			cat = "aura",
+			n = "Aura de Linterna",
+			c = "#9fb3c8",
+			t = "niebla",
+			s = 4,
+			rbx = 99,
+			i = 13
+		}, {
+			id = "capa_niebla",
+			cat = "capa",
+			n = "Capa de Niebla",
+			c = "#9fb3c8",
+			t = "niebla",
+			s = 6,
+			rbx = 149,
+			i = 14
+		}, {
+			id = "rastro_cosecha",
+			cat = "rastro",
+			n = "Rastro de Pétalos",
+			c = "#f0b429",
+			t = "cosecha",
+			s = 2,
+			rbx = 49,
+			i = 15
+		}, {
+			id = "aura_cosecha",
+			cat = "aura",
+			n = "Aura de Trigo",
+			c = "#f0b429",
+			t = "cosecha",
+			s = 4,
+			rbx = 99,
+			i = 16
+		}, {
+			id = "capa_cosecha",
+			cat = "capa",
+			n = "Capa de la Cosecha",
+			c = "#f0b429",
+			t = "cosecha",
+			s = 6,
+			rbx = 149,
+			i = 17
+		}, {
+			id = "rastro_eclipse",
+			cat = "rastro",
+			n = "Rastro de Sombra",
+			c = "#a42cff",
+			t = "eclipse",
+			s = 2,
+			rbx = 49,
+			i = 18
+		}, {
+			id = "aura_eclipse",
+			cat = "aura",
+			n = "Aura de Eclipse",
+			c = "#a42cff",
+			t = "eclipse",
+			s = 4,
+			rbx = 99,
+			i = 19
+		}, {
+			id = "capa_eclipse",
+			cat = "capa",
+			n = "Capa del Retador",
+			c = "#a42cff",
+			t = "eclipse",
+			s = 6,
+			rbx = 149,
+			i = 20
+		}, {
+			id = "rastro_cumbre",
+			cat = "rastro",
+			n = "Rastro de Hojas",
+			c = "#2dffb3",
+			t = "cumbre",
+			s = 2,
+			rbx = 49,
+			i = 21
+		}, {
+			id = "aura_cumbre",
+			cat = "aura",
+			n = "Aura de Viento",
+			c = "#2dffb3",
+			t = "cumbre",
+			s = 4,
+			rbx = 99,
+			i = 22
+		}, {
+			id = "capa_cumbre",
+			cat = "capa",
+			n = "Capa del Cronista",
+			c = "#2dffb3",
+			t = "cumbre",
+			s = 6,
+			rbx = 149,
+			i = 23
+		}},
+	VISK = {"capa", "aura", "rastro"},
+	KPL = {
+		eco = "Ecos",
+		lobo = "Lobos de Ceniza",
+		bandido = "Bandidos"
 	}
 }

@@ -43,7 +43,8 @@ function hud() {
   if (time - (hud.mt || 0) > .2) { hud.mt = time; drawMini(); }
 }
 function questBox() {
-  var st = C.STORY[S.story.i], pr = C.stepProg(S);
+  var st = C.STORY[S.story.i], pr = C.stepProg(S), o0 = C.stepObj(S), u = S.cron.cur;
+  if ((!o0 || o0.k === 'none') && u) { var cp = C.cronProg(S); $('qA').textContent = 'CRÓNICA Nº ' + (S.cron.n + 1) + ' · CAPÍTULO ' + (u.c + 1) + '/3'; $('qT').textContent = C.HILOI[u.h].t; $('qH').textContent = C.cronHint(S) + (cp[1] > 1 ? '  ·  ' + cp[0] + '/' + cp[1] : ''); $('qP').style.width = Math.min(100, cp[0] / cp[1] * 100) + '%'; return; }
   $('qA').textContent = (st.act <= 4 ? 'ACTO ' + ['I', 'II', 'III', 'IV'][st.act - 1] : 'EPÍLOGO') + ' · MISIÓN ' + (S.story.i + 1);
   $('qT').textContent = st.t; $('qH').textContent = C.stepHint(S) + (pr[1] > 1 ? '  ·  ' + C.fmt(pr[0]) + '/' + C.fmt(pr[1]) : '');
   $('qP').style.width = Math.min(100, pr[0] / pr[1] * 100) + '%';
@@ -119,7 +120,23 @@ function storyCheck(force) {
     SC.busy = 1; var e = C.stepDialog(S, 'e');
     var fin = function () { var r = st.r; C.advance(S); sfx('up'); banner('¡MISIÓN COMPLETA!', st.t); toast(rewardText(r || {}), 'gold'); refreshCombat(); save(); hudFull(); SC.busy = 0; if (C.STORY[S.story.i].id === 'c6') setTimeout(showChoice, 1600); };
     if (e) dialog(e, fin); else fin();
+    return;
   }
+  cronCheck();
+}
+var CRW = 20; /* respiro entre crónicas (segundos de juego) */
+function cronCheck() {
+  var u = S.cron.cur;
+  if (!u) {
+    if (!C.cronOpen(S) || time < CRW) return;
+    C.tempSync(S, Date.now()); u = C.cronNew(S); if (!u) return;
+    SC.busy = 1; sfx('up'); banner('NUEVA CRÓNICA', C.HILOI[u.h].t);
+    dialog(C.cronText(S), function () { SC.busy = 0; tip('cronica', 'Las Crónicas de Ánima nacen de lo que haces: quién te conoce, tus amigos y tu rival. Míralas en Menú → Crónicas.'); toast('📜 ' + C.cronHint(S), 'gold'); save(); questBox(); });
+    return;
+  }
+  if (!C.cronDone(S)) return;
+  if (u.c < 2) { C.cronStep(S); SC.busy = 1; sfx('win'); banner('¡CAPÍTULO COMPLETO!', C.HILOI[u.h].t + ' · ' + u.c + '/3'); hudFull(); dialog(C.cronText(S), function () { SC.busy = 0; toast('📜 ' + C.cronHint(S), 'gold'); save(); questBox(); }); return; }
+  sfx('up'); openPanel('cronFin');
 }
 function showChoice() {
   openPanel('choice');
@@ -129,6 +146,36 @@ var ENDS = {
   corona: [['nima', 'Te quedaste con el Brazalete del Origen. Tu poder es inmenso.'], ['vant', 'Ahora lo entiendes. Aquí arriba se está muy solo.'], ['nar', 'FIN · EL NUEVO ANFITRIÓN. Tu historia sigue: la grandeza también se mide en lo que compartes.']]
 };
 
+/* ---------- Crónicas de Ánima y Armario ---------- */
+function cronHTML() {
+  var c = S.cron, tp = C.TEMPI[c.temp] || C.tempOf(Date.now()), u = c.cur, h = '<div class="band"><span class="spaced">TEMPORADA ' + tp.ic + ' ' + tp.n.toUpperCase() + '</span><span class="spaced">' + c.sel + ' SELLOS</span></div><h2 class="mega">Crónicas</h2>';
+  if (!C.cronOpen(S)) return h + '<p class="kick">Las Crónicas de Ánima se abren cuando el Heraldo te invita al Torneo Mundial (Acto I). Son historias que nacen de lo que haces y nunca se acaban.</p>';
+  h += '<p class="kick">' + tp.d + ' Cada temporada dura 4 semanas y vuelve: nada se pierde para siempre.</p><div class="row" style="margin:6px 0">';
+  ['rastro', 'aura', 'capa'].forEach(function (cat, k) { var id = cat + '_' + tp.id, ok = S.cos[id]; h += '<span class="tag ' + (ok ? 'ok' : '') + '">' + (ok ? '✔ ' : C.TEMPSEL[k] + ' sellos · ') + C.COSMI[id].n + '</span> '; });
+  h += '</div>';
+  if (u) { var p = C.cronProg(S); h += '<div class="film cronfilm"><b class="gold">Nº ' + (c.n + 1) + ' · ' + C.HILOI[u.h].t + ' · capítulo ' + (u.c + 1) + '/3</b><br>' + esc(C.NPC[u.w].n) + ' te pidió ayuda.<br>' + esc(C.cronHint(S)) + ' · ' + p[0] + '/' + p[1] + '</div>'; }
+  else h += '<p class="m">Pronto alguien te buscará con una historia nueva.</p>';
+  var m = c.mem; h += '<div class="kv" style="margin-top:8px"><b>Ánima te conoce por</b><span>💛 bondad ' + m.b + ' · 🔥 valor ' + m.v + ' · 🧠 ingenio ' + m.i + '</span><b>Tu rival</b><span>' + (c.nem >= 0 ? esc(S.bots[c.nem].n) + ' (te recuerda)' : 'ninguno… por ahora') + '</span></div>';
+  h += '<div class="spaced gold" style="margin:12px 0 6px">Tus Anales</div>';
+  if (!c.an.length) h += '<p class="m">Aquí quedará escrita tu historia: la que nadie escribió antes que tú.</p>';
+  c.an.forEach(function (e) { h += '<div class="film cronfilm"><b class="gold">Nº ' + e.t + '</b> · ' + esc(C.cronAnal(S, e)) + '</div>'; });
+  return h;
+}
+function armarioHTML() {
+  var h = '<h2 class="mega">Armario</h2><p class="kick">Cosméticos: cambian cómo te ves, nunca tu poder. Todo se gana jugando.</p>', CAT = { capa: 'Capas', aura: 'Auras', rastro: 'Rastros' };
+  C.VISK.forEach(function (cat) {
+    h += '<div class="spaced gold" style="margin:12px 0 6px">' + CAT[cat] + (S.vis[cat] ? ' · ' + bt('vis', cat + ':', 'Quitar', undefined, '', 'pap') : '') + '</div><div class="list">';
+    C.COSM.forEach(function (c) {
+      if (c.cat !== cat) return; var own = C.cosmOwned(S, c.id), on = S.vis[cat] === c.id;
+      var how = c.g ? c.g + ' ◆ en esta tienda' : c.ach ? 'Logro «' + C.ACHI[c.ach].t + '»' : 'Temporada ' + C.TEMPI[c.t].n + ' · ' + c.s + ' sellos de crónica';
+      var sw = '<span style="display:inline-block;width:14px;height:14px;border:2px solid #0b0b0f;vertical-align:-2px;background:' + (c.c || 'conic-gradient(#e0262f,#f0b429,#2fb8ff,#a42cff,#e0262f)') + '"></span> ';
+      h += item(sw, c.n, how, on ? '<span class="tag ok">Puesto</span>' : own ? bt('vis', cat + ':' + c.id, 'Ponerme', undefined, '', 'tea') : c.g ? bt('cosm', c.id, c.g + ' ◆', c.g, 'gemas') : '<span class="tag">🔒</span>');
+    });
+    h += '</div>';
+  });
+  return h + '<p class="m">Sin cajas aleatorias ni ofertas con reloj. Los premios de temporada vuelven cada 24 semanas.</p>';
+}
+
 /* ---------- paneles ---------- */
 function openPanel(n, a) { if ($('ov').hidden) paused++; $('ov').hidden = false; PANEL = { n: n, a: a, tab: (PANEL && PANEL.n === n && PANEL.tab) || a || '' }; renderPanel(); }
 function closePanel() { if (!$('ov').hidden) { $('ov').hidden = true; paused = Math.max(0, paused - 1); } var p = PANEL; PANEL = null; if (S) hudFull(); return p; }
@@ -137,7 +184,7 @@ function renderPanel() {
   var h = fn(PANEL.a), pap = ['res', 'cine', 'choice', 'page', 'acto'].indexOf(PANEL.n) >= 0, nox = ['strat', 'res', 'cine', 'choice', 'page', 'acto', 'pausa'].indexOf(PANEL.n) >= 0;
   $('ov').innerHTML = '<div class="sheet' + (pap ? ' pap' : '') + '">' + (nox ? '' : '<button class="x" data-a="close" aria-label="Cerrar">✕</button>') + h + '</div>';
   var s2 = $('ov').querySelector('.sheet'); s2.scrollTop = sc; afford();
-  var pc = $('ov').querySelector('canvas[data-av]'); if (pc) { var g = pc.getContext('2d'); g.save(); g.translate(pc.width / 2, pc.height - 12); g.scale(2.4, 2.4); drawAvatar(g, 0, 0, playerLook(), { dir: 0, el: brzColor(), aura: S.cos.aura ? brzColor() : 0 }); g.restore(); }
+  var pc = $('ov').querySelector('canvas[data-av]'); if (pc) { var g = pc.getContext('2d'); g.save(); g.translate(pc.width / 2, pc.height - 12); g.scale(2.4, 2.4); drawAvatar(g, 0, 0, playerLook(), { dir: 0, el: brzColor(), aura: auraC() }); g.restore(); }
 }
 function afford() { var bs = $('ov').querySelectorAll('[data-cost]'); for (var i = 0; i < bs.length; i++) { var c = +bs[i].dataset.cost, k = bs[i].dataset.cur || 'oro'; bs[i].disabled = (S[k] < c) || bs[i].dataset.lock === '1'; } var ls = $('ov').querySelectorAll('[data-live]'); for (i = 0; i < ls.length; i++) ls[i].textContent = C.fmt(S[ls[i].dataset.live]); }
 function head(k, t, sub) { return '<div class="band"><span class="spaced">' + k + '</span><span class="spaced">' + C.fmt(S.oro) + ' ●</span></div><h2 class="mega">' + t + '</h2>' + (sub ? '<p class="kick">' + sub + '</p>' : ''); }
@@ -242,6 +289,16 @@ var PANELS = {
     return '<div class="band"><span class="spaced">PAUSA SALUDABLE</span><span class="spaced">' + a.min + ' MIN</span></div><h2 class="mega">¿Un respiro?</h2><p>Llevas <b>' + a.min + ' minutos</b> jugando. Buen momento para estirarte, tomar agua y descansar la vista mirando algo lejano unos segundos.</p>' + sessHTML() +
       '<div class="row" style="margin-top:12px">' + bt('pausaOk', '', 'Seguir jugando', undefined, '', 'tea') + bt('pausaSalir', '', 'Guardar y salir', undefined, '', 'red') + '</div>';
   },
+  cronFin: function () {
+    var u = S.cron.cur, h = C.HILOI[u.h], o = C.cronOpts(S);
+    return '<div class="band"><span class="spaced">CRÓNICA Nº ' + (S.cron.n + 1) + '</span><span class="spaced">TÚ DECIDES</span></div><h2 class="mega">' + h.t + '</h2><p>' + esc(C.cronText(S).slice(-1)[0][1]) + '</p><div class="list">' +
+      o.map(function (t, i) { return '<button class="it" data-a="cronOpt" data-v="' + i + '" style="background:' + (i ? '#12061f' : '#0f5c66') + ';color:#fff"><div class="ic">' + ['💛', '🔥', '🧠'][{ b: 0, v: 1, i: 2 }[h.op[i].m]] + '</div><div class="tx"><div class="nm">' + esc(t) + '</div><div class="ds" style="color:#e3d3b0">Ánima recordará tu ' + { b: 'bondad', v: 'valor', i: 'ingenio' }[h.op[i].m] + '</div></div></button>'; }).join('') + '</div>';
+  },
+  cronRes: function (r) {
+    var h = '<div class="band"><span class="spaced">ANALES DE ÁNIMA</span><span class="spaced">Nº ' + r.e.t + '</span></div><h2 class="mega">Queda escrito</h2><div class="film cronfilm">' + esc(C.cronAnal(S, r.e)) + '</div><p class="kick">+8 ◆ · +3 chispas · oro · 1 sello de temporada</p>';
+    r.got.forEach(function (id) { h += item('🎁', '¡Premio de temporada! ' + C.COSMI[id].n, 'Póntelo en Menú → Armario'); });
+    return h + '<button class="btn red" data-a="cronOk">Seguir</button>';
+  },
   choice: function () {
     return '<div class="band"><span class="spaced">ACTO III · LA DECISIÓN</span><span class="spaced">FINAL</span></div><h2 class="mega">El Brazalete del Origen</h2><p>Tienes en tus manos el poder de miles. Nima te mira en silencio.</p><div class="list">' +
       '<button class="it" data-a="choose" data-v="compartir" style="background:#0f5c66;color:#fff"><div class="ic">💛</div><div class="tx"><div class="nm">Romperlo y devolver el poder</div><div class="ds" style="color:#e3d3b0">Ánima entera se fortalece. Tú ganas un gran Legado.</div></div></button>' +
@@ -286,7 +343,7 @@ var PANELS = {
   },
   chat: function () { var h = '<h2 class="mega">Chat rápido</h2><p class="m">Gestos de roleplay:</p><div class="row">' + bt('emote', 'saludo', '👋 Saludar', undefined, '', 'tea') + bt('emote', 'baile', '💃 Bailar', undefined, '', 'tea') + bt('emote', 'sentar', '🪑 Sentarse', undefined, '', 'tea') + '</div><p class="m">Frases seguras para saludar y hacer amigos.</p><div class="row">'; C.CHAT.forEach(function (t, i) { h += bt('say', i, esc(t), undefined, '', 'pap'); }); return h + '</div>'; },
   menu: function () {
-    var tabs = [['perfil', 'Perfil'], ['mis', 'Misiones'], ['amigos', 'Amigos'], ['clan', 'Clan'], ['logros', 'Logros'], ['codice', 'Códice'], ['brz', 'Brazaletes'], ['rank', 'Ranking'], ['shop', 'Tienda'], ['cfg', 'Ajustes'], ['guia', 'Guía']], t = PANEL.tab || 'perfil';
+    var tabs = [['perfil', 'Perfil'], ['mis', 'Misiones'], ['amigos', 'Amigos'], ['clan', 'Clan'], ['logros', 'Logros'], ['codice', 'Códice'], ['brz', 'Brazaletes'], ['rank', 'Ranking'], ['shop', 'Tienda'], ['cron', 'Crónicas'], ['armario', 'Armario'], ['cfg', 'Ajustes'], ['guia', 'Guía']], t = PANEL.tab || 'perfil';
     var h = '<div class="tabs">' + tabs.map(function (x) { return '<button class="' + (x[0] === t ? 'on' : '') + '" data-a="tab" data-v="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>';
     if (t === 'rank') return h + PANELS.rank(); if (t === 'shop') return h + PANELS.shop(); if (t === 'brz') return h + PANELS.forge().replace(/data-a="(up|newb)"[^>]*>/g, 'disabled>');
     if (t === 'perfil') {
@@ -317,6 +374,8 @@ var PANELS = {
       C.ACH.forEach(function (a) { var v = Math.min(C.achVal(S, a), a.n), ok = S.ach[a.id]; h += item(ok ? '🏅' : '⬜', a.t + ' · +' + a.g + ' ◆', a.d + (ok ? ' · ¡conseguido!' : ' · ' + C.fmt(v) + ' / ' + C.fmt(a.n)) + '<div class="bar" style="height:7px;margin-top:4px"><i style="width:' + (v / a.n * 100) + '%;background:' + (ok ? '#2dffb3' : '#f0b429') + '"></i></div>'); });
       return h + '</div>';
     }
+    if (t === 'cron') return h + cronHTML();
+    if (t === 'armario') return h + armarioHTML();
     if (t === 'clan') return h + PANELS.clan().replace(/<div class="band">.*?<\/div>/, '');
     if (t === 'codice') {
       h += '<h2 class="mega">Códice</h2><p class="m">Fragmentos del Brazalete del Origen: ' + C.fragCount(S) + ' / ' + C.FRAG.length + '. Busca haces de luz azul en las zonas.</p><div class="list">';
@@ -367,6 +426,10 @@ var ACTS = {
   cook: function () { closePanel(); mgStart('cocina'); },
   stratEq: function (v) { C.equip(S, +v); refreshCombat(); sfx('up'); renderPanel(); },
   pageOk: function () { var all = PANEL.a.all; closePanel(); if (all) { banner('¡GUARDIÁN DEL ORIGEN!', 'Completaste el Códice'); sfx('win'); } hudFull(); },
+  cronOpt: function (v) { var r = C.cronFinish(S, +v); if (!r) { closePanel(); return; } sfx('win'); hudFull(); save(); openPanel('cronRes', r); },
+  cronOk: function () { closePanel(); CRW = time + 45; achTick(); questBox(); },
+  cosm: function (v) { var r = C.cosmBuy(S, v); toast(r === 'ok' ? '¡Es tuyo! Ya lo llevas puesto' : r === 'falta' ? 'Gemas insuficientes' : r === 'tienes' ? 'Ya lo tienes' : 'No disponible', r === 'ok' ? 'gold' : 'bad'); if (r === 'ok') { sfx('win'); save(); } renderPanel(); },
+  vis: function (v) { var p = v.split(':'); if (C.visSet(S, p[0], p[1] || '')) { sfx('ui'); save(); } renderPanel(); },
   choose: function (v) { closePanel(); C.choose(S, v); refreshCombat(); save(); sfx('win'); dialog(ENDS[S.ending], function () { banner('FIN', S.title); hudFull(); }); },
   say: function (v) { closePanel(); quickChat(C.CHAT[+v]); },
   party: function (v) { var bi = +v, on = S.party.indexOf(bi) < 0; if (C.setParty(S, bi, on)) { toast(on ? S.bots[bi].n + ' se une a tu grupo 🤝' : S.bots[bi].n + ' salió del grupo', 'ok'); if (mode === 'world') { ents = ents.filter(function (e) { return e.k !== 'ally'; }); spawnParty(); } save(); } renderPanel(); },
@@ -722,7 +785,7 @@ if (/[?&]qa=1(&|$)/.test(location.search)) window.__bdp = {
   ents: function () { return ents; }, go: loadZone, tourStart: tourStart, mg: mgStart, mgAct: mgAct, mgEnd: mgEnd, panel: openPanel, close: closePanel, act: function (a, v) { ACTS[a](v); },
   loadDuelTest: function (pw) { TR = { buf: { atk: 1, hp: 1, au: 1 }, br: [] }; loadDuel({ type: 'duelo', eP: pw, name: 'Prueba', el: 'rayo', look: botLook(120) }); TR.cd = 0; TR.opp.frozen = 0; TR.duelTest = 1; },
   set rscale(v) { RSCALE = v; resize(); }, set ts(v) { TSCALE = Math.max(1, Math.min(8, v | 0)); }, chat: function (t) { quickChat(t); }, dlgNext: dlgNext, get dlg() { return !!DLG.q; }, interact: interact, storyCheck: storyCheck, start: startGame, inp: inp, keys: keys, save: save,
-  zoneOpen: zoneOpen, sess: SESS, storyCheck: storyCheck, ED: ED,
+  zoneOpen: zoneOpen, sess: SESS, set crw(v) { CRW = v; }, storyCheck: storyCheck, ED: ED,
   draw: { avatar: drawAvatar, star: star, ctext: ctext, NPCL: NPCL },
   nightSkip: function () { if (mode === 'night') TR.t = TR.L.night - .1; }, cercoSkip: function () { if (mode === 'cerco') TR.ct = C.TOUR.cercoT - .1; }, killOpp: function () { if (mode === 'duel' && TR.opp) { TR.opp.hp = 0; TR.cd = 0; } }, hurtMe: function () { if (P) { P.iT = 0; hurtP(1e9); } }
 };

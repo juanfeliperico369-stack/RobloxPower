@@ -2,6 +2,14 @@
 
 Formato: una entrada por sesión, la más reciente arriba. Máximo ~10 líneas: qué cambió, qué se probó, qué falta.
 
+## 2026-12-20 · v0.10.0 + Ánima 1.2.0 · Historia viva, cosméticos y plan único
+1. **Plan único con la otra IA** (`docs/PLAN-UNICO.md`): se recopiló la propuesta del autor, una fase por IA (A: historia viva, 3D y estabilizar; B: Roblox jugable), partición de archivos y buzón. Se trajo su kit de skills (PR #4).
+2. Nuevo: **Crónicas de Ánima** (`HILOS`, `cronNew…cronFinish` en `core.js`). Historias procedurales de 3 capítulos con fragmentos escritos a mano: quién pide, dónde, tus amigos, **un rival que te recuerda**, memoria de bondad, valor e ingenio, continuidad y **Anales** con tu nombre. Se abren en la invitación al Torneo.
+3. Nuevo: **temporadas narrativas** (6 de 4 semanas que vuelven) con sellos, y **Armario** de 24 cosméticos (capa, aura y rastro) que nunca dan poder. Precio en Robux sugerido para Roblox y todos se ganan jugando. Logros +3.
+4. La historia escrita queda cerrada (Actos I a IV) y el epílogo sigue con las Crónicas. Docs: `HISTORIA-VIVA.md` (historia, cosméticos y enganches) y `ESTILO.md` («Tinta Viva»: arte y técnica, aplicada a las viñetas de los Anales).
+5. Roblox: `Reglas.luau` con las Crónicas y el armario; `Datos.luau` con `HILOS`, `TEMPS` y `COSM`. Paridad **5573/5573** (escenario de 16 crónicas y partidas hostiles).
+6. Probado: check OK, sim OK, Luau 5573/5573 + análisis OK y bot 2D (Original) con el paso nuevo «crónicas».
+
 ## 2026-12-19 · v0.9.0 + Ánima 1.1.0 · El 3D propio y el mismo mundo en Roblox
 1. Nuevo: **vista 3D (beta)** en `/3d/` y `/anima/3d/`. Motor WebGL 1 propio y sin librerías (tonos de cómic + contorno de tinta, bruma, trama de puntos) y una sola cámara que se acerca hasta casi tercera persona. Joystick y teclado. Dojo (saco, katas y cascada con barra de tiempo), Forja (oro y edificios que crecen con tu negocio real), Tierras Rotas (Ecos), NPC y el Heraldo con enlace al Torneo 2D.
 2. Mismas reglas y misma partida: el 3D usa las funciones de `core.js`, guarda con `serialize` (pasa `migrate()` sin cambios) y el 2D la abre igual; sin partida entra en modo visita. Ánima: dificultad y zonas guiadas por la historia también en 3D.

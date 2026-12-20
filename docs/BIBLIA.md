@@ -1,7 +1,7 @@
 # Biblia del proyecto · Brazaletes del Poder
 
 > Documento maestro del videojuego: visión, mundo, historia, personajes, sistemas, economía, ética, estética, tecnología y ediciones.
-> Las tablas de datos se generan del código real (`src/core.js`, versión de reglas **0.9.0**) con `node tools/biblia.js`, así que no se desactualizan.
+> Las tablas de datos se generan del código real (`src/core.js`, versión de reglas **0.10.0**) con `node tools/biblia.js`, así que no se desactualizan.
 > Autor y titular: el creador del proyecto (GitHub `juanfeliperico369-stack`). Desarrollo asistido por IA bajo su dirección (ver `docs/DERECHOS-DE-AUTOR.md`).
 
 ## 1. Identidad
@@ -157,7 +157,7 @@ Daño ×1,25 si eres fuerte contra el rival, ×0,8 si eres débil.
 - **Eventos semanales:** Semana del Dojo (Entrenar rinde +25%.) · Feria de la Forja (Tu negocio produce +25% de oro.) · Luna de los Ecos (Derrotar enemigos da +25% de poder y chispas dobles.) · Semana de la Amistad (La amistad crece el doble y los puntos de clan valen doble.).
 - **Casa (Villa Serena):** Planta feliz, Cama mullida, Lámpara cálida, Mesa de té, Alfombra de cómic, Estante de trofeos, Sofá para amigos, Acuario. **Mascotas:** Bigotes Jr., Zorrito del Valle, Luciérnaga (se ganan con secundarias, no se compran).
 - **Estilos marciales:** Estilo Tigre: Golpes pesados: el tercer golpe del combo hace ×2.2 (normal ×1.7). · Estilo Grulla: Golpes veloces: 12% menos de espera entre golpes y +5% de crítico. · Estilo Dragón: El aura fluye: +50% de aura por golpe y poder especial +10%.
-- **Pesca:** Pez Linterna, Carpa de Tinta, Trucha Arcoíris, Pez Brazalete, Anguila Rayo, Koi del Eclipse, Pez Fantasma, Leviatán Bebé. **Cocina**, **logros** (24), **misiones diarias** (3 al día) y **amistad** con los 99 jugadores-bot.
+- **Pesca:** Pez Linterna, Carpa de Tinta, Trucha Arcoíris, Pez Brazalete, Anguila Rayo, Koi del Eclipse, Pez Fantasma, Leviatán Bebé. **Cocina**, **logros** (27), **misiones diarias** (3 al día) y **amistad** con los 99 jugadores-bot.
 
 ## 6. Ética y bienestar (no negociables)
 - Sin cajas de botín pagadas, sin «gacha», sin presión de tiempo para pagar, sin castigo por no entrar un día.
@@ -174,6 +174,7 @@ Daño ×1,25 si eres fuerte contra el rival, ×0,8 si eres débil.
 ## 8. Tecnología
 - **Un solo núcleo de reglas** (`src/core.js`, sin DOM) usado por el juego, el simulador, el bot y la generación de datos para Roblox.
 - **Juego web:** `src/game.js` (motor, mapas, combate, torneo) + `src/ui.js` (interfaz) + `src/style.css` → un solo HTML offline por edición (`tools/build.js`), PWA con service worker y CSP por hash.
+- **Crónicas de Ánima (v0.10):** historia procedural de 3 capítulos armada con fragmentos escritos a mano (6 hilos, 6 temporadas narrativas, rival que recuerda, Anales con tu nombre) y armario de 24 cosméticos que nunca dan poder. Detalle: `docs/HISTORIA-VIVA.md`; estilo: `docs/ESTILO.md`; reparto entre IA: `docs/PLAN-UNICO.md`.
 - **Vista 3D (beta, v0.9):** `src/3d/juego3d.js`, un motor WebGL 1 propio y sin librerías (tonos de cómic + contorno de tinta), sobre el MISMO `core.js` y la MISMA partida. El mundo 3D se describe una sola vez en `src/mundo3d.js` (219 piezas, 10 estaciones) y se traduce a Roblox (`Mundo.luau` + `ConstruirMundo`). Detalle: `docs/3D-Y-ROBLOX.md`.
 - **Roblox:** `roblox/` (Rojo). `Reglas.luau` es la traducción del núcleo; `Datos.luau` y `Golden.luau` se generan desde JS; 3745 casos verifican que Luau = JS.
 - **Calidad:** verificador estático, simulador (120 partidas), bot de navegador (todas las zonas y modos, sin conexión, celular modesto con CPU 4× más lenta), verificación del sitio publicado.
@@ -183,7 +184,7 @@ Daño ×1,25 si eres fuerte contra el rival, ×0,8 si eres débil.
 |  | Original | Ánima |
 |---|---|---|
 | Nombre | Brazaletes del Poder | Brazalete del Poder: Ánima |
-| Versión | 0.9.0 | 1.1.0 (reglas 0.9.0) |
+| Versión | 0.10.0 | 1.2.0 (reglas 0.10.0) |
 | Web | https://juanfeliperico369-stack.github.io/RobloxPower/ | https://juanfeliperico369-stack.github.io/RobloxPower/anima/ |
 | Android | com.juanfeliperico.brazaletes | com.juanfeliperico.brazalete.anima |
 | Firma | Llave «bdp-original» | Llave «bdp-anima» |

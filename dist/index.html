@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-eaU8ZodlX6NV7bhlmD5Fqj74/g8SUR6AhreAeJ9REOY=' 'sha256-2/mVQjewPseWazlXZ3DRSr0wJBDJWNGLtlMD7dlP31g='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; media-src 'self' data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-iXZc78iT+NR/5jCf9NwdEHyNitlptOex9pp486D46KM=' 'sha256-d+BNz9gRmIkRjnr19SvOohsyFxp1NuEcZ+0CEPZtIF8='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; media-src 'self' data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#0b0b0f"><meta name="color-scheme" content="dark">
@@ -129,6 +129,10 @@ input{font:inherit}
 .film{position:relative;background:#000;border:1px solid #2a2a33;padding:20px 12px;font-family:var(--fm);text-transform:uppercase;font-size:12px;line-height:1.55;letter-spacing:.05em;color:var(--pap)}
 .film:before,.film:after{content:"";position:absolute;left:6px;right:6px;height:9px;background:repeating-linear-gradient(90deg,var(--mus) 0 9px,transparent 9px 20px);opacity:.85}
 .film:before{top:5px}.film:after{bottom:5px}
+/* Anales de Ánima: viñeta de papel entintado (estilo «Tinta Viva», docs/ESTILO.md) */
+.cronfilm{background:var(--pap) radial-gradient(#0b0b0f 1px,transparent 1.4px) 0 0/7px 7px;background-blend-mode:multiply;color:#0b0b0f;text-transform:none;font-family:inherit;font-size:14px;letter-spacing:0;line-height:1.45;padding:10px 12px;margin:8px 2px;border:3px solid #0b0b0f;box-shadow:4px 4px 0 #0b0b0f;transform:rotate(-.5deg)}
+.cronfilm:nth-of-type(even){transform:rotate(.5deg)}.cronfilm:before,.cronfilm:after{display:none}.cronfilm b,.cronfilm .gold{color:#8a1219}
+body.calm .cronfilm{transform:none}
 .grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .card{border:3px solid var(--pap);background:#16141c;padding:8px;text-align:left;display:flex;flex-direction:column;gap:3px;position:relative}
 .card.on{border-color:var(--mus);box-shadow:0 0 0 2px var(--mus)}
@@ -239,7 +243,7 @@ body.ed-anima .t1{text-shadow:5px 5px 0 var(--red),10px 10px 0 #000}
    Lo usan el juego (navegador) y tools/sim.js (Node). Todas las fórmulas viven aquí. */
 (function (root) {
 'use strict';
-var VERSION = '0.9.0';
+var VERSION = '0.10.0';
 var SAVE_KEY = 'bdp.save.v1';
 
 /* ---------- utilidades ---------- */
@@ -468,10 +472,10 @@ function newState(o) {
     stats: { fue: O.st.fue, tec: O.st.tec, esp: O.st.esp }, legado: 0, en: 100, hp: -1,
     oro: O.oro, gemas: 10, chispas: 0,
     brz: [{ id: 1, el: el, t: 0, m: 0 }], eq: 1, nid: 2,
-    gear: { fue: 0, tec: 0, esp: 0 }, elix: 0, tyc: {}, caja: 0, cos: { aura: 0, capa: 0 }, friends: [], party: [], side: {}, tips: {}, compras: {}, frag: {}, clan: { id: '', since: 0, week: 0, pts: 0, last: {} }, evt: '', ach: {}, fish: {}, farm: { p: [0], lv: 0, auto: 0 }, trof: {}, house: { f: {} }, pet: '', style: '', styles: {},
+    gear: { fue: 0, tec: 0, esp: 0 }, elix: 0, tyc: {}, caja: 0, cos: { aura: 0, capa: 0 }, friends: [], party: [], side: {}, tips: {}, compras: {}, frag: {}, clan: { id: '', since: 0, week: 0, pts: 0, last: {} }, evt: '', ach: {}, fish: {}, farm: { p: [0], lv: 0, auto: 0 }, trof: {}, house: { f: {} }, pet: '', style: '', styles: {}, vis: { capa: '', aura: '', rastro: '' }, cron: { n: 0, cur: null, mem: { b: 0, v: 0, i: 0 }, an: [], nem: -1, sel: 0, temp: '', last: '' },
     zone: O.z, story: { i: 0, n: 0, seen: '' }, unlock: {}, ending: '',
     daily: { day: '', q: [] },
-    cnt: { taps: 0, kills: 0, deaths: 0, oroTot: 0, play: 0, tours: 0, wins: 0, best: 0, cook: 0, harvest: 0, chest: 0 },
+    cnt: { taps: 0, kills: 0, deaths: 0, oroTot: 0, play: 0, tours: 0, wins: 0, best: 0, cook: 0, harvest: 0, chest: 0, cron: 0, paz: 0 },
     tours: [], title: '', pend: null,
     bots: makeBots(seed),
     cfg: { snd: 1, mus: 1, q: 1, vib: 1, big: 0, calm: 0, dif: 1 }
@@ -571,6 +575,8 @@ function migrate(o) {
   if (!titleOk(d.title)) d.title = '';
   if (d.ending !== 'compartir' && d.ending !== 'corona') d.ending = '';
   d.daily = cleanDaily(d.daily);
+  var cs = onlyNums(o.cos && typeof o.cos === 'object' ? o.cos : {}, function (k) { return has(COSMI, k); }); d.cos = { aura: 0, capa: 0 }; for (var ck in cs) d.cos[ck] = cs[ck] > 0 ? 1 : 0;
+  d.cron = cleanCron(o.cron); d.vis = cleanVis(o.vis, d);
   d.tours = d.tours.filter(function (x) { return x && isNum(x.d) && isNum(x.r) && isNum(x.pct) && isNum(x.lost) && isNum(x.p0); }).slice(0, 20).map(function (x) { var r = { d: x.d, r: clamp(x.r, 1, 100), pct: x.pct, lost: x.lost, p0: x.p0 }; if (has(LEAGUEI, x.lg)) r.lg = x.lg; return r; });
   d.pend = d.pend && isNum(d.pend.r) && isNum(d.pend.t) ? { r: clamp(Math.round(d.pend.r), 1, 100), t: d.pend.t } : null;
   d.name = cleanName(d.name) || 'Heroe'; d.v = 1; d.ver = VERSION;
@@ -706,7 +712,7 @@ function shopBuy(s, id, el) {
     ev(s, 'forge', { t: t }); return 'ok';
   }
   if (id === 'caja') { if (s.caja >= 8) return 'max'; s.gemas -= it.g; s.caja++; return 'ok'; }
-  if (s.cos[id]) return 'tienes'; s.gemas -= it.g; s.cos[id] = 1; return 'ok';
+  if (s.cos[id]) return 'tienes'; s.gemas -= it.g; s.cos[id] = 1; if ((id === 'aura' || id === 'capa') && !s.vis[id]) s.vis[id] = id; return 'ok';
 }
 
 /* ---------- jugadores-bot del mundo (ranking) ---------- */
@@ -788,6 +794,7 @@ function ev(s, type, d) {
   var q = s.daily.q;
   for (var i = 0; i < q.length; i++) if (!q[i].done && match(q[i], type, d)) q[i].p += type === 'oro' ? d.n : (d.n || 1);
   for (var id in s.side) { var sq = s.side[id], so = SIDEI[id]; if (sq.s === 1 && so && match(so.o, type, d)) sq.n += type === 'tourney' ? 1 : (d.n || 1); }
+  var cu = s.cron && s.cron.cur; if (cu) { var co = cronObj(s); if (match(co, type, d)) cu.n += type === 'oro' ? d.n : (type === 'tourney' ? 1 : (d.n || 1)); }
   if (s.clan.id) { var cp = type === 'tourney' ? Math.max(1, (101 - d.rank) / 5) : (CLANPTS[type] || 0) * (d.n || 1); s.clan.pts += cp * evMul(s, 'clan'); }
 }
 function stepNeed(s) { var o = stepObj(s); if (!o) return 1; return o.k === 'oro' || o.k === 'train' || o.k === 'kill' || o.k === 'build' || o.k === 'fish' ? o.n : 1; }
@@ -929,7 +936,10 @@ var ACH = [
   { id: 'hogar', t: 'Hogar, dulce hogar', d: 'Compra 5 muebles para tu casa', v: 'furn', n: 5, g: 10 },
   { id: 'maestria', t: 'Uno con el brazalete', d: 'Llega a maestría 5 con un brazalete', v: 'mast', n: 5, g: 10 },
   { id: 'mejores', t: 'Entre los mejores', d: 'Compite en la Liga de Oro', v: 'lgoro', n: 1, g: 15 },
-  { id: 'artes', t: 'Artista marcial', d: 'Aprende los 3 estilos de combate', v: 'styles', n: 3, g: 15 }
+  { id: 'artes', t: 'Artista marcial', d: 'Aprende los 3 estilos de combate', v: 'styles', n: 3, g: 15 },
+  { id: 'cronica', t: 'Primera crónica', d: 'Termina una Crónica de Ánima', v: 'cron', n: 1, g: 5 },
+  { id: 'cronista', t: 'Cronista', d: 'Termina 10 Crónicas de Ánima', v: 'cron', n: 10, g: 15 },
+  { id: 'paz', t: 'De rival a amigo', d: 'Dale la mano a tu rival en una crónica', v: 'paz', n: 1, g: 10 }
 ];
 var ACHI = {}; ACH.forEach(function (a) { ACHI[a.id] = a; });
 function achVal(s, a) {
@@ -1089,6 +1099,206 @@ function dailyCheck(s, now) {
 }
 function dailyClaim(s, i) { var q = s.daily.q[i]; if (!q || q.done || q.p < q.n) return false; q.done = 1; s.gemas += 3; addOro(s, Math.round(100 + prod(s) * 60)); return true; }
 
+/* ---------- Crónicas de Ánima: historia procedural que nace del estado del mundo ----------
+   Cada crónica es un hilo de 3 capítulos escrito a mano en fragmentos; el generador elige el hilo, quién lo pide, dónde
+   pasa y con quién (tus amigos, tu rival), según la temporada y lo que Ánima recuerda de ti (bondad, valor, ingenio).
+   Al final eliges cómo termina, y queda escrito en tus Anales: la historia que nadie escribió antes que tú. */
+var TEMPS = [
+  { id: 'marea', n: 'La Marea de Ecos', ic: '🌊', hilo: 'amenaza', c: '#39c8ff', d: 'Los Ecos se juntan en las Tierras Rotas. Las crónicas de peligro llegan más seguido.', it: ['Rastro de Espuma', 'Aura de Marea', 'Capa de Marea'] },
+  { id: 'brasas', n: 'Brasas de la Forja', ic: '⚒️', hilo: 'encargo', c: '#ff7a2e', d: 'Llueven pedidos raros en la Forja. Las crónicas de encargos llegan más seguido.', it: ['Rastro de Chispas', 'Aura de Brasa', 'Capa de Herrero'] },
+  { id: 'niebla', n: 'La Niebla Larga', ic: '🌫️', hilo: 'perdido', c: '#9fb3c8', d: 'La niebla baja del bosque y alguien siempre se pierde.', it: ['Rastro de Bruma', 'Aura de Linterna', 'Capa de Niebla'] },
+  { id: 'cosecha', n: 'Cosecha de Luces', ic: '🌾', hilo: 'fiesta', c: '#f0b429', d: 'Tiempo de fiestas en el valle. Todos quieren una mano.', it: ['Rastro de Pétalos', 'Aura de Trigo', 'Capa de la Cosecha'] },
+  { id: 'eclipse', n: 'El Eco del Coliseo', ic: '🌑', hilo: 'rival', c: '#a42cff', d: 'Los rivales vuelven a buscarte. Las crónicas de duelo llegan más seguido.', it: ['Rastro de Sombra', 'Aura de Eclipse', 'Capa del Retador'] },
+  { id: 'cumbre', n: 'Vientos de la Cumbre', ic: '🏔️', hilo: 'rumor', c: '#2dffb3', d: 'El viento trae rumores del Códice. Las crónicas de misterio llegan más seguido.', it: ['Rastro de Hojas', 'Aura de Viento', 'Capa del Cronista'] }
+];
+var TEMPI = {}; TEMPS.forEach(function (t, i) { TEMPI[t.id] = t; t.i = i; });
+var TEMPSEL = [2, 4, 6]; /* sellos de la temporada para cada premio (rastro, aura, capa) */
+function tempOf(now) { return TEMPS[Math.floor(weekKey(now) / 4) % TEMPS.length]; } /* 4 semanas cada una; el ciclo vuelve: nada se pierde para siempre */
+function tempSync(s, now) { var t = tempOf(now); if (s.cron.temp !== t.id) { s.cron.temp = t.id; s.cron.sel = 0; return t.id; } return ''; }
+/* objetivos por zona: el capítulo ocurre en una zona y se juega con lo que esa zona ofrece */
+var ZOBJ = {
+  tierras: [{ k: 'kill', type: 'eco', n: 12 }, { k: 'kill', type: 'lobo', n: 6 }, { k: 'kill', type: 'bandido', n: 5 }, { k: 'kill', n: 15 }],
+  dojo: [{ k: 'train', st: 'fue', n: 60 }, { k: 'perf', st: 'tec', n: 6 }, { k: 'train', st: 'esp', n: 4 }],
+  forja: [{ k: 'anvil', n: 30 }, { k: 'build', n: 2 }, { k: 'cook', n: 4 }],
+  plaza: [{ k: 'fish', n: 3 }],
+  huertos: [{ k: 'harvest', n: 12 }],
+  bosque: [{ k: 'chest', n: 2 }],
+  villa: [{ k: 'cook', n: 4 }, { k: 'visit', z: 'villa', n: 1 }],
+  coliseo: [{ k: 'tourney', r: 60, n: 1 }]
+};
+var COSAS = ['una campana de tinta', 'un farol que no se apaga', 'una pluma de grulla', 'un mapa dibujado a mano', 'una semilla de luz', 'un brazalete sin elemento', 'una flauta de hueso', 'una piedra que canta', 'un tambor del Festival', 'una cometa roja'];
+var FALL = ['Tico, el aprendiz', 'Mara, la de la panadería', 'el pequeño Ilo', 'Nube, la cartera'];
+var CRONLV = { b: 'Sé que eres de las personas que ayudan. Aquí eso vale más que el poder.', v: 'Dicen que no te echas para atrás. Hoy lo vamos a necesitar.', i: 'Siempre encuentras otra forma. Úsala.' };
+var HILOS = [
+  { id: 'amenaza', t: 'La marea de Ecos', m: 'v', w: ['kira', 'elio', 'sol', 'dax'], z: [['tierras', 'bosque'], ['dojo', 'forja'], ['tierras']], lab: 'la marea de {lugar}',
+    cap: [[[['{quien}', '{yo}, algo está mal en {lugar}: los Ecos se juntan como si alguien los llamara.'], ['{quien}', 'Ve y calma a los más cercanos. Quiero ver si vuelven.']],
+           [['{quien}', 'Anoche vi brillar {cosa} entre los Ecos de {lugar}. No es normal.'], ['{quien}', 'Despeja la zona y mira de cerca. Con cuidado.']]],
+          [[['{quien}', 'Vuelven. Y cada vez son más. Hay que estar listos.'], ['{quien}', 'Prepárate en {lugar}: lo que viene no se gana a la carrera.']],
+           [['{quien}', '{amigo} dice que se puede pelear sin miedo si uno se prepara bien.'], ['{quien}', 'Ve a {lugar}. Yo vigilo mientras tanto.']]],
+          [[['{quien}', 'Ahí está: el corazón de la marea, en {lugar}.'], ['{quien}', 'Si lo calmas, los Ecos descansarán. Si no… volverán más fuertes.']],
+           [['{quien}', 'Todo apunta a {lugar}. Es ahora o nunca.'], ['{quien}', 'No estás sola ni solo: mira a tu alrededor.']]]],
+    op: [{ t: 'Liberar a los Ecos con calma', m: 'b', an: '{yo} calmó la marea de Ecos de {lugar}, con {quien} vigilando. Los Ecos por fin descansaron.' },
+         { t: 'Romper la marea de un golpe', m: 'v', an: '{yo} rompió la marea de Ecos de {lugar} de un solo golpe. {quien} todavía lo cuenta en las fogatas.' }] },
+  { id: 'perdido', t: 'Alguien no ha vuelto', m: 'b', w: ['pip', 'rosa', 'nima', 'elio'], z: [['plaza', 'villa'], ['bosque', 'huertos'], ['bosque', 'tierras']], lab: 'la búsqueda de {amigo}',
+    cap: [[[['{quien}', '¿Has visto a {amigo}? Salió hacia {lugar} y no ha vuelto.'], ['{quien}', 'Pregunta por ahí y ayuda a quien te encuentres. La gente habla más cuando le das una mano.']],
+           [['{quien}', '{amigo} perdió {cosa}. Dice que no importa, pero lleva dos días sin sonreír.'], ['{quien}', 'Empieza por {lugar}. Alguien tuvo que verlo.']]],
+          [[['{quien}', 'Encontraron huellas cerca de {lugar}. Pequeñas, como de alguien con prisa.'], ['{quien}', 'Sigue el rastro. Sin hacer ruido.']],
+           [['{quien}', 'Una pista: {cosa} brilla de noche. Por eso lo buscan los Ecos.'], ['{quien}', 'Ve a {lugar}. Si está ahí, lo verás.']]],
+          [[['{quien}', '¡Ya sé dónde está! {amigo} está en {lugar} y no encuentra la salida.'], ['{quien}', 'Ve por {amigo}. Yo preparo algo caliente para cuando vuelvan.']],
+           [['{quien}', '{amigo} mandó una señal desde {lugar}. Está bien, pero tiene miedo.'], ['{quien}', 'Una voz amiga vale más que cualquier brazalete. Ve.']]]],
+    op: [{ t: 'Acompañar a {amigo} hasta su casa', m: 'b', an: '{yo} encontró a {amigo} en {lugar} y caminó a su lado hasta la casa. {quien} lloró de alegría.' },
+         { t: 'Enseñarle a {amigo} el camino de vuelta', m: 'i', an: '{yo} encontró a {amigo} en {lugar} y le enseñó a leer las estrellas para no perderse nunca más.' }] },
+  { id: 'encargo', t: 'Un encargo imposible', m: 'i', w: ['tobias', 'rosa', 'dax', 'ren'], z: [['forja', 'huertos'], ['tierras', 'plaza'], ['forja', 'dojo']], lab: 'el encargo de {cosa}',
+    cap: [[[['{quien}', 'Me llegó un pedido raro: {cosa} para el Festival. Nadie en Ánima lo ha hecho nunca.'], ['{quien}', 'Empecemos por lo básico en {lugar}. Las manos aprenden antes que la cabeza.']],
+           [['{quien}', '{amigo} quiere {cosa} y yo ya no tengo la fuerza de antes.'], ['{quien}', 'Ven a {lugar} y trabajemos juntos.']]],
+          [[['{quien}', 'Falta un material que solo se consigue en {lugar}.'], ['{quien}', 'Tráelo y no le digas a nadie para qué es: es sorpresa.']],
+           [['{quien}', 'El encargo necesita algo de valor. Y el valor se gana en {lugar}.'], ['{quien}', 'Ve con calma. Yo sigo con lo mío.']]],
+          [[['{quien}', 'Último paso: terminarlo en {lugar}. Tú das los golpes finales.'], ['{quien}', 'Un trabajo bien hecho lleva el nombre de quien lo hizo.']],
+           [['{quien}', 'Casi está. Lo terminamos en {lugar}, con paciencia.'], ['{quien}', 'Lo que se hace con cariño se nota de lejos.']]]],
+    op: [{ t: 'Firmar la obra con tu nombre', m: 'v', an: '{yo} terminó {cosa} en {lugar} y firmó la obra con su nombre. Hoy se exhibe en la Plaza.' },
+         { t: 'Dejar la firma de {quien}', m: 'b', an: '{yo} terminó {cosa} en {lugar} y le dejó la firma a {quien}. Nadie supo quién lo hizo… salvo {quien}.' }] },
+  { id: 'fiesta', t: 'Una fiesta para todos', m: 'b', w: ['rosa', 'pip', 'sol', 'tobias'], z: [['huertos', 'plaza'], ['forja', 'plaza'], ['villa']], lab: 'la fiesta de {lugar}',
+    cap: [[[['{quien}', '¡Se viene la fiesta de {lugar}! Y como siempre, falta de todo.'], ['{quien}', '¿Me ayudas? Empezamos aquí mismo.']],
+           [['{quien}', '{amigo} cumple años y quiere una fiesta sencilla en {lugar}. Sencilla… dice.'], ['{quien}', 'Manos a la obra.']]],
+          [[['{quien}', 'Falta lo más importante: comida para todos.'], ['{quien}', 'En {lugar} se consigue. ¡Corre!']],
+           [['{quien}', 'La música ya está. Falta {cosa} para la mesa principal.'], ['{quien}', 'Búscalo en {lugar}.']]],
+          [[['{quien}', 'Ya casi. Solo queda lo último en {lugar}.'], ['{quien}', 'Y luego… ¡a bailar!']],
+           [['{quien}', 'Los invitados ya vienen en camino a {lugar}.'], ['{quien}', 'Un empujón más y será la mejor fiesta del año.']]]],
+    op: [{ t: 'Invitar a todo Ánima', m: 'b', an: '{yo} ayudó a {quien} con la fiesta de {lugar}. Vino todo Ánima, incluso quien nunca va a ninguna parte.' },
+         { t: 'Organizar un concurso de talentos', m: 'i', an: '{yo} organizó un concurso de talentos en la fiesta de {lugar}. {amigo} ganó con un baile que nadie olvidará.' }] },
+  { id: 'rival', t: 'El rival que recuerda', m: 'v', w: ['heraldo', 'ren', 'kira', 'vant'], z: [['coliseo', 'tierras'], ['dojo'], ['coliseo']], lab: 'tu duelo con {rival}',
+    cap: [[[['{quien}', 'Alguien pregunta por ti: {rival}. Dice que te vio en el torneo y que no le impresionaste.'], ['{quien}', 'Si quieres que cambie de opinión, empieza en {lugar}.']],
+           [['{quien}', '{rival} dejó un mensaje en el muro del Coliseo: «{yo}, te espero».'], ['{quien}', 'No tienes que aceptar. Pero si aceptas, prepárate en {lugar}.']]],
+          [[['{quien}', '{rival} entrena día y noche en {lugar}.'], ['{quien}', 'Haz lo mismo y veremos quién llega mejor.']],
+           [['{quien}', 'Me dicen que {rival} pelea con {el}, como tú.'], ['{quien}', 'Aprende a pelear contra tu reflejo. El sitio para eso es {lugar}.']]],
+          [[['{quien}', 'Llegó el día. {rival} te espera en {lugar}.'], ['{quien}', 'Ganes o pierdas, termina con la cabeza en alto.']],
+           [['{quien}', 'Todo {lugar} sabe que {rival} y tú se van a ver las caras.'], ['{quien}', 'Respira. El miedo avisa, pero no manda.']]]],
+    op: [{ t: 'Darle la mano a {rival}', m: 'b', an: '{yo} y {rival} se enfrentaron en {lugar}. Al final se dieron la mano: hoy entrenan juntos.' },
+         { t: 'Prometer la revancha', m: 'v', an: '{yo} y {rival} se enfrentaron en {lugar} y se prometieron revancha. Esta historia no ha terminado.' }] },
+  { id: 'rumor', t: 'Un rumor en la noche', m: 'i', w: ['nima', 'heraldo', 'pip', 'ren'], z: [['plaza', 'dojo'], ['bosque', 'huertos'], ['tierras', 'bosque']], lab: 'el secreto de {cosa}',
+    cap: [[[['{quien}', 'Hay una página del Códice que nadie ha leído. Habla de {cosa}.'], ['{quien}', 'Dicen que la pista empieza en {lugar}.']],
+           [['{quien}', 'Escuché un rumor: en {lugar} se oye cantar a alguien de noche. Ahí no vive nadie.'], ['{quien}', '¿Me ayudas a averiguarlo?']]],
+          [[['{quien}', 'La pista dice: «donde el agua no se mueve y el viento no habla».'], ['{quien}', 'Creo que es {lugar}. Ve a ver.']],
+           [['{quien}', 'Otra pista: {cosa} aparece en un dibujo antiguo… de {lugar}.'], ['{quien}', 'Revisa bien. Lo pequeño importa.']]],
+          [[['{quien}', 'Ya entiendo: el secreto está en {lugar}.'], ['{quien}', 'Lo que encuentres ahí, decide tú qué hacer con ello.']],
+           [['{quien}', 'Todas las pistas llevan a {lugar}.'], ['{quien}', 'Hay secretos que pesan y secretos que alivian. Ya verás cuál es este.']]]],
+    op: [{ t: 'Contarlo en la Plaza', m: 'i', an: '{yo} descubrió el secreto de {cosa} en {lugar} y lo contó en la Plaza. Desde entonces lo cantan los niños.' },
+         { t: 'Guardar el secreto', m: 'b', an: '{yo} descubrió el secreto de {cosa} en {lugar} y lo guardó. {quien} dice que fue lo más sabio.' }] }
+];
+var HILOI = {}; HILOS.forEach(function (h, i) { HILOI[h.id] = h; h.i = i; });
+/* cosméticos: nunca dan poder. Todos se ganan jugando; en Roblox, además, se pueden comprar (rbx = Robux sugeridos) */
+var COSM = [
+  { id: 'aura', cat: 'aura', n: 'Aura de Tinta', c: '', g: 40, rbx: 99 }, { id: 'capa', cat: 'capa', n: 'Capa del Eclipse', c: '#a42cff', g: 60, rbx: 149 },
+  { id: 'capa_tinta', cat: 'capa', n: 'Capa de Tinta Roja', c: '#e0262f', g: 120, rbx: 149 }, { id: 'rastro_tinta', cat: 'rastro', n: 'Rastro de Tinta', c: '#0b0b0f', g: 30, rbx: 49 },
+  { id: 'aura_oro', cat: 'aura', n: 'Aura de Campeón', c: '#f0b429', ach: 'campeon', rbx: 0 }, { id: 'capa_cronista', cat: 'capa', n: 'Capa de Papel Viejo', c: '#f2e8d5', ach: 'cronista', rbx: 0 }
+];
+TEMPS.forEach(function (t) { ['rastro', 'aura', 'capa'].forEach(function (cat, k) { COSM.push({ id: cat + '_' + t.id, cat: cat, n: t.it[k], c: t.c, t: t.id, s: TEMPSEL[k], rbx: [49, 99, 149][k] }); }); });
+var COSMI = {}; COSM.forEach(function (c, i) { COSMI[c.id] = c; c.i = i; });
+var VISK = ['capa', 'aura', 'rastro'];
+function cosmOwned(s, id) { var c = COSMI[id]; return !!(c && (s.cos[id] || (c.ach && s.ach[c.ach]))); }
+function cosmBuy(s, id) { var c = COSMI[id]; if (!c || !c.g) return 'x'; if (cosmOwned(s, id)) return 'tienes'; if (s.gemas < c.g) return 'falta'; s.gemas -= c.g; s.cos[id] = 1; if (!s.vis[c.cat]) s.vis[c.cat] = id; return 'ok'; }
+function visSet(s, cat, id) { if (VISK.indexOf(cat) < 0) return false; if (id === '') { s.vis[cat] = ''; return true; } var c = COSMI[id]; if (!c || c.cat !== cat || !cosmOwned(s, id)) return false; s.vis[cat] = id; return true; }
+function visColor(s, cat) { var c = COSMI[s.vis[cat]]; return c ? (c.c || 'el') : ''; }
+
+function cronOpen(s) { return s.story.i >= STI.a7; }
+function giverOk(s, w) { if (w === 'vant') return !!s.ending; if (w === 'dax') return s.story.i >= STI.b1; if (w === 'nima') return s.story.i >= STI.c1; return true; }
+function isFriend(s, bi) { for (var i = 0; i < s.friends.length; i++) if (s.friends[i].bi === bi) return true; return false; }
+function cronNew(s) {
+  var c = s.cron; if (c.cur || !cronOpen(s)) return null;
+  var R = mulberry((s.seed + (c.n + 1) * 7919) >>> 0), tp = TEMPI[c.temp], tot = 0;
+  var ws = HILOS.map(function (h) { var w = h.id === c.last ? 0 : 1 + (tp && tp.hilo === h.id ? 2 : 0) + Math.min(2, Math.floor(c.mem[h.m] / 3)); tot += w; return w; });
+  var x = R() * tot, hi = 0; while (hi < HILOS.length - 1 && x >= ws[hi]) { x -= ws[hi]; hi++; }
+  var h = HILOS[hi], gs = h.w.filter(function (w) { return giverOk(s, w); }), w = gs[Math.floor(R() * gs.length)], zs = [], os = [];
+  for (var k = 0; k < 3; k++) { var zl = h.z[k], z = zl[Math.floor(R() * zl.length)]; zs.push(z); os.push(Math.floor(R() * ZOBJ[z].length)); }
+  var a = s.friends.length ? s.friends[Math.floor(R() * s.friends.length)].bi : -1;
+  if (h.id === 'rival' && c.nem < 0) { var r0 = Math.floor(R() * 99), g = 0; while (isFriend(s, r0) && g < 99) { r0 = (r0 + 1) % 99; g++; } c.nem = r0; }
+  c.cur = { h: h.id, c: 0, n: 0, w: w, a: a, r: c.nem, x: Math.floor(R() * COSAS.length), v: Math.floor(R() * 2), z: zs, o: os };
+  c.last = h.id; return c.cur;
+}
+function cronObj(s) {
+  var u = s.cron.cur; if (!u) return null; var b = ZOBJ[u.z[u.c]][u.o[u.c]], o = { k: b.k, n: b.n };
+  if (b.st) o.st = b.st; if (b.type) o.type = b.type; if (b.z) o.z = b.z; if (b.r) o.r = b.r;
+  if (b.k !== 'tourney' && b.k !== 'visit') o.n = Math.ceil(b.n * (1 + Math.min(s.cron.n, 20) / 20));
+  return o;
+}
+var KPL = { eco: 'Ecos', lobo: 'Lobos de Ceniza', bandido: 'Bandidos' };
+function cronHint(s) {
+  var o = cronObj(s); if (!o) return ''; var n = o.n;
+  if (o.k === 'kill') return 'Derrota ' + n + ' ' + (KPL[o.type] || 'enemigos') + ' (Tierras Rotas)';
+  if (o.k === 'train') return o.st === 'fue' ? 'Golpea el saco ' + n + ' veces (Dojo)' : o.st === 'tec' ? 'Logra ' + n + ' katas (Dojo)' : 'Completa ' + n + ' respiraciones (Dojo)';
+  if (o.k === 'perf') return 'Logra ' + n + ' katas perfectas (Dojo)';
+  if (o.k === 'anvil') return 'Golpea el yunque ' + n + ' veces (Forja)';
+  if (o.k === 'build') return 'Mejora ' + n + ' edificios (Forja)';
+  if (o.k === 'cook') return 'Completa ' + n + ' rondas de cocina (Panadería)';
+  if (o.k === 'fish') return 'Pesca ' + n + ' peces (fuente de la Plaza)';
+  if (o.k === 'harvest') return 'Cosecha ' + n + ' veces (Huertos del Valle)';
+  if (o.k === 'chest') return 'Saca ' + n + ' cofres del Bosque de la Niebla';
+  if (o.k === 'tourney') return 'Queda entre los ' + o.r + ' mejores de un torneo (Coliseo)';
+  return 'Visita ' + ZONES[o.z].n;
+}
+function cronProg(s) { var o = cronObj(s); if (!o) return [0, 1]; return [Math.min(s.cron.cur.n, o.n), o.n]; }
+function cronDone(s) { var o = cronObj(s); return !!o && s.cron.cur.n >= o.n; }
+function cronSlots(s, u, z) {
+  var b = s.bots;
+  return { yo: s.name, quien: NPC[u.w].n, lugar: ZONES[z].n, amigo: u.a >= 0 && b[u.a] ? b[u.a].n : FALL[u.x % FALL.length], rival: u.r >= 0 && b[u.r] ? b[u.r].n : 'un rival sin nombre', cosa: COSAS[u.x], el: EL[eqB(s).el].n };
+}
+function fill(t, sl) { return t.replace(/\{(\w+)\}/g, function (m, k) { return sl[k] || ''; }).replace(/ de el /g, ' del '); }
+function cronDom(s) { var m = s.cron.mem, best = '', bv = 0; ['b', 'v', 'i'].forEach(function (k) { if (m[k] > bv) { bv = m[k]; best = k; } }); return best; }
+/* líneas del capítulo actual, ya con nombres: [[quien, texto], …] */
+function cronText(s) {
+  var u = s.cron.cur; if (!u) return null; var h = HILOI[u.h], sl = cronSlots(s, u, u.z[u.c]), out = [];
+  if (u.c === 0 && s.cron.an.length) out.push([u.w, fill('Me contaron lo de ' + HILOI[s.cron.an[0].h].lab + '. Por eso te busqué a ti.', cronSlots(s, s.cron.an[0], s.cron.an[0].z))]);
+  h.cap[u.c][u.v].forEach(function (l) { out.push([u.w, fill(l[1], sl)]); });
+  var dm = cronDom(s); if (u.c === 2 && dm) out.push([u.w, CRONLV[dm]]);
+  return out;
+}
+function cronOpts(s) { var u = s.cron.cur; if (!u) return []; var sl = cronSlots(s, u, u.z[2]); return HILOI[u.h].op.map(function (o) { return fill(o.t, sl); }); }
+function cronAnal(s, e) { return fill(HILOI[e.h].op[e.o].an, cronSlots(s, e, e.z)); }
+/* cierra un capítulo (0 o 1). El último se cierra con cronFinish y una decisión */
+function cronStep(s) {
+  var u = s.cron.cur; if (!u || u.c >= 2 || !cronDone(s)) return false;
+  addOro(s, Math.round(150 + prod(s) * 90)); s.gemas += 2; u.c++; u.n = 0; return true;
+}
+function cronFinish(s, opt) {
+  var c = s.cron, u = c.cur; if (!u || u.c !== 2 || !cronDone(s) || (opt !== 0 && opt !== 1)) return null;
+  var h = HILOI[u.h], e = { h: u.h, w: u.w, z: u.z[2], a: u.a, r: u.r, x: u.x, o: opt, t: c.n + 1 };
+  c.mem[h.op[opt].m]++;
+  if (u.h === 'perdido' && u.a >= 0) friendXP(s, u.a, 10);
+  if (u.h === 'rival' && u.r >= 0) { if (opt === 0) { addFriend(s, u.r); c.nem = -1; s.cnt.paz = (s.cnt.paz || 0) + 1; } else s.bots[u.r].p *= 1.15; }
+  addOro(s, Math.round(300 + prod(s) * 180)); s.gemas += 8; s.chispas += 3;
+  c.an.unshift(e); if (c.an.length > 30) c.an.length = 30;
+  c.n++; c.cur = null; s.cnt.cron = (s.cnt.cron || 0) + 1;
+  var got = [];
+  if (c.temp) { c.sel++; ['rastro', 'aura', 'capa'].forEach(function (cat, k) { var id = cat + '_' + c.temp; if (c.sel >= TEMPSEL[k] && !s.cos[id]) { s.cos[id] = 1; got.push(id); } }); }
+  return { e: e, got: got };
+}
+function intIn(v, a, b) { return isNum(v) && Math.floor(v) === v && v >= a && v <= b; }
+function cleanCron(c) {
+  var d = { n: 0, cur: null, mem: { b: 0, v: 0, i: 0 }, an: [], nem: -1, sel: 0, temp: '', last: '' };
+  if (!c || typeof c !== 'object') return d;
+  if (intIn(c.n, 0, 1e6)) d.n = c.n;
+  if (c.mem && typeof c.mem === 'object') ['b', 'v', 'i'].forEach(function (k) { if (intIn(c.mem[k], 0, 1e6)) d.mem[k] = c.mem[k]; });
+  if (intIn(c.nem, -1, 98)) d.nem = c.nem;
+  if (intIn(c.sel, 0, 99)) d.sel = c.sel;
+  if (typeof c.temp === 'string' && has(TEMPI, c.temp)) d.temp = c.temp;
+  if (typeof c.last === 'string' && has(HILOI, c.last)) d.last = c.last;
+  var ok = function (e) { return e && typeof e === 'object' && typeof e.h === 'string' && has(HILOI, e.h) && typeof e.w === 'string' && has(NPC, e.w) && intIn(e.a, -1, 98) && intIn(e.r, -1, 98) && intIn(e.x, 0, COSAS.length - 1); };
+  if (Array.isArray(c.an)) c.an.forEach(function (e) { if (d.an.length < 30 && ok(e) && typeof e.z === 'string' && has(ZONES, e.z) && intIn(e.o, 0, 1) && intIn(e.t, 1, 1e6)) d.an.push({ h: e.h, w: e.w, z: e.z, a: e.a, r: e.r, x: e.x, o: e.o, t: e.t }); });
+  var u = c.cur;
+  if (ok(u) && intIn(u.c, 0, 2) && isNum(u.n) && intIn(u.v, 0, 1) && Array.isArray(u.z) && Array.isArray(u.o) && u.z.length === 3 && u.o.length === 3) {
+    var h = HILOI[u.h], good = true;
+    for (var k = 0; k < 3; k++) if (typeof u.z[k] !== 'string' || h.z[k].indexOf(u.z[k]) < 0 || !intIn(u.o[k], 0, ZOBJ[u.z[k]].length - 1)) good = false;
+    if (good) d.cur = { h: u.h, c: u.c, n: nn(u.n), w: u.w, a: u.a, r: u.r, x: u.x, v: u.v, z: u.z.slice(), o: u.o.slice() };
+  }
+  return d;
+}
+function cleanVis(v, s) {
+  var d = { capa: '', aura: '', rastro: '' };
+  if (!v || typeof v !== 'object') { if (s.cos.capa) d.capa = 'capa'; if (s.cos.aura) d.aura = 'aura'; return d; } /* partidas de antes: se ve lo que ya tenías */
+  VISK.forEach(function (k) { var id = v[k]; if (typeof id === 'string' && has(COSMI, id) && COSMI[id].cat === k && cosmOwned(s, id)) d[k] = id; });
+  return d;
+}
+
 /* ---------- tiempo ---------- */
 function tick(s, dt) {
   if (!(dt > 0)) return; dt = Math.min(dt, 5);
@@ -1118,6 +1328,9 @@ var API = {
   lossPct: lossPct, makeField: makeField, nightOrder: nightOrder, aliveAt: aliveAt, duelP: duelP, rankLoss: rankLoss, setPend: setPend, applyTour: applyTour,
   mentor: mentor, stepObj: stepObj, stepHint: stepHint, stepDialog: stepDialog, ev: ev, stepProg: stepProg, stepDone: stepDone, advance: advance, choose: choose, who: who,
   dailyCheck: dailyCheck, dailyClaim: dailyClaim, tick: tick, offline: offline,
+  TEMPS: TEMPS, TEMPI: TEMPI, TEMPSEL: TEMPSEL, tempOf: tempOf, tempSync: tempSync, ZOBJ: ZOBJ, COSAS: COSAS, FALL: FALL, HILOS: HILOS, HILOI: HILOI, CRONLV: CRONLV, COSM: COSM, COSMI: COSMI, VISK: VISK, KPL: KPL,
+  cosmOwned: cosmOwned, cosmBuy: cosmBuy, visSet: visSet, visColor: visColor, cronOpen: cronOpen, cronNew: cronNew, cronObj: cronObj, cronHint: cronHint, cronProg: cronProg, cronDone: cronDone,
+  cronText: cronText, cronOpts: cronOpts, cronAnal: cronAnal, cronStep: cronStep, cronFinish: cronFinish, cleanCron: cleanCron,
   SIDE: SIDE, SIDEI: SIDEI, sideFor: sideFor, sideAccept: sideAccept, sideReady: sideReady, sideFinish: sideFinish, giveChispas: giveChispas,
   addFriend: addFriend, friendXP: friendXP, setParty: setParty,
   NA: NA, NB: NB, BAD: BAD, DQ: DQ, M: M, SHOPL: SHOP,
@@ -1136,7 +1349,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = API;
 </script>
 <script>
 (function(){'use strict';
-var ED = {"id":"original","ver":"0.9.0","core":"0.9.0","name":"Brazaletes del Poder","short":"Brazaletes","save":"","site":"https://juanfeliperico369-stack.github.io/RobloxPower/"};
+var ED = {"id":"original","ver":"0.10.0","core":"0.10.0","name":"Brazaletes del Poder","short":"Brazaletes","save":"","site":"https://juanfeliperico369-stack.github.io/RobloxPower/"};
 /* BRAZALETES DEL PODER · motor: mapas, entidades, render cómic, combate, torneo.
    Se concatena con ui.js dentro de un mismo IIFE (ver tools/build.js). */
 var C = window.BDP, S = null, $ = function (id) { return document.getElementById(id); };
@@ -1231,8 +1444,10 @@ var NPCL = {
   nar: { skin: '#f2e8d5', shirt: '#0b0b0f', pants: '#0b0b0f', hair: '#0b0b0f' }
 };
 function playerLook() {
-  return { skin: C.LOOK.skin[S.look.skin], shirt: C.LOOK.shirt[S.look.shirt], pants: S.look.shirt === 7 ? '#33333d' : '#1b1b22', hair: C.LOOK.hair[S.look.hair], cape: S.cos.capa ? '#a42cff' : 0 };
+  return { skin: C.LOOK.skin[S.look.skin], shirt: C.LOOK.shirt[S.look.shirt], pants: S.look.shirt === 7 ? '#33333d' : '#1b1b22', hair: C.LOOK.hair[S.look.hair], cape: visC('capa') };
 }
+function visC(cat) { var c = C.visColor(S, cat); return c === 'el' ? brzColor() : c || 0; }
+function auraC() { return visC('aura'); }
 function botLook(h) { return { skin: C.LOOK.skin[h % 5], shirt: hsl(h, 70, 50), pants: hsl((h + 180) % 360, 25, 22), hair: C.LOOK.hair[h % 6], cap: h % 4 === 0 ? hsl((h + 90) % 360, 70, 45) : 0 }; }
 function brzColor() { return C.EL[C.eqB(S).el].c; }
 
@@ -1764,7 +1979,9 @@ function updPlayer(dt) {
   if (inp.sk) { skill(); inp.sk = 0; }
   if (inp.dash) { dash(); inp.dash = 0; }
   if (P.shieldT > 0 && Math.random() < .3) parts(P.x + rnd(-14, 14), P.y - rnd(0, 40), '#d08a3c', 1, 30);
-  if (S.cos.aura && P.mv && Math.random() < .4) addFx({ k: 'part', x: P.x - P.fx * 12, y: P.y - rnd(5, 35), vx: -P.fx * 40, vy: -20, c: '#0b0b0f', life: .35, sz: 4 });
+  var vA = C.visColor(S, 'aura'), vR = visC('rastro');
+  if (vA && P.mv && Math.random() < .4) addFx({ k: 'part', x: P.x - P.fx * 12, y: P.y - rnd(5, 35), vx: -P.fx * 40, vy: -20, c: vA === 'el' ? '#0b0b0f' : vA, life: .35, sz: 4 });
+  if (vR && P.mv && Math.random() < .35) addFx({ k: 'part', x: P.x + rnd(-6, 6), y: P.y - 2, vx: -P.fx * 8, vy: -8, c: vR, life: .7, sz: 3 });
 }
 function playerDown() {
   P.dead = 1; P.hp = 0; sfx('ko'); vib([60, 40, 60]); txt(P.x, P.y - 70, '¡K.O.!', '#e0262f', 40, 1.6); shake(12);
@@ -2023,7 +2240,7 @@ function hop(a, z) { /* siguiente zona en el camino más corto de a → z */
   if (!(z in prev)) return 'plaza'; var x = z; while (prev[x] !== a) x = prev[x]; return x;
 }
 function objTarget() {
-  var o = C.stepObj(S); if (!o) return null;
+  var o = C.stepObj(S); if ((!o || o.k === 'none') && S.cron.cur) o = C.cronObj(S); if (!o) return null;
   var z = null, id = null;
   if (o.k === 'talk' || o.k === 'give') { var w = C.who(S, o.who); z = NPCZ[w]; id = 'npc:' + w; }
   else if (o.k === 'train') { z = 'dojo'; id = { fue: 'saco', tec: 'kata', esp: 'medita' }[o.st]; }
@@ -2032,6 +2249,7 @@ function objTarget() {
   else if (o.k === 'forge') { z = 'forja'; id = 'npc:tobias'; }
   else if (o.k === 'tourney' || o.k === 'boss') { z = 'coliseo'; id = 'npc:heraldo'; }
   else if (o.k === 'fish') { z = 'plaza'; id = 'pesca'; }
+  else if (o.k === 'perf') z = 'dojo'; else if (o.k === 'anvil' || o.k === 'cook') z = 'forja'; else if (o.k === 'harvest') z = 'huertos'; else if (o.k === 'chest') z = 'bosque'; else if (o.k === 'visit') z = o.z;
   if (!z || mode !== 'world') return null;
   if (MAP.id !== z) { var to = hop(MAP.id, z); for (var i = 0; i < MAP.portals.length; i++) if (MAP.portals[i].to === to) return { x: MAP.portals[i].x, y: MAP.portals[i].y, por: 1 }; return null; }
   if (id === 'golem') { var g = null; ents.forEach(function (e) { if (e.type === 'golem' && !e.dead) g = e; }); return g ? { x: g.x, y: g.y - 40 } : { x: 39.5 * T, y: 18 * T }; }
@@ -2095,7 +2313,7 @@ function render() {
   for (var i = 0; i < list.length; i++) {
     var e = list[i];
     if (typeof e.k === 'number') drawObj(ctx, e);
-    else if (e.k === 'pl') { if (!P.dead || Math.sin(time * 20) > 0) drawAvatar(ctx, e.x, e.y - emoY(e), playerLook(), { dir: e.emo && !e.mv ? 0 : e.dir, walk: e.walk, mv: e.mv, atk: emoA(e) || e.atkA, flash: e.flash, el: brzColor(), aura: S.cos.aura ? brzColor() : 0 }); if (e.shieldT > 0) { ctx.strokeStyle = '#d08a3c'; ctx.lineWidth = 3; ctx.globalAlpha = .7; ctx.beginPath(); ctx.ellipse(e.x, e.y - 22, 22, 30, 0, 0, TAU); ctx.stroke(); ctx.globalAlpha = 1; } }
+    else if (e.k === 'pl') { if (!P.dead || Math.sin(time * 20) > 0) drawAvatar(ctx, e.x, e.y - emoY(e), playerLook(), { dir: e.emo && !e.mv ? 0 : e.dir, walk: e.walk, mv: e.mv, atk: emoA(e) || e.atkA, flash: e.flash, el: brzColor(), aura: auraC() }); if (e.shieldT > 0) { ctx.strokeStyle = '#d08a3c'; ctx.lineWidth = 3; ctx.globalAlpha = .7; ctx.beginPath(); ctx.ellipse(e.x, e.y - 22, 22, 30, 0, 0, TAU); ctx.stroke(); ctx.globalAlpha = 1; } }
     else if (e.k === 'npc') drawAvatar(ctx, e.x, e.y, e.look, { dir: Math.hypot(P.x - e.x, P.y - e.y) < 120 ? (P.y < e.y - 20 ? 1 : P.x < e.x - 30 ? 2 : P.x > e.x + 30 ? 3 : 0) : 0, el: C.NPC[e.key].c });
     else if (e.k === 'bot' || e.k === 'cont' || e.k === 'ally') drawAvatar(ctx, e.x, e.y - emoY(e), e.look, { dir: e.dir, walk: e.walk, mv: e.mv, atk: emoA(e) || e.atkA, el: C.EL[e.el].c });
     else if (e.k === 'foe') drawFoe(ctx, e);
@@ -2426,7 +2644,8 @@ function hud() {
   if (time - (hud.mt || 0) > .2) { hud.mt = time; drawMini(); }
 }
 function questBox() {
-  var st = C.STORY[S.story.i], pr = C.stepProg(S);
+  var st = C.STORY[S.story.i], pr = C.stepProg(S), o0 = C.stepObj(S), u = S.cron.cur;
+  if ((!o0 || o0.k === 'none') && u) { var cp = C.cronProg(S); $('qA').textContent = 'CRÓNICA Nº ' + (S.cron.n + 1) + ' · CAPÍTULO ' + (u.c + 1) + '/3'; $('qT').textContent = C.HILOI[u.h].t; $('qH').textContent = C.cronHint(S) + (cp[1] > 1 ? '  ·  ' + cp[0] + '/' + cp[1] : ''); $('qP').style.width = Math.min(100, cp[0] / cp[1] * 100) + '%'; return; }
   $('qA').textContent = (st.act <= 4 ? 'ACTO ' + ['I', 'II', 'III', 'IV'][st.act - 1] : 'EPÍLOGO') + ' · MISIÓN ' + (S.story.i + 1);
   $('qT').textContent = st.t; $('qH').textContent = C.stepHint(S) + (pr[1] > 1 ? '  ·  ' + C.fmt(pr[0]) + '/' + C.fmt(pr[1]) : '');
   $('qP').style.width = Math.min(100, pr[0] / pr[1] * 100) + '%';
@@ -2502,7 +2721,23 @@ function storyCheck(force) {
     SC.busy = 1; var e = C.stepDialog(S, 'e');
     var fin = function () { var r = st.r; C.advance(S); sfx('up'); banner('¡MISIÓN COMPLETA!', st.t); toast(rewardText(r || {}), 'gold'); refreshCombat(); save(); hudFull(); SC.busy = 0; if (C.STORY[S.story.i].id === 'c6') setTimeout(showChoice, 1600); };
     if (e) dialog(e, fin); else fin();
+    return;
   }
+  cronCheck();
+}
+var CRW = 20; /* respiro entre crónicas (segundos de juego) */
+function cronCheck() {
+  var u = S.cron.cur;
+  if (!u) {
+    if (!C.cronOpen(S) || time < CRW) return;
+    C.tempSync(S, Date.now()); u = C.cronNew(S); if (!u) return;
+    SC.busy = 1; sfx('up'); banner('NUEVA CRÓNICA', C.HILOI[u.h].t);
+    dialog(C.cronText(S), function () { SC.busy = 0; tip('cronica', 'Las Crónicas de Ánima nacen de lo que haces: quién te conoce, tus amigos y tu rival. Míralas en Menú → Crónicas.'); toast('📜 ' + C.cronHint(S), 'gold'); save(); questBox(); });
+    return;
+  }
+  if (!C.cronDone(S)) return;
+  if (u.c < 2) { C.cronStep(S); SC.busy = 1; sfx('win'); banner('¡CAPÍTULO COMPLETO!', C.HILOI[u.h].t + ' · ' + u.c + '/3'); hudFull(); dialog(C.cronText(S), function () { SC.busy = 0; toast('📜 ' + C.cronHint(S), 'gold'); save(); questBox(); }); return; }
+  sfx('up'); openPanel('cronFin');
 }
 function showChoice() {
   openPanel('choice');
@@ -2512,6 +2747,36 @@ var ENDS = {
   corona: [['nima', 'Te quedaste con el Brazalete del Origen. Tu poder es inmenso.'], ['vant', 'Ahora lo entiendes. Aquí arriba se está muy solo.'], ['nar', 'FIN · EL NUEVO ANFITRIÓN. Tu historia sigue: la grandeza también se mide en lo que compartes.']]
 };
 
+/* ---------- Crónicas de Ánima y Armario ---------- */
+function cronHTML() {
+  var c = S.cron, tp = C.TEMPI[c.temp] || C.tempOf(Date.now()), u = c.cur, h = '<div class="band"><span class="spaced">TEMPORADA ' + tp.ic + ' ' + tp.n.toUpperCase() + '</span><span class="spaced">' + c.sel + ' SELLOS</span></div><h2 class="mega">Crónicas</h2>';
+  if (!C.cronOpen(S)) return h + '<p class="kick">Las Crónicas de Ánima se abren cuando el Heraldo te invita al Torneo Mundial (Acto I). Son historias que nacen de lo que haces y nunca se acaban.</p>';
+  h += '<p class="kick">' + tp.d + ' Cada temporada dura 4 semanas y vuelve: nada se pierde para siempre.</p><div class="row" style="margin:6px 0">';
+  ['rastro', 'aura', 'capa'].forEach(function (cat, k) { var id = cat + '_' + tp.id, ok = S.cos[id]; h += '<span class="tag ' + (ok ? 'ok' : '') + '">' + (ok ? '✔ ' : C.TEMPSEL[k] + ' sellos · ') + C.COSMI[id].n + '</span> '; });
+  h += '</div>';
+  if (u) { var p = C.cronProg(S); h += '<div class="film cronfilm"><b class="gold">Nº ' + (c.n + 1) + ' · ' + C.HILOI[u.h].t + ' · capítulo ' + (u.c + 1) + '/3</b><br>' + esc(C.NPC[u.w].n) + ' te pidió ayuda.<br>' + esc(C.cronHint(S)) + ' · ' + p[0] + '/' + p[1] + '</div>'; }
+  else h += '<p class="m">Pronto alguien te buscará con una historia nueva.</p>';
+  var m = c.mem; h += '<div class="kv" style="margin-top:8px"><b>Ánima te conoce por</b><span>💛 bondad ' + m.b + ' · 🔥 valor ' + m.v + ' · 🧠 ingenio ' + m.i + '</span><b>Tu rival</b><span>' + (c.nem >= 0 ? esc(S.bots[c.nem].n) + ' (te recuerda)' : 'ninguno… por ahora') + '</span></div>';
+  h += '<div class="spaced gold" style="margin:12px 0 6px">Tus Anales</div>';
+  if (!c.an.length) h += '<p class="m">Aquí quedará escrita tu historia: la que nadie escribió antes que tú.</p>';
+  c.an.forEach(function (e) { h += '<div class="film cronfilm"><b class="gold">Nº ' + e.t + '</b> · ' + esc(C.cronAnal(S, e)) + '</div>'; });
+  return h;
+}
+function armarioHTML() {
+  var h = '<h2 class="mega">Armario</h2><p class="kick">Cosméticos: cambian cómo te ves, nunca tu poder. Todo se gana jugando.</p>', CAT = { capa: 'Capas', aura: 'Auras', rastro: 'Rastros' };
+  C.VISK.forEach(function (cat) {
+    h += '<div class="spaced gold" style="margin:12px 0 6px">' + CAT[cat] + (S.vis[cat] ? ' · ' + bt('vis', cat + ':', 'Quitar', undefined, '', 'pap') : '') + '</div><div class="list">';
+    C.COSM.forEach(function (c) {
+      if (c.cat !== cat) return; var own = C.cosmOwned(S, c.id), on = S.vis[cat] === c.id;
+      var how = c.g ? c.g + ' ◆ en esta tienda' : c.ach ? 'Logro «' + C.ACHI[c.ach].t + '»' : 'Temporada ' + C.TEMPI[c.t].n + ' · ' + c.s + ' sellos de crónica';
+      var sw = '<span style="display:inline-block;width:14px;height:14px;border:2px solid #0b0b0f;vertical-align:-2px;background:' + (c.c || 'conic-gradient(#e0262f,#f0b429,#2fb8ff,#a42cff,#e0262f)') + '"></span> ';
+      h += item(sw, c.n, how, on ? '<span class="tag ok">Puesto</span>' : own ? bt('vis', cat + ':' + c.id, 'Ponerme', undefined, '', 'tea') : c.g ? bt('cosm', c.id, c.g + ' ◆', c.g, 'gemas') : '<span class="tag">🔒</span>');
+    });
+    h += '</div>';
+  });
+  return h + '<p class="m">Sin cajas aleatorias ni ofertas con reloj. Los premios de temporada vuelven cada 24 semanas.</p>';
+}
+
 /* ---------- paneles ---------- */
 function openPanel(n, a) { if ($('ov').hidden) paused++; $('ov').hidden = false; PANEL = { n: n, a: a, tab: (PANEL && PANEL.n === n && PANEL.tab) || a || '' }; renderPanel(); }
 function closePanel() { if (!$('ov').hidden) { $('ov').hidden = true; paused = Math.max(0, paused - 1); } var p = PANEL; PANEL = null; if (S) hudFull(); return p; }
@@ -2520,7 +2785,7 @@ function renderPanel() {
   var h = fn(PANEL.a), pap = ['res', 'cine', 'choice', 'page', 'acto'].indexOf(PANEL.n) >= 0, nox = ['strat', 'res', 'cine', 'choice', 'page', 'acto', 'pausa'].indexOf(PANEL.n) >= 0;
   $('ov').innerHTML = '<div class="sheet' + (pap ? ' pap' : '') + '">' + (nox ? '' : '<button class="x" data-a="close" aria-label="Cerrar">✕</button>') + h + '</div>';
   var s2 = $('ov').querySelector('.sheet'); s2.scrollTop = sc; afford();
-  var pc = $('ov').querySelector('canvas[data-av]'); if (pc) { var g = pc.getContext('2d'); g.save(); g.translate(pc.width / 2, pc.height - 12); g.scale(2.4, 2.4); drawAvatar(g, 0, 0, playerLook(), { dir: 0, el: brzColor(), aura: S.cos.aura ? brzColor() : 0 }); g.restore(); }
+  var pc = $('ov').querySelector('canvas[data-av]'); if (pc) { var g = pc.getContext('2d'); g.save(); g.translate(pc.width / 2, pc.height - 12); g.scale(2.4, 2.4); drawAvatar(g, 0, 0, playerLook(), { dir: 0, el: brzColor(), aura: auraC() }); g.restore(); }
 }
 function afford() { var bs = $('ov').querySelectorAll('[data-cost]'); for (var i = 0; i < bs.length; i++) { var c = +bs[i].dataset.cost, k = bs[i].dataset.cur || 'oro'; bs[i].disabled = (S[k] < c) || bs[i].dataset.lock === '1'; } var ls = $('ov').querySelectorAll('[data-live]'); for (i = 0; i < ls.length; i++) ls[i].textContent = C.fmt(S[ls[i].dataset.live]); }
 function head(k, t, sub) { return '<div class="band"><span class="spaced">' + k + '</span><span class="spaced">' + C.fmt(S.oro) + ' ●</span></div><h2 class="mega">' + t + '</h2>' + (sub ? '<p class="kick">' + sub + '</p>' : ''); }
@@ -2625,6 +2890,16 @@ var PANELS = {
     return '<div class="band"><span class="spaced">PAUSA SALUDABLE</span><span class="spaced">' + a.min + ' MIN</span></div><h2 class="mega">¿Un respiro?</h2><p>Llevas <b>' + a.min + ' minutos</b> jugando. Buen momento para estirarte, tomar agua y descansar la vista mirando algo lejano unos segundos.</p>' + sessHTML() +
       '<div class="row" style="margin-top:12px">' + bt('pausaOk', '', 'Seguir jugando', undefined, '', 'tea') + bt('pausaSalir', '', 'Guardar y salir', undefined, '', 'red') + '</div>';
   },
+  cronFin: function () {
+    var u = S.cron.cur, h = C.HILOI[u.h], o = C.cronOpts(S);
+    return '<div class="band"><span class="spaced">CRÓNICA Nº ' + (S.cron.n + 1) + '</span><span class="spaced">TÚ DECIDES</span></div><h2 class="mega">' + h.t + '</h2><p>' + esc(C.cronText(S).slice(-1)[0][1]) + '</p><div class="list">' +
+      o.map(function (t, i) { return '<button class="it" data-a="cronOpt" data-v="' + i + '" style="background:' + (i ? '#12061f' : '#0f5c66') + ';color:#fff"><div class="ic">' + ['💛', '🔥', '🧠'][{ b: 0, v: 1, i: 2 }[h.op[i].m]] + '</div><div class="tx"><div class="nm">' + esc(t) + '</div><div class="ds" style="color:#e3d3b0">Ánima recordará tu ' + { b: 'bondad', v: 'valor', i: 'ingenio' }[h.op[i].m] + '</div></div></button>'; }).join('') + '</div>';
+  },
+  cronRes: function (r) {
+    var h = '<div class="band"><span class="spaced">ANALES DE ÁNIMA</span><span class="spaced">Nº ' + r.e.t + '</span></div><h2 class="mega">Queda escrito</h2><div class="film cronfilm">' + esc(C.cronAnal(S, r.e)) + '</div><p class="kick">+8 ◆ · +3 chispas · oro · 1 sello de temporada</p>';
+    r.got.forEach(function (id) { h += item('🎁', '¡Premio de temporada! ' + C.COSMI[id].n, 'Póntelo en Menú → Armario'); });
+    return h + '<button class="btn red" data-a="cronOk">Seguir</button>';
+  },
   choice: function () {
     return '<div class="band"><span class="spaced">ACTO III · LA DECISIÓN</span><span class="spaced">FINAL</span></div><h2 class="mega">El Brazalete del Origen</h2><p>Tienes en tus manos el poder de miles. Nima te mira en silencio.</p><div class="list">' +
       '<button class="it" data-a="choose" data-v="compartir" style="background:#0f5c66;color:#fff"><div class="ic">💛</div><div class="tx"><div class="nm">Romperlo y devolver el poder</div><div class="ds" style="color:#e3d3b0">Ánima entera se fortalece. Tú ganas un gran Legado.</div></div></button>' +
@@ -2669,7 +2944,7 @@ var PANELS = {
   },
   chat: function () { var h = '<h2 class="mega">Chat rápido</h2><p class="m">Gestos de roleplay:</p><div class="row">' + bt('emote', 'saludo', '👋 Saludar', undefined, '', 'tea') + bt('emote', 'baile', '💃 Bailar', undefined, '', 'tea') + bt('emote', 'sentar', '🪑 Sentarse', undefined, '', 'tea') + '</div><p class="m">Frases seguras para saludar y hacer amigos.</p><div class="row">'; C.CHAT.forEach(function (t, i) { h += bt('say', i, esc(t), undefined, '', 'pap'); }); return h + '</div>'; },
   menu: function () {
-    var tabs = [['perfil', 'Perfil'], ['mis', 'Misiones'], ['amigos', 'Amigos'], ['clan', 'Clan'], ['logros', 'Logros'], ['codice', 'Códice'], ['brz', 'Brazaletes'], ['rank', 'Ranking'], ['shop', 'Tienda'], ['cfg', 'Ajustes'], ['guia', 'Guía']], t = PANEL.tab || 'perfil';
+    var tabs = [['perfil', 'Perfil'], ['mis', 'Misiones'], ['amigos', 'Amigos'], ['clan', 'Clan'], ['logros', 'Logros'], ['codice', 'Códice'], ['brz', 'Brazaletes'], ['rank', 'Ranking'], ['shop', 'Tienda'], ['cron', 'Crónicas'], ['armario', 'Armario'], ['cfg', 'Ajustes'], ['guia', 'Guía']], t = PANEL.tab || 'perfil';
     var h = '<div class="tabs">' + tabs.map(function (x) { return '<button class="' + (x[0] === t ? 'on' : '') + '" data-a="tab" data-v="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>';
     if (t === 'rank') return h + PANELS.rank(); if (t === 'shop') return h + PANELS.shop(); if (t === 'brz') return h + PANELS.forge().replace(/data-a="(up|newb)"[^>]*>/g, 'disabled>');
     if (t === 'perfil') {
@@ -2700,6 +2975,8 @@ var PANELS = {
       C.ACH.forEach(function (a) { var v = Math.min(C.achVal(S, a), a.n), ok = S.ach[a.id]; h += item(ok ? '🏅' : '⬜', a.t + ' · +' + a.g + ' ◆', a.d + (ok ? ' · ¡conseguido!' : ' · ' + C.fmt(v) + ' / ' + C.fmt(a.n)) + '<div class="bar" style="height:7px;margin-top:4px"><i style="width:' + (v / a.n * 100) + '%;background:' + (ok ? '#2dffb3' : '#f0b429') + '"></i></div>'); });
       return h + '</div>';
     }
+    if (t === 'cron') return h + cronHTML();
+    if (t === 'armario') return h + armarioHTML();
     if (t === 'clan') return h + PANELS.clan().replace(/<div class="band">.*?<\/div>/, '');
     if (t === 'codice') {
       h += '<h2 class="mega">Códice</h2><p class="m">Fragmentos del Brazalete del Origen: ' + C.fragCount(S) + ' / ' + C.FRAG.length + '. Busca haces de luz azul en las zonas.</p><div class="list">';
@@ -2750,6 +3027,10 @@ var ACTS = {
   cook: function () { closePanel(); mgStart('cocina'); },
   stratEq: function (v) { C.equip(S, +v); refreshCombat(); sfx('up'); renderPanel(); },
   pageOk: function () { var all = PANEL.a.all; closePanel(); if (all) { banner('¡GUARDIÁN DEL ORIGEN!', 'Completaste el Códice'); sfx('win'); } hudFull(); },
+  cronOpt: function (v) { var r = C.cronFinish(S, +v); if (!r) { closePanel(); return; } sfx('win'); hudFull(); save(); openPanel('cronRes', r); },
+  cronOk: function () { closePanel(); CRW = time + 45; achTick(); questBox(); },
+  cosm: function (v) { var r = C.cosmBuy(S, v); toast(r === 'ok' ? '¡Es tuyo! Ya lo llevas puesto' : r === 'falta' ? 'Gemas insuficientes' : r === 'tienes' ? 'Ya lo tienes' : 'No disponible', r === 'ok' ? 'gold' : 'bad'); if (r === 'ok') { sfx('win'); save(); } renderPanel(); },
+  vis: function (v) { var p = v.split(':'); if (C.visSet(S, p[0], p[1] || '')) { sfx('ui'); save(); } renderPanel(); },
   choose: function (v) { closePanel(); C.choose(S, v); refreshCombat(); save(); sfx('win'); dialog(ENDS[S.ending], function () { banner('FIN', S.title); hudFull(); }); },
   say: function (v) { closePanel(); quickChat(C.CHAT[+v]); },
   party: function (v) { var bi = +v, on = S.party.indexOf(bi) < 0; if (C.setParty(S, bi, on)) { toast(on ? S.bots[bi].n + ' se une a tu grupo 🤝' : S.bots[bi].n + ' salió del grupo', 'ok'); if (mode === 'world') { ents = ents.filter(function (e) { return e.k !== 'ally'; }); spawnParty(); } save(); } renderPanel(); },
@@ -3105,7 +3386,7 @@ if (/[?&]qa=1(&|$)/.test(location.search)) window.__bdp = {
   ents: function () { return ents; }, go: loadZone, tourStart: tourStart, mg: mgStart, mgAct: mgAct, mgEnd: mgEnd, panel: openPanel, close: closePanel, act: function (a, v) { ACTS[a](v); },
   loadDuelTest: function (pw) { TR = { buf: { atk: 1, hp: 1, au: 1 }, br: [] }; loadDuel({ type: 'duelo', eP: pw, name: 'Prueba', el: 'rayo', look: botLook(120) }); TR.cd = 0; TR.opp.frozen = 0; TR.duelTest = 1; },
   set rscale(v) { RSCALE = v; resize(); }, set ts(v) { TSCALE = Math.max(1, Math.min(8, v | 0)); }, chat: function (t) { quickChat(t); }, dlgNext: dlgNext, get dlg() { return !!DLG.q; }, interact: interact, storyCheck: storyCheck, start: startGame, inp: inp, keys: keys, save: save,
-  zoneOpen: zoneOpen, sess: SESS, storyCheck: storyCheck, ED: ED,
+  zoneOpen: zoneOpen, sess: SESS, set crw(v) { CRW = v; }, storyCheck: storyCheck, ED: ED,
   draw: { avatar: drawAvatar, star: star, ctext: ctext, NPCL: NPCL },
   nightSkip: function () { if (mode === 'night') TR.t = TR.L.night - .1; }, cercoSkip: function () { if (mode === 'cerco') TR.ct = C.TOUR.cercoT - .1; }, killOpp: function () { if (mode === 'duel' && TR.opp) { TR.opp.hp = 0; TR.cd = 0; } }, hurtMe: function () { if (P) { P.iT = 0; hurtP(1e9); } }
 };

@@ -154,10 +154,10 @@ function Reglas.newState(o)
 		stats = { fue = O.st.fue, tec = O.st.tec, esp = O.st.esp }, legado = 0, en = 100, hp = -1,
 		oro = O.oro, gemas = 10, chispas = 0,
 		brz = { { id = 1, el = el, t = 0, m = 0 } }, eq = 1, nid = 2,
-		gear = { fue = 0, tec = 0, esp = 0 }, elix = 0, tyc = {}, caja = 0, cos = { aura = 0, capa = 0 }, friends = {}, party = {}, side = {}, tips = {}, compras = {}, frag = {}, clan = { id = "", since = 0, week = 0, pts = 0, last = {} }, evt = "", ach = {}, fish = {}, farm = { p = { 0 }, lv = 0, auto = 0 }, trof = {}, house = { f = {} }, pet = "", style = "", styles = {},
+		gear = { fue = 0, tec = 0, esp = 0 }, elix = 0, tyc = {}, caja = 0, cos = { aura = 0, capa = 0 }, friends = {}, party = {}, side = {}, tips = {}, compras = {}, frag = {}, clan = { id = "", since = 0, week = 0, pts = 0, last = {} }, evt = "", ach = {}, fish = {}, farm = { p = { 0 }, lv = 0, auto = 0 }, trof = {}, house = { f = {} }, pet = "", style = "", styles = {}, vis = { capa = "", aura = "", rastro = "" }, cron = { n = 0, cur = nil, mem = { b = 0, v = 0, i = 0 }, an = {}, nem = -1, sel = 0, temp = "", last = "" },
 		zone = O.z, story = { i = 0, n = 0, seen = "" }, unlock = {}, ending = "",
 		daily = { day = "", q = {} },
-		cnt = { taps = 0, kills = 0, deaths = 0, oroTot = 0, play = 0, tours = 0, wins = 0, best = 0, cook = 0, harvest = 0, chest = 0 },
+		cnt = { taps = 0, kills = 0, deaths = 0, oroTot = 0, play = 0, tours = 0, wins = 0, best = 0, cook = 0, harvest = 0, chest = 0, cron = 0, paz = 0 },
 		tours = {}, title = "", pend = nil,
 		bots = makeBots(seed),
 		cfg = { snd = 1, mus = 1, q = 1, vib = 1, big = 0, calm = 0, dif = 1 },
@@ -287,6 +287,11 @@ function Reglas.migrate(o)
 	d.story.i = clamp(trunc(isNum(d.story.i) and d.story.i or 0), 0, #D.STORY - 1)
 	if not D.ZONES[d.zone] then d.zone = "plaza" end
 	sanitize(d)
+	local cs = {}
+	if type(o.cos) == "table" then for k, v in pairs(o.cos) do if type(k) == "string" and Reglas.COSMI[k] and isNum(v) then cs[k] = v end end end
+	d.cos = { aura = 0, capa = 0 }
+	for k, v in pairs(cs) do d.cos[k] = v > 0 and 1 or 0 end
+	d.cron = Reglas.cleanCron(o.cron); d.vis = Reglas.cleanVis(o.vis, d)
 	local nm = Reglas.cleanName(d.name); d.name = nm ~= "" and nm or "Heroe"; d.v = 1; d.ver = D.VERSION
 	return d
 end
@@ -395,6 +400,11 @@ function Reglas.ev(s, t, d)
 		local so = SIDEI[id]
 		if sq.s == 1 and so and match(so.o, t, d) then sq.n = sq.n + (t == "tourney" and 1 or nOr1(d.n)) end
 	end
+	local cu = s.cron and s.cron.cur
+	if cu then
+		local co = Reglas.cronObj(s)
+		if match(co, t, d) then cu.n = cu.n + (t == "oro" and d.n or (t == "tourney" and 1 or nOr1(d.n))) end
+	end
 	if T(s.clan.id) then
 		local cp = 0
 		if t == "tourney" then cp = math.max(1, (101 - d.rank) / 5) else cp = (D.CLANPTS[t] or 0) * nOr1(d.n) end
@@ -495,7 +505,9 @@ function Reglas.shopBuy(s, id, el)
 	end
 	if id == "caja" then if s.caja >= 8 then return "max" end s.gemas = s.gemas - it.g; s.caja = s.caja + 1; return "ok" end
 	if T(s.cos[id]) then return "tienes" end
-	s.gemas = s.gemas - it.g; s.cos[id] = 1; return "ok"
+	s.gemas = s.gemas - it.g; s.cos[id] = 1
+	if (id == "aura" or id == "capa") and not T(s.vis[id]) then s.vis[id] = id end
+	return "ok"
 end
 
 ---------------------------------------------------------------- jugadores-bot y ranking
@@ -923,6 +935,225 @@ function Reglas.offline(s, now)
 	if o > 0 then Reglas.addOro(s, o) end
 	s.en = Reglas.enMax(s); Reglas.botsTick(s, math.min(el, 7200)); local fh = Reglas.farmTick(s, t)
 	return { secs = el, oro = o, capped = el > capS, farm = fh }
+end
+
+---------------------------------------------------------------- Crónicas de Ánima (historia procedural) y cosméticos
+local TEMPI, HILOI, COSMI = {}, {}, {}
+for _, t in ipairs(D.TEMPS) do TEMPI[t.id] = t end
+for _, h in ipairs(D.HILOS) do HILOI[h.id] = h end
+for _, c in ipairs(D.COSM) do COSMI[c.id] = c end
+Reglas.TEMPI, Reglas.HILOI, Reglas.COSMI = TEMPI, HILOI, COSMI
+local CATS = { "rastro", "aura", "capa" }
+function Reglas.tempOf(now) return D.TEMPS[math.floor(Reglas.weekKey(now) / 4) % #D.TEMPS + 1] end
+function Reglas.tempSync(s, now)
+	local t = Reglas.tempOf(now)
+	if s.cron.temp ~= t.id then s.cron.temp = t.id; s.cron.sel = 0; return t.id end
+	return ""
+end
+function Reglas.cosmOwned(s, id) local c = COSMI[id]; return (c ~= nil and (T(s.cos[id]) or (T(c.ach) and T(s.ach[c.ach])))) and true or false end
+function Reglas.cosmBuy(s, id)
+	local c = COSMI[id]
+	if not c or not T(c.g) then return "x" end
+	if Reglas.cosmOwned(s, id) then return "tienes" end
+	if s.gemas < c.g then return "falta" end
+	s.gemas = s.gemas - c.g; s.cos[id] = 1
+	if not T(s.vis[c.cat]) then s.vis[c.cat] = id end
+	return "ok"
+end
+function Reglas.visSet(s, cat, id)
+	if not table.find(D.VISK, cat) then return false end
+	if id == "" then s.vis[cat] = ""; return true end
+	local c = COSMI[id]
+	if not c or c.cat ~= cat or not Reglas.cosmOwned(s, id) then return false end
+	s.vis[cat] = id; return true
+end
+function Reglas.visColor(s, cat) local c = COSMI[s.vis[cat]]; if not c then return "" end return T(c.c) and c.c or "el" end
+
+function Reglas.cronOpen(s) return s.story.i >= STI.a7 end
+local function giverOk(s, w)
+	if w == "vant" then return T(s.ending) end
+	if w == "dax" then return s.story.i >= STI.b1 end
+	if w == "nima" then return s.story.i >= STI.c1 end
+	return true
+end
+local function isFriend(s, bi) for _, f in ipairs(s.friends) do if f.bi == bi then return true end end return false end
+function Reglas.cronNew(s)
+	local c = s.cron
+	if c.cur or not Reglas.cronOpen(s) then return nil end
+	local R, tp, tot = Reglas.mulberry(u32(s.seed + (c.n + 1) * 7919)), TEMPI[c.temp], 0
+	local ws = {}
+	for i, h in ipairs(D.HILOS) do
+		local w = 0
+		if h.id ~= c.last then w = 1 + ((tp and tp.hilo == h.id) and 2 or 0) + math.min(2, math.floor(c.mem[h.m] / 3)) end
+		ws[i] = w; tot += w
+	end
+	local x, hi = R() * tot, 1
+	while hi < #D.HILOS and x >= ws[hi] do x -= ws[hi]; hi += 1 end
+	local h = D.HILOS[hi]
+	local gs = {}
+	for _, w in ipairs(h.w) do if giverOk(s, w) then table.insert(gs, w) end end
+	local w = gs[math.floor(R() * #gs) + 1]
+	local zs, os_ = {}, {}
+	for k = 1, 3 do
+		local zl = h.z[k]; local z = zl[math.floor(R() * #zl) + 1]
+		zs[k] = z; os_[k] = math.floor(R() * #D.ZOBJ[z])
+	end
+	local a = -1
+	if #s.friends > 0 then a = s.friends[math.floor(R() * #s.friends) + 1].bi end
+	if h.id == "rival" and c.nem < 0 then
+		local r0, g = math.floor(R() * 99), 0
+		while isFriend(s, r0) and g < 99 do r0 = (r0 + 1) % 99; g += 1 end
+		c.nem = r0
+	end
+	c.cur = { h = h.id, c = 0, n = 0, w = w, a = a, r = c.nem, x = math.floor(R() * #D.COSAS), v = math.floor(R() * 2), z = zs, o = os_ }
+	c.last = h.id
+	return c.cur
+end
+function Reglas.cronObj(s)
+	local u = s.cron.cur
+	if not u then return nil end
+	local b = D.ZOBJ[u.z[u.c + 1]][u.o[u.c + 1] + 1]
+	local o = { k = b.k, n = b.n }
+	if T(b.st) then o.st = b.st end
+	if T(b.type) then o.type = b.type end
+	if T(b.z) then o.z = b.z end
+	if T(b.r) then o.r = b.r end
+	if b.k ~= "tourney" and b.k ~= "visit" then o.n = math.ceil(b.n * (1 + math.min(s.cron.n, 20) / 20)) end
+	return o
+end
+function Reglas.cronHint(s)
+	local o = Reglas.cronObj(s)
+	if not o then return "" end
+	local n = tostring(o.n)
+	if o.k == "kill" then return "Derrota " .. n .. " " .. (D.KPL[o.type or ""] or "enemigos") .. " (Tierras Rotas)" end
+	if o.k == "train" then
+		if o.st == "fue" then return "Golpea el saco " .. n .. " veces (Dojo)" elseif o.st == "tec" then return "Logra " .. n .. " katas (Dojo)" end
+		return "Completa " .. n .. " respiraciones (Dojo)"
+	end
+	if o.k == "perf" then return "Logra " .. n .. " katas perfectas (Dojo)" end
+	if o.k == "anvil" then return "Golpea el yunque " .. n .. " veces (Forja)" end
+	if o.k == "build" then return "Mejora " .. n .. " edificios (Forja)" end
+	if o.k == "cook" then return "Completa " .. n .. " rondas de cocina (Panadería)" end
+	if o.k == "fish" then return "Pesca " .. n .. " peces (fuente de la Plaza)" end
+	if o.k == "harvest" then return "Cosecha " .. n .. " veces (Huertos del Valle)" end
+	if o.k == "chest" then return "Saca " .. n .. " cofres del Bosque de la Niebla" end
+	if o.k == "tourney" then return "Queda entre los " .. tostring(o.r) .. " mejores de un torneo (Coliseo)" end
+	return "Visita " .. D.ZONES[o.z].n
+end
+function Reglas.cronProg(s) local o = Reglas.cronObj(s); if not o then return { 0, 1 } end return { math.min(s.cron.cur.n, o.n), o.n } end
+function Reglas.cronDone(s) local o = Reglas.cronObj(s); return (o ~= nil and s.cron.cur.n >= o.n) and true or false end
+local function cronSlots(s, u, z)
+	local b = s.bots
+	local am = (u.a >= 0 and b[u.a + 1]) and b[u.a + 1].n or D.FALL[u.x % #D.FALL + 1]
+	local ri = (u.r >= 0 and b[u.r + 1]) and b[u.r + 1].n or "un rival sin nombre"
+	return { yo = s.name, quien = D.NPC[u.w].n, lugar = D.ZONES[z].n, amigo = am, rival = ri, cosa = D.COSAS[u.x + 1], el = D.EL[Reglas.eqB(s).el].n }
+end
+local function fill(t, sl)
+	local r = string.gsub(t, "{(%w+)}", function(k) return sl[k] or "" end)
+	r = string.gsub(r, " de el ", " del ")
+	return r
+end
+local function cronDom(s)
+	local m, best, bv = s.cron.mem, "", 0
+	for _, k in ipairs({ "b", "v", "i" }) do if m[k] > bv then bv = m[k]; best = k end end
+	return best
+end
+function Reglas.cronText(s)
+	local u = s.cron.cur
+	if not u then return nil end
+	local h, out = HILOI[u.h], {}
+	local sl = cronSlots(s, u, u.z[u.c + 1])
+	if u.c == 0 and #s.cron.an > 0 then
+		local e = s.cron.an[1]
+		table.insert(out, { u.w, fill("Me contaron lo de " .. HILOI[e.h].lab .. ". Por eso te busqué a ti.", cronSlots(s, e, e.z)) })
+	end
+	for _, l in ipairs(h.cap[u.c + 1][u.v + 1]) do table.insert(out, { u.w, fill(l[2], sl) }) end
+	local dm = cronDom(s)
+	if u.c == 2 and dm ~= "" then table.insert(out, { u.w, D.CRONLV[dm] }) end
+	return out
+end
+function Reglas.cronOpts(s)
+	local u = s.cron.cur
+	if not u then return {} end
+	local sl, r = cronSlots(s, u, u.z[3]), {}
+	for i, o in ipairs(HILOI[u.h].op) do r[i] = fill(o.t, sl) end
+	return r
+end
+function Reglas.cronAnal(s, e) return fill(HILOI[e.h].op[e.o + 1].an, cronSlots(s, e, e.z)) end
+function Reglas.cronStep(s)
+	local u = s.cron.cur
+	if not u or u.c >= 2 or not Reglas.cronDone(s) then return false end
+	Reglas.addOro(s, round(150 + Reglas.prod(s) * 90)); s.gemas += 2; u.c += 1; u.n = 0
+	return true
+end
+function Reglas.cronFinish(s, opt)
+	local c = s.cron; local u = c.cur
+	if not u or u.c ~= 2 or not Reglas.cronDone(s) or (opt ~= 0 and opt ~= 1) then return nil end
+	local h = HILOI[u.h]
+	local e = { h = u.h, w = u.w, z = u.z[3], a = u.a, r = u.r, x = u.x, o = opt, t = c.n + 1 }
+	local m = h.op[opt + 1].m
+	c.mem[m] += 1
+	if u.h == "perdido" and u.a >= 0 then Reglas.friendXP(s, u.a, 10) end
+	if u.h == "rival" and u.r >= 0 then
+		if opt == 0 then Reglas.addFriend(s, u.r); c.nem = -1; s.cnt.paz = (s.cnt.paz or 0) + 1
+		else s.bots[u.r + 1].p *= 1.15 end
+	end
+	Reglas.addOro(s, round(300 + Reglas.prod(s) * 180)); s.gemas += 8; s.chispas += 3
+	table.insert(c.an, 1, e); if #c.an > 30 then c.an[31] = nil end
+	c.n += 1; c.cur = nil; s.cnt.cron = (s.cnt.cron or 0) + 1
+	local got = {}
+	if T(c.temp) then
+		c.sel += 1
+		for k, cat in ipairs(CATS) do
+			local id = cat .. "_" .. c.temp
+			if c.sel >= D.TEMPSEL[k] and not T(s.cos[id]) then s.cos[id] = 1; table.insert(got, id) end
+		end
+	end
+	return { e = e, got = got }
+end
+local function intIn(v, a, b) return isNum(v) and math.floor(v) == v and v >= a and v <= b end
+function Reglas.cleanCron(c)
+	local d = { n = 0, cur = nil, mem = { b = 0, v = 0, i = 0 }, an = {}, nem = -1, sel = 0, temp = "", last = "" }
+	if type(c) ~= "table" then return d end
+	if intIn(c.n, 0, 1e6) then d.n = c.n end
+	if type(c.mem) == "table" then for _, k in ipairs({ "b", "v", "i" }) do if intIn(c.mem[k], 0, 1e6) then d.mem[k] = c.mem[k] end end end
+	if intIn(c.nem, -1, 98) then d.nem = c.nem end
+	if intIn(c.sel, 0, 99) then d.sel = c.sel end
+	if type(c.temp) == "string" and TEMPI[c.temp] then d.temp = c.temp end
+	if type(c.last) == "string" and HILOI[c.last] then d.last = c.last end
+	local function ok(e)
+		return type(e) == "table" and type(e.h) == "string" and HILOI[e.h] ~= nil and type(e.w) == "string" and D.NPC[e.w] ~= nil
+			and intIn(e.a, -1, 98) and intIn(e.r, -1, 98) and intIn(e.x, 0, #D.COSAS - 1)
+	end
+	if type(c.an) == "table" then
+		for _, e in ipairs(c.an) do
+			if #d.an < 30 and ok(e) and type(e.z) == "string" and D.ZONES[e.z] and intIn(e.o, 0, 1) and intIn(e.t, 1, 1e6) then
+				table.insert(d.an, { h = e.h, w = e.w, z = e.z, a = e.a, r = e.r, x = e.x, o = e.o, t = e.t })
+			end
+		end
+	end
+	local u = c.cur
+	if ok(u) and intIn(u.c, 0, 2) and isNum(u.n) and intIn(u.v, 0, 1) and type(u.z) == "table" and type(u.o) == "table" and #u.z == 3 and #u.o == 3 then
+		local h, good = HILOI[u.h], true
+		for k = 1, 3 do
+			if type(u.z[k]) ~= "string" or not table.find(h.z[k], u.z[k]) or not intIn(u.o[k], 0, #D.ZOBJ[u.z[k]] - 1) then good = false end
+		end
+		if good then d.cur = { h = u.h, c = u.c, n = nn(u.n), w = u.w, a = u.a, r = u.r, x = u.x, v = u.v, z = { u.z[1], u.z[2], u.z[3] }, o = { u.o[1], u.o[2], u.o[3] } } end
+	end
+	return d
+end
+function Reglas.cleanVis(v, s)
+	local d = { capa = "", aura = "", rastro = "" }
+	if type(v) ~= "table" then
+		if T(s.cos.capa) then d.capa = "capa" end
+		if T(s.cos.aura) then d.aura = "aura" end
+		return d
+	end
+	for _, k in ipairs(D.VISK) do
+		local id = v[k]
+		if type(id) == "string" and COSMI[id] and COSMI[id].cat == k and Reglas.cosmOwned(s, id) then d[k] = id end
+	end
+	return d
 end
 
 return Reglas

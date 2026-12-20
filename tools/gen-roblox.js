@@ -50,7 +50,8 @@ const norm = v => JSON.parse(JSON.stringify(v, (k, x) => (x && typeof x === 'obj
 /* ---------- 1. Datos.luau ---------- */
 const DATA = { VERSION: C.VERSION, SAVE_KEY: C.SAVE_KEY, M: C.M, EL: C.EL, ELK5: C.ELK5, TIERS: C.TIERS, RANKS: C.RANKS, ORIG: C.ORIG, NPC: C.NPC, ZONES: C.ZONES, FOES: C.FOES, RINGS: C.RINGS,
   BLD: C.BLD, ACT: C.ACT, GEAR: C.GEAR, SHOP: C.SHOPL, TOUR: C.TOUR, LOOK: C.LOOK, CHAT: C.CHAT, BOTCHAT: C.BOTCHAT, REPLY: C.REPLY, STORY: C.STORY, SIDE: C.SIDE, DQ: C.DQ,
-  FORGE: C.FORGE.slice(1), NEWB: C.NEWB, NA: C.NA, NB: C.NB, BAD: C.BAD, CYCLE: C.CYCLE, FOE_EL: C.FOE_EL, FRAG: C.FRAG, CLANS: C.CLANS, CLANPTS: C.CLANPTS, EVENTS: C.EVENTS, ACH: C.ACH, FISH: C.FISH, LEAGUES: C.LEAGUES, FURN: C.FURN, PETS: C.PETS, STYLES: C.STYLES };
+  FORGE: C.FORGE.slice(1), NEWB: C.NEWB, NA: C.NA, NB: C.NB, BAD: C.BAD, CYCLE: C.CYCLE, FOE_EL: C.FOE_EL, FRAG: C.FRAG, CLANS: C.CLANS, CLANPTS: C.CLANPTS, EVENTS: C.EVENTS, ACH: C.ACH, FISH: C.FISH, LEAGUES: C.LEAGUES, FURN: C.FURN, PETS: C.PETS, STYLES: C.STYLES,
+  TEMPS: C.TEMPS, TEMPSEL: C.TEMPSEL, ZOBJ: C.ZOBJ, COSAS: C.COSAS, FALL: C.FALL, HILOS: C.HILOS, CRONLV: C.CRONLV, COSM: C.COSM, VISK: C.VISK, KPL: C.KPL };
 const datosSrc = '--!nonstrict\n-- ARCHIVO GENERADO por tools/gen-roblox.js desde src/core.js — NO EDITAR A MANO.\n-- Índices: BLD[i].i y STI son base 0 (igual que en la versión HTML) para que las partidas sean compatibles.\nreturn ' + lua(DATA) + '\n';
 const back = parseLua(datosSrc.slice(datosSrc.indexOf('return ') + 7));
 if (JSON.stringify(norm(back)) !== JSON.stringify(norm(DATA))) { console.error('✖ Datos.luau no coincide al releerlo'); process.exit(1); }
@@ -189,6 +190,45 @@ cases.sc.push(scenario('discipulo', 11, 'fuego', 300), scenario('mercader', 22, 
   s.cnt.taps = 600; s.cnt.kills = 1200; op('setCnt', [{ taps: 600, kills: 1200 }]); op('achCheck', [], C.achCheck(s)); op('achCheck', [], C.achCheck(s));
   cases.sc.push(sc);
 }
+/* escenario guionizado: Crónicas de Ánima (historia procedural), temporadas y cosméticos */
+{
+  const s = C.newState({ name: 'Prueba cronica', origin: 'superviviente', seed: 55, el: 'tierra', now: NOW, skin: 2, shirt: 3, hair: 1 });
+  const sc = { origin: 'superviviente', seed: 55, el: 'tierra', now: NOW, name: 'Prueba cronica', init: snap(s), ops: [] };
+  const op = (f, a, r) => sc.ops.push({ f, a, r: r === undefined ? null : JSON.parse(JSON.stringify(r)), s: snap(s), p: C.poder(s), v: C.validate(s).length });
+  op('cronNew', [], C.cronNew(s));
+  s.story.i = C.STI.a7; s.ending = ''; op('setStory', [C.STI.a7, ''], C.stepDialog(s, 'd'));
+  op('tempSync', [NOW], C.tempSync(s, NOW)); op('tempSync', [NOW], C.tempSync(s, NOW));
+  s.gemas += 500; op('cheat', [{ oro: 0, gemas: 500, chispas: 0, fue: 0 }]);
+  for (const id of ['rastro_tinta', 'capa_tinta', 'capa_tinta', 'aura_oro', 'zz']) op('cosmBuy', [id], C.cosmBuy(s, id));
+  for (const [cat, id] of [['capa', 'capa_tinta'], ['aura', 'aura_oro'], ['rastro', ''], ['zz', 'capa'], ['capa', 'rastro_tinta']]) op('visSet', [cat, id], C.visSet(s, cat, id));
+  op('visColor', ['capa'], C.visColor(s, 'capa')); op('visColor', ['aura'], C.visColor(s, 'aura'));
+  for (let k = 0; k < 16; k++) {
+    if (k === 3) op('addFriend', [7], C.addFriend(s, 7));
+    if (k === 6) op('addFriend', [40], C.addFriend(s, 40));
+    if (k === 9) { s.story.i = C.STI.d1; s.ending = 'compartir'; op('setStory', [C.STI.d1, 'compartir'], C.stepDialog(s, 'd')); }
+    if (k === 12) op('tempSync', [NOW + 30 * 864e5], C.tempSync(s, NOW + 30 * 864e5));
+    op('cronNew', [], C.cronNew(s)); op('cronText', [], C.cronText(s)); op('cronHint', [], C.cronHint(s));
+    for (let c = 0; c < 3; c++) {
+      const o = C.cronObj(s); op('cronObj', [], o); op('cronStep', [], C.cronStep(s));
+      const d = JSON.parse(JSON.stringify({ st: o.st, type: o.type, z: o.z, rank: 5, n: o.n }));
+      op('ev', [o.k, JSON.parse(JSON.stringify(d))], C.ev(s, o.k, d));
+      op('cronProg', [], C.cronProg(s)); op('cronDone', [], C.cronDone(s));
+      if (c < 2) { op('cronStep', [], C.cronStep(s)); op('cronText', [], C.cronText(s)); }
+    }
+    op('cronOpts', [], C.cronOpts(s)); op('cronFinish', [2], C.cronFinish(s, 2));
+    const r = C.cronFinish(s, k % 3 === 0 ? 1 : 0); op('cronFinish', [k % 3 === 0 ? 1 : 0], r);
+    op('cronAnal', [r.e], C.cronAnal(s, r.e)); op('achCheck', [], C.achCheck(s));
+    op('migrate', [], C.serialize(C.migrate(JSON.parse(C.serialize(s)))) === C.serialize(s) ? 1 : 0);
+  }
+  for (const cat of ['capa', 'aura', 'rastro']) op('visColor', [cat], C.visColor(s, cat));
+  cases.sc.push(sc);
+}
+/* partidas manipuladas: las crónicas se reparan igual en Luau */
+[7, 'x', { n: -3, mem: { b: 2.5, v: 'x', i: 4 }, nem: 120, sel: 3, temp: 'zzz', last: 'rival', an: [{ h: 'rival', w: 'kira', z: 'coliseo', a: -1, r: 4, x: 2, o: 1, t: 3 }, { h: 'nada', w: 'kira', z: 'coliseo', a: 0, r: 0, x: 0, o: 0, t: 1 }, { h: 'fiesta', w: '<b>', z: 'villa', a: 0, r: 0, x: 0, o: 0, t: 1 }] },
+ { cur: { h: 'perdido', c: 1, n: 4, w: 'pip', a: 3, r: -1, x: 9, v: 1, z: ['plaza', 'bosque', 'tierras'], o: [0, 0, 2] } },
+ { cur: { h: 'perdido', c: 1, n: 4, w: 'pip', a: 3, r: -1, x: 9, v: 1, z: ['plaza', 'coliseo', 'tierras'], o: [0, 0, 2] } },
+ { cur: { h: 'perdido', c: 1, n: 4, w: 'pip', a: 3, r: -1, x: 9, v: 1, z: ['plaza', 'bosque', 'tierras'], o: [0, 0, 9] } }
+].forEach(c => fn('cleanCron', [c], C.cleanCron(c)));
 const goldSrc = '--!nocheck\n-- ARCHIVO GENERADO por tools/gen-roblox.js — casos calculados con el núcleo JS (versión ' + C.VERSION + '). NO EDITAR.\nreturn ' + lua(cases, '', 1) + '\n';
 fs.writeFileSync(OUT('server/Golden.luau'), goldSrc);
 const nOps = cases.sc.reduce((a, s) => a + s.ops.length, 0);

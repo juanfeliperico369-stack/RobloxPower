@@ -92,8 +92,10 @@ var NPCL = {
   nar: { skin: '#f2e8d5', shirt: '#0b0b0f', pants: '#0b0b0f', hair: '#0b0b0f' }
 };
 function playerLook() {
-  return { skin: C.LOOK.skin[S.look.skin], shirt: C.LOOK.shirt[S.look.shirt], pants: S.look.shirt === 7 ? '#33333d' : '#1b1b22', hair: C.LOOK.hair[S.look.hair], cape: S.cos.capa ? '#a42cff' : 0 };
+  return { skin: C.LOOK.skin[S.look.skin], shirt: C.LOOK.shirt[S.look.shirt], pants: S.look.shirt === 7 ? '#33333d' : '#1b1b22', hair: C.LOOK.hair[S.look.hair], cape: visC('capa') };
 }
+function visC(cat) { var c = C.visColor(S, cat); return c === 'el' ? brzColor() : c || 0; }
+function auraC() { return visC('aura'); }
 function botLook(h) { return { skin: C.LOOK.skin[h % 5], shirt: hsl(h, 70, 50), pants: hsl((h + 180) % 360, 25, 22), hair: C.LOOK.hair[h % 6], cap: h % 4 === 0 ? hsl((h + 90) % 360, 70, 45) : 0 }; }
 function brzColor() { return C.EL[C.eqB(S).el].c; }
 
@@ -625,7 +627,9 @@ function updPlayer(dt) {
   if (inp.sk) { skill(); inp.sk = 0; }
   if (inp.dash) { dash(); inp.dash = 0; }
   if (P.shieldT > 0 && Math.random() < .3) parts(P.x + rnd(-14, 14), P.y - rnd(0, 40), '#d08a3c', 1, 30);
-  if (S.cos.aura && P.mv && Math.random() < .4) addFx({ k: 'part', x: P.x - P.fx * 12, y: P.y - rnd(5, 35), vx: -P.fx * 40, vy: -20, c: '#0b0b0f', life: .35, sz: 4 });
+  var vA = C.visColor(S, 'aura'), vR = visC('rastro');
+  if (vA && P.mv && Math.random() < .4) addFx({ k: 'part', x: P.x - P.fx * 12, y: P.y - rnd(5, 35), vx: -P.fx * 40, vy: -20, c: vA === 'el' ? '#0b0b0f' : vA, life: .35, sz: 4 });
+  if (vR && P.mv && Math.random() < .35) addFx({ k: 'part', x: P.x + rnd(-6, 6), y: P.y - 2, vx: -P.fx * 8, vy: -8, c: vR, life: .7, sz: 3 });
 }
 function playerDown() {
   P.dead = 1; P.hp = 0; sfx('ko'); vib([60, 40, 60]); txt(P.x, P.y - 70, '¡K.O.!', '#e0262f', 40, 1.6); shake(12);
@@ -884,7 +888,7 @@ function hop(a, z) { /* siguiente zona en el camino más corto de a → z */
   if (!(z in prev)) return 'plaza'; var x = z; while (prev[x] !== a) x = prev[x]; return x;
 }
 function objTarget() {
-  var o = C.stepObj(S); if (!o) return null;
+  var o = C.stepObj(S); if ((!o || o.k === 'none') && S.cron.cur) o = C.cronObj(S); if (!o) return null;
   var z = null, id = null;
   if (o.k === 'talk' || o.k === 'give') { var w = C.who(S, o.who); z = NPCZ[w]; id = 'npc:' + w; }
   else if (o.k === 'train') { z = 'dojo'; id = { fue: 'saco', tec: 'kata', esp: 'medita' }[o.st]; }
@@ -893,6 +897,7 @@ function objTarget() {
   else if (o.k === 'forge') { z = 'forja'; id = 'npc:tobias'; }
   else if (o.k === 'tourney' || o.k === 'boss') { z = 'coliseo'; id = 'npc:heraldo'; }
   else if (o.k === 'fish') { z = 'plaza'; id = 'pesca'; }
+  else if (o.k === 'perf') z = 'dojo'; else if (o.k === 'anvil' || o.k === 'cook') z = 'forja'; else if (o.k === 'harvest') z = 'huertos'; else if (o.k === 'chest') z = 'bosque'; else if (o.k === 'visit') z = o.z;
   if (!z || mode !== 'world') return null;
   if (MAP.id !== z) { var to = hop(MAP.id, z); for (var i = 0; i < MAP.portals.length; i++) if (MAP.portals[i].to === to) return { x: MAP.portals[i].x, y: MAP.portals[i].y, por: 1 }; return null; }
   if (id === 'golem') { var g = null; ents.forEach(function (e) { if (e.type === 'golem' && !e.dead) g = e; }); return g ? { x: g.x, y: g.y - 40 } : { x: 39.5 * T, y: 18 * T }; }
@@ -956,7 +961,7 @@ function render() {
   for (var i = 0; i < list.length; i++) {
     var e = list[i];
     if (typeof e.k === 'number') drawObj(ctx, e);
-    else if (e.k === 'pl') { if (!P.dead || Math.sin(time * 20) > 0) drawAvatar(ctx, e.x, e.y - emoY(e), playerLook(), { dir: e.emo && !e.mv ? 0 : e.dir, walk: e.walk, mv: e.mv, atk: emoA(e) || e.atkA, flash: e.flash, el: brzColor(), aura: S.cos.aura ? brzColor() : 0 }); if (e.shieldT > 0) { ctx.strokeStyle = '#d08a3c'; ctx.lineWidth = 3; ctx.globalAlpha = .7; ctx.beginPath(); ctx.ellipse(e.x, e.y - 22, 22, 30, 0, 0, TAU); ctx.stroke(); ctx.globalAlpha = 1; } }
+    else if (e.k === 'pl') { if (!P.dead || Math.sin(time * 20) > 0) drawAvatar(ctx, e.x, e.y - emoY(e), playerLook(), { dir: e.emo && !e.mv ? 0 : e.dir, walk: e.walk, mv: e.mv, atk: emoA(e) || e.atkA, flash: e.flash, el: brzColor(), aura: auraC() }); if (e.shieldT > 0) { ctx.strokeStyle = '#d08a3c'; ctx.lineWidth = 3; ctx.globalAlpha = .7; ctx.beginPath(); ctx.ellipse(e.x, e.y - 22, 22, 30, 0, 0, TAU); ctx.stroke(); ctx.globalAlpha = 1; } }
     else if (e.k === 'npc') drawAvatar(ctx, e.x, e.y, e.look, { dir: Math.hypot(P.x - e.x, P.y - e.y) < 120 ? (P.y < e.y - 20 ? 1 : P.x < e.x - 30 ? 2 : P.x > e.x + 30 ? 3 : 0) : 0, el: C.NPC[e.key].c });
     else if (e.k === 'bot' || e.k === 'cont' || e.k === 'ally') drawAvatar(ctx, e.x, e.y - emoY(e), e.look, { dir: e.dir, walk: e.walk, mv: e.mv, atk: emoA(e) || e.atkA, el: C.EL[e.el].c });
     else if (e.k === 'foe') drawFoe(ctx, e);
