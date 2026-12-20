@@ -26,7 +26,7 @@ const until = async (p, f, ms) => { const t0 = Date.now(); while (Date.now() - t
   await E(() => { const C = __bdp3d.C, s = C.newState({ name: 'Bot3D', origin: 'discipulo', el: 'rayo', now: Date.now() }); s.oro = 5000; localStorage.setItem(C.SAVE_KEY + (location.pathname.includes('/anima/') ? '-anima' : ''), C.serialize(s)); });
   await p.reload(); await sleep(400);
   check(!(await E(() => __bdp3d.visita)), 'con partida abre la misma partida');
-  await E(() => __bdp3d.start()); await sleep(400);
+  await E(() => { __bdp3d.quiet = true; __bdp3d.start(); }); await sleep(400);
   if (SHOTS) await p.screenshot({ path: path.join(SHOTS, '3d-dojo-' + EDN + '.png') });
   const px = await E(() => { const c = document.getElementById('cv'), g = c.getContext('webgl'), w = c.width, h = c.height, a = new Uint8Array(4 * 64), s = new Set(); for (let i = 0; i < 64; i++) { g.readPixels((i * 37) % w, (i * 53) % h, 1, 1, g.RGBA, g.UNSIGNED_BYTE, a.subarray(i * 4, i * 4 + 4)); s.add(a.slice(i * 4, i * 4 + 3).join(',')); } return s.size; });
   check(px > 4, 'el mundo se dibuja (' + px + ' colores muestreados)');
@@ -80,6 +80,23 @@ const until = async (p, f, ms) => { const t0 = Date.now(); while (Date.now() - t
     await p.keyboard.down('w'); await sleep(2500); await p.keyboard.up('w');
     check(await E(() => Math.hypot(__bdp3d.PL.x + 32, __bdp3d.PL.z + 32) > 10), 'Ánima: la Villa cerrada por la historia no deja entrar');
   }
+  // Historia y Crónicas en 3D: las mismas reglas del 2D, con diálogos y paneles reales
+  const flush = async () => { for (let i = 0; i < 40 && await E(() => !!__bdp3d.dlg); i++) { await p.click('#dlg .dp'); await sleep(40); } };
+  const tk = await E(() => { const C = __bdp3d.C, S = __bdp3d.S, W = __bdp3d.W; for (let i = 0; i < C.STORY.length; i++) { S.story.i = i; const o = C.stepObj(S); if (o && o.k === 'talk') { const k = C.who(S, o.who), e = W.ESTACIONES.find(q => q.npc === k); if (e) { S.story.n = 0; S.story.seen = C.STORY[i].id; __bdp3d.tp(e.x, e.z + 0.8); __bdp3d.quiet = false; return [i, k]; } } } return null; });
+  check(!!tk, 'hay una misión de hablar con un NPC del mundo 3D'); await sleep(150);
+  if (tk) { await p.click('#bAct'); await sleep(100); check(await E(() => !!__bdp3d.dlg), 'Historia: el diálogo en viñeta se abre (' + tk[1] + ')'); await flush(); await sleep(700); await flush(); check(await E(i => __bdp3d.S.story.i > i, tk[0]), 'Historia: hablar con ' + tk[1] + ' completa la misión'); }
+  await E(() => { const C = __bdp3d.C, S = __bdp3d.S; S.story.i = C.STORY.length - 1; S.story.seen = C.STORY[S.story.i].id; S.ending = 'compartir'; __bdp3d.crw = 0; __bdp3d.closePan(); });
+  check(await until(p, () => !!__bdp3d.dlg, 3000), 'Crónicas: nace una crónica con su diálogo'); await flush();
+  check(await E(() => !!__bdp3d.S.cron.cur && !document.getElementById('qc').hidden), 'Crónicas: la tarjeta de misión la muestra');
+  for (let i = 0; i < 6 && await E(() => __bdp3d.pan !== 'cronFin'); i++) { await E(() => { const u = __bdp3d.S.cron.cur; if (u) u.n = 9999; }); await sleep(700); await flush(); }
+  check(await E(() => __bdp3d.pan === 'cronFin'), 'Crónicas: tres capítulos y la decisión final');
+  await p.click('#pc .opt'); await sleep(100); check(await E(() => __bdp3d.pan === 'cronRes' && __bdp3d.S.cron.an.length === 1), 'Crónicas: la decisión queda en los Anales');
+  await p.click("#pc [data-a=cronOk]"); await E(() => { __bdp3d.quiet = true; });
+  await p.click('#bMenu'); await sleep(100); check(await E(() => __bdp3d.pan === 'mision'), 'el menú abre la misión');
+  await p.click('#pc [data-v=armario]'); await E(() => { __bdp3d.S.gemas = 500; __bdp3d.openPan('armario'); });
+  await p.click('#pc [data-a=cosm]'); await sleep(80); check(await E(() => !!(__bdp3d.S.vis.capa || __bdp3d.S.vis.aura || __bdp3d.S.vis.rastro)), 'Armario: comprar un cosmético lo pone en el avatar');
+  if (SHOTS) { await p.screenshot({ path: path.join(SHOTS, '3d-armario-' + EDN + '.png') }); }
+  await p.keyboard.press('Escape'); check(await E(() => !__bdp3d.pan), 'Esc cierra el menú');
   // NPC
   await E(() => __bdp3d.tp(0, -33.5)); await sleep(150); await p.click('#bAct'); check(await E(() => !document.getElementById('msg').hidden), 'habla con el Heraldo');
   // guardar y abrir en 2D

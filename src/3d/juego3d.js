@@ -138,7 +138,7 @@ function nextBuy() {
 function hud() {
   $('cP').textContent = C.fmt(C.poder(S)); $('cO').textContent = C.fmt(S.oro);
   $('bHp').style.transform = 'scaleX(' + C.clamp(PL.hp / PL.max, 0, 1) + ')'; $('bEn').style.transform = 'scaleX(' + C.clamp(S.en / C.enMax(S), 0, 1) + ')';
-  var z = zonaDe(PL.x, PL.z); if (z !== zonaAct) { zonaAct = z; $('zN').textContent = z ? C.ZONES[z].n : 'Camino'; }
+  var z = zonaDe(PL.x, PL.z); if (z !== zonaAct) { zonaAct = z; if (z && !VISITA) C.ev(S, 'visit', { z: z }); $('zN').textContent = z ? C.ZONES[z].n : 'Camino'; }
   var a = $('bAct'), by = $('bBuy');
   if (zonaAct === 'bosque' && BAG.n) $('zN').textContent = C.ZONES.bosque.n + ' · bolsa ● ' + C.fmt(BAG.o) + ' ✧' + BAG.ch;
   if (near && !ARENA[near.k]) { a.hidden = false; a.textContent = near.k === 'cofre' ? (CT[near.cofre] > 0 ? 'VACÍO · ' + Math.ceil(CT[near.cofre]) + ' s' : 'ABRIR COFRE') : near.k === 'huerto' ? (S.farm.p.some(function (x) { return x >= 1; }) ? 'COSECHAR' : 'REGAR') : ({ entrenar: 'ENTRENAR', oro: 'GANAR ORO', info: 'HABLAR', torneo: 'HABLAR' })[near.k] || 'ACCIÓN'; } else a.hidden = true;
@@ -148,7 +148,7 @@ function hud() {
 
 /* ---------------- acciones (todas con las reglas de core.js) ---------------- */
 function act() {
-  if (!near) return;
+  if (!near || busy()) return;
   if (near.k === 'entrenar') {
     if (!meter) { meter = { act: near.act, t: 0, g0: 0.35 + Math.random() * 0.3 }; $('meter').hidden = false; $('mtG').style.left = (meter.g0 * 100) + '%'; $('mtG').style.width = '18%'; return; }
     var pos = (Math.sin(meter.t * 2.6) + 1) / 2, inG = pos >= meter.g0 && pos <= meter.g0 + 0.18, cerca = pos >= meter.g0 - 0.12 && pos <= meter.g0 + 0.3;
@@ -169,6 +169,7 @@ function act() {
     if (lo >= 0 && C.farmWater(S, lo)) { float('💧 +15%', PL.x, 2.4, PL.z); PL.hitT = 0.15; } else toast('Sin energía: medita en la Cascada Serena', true); return;
   }
   if (near.k === 'oro') { var o = C.tapOro(S); float('+● ' + C.fmt(o), 38, 2.4, 1.6); PL.hitT = 0.2; return; }
+  if (near.npc && talk(near.npc)) return;
   if (near.k === 'info' || near.k === 'torneo') { var n = near.npc && C.NPC[near.npc] ? C.NPC[near.npc].n : C.ZONES[near.zona].n; say(n, near.txt.replace(/^[^:]+: ?/, ''), near.k === 'torneo'); }
 }
 function buy() { if (near && near.k === 'huerto') { if (C.farmBuy(S, 'plot')) { toast('¡Parcela nueva! Ya tienes ' + S.farm.p.length); save(); } return; } var nb = nextBuy(); if (nb && C.buyB(S, nb.b.id)) { var pr = C.prod(S); toast('¡' + nb.b.n + ' construido! Ahora produce ● ' + (pr < 10 ? pr.toFixed(1) : C.fmt(pr)) + '/s'); save(); } }
@@ -222,6 +223,9 @@ function foes(dt) {
 /* ---------------- entrada ---------------- */
 addEventListener('keydown', function (e) {
   var k = e.key.toLowerCase(); INP.k[k] = 1;
+  if (DLG && (k === 'e' || k === 'enter' || k === ' ')) { dlgNext(); e.preventDefault(); return; }
+  if (k === 'escape' && PAN && MENU[PAN.n]) { closePan(); return; } if (k === 'm' && !DLG) { if (PAN && MENU[PAN.n]) closePan(); else if (!PAN) openPan('mision'); return; }
+  if (busy()) return;
   if (k === 'j' || k === ' ') { hit(); e.preventDefault(); } if (k === 'e' || k === 'enter') act(); if (k === 'q') CAM.yaw += 0.4;
   if (k === '+' || k === '=') CAM.tz = Math.min(1, CAM.tz + 0.15); if (k === '-') CAM.tz = Math.max(0, CAM.tz - 0.15);
 });
@@ -249,6 +253,145 @@ $('bZin').addEventListener('click', function () { CAM.tz = Math.min(1, CAM.tz + 
 $('msg').addEventListener('click', function (e) { if (e.target.tagName !== 'A') $('msg').hidden = true; });
 document.addEventListener('visibilitychange', function () { if (document.hidden) save(); });
 addEventListener('pagehide', save);
+
+/* ---------------- historia, Crónicas y Armario (las mismas reglas de core.js; todo el texto entra con textContent o esc) ---------------- */
+var DLG = null, PAN = null, CRW = 20, chkT = 0, QUIET = false;
+var ENDS = {
+  compartir: [['nima', 'Rompiste el Brazalete del Origen. Su luz volvió a cada persona de Ánima.'], ['vant', '…Gracias. Por primera vez en años no me siento vacío.'], ['nar', 'FIN · CORAZÓN DE ÁNIMA. El mundo sigue. Tú también.']],
+  corona: [['nima', 'Te quedaste con el Brazalete del Origen. Tu poder es inmenso.'], ['vant', 'Ahora lo entiendes. Aquí arriba se está muy solo.'], ['nar', 'FIN · EL NUEVO ANFITRIÓN. Tu historia sigue: la grandeza también se mide en lo que compartes.']]
+};
+function busy() { return !!(DLG || PAN); }
+function dialog(lines, cb) {
+  if (!lines || !lines.length) { if (cb) cb(); return; }
+  if (DLG) { var p = DLG.cb; DLG.q = DLG.q.concat(lines); DLG.cb = function () { if (p) p(); if (cb) cb(); }; return; }
+  DLG = { q: lines, i: 0, cb: cb }; showL();
+}
+function showL() {
+  var l = DLG.q[DLG.i], w = l[0], N = C.NPC[w], dp = $('dlg').querySelector('.dp');
+  $('dW').textContent = w === 'nar' ? '' : w === 'yo' ? S.name : N ? N.n : ''; $('dT').textContent = String(l[1]).replace(/\{n\}/g, S.name);
+  dp.style.setProperty('--npc', N ? N.c : '#f0b429'); $('dlg').hidden = false; $('msg').hidden = true;
+}
+function dlgNext() { if (!DLG) return; if (++DLG.i < DLG.q.length) { showL(); return; } $('dlg').hidden = true; var cb = DLG.cb; DLG = null; if (cb) cb(); }
+function rewardText(r) { var a = []; if (r.oro) a.push('+' + C.fmt(r.oro) + ' oro'); if (r.gemas) a.push('+' + r.gemas + ' gemas'); if (r.chispas) a.push('+' + r.chispas + ' chispas'); return a.join(' · '); }
+function questBox() {
+  var st = C.STORY[S.story.i], o = C.stepObj(S), u = S.cron.cur, pr, A, T, H;
+  if ((!o || o.k === 'none') && u) { pr = C.cronProg(S); A = 'CRÓNICA Nº ' + (S.cron.n + 1) + ' · CAPÍTULO ' + (u.c + 1) + '/3'; T = C.HILOI[u.h].t; H = C.cronHint(S); }
+  else { pr = C.stepProg(S); A = (st.act <= 4 ? 'ACTO ' + ['I', 'II', 'III', 'IV'][st.act - 1] : 'EPÍLOGO') + ' · MISIÓN ' + (S.story.i + 1); T = st.t; H = C.stepHint(S); }
+  $('qA').textContent = A; $('qT').textContent = T; $('qH').textContent = H + (pr[1] > 1 ? ' · ' + C.fmt(pr[0]) + '/' + C.fmt(pr[1]) : '');
+  $('qP').style.width = Math.min(100, pr[0] / pr[1] * 100) + '%'; $('qc').hidden = false;
+}
+function storyCheck() {
+  if (busy() || VISITA || QUIET) return;
+  var st = C.STORY[S.story.i];
+  if (S.story.seen !== st.id) { S.story.seen = st.id; var i = C.stepDialog(S, 'i'); if (i) { dialog(i, questBox); return; } }
+  if (C.stepDone(S)) {
+    var e = C.stepDialog(S, 'e'), fin = function () { var r = st.r || {}; C.advance(S); toast('¡MISIÓN COMPLETA! ' + st.t + (rewardText(r) ? ' · ' + rewardText(r) : '')); save(); questBox(); if (C.STORY[S.story.i].id === 'c6') openPan('choice'); };
+    if (e) dialog(e, fin); else fin(); return;
+  }
+  cronCheck();
+}
+function cronCheck() {
+  var u = S.cron.cur;
+  if (!u) {
+    if (!C.cronOpen(S) || time < CRW) return;
+    C.tempSync(S, Date.now()); u = C.cronNew(S); if (!u) return;
+    toast('📜 NUEVA CRÓNICA · ' + C.HILOI[u.h].t); dialog(C.cronText(S), function () { save(); questBox(); }); return;
+  }
+  if (!C.cronDone(S)) return;
+  if (u.c < 2) { C.cronStep(S); toast('¡CAPÍTULO COMPLETO! ' + C.HILOI[u.h].t + ' · ' + u.c + '/3'); dialog(C.cronText(S), function () { save(); questBox(); }); return; }
+  openPan('cronFin');
+}
+/* hablar con un NPC: primero la historia; si no, su frase del mundo */
+function talk(key) {
+  var o = C.stepObj(S);
+  if (VISITA || !o) return false;
+  if (o.k === 'talk' && C.who(S, o.who) === key) { dialog(C.stepDialog(S, 'd') || [[key, '…']], function () { C.ev(S, 'talk', { who: key }); save(); storyCheck(); }); return true; }
+  if (o.k === 'give' && C.who(S, o.who) === key) {
+    if (S.oro >= o.oro) dialog(C.stepDialog(S, 'd'), function () { S.oro -= o.oro; C.ev(S, 'give', { who: key }); toast('Diste ' + o.oro + ' de oro a ' + C.NPC[key].n); save(); storyCheck(); });
+    else dialog([[key, 'Necesito ' + o.oro + ' de oro para reconstruir mi taller… Si algún día puedes, te lo agradecería.']]);
+    return true;
+  }
+  if (o.k === 'choice' && key === 'nima') { openPan('choice'); return true; }
+  return false;
+}
+/* paneles: la misión, las Crónicas y el Armario */
+var CAT = { capa: 'Capas', aura: 'Auras', rastro: 'Rastros' }, MEMN = { b: 'bondad', v: 'valor', i: 'ingenio' };
+function bt(a, v, txt, cls, dis) { return '<button class="btn ' + (cls || 'blk') + '" data-a="' + a + '" data-v="' + esc(v) + '"' + (dis ? ' disabled' : '') + '>' + txt + '</button>'; }
+function tabs(on) { return '<div class="tabs">' + [['mision', 'Misión'], ['cron', 'Crónicas'], ['armario', 'Armario']].map(function (t) { return '<button data-a="tab" data-v="' + t[0] + '"' + (t[0] === on ? ' class="on"' : '') + '>' + t[1] + '</button>'; }).join('') + bt('close', '', 'Volver', 'red') + '</div>'; }
+var PANS = {
+  mision: function () {
+    var st = C.STORY[S.story.i], h = '<span class="k">' + esc(S.title || 'Sin título') + ' · ⚡ ' + C.fmt(C.poder(S)) + ' · ◆ ' + S.gemas + '</span><h2>' + esc(S.name) + '</h2>';
+    h += '<div class="vin"><b>' + esc($('qA').textContent) + '</b><br>' + esc($('qT').textContent) + '<br>' + esc($('qH').textContent) + '</div>';
+    if (st.o && st.o.k === 'none') h += '<p>Tu historia principal terminó. Ahora Ánima te escribe Crónicas nuevas con lo que haces.</p>';
+    return h + '<p>Las secundarias, el tablón, los clanes y la tienda están en el juego 2D. Todo lo que ganas aquí vale allá.</p>';
+  },
+  cron: function () {
+    var c = S.cron, tp = C.TEMPI[c.temp] || C.tempOf(Date.now()), u = c.cur, m = c.mem, h = '<span class="k">TEMPORADA ' + tp.ic + ' ' + esc(tp.n.toUpperCase()) + ' · ' + c.sel + ' SELLOS</span><h2>Crónicas</h2>';
+    if (!C.cronOpen(S)) return h + '<p>Se abren cuando el Heraldo te invita al Torneo Mundial (Acto I). Son historias que nacen de lo que haces y nunca se acaban.</p>';
+    h += '<p>' + esc(tp.d) + '</p>';
+    if (u) { var p = C.cronProg(S); h += '<div class="vin"><b>Nº ' + (c.n + 1) + ' · ' + esc(C.HILOI[u.h].t) + ' · capítulo ' + (u.c + 1) + '/3</b><br>' + esc(C.NPC[u.w].n) + ' te pidió ayuda.<br>' + esc(C.cronHint(S)) + ' · ' + p[0] + '/' + p[1] + '</div>'; }
+    else h += '<p>Pronto alguien te buscará con una historia nueva.</p>';
+    h += '<p><b>Ánima te conoce por:</b> 💛 bondad ' + m.b + ' · 🔥 valor ' + m.v + ' · 🧠 ingenio ' + m.i + '<br><b>Tu rival:</b> ' + (c.nem >= 0 ? esc(S.bots[c.nem].n) + ' (te recuerda)' : 'ninguno… por ahora') + '</p><span class="k">TUS ANALES</span>';
+    if (!c.an.length) h += '<p>Aquí quedará escrita tu historia: la que nadie escribió antes que tú.</p>';
+    c.an.forEach(function (e) { h += '<div class="vin"><b>Nº ' + e.t + '</b> · ' + esc(C.cronAnal(S, e)) + '</div>'; });
+    return h;
+  },
+  armario: function () {
+    var h = '<span class="k">COSMÉTICOS · NUNCA DAN PODER · ◆ ' + S.gemas + '</span><h2>Armario</h2>';
+    C.VISK.forEach(function (cat) {
+      h += '<p class="k">' + CAT[cat].toUpperCase() + (S.vis[cat] ? ' ' + bt('vis', cat + ':', 'Quitar', 'blk') : '') + '</p>';
+      C.COSM.forEach(function (c) {
+        if (c.cat !== cat) return; var own = C.cosmOwned(S, c.id), on = S.vis[cat] === c.id;
+        var how = c.g ? c.g + ' ◆' : c.ach ? 'Logro «' + C.ACHI[c.ach].t + '»' : 'Temporada ' + C.TEMPI[c.t].n + ' · ' + c.s + ' sellos';
+        h += '<div class="it"><span class="sw" style="background:' + (c.c || 'conic-gradient(#e0262f,#f0b429,#2fb8ff,#a42cff,#e0262f)') + '"></span><span class="tx"><b>' + esc(c.n) + '</b>' + esc(how) + '</span>' +
+          (on ? '<span class="tag">Puesto</span>' : own ? bt('vis', cat + ':' + c.id, 'Ponerme', 'tea') : c.g ? bt('cosm', c.id, c.g + ' ◆', 'gold', S.gemas < c.g || VISITA) : '<span class="tag">🔒</span>') + '</div>';
+      });
+    });
+    return h;
+  },
+  cronFin: function () {
+    var u = S.cron.cur, hl = C.HILOI[u.h], t = C.cronText(S);
+    return '<span class="k">CRÓNICA Nº ' + (S.cron.n + 1) + ' · TÚ DECIDES</span><h2>' + esc(hl.t) + '</h2><p>' + esc(t[t.length - 1][1]) + '</p>' +
+      C.cronOpts(S).map(function (o, i) { return '<button class="opt' + (i ? ' b' : '') + '" data-a="cronOpt" data-v="' + i + '">' + esc(o) + '<small>Ánima recordará tu ' + MEMN[hl.op[i].m] + '</small></button>'; }).join('');
+  },
+  cronRes: function (r) {
+    var h = '<span class="k">ANALES DE ÁNIMA · Nº ' + r.e.t + '</span><h2>Queda escrito</h2><div class="vin">' + esc(C.cronAnal(S, r.e)) + '</div><p>+8 ◆ · +3 chispas · oro · 1 sello de temporada</p>';
+    r.got.forEach(function (id) { h += '<p><b>🎁 ¡Premio de temporada! ' + esc(C.COSMI[id].n) + '</b> · póntelo en el Armario.</p>'; });
+    return h + bt('cronOk', '', 'Seguir', 'red');
+  },
+  choice: function () {
+    return '<span class="k">ACTO III · LA DECISIÓN</span><h2>El Brazalete del Origen</h2><p>Tienes en tus manos el poder de miles. Nima te mira en silencio.</p>' +
+      '<button class="opt" data-a="choose" data-v="compartir">Romperlo y devolver el poder<small>Ánima entera se fortalece. Tú ganas un gran Legado.</small></button>' +
+      '<button class="opt b" data-a="choose" data-v="corona">Quedártelo<small>Brazalete de Origen ×4.5 para ti. Te conviertes en el nuevo Anfitrión.</small></button>';
+  }
+};
+var MENU = { mision: 1, cron: 1, armario: 1 };
+function openPan(n, a) { PAN = { n: n, a: a }; $('pan').hidden = false; renderPan(); }
+function renderPan() { if (!PAN) return; $('pc').innerHTML = (MENU[PAN.n] ? tabs(PAN.n) : '') + PANS[PAN.n](PAN.a); }
+function closePan() { PAN = null; $('pan').hidden = true; questBox(); }
+var ACTS = {
+  tab: function (v) { if (MENU[v]) openPan(v); }, close: closePan,
+  vis: function (v) { var p = v.split(':'); if (C.visSet(S, p[0], p[1] || '')) save(); renderPan(); },
+  cosm: function (v) { var r = C.cosmBuy(S, v); toast(r === 'ok' ? '¡Es tuyo! Ya lo llevas puesto' : r === 'falta' ? 'Gemas insuficientes' : 'No disponible', r !== 'ok'); if (r === 'ok') save(); renderPan(); },
+  cronOpt: function (v) { var r = C.cronFinish(S, +v); if (!r) { closePan(); return; } save(); openPan('cronRes', r); },
+  cronOk: function () { closePan(); CRW = time + 45; },
+  choose: function (v) { closePan(); C.choose(S, v); save(); dialog(ENDS[S.ending], function () { toast('FIN · ' + S.title); questBox(); }); }
+};
+$('pc').addEventListener('click', function (e) { var b = e.target.closest('[data-a]'); if (b && !b.disabled && ACTS[b.dataset.a]) ACTS[b.dataset.a](b.dataset.v || ''); });
+$('dlg').addEventListener('pointerdown', function (e) { e.preventDefault(); dlgNext(); });
+$('bMenu').addEventListener('click', function () { if (!DLG) openPan('mision'); });
+$('qc').addEventListener('click', function () { if (!DLG) openPan(S.cron.cur && C.stepObj(S).k === 'none' ? 'cron' : 'mision'); });
+/* cosméticos visibles: capa, aura y rastro (los mismos del 2D) */
+var RASTRO = [];
+function visRGB(cat) { var c = C.visColor(S, cat); return c === 'el' ? hexRGB(C.EL[C.eqB(S).el].c) : c ? hexRGB(c) : null; }
+function cosmeticos(dt) {
+  var ca = visRGB('capa'), au = visRGB('aura'), ra = visRGB('rastro'), a = PL.a, fx = Math.sin(a), fz = Math.cos(a), sw = Math.sin(PL.walk) * 0.05;
+  if (ca) part('caja', PL.x - fx * 0.3, 0.55, PL.z - fz * 0.3, 0.72, 1.15, 0.07, a + sw, ca);
+  if (au) for (var i = 0; i < 4; i++) { var t = time * 2 + i * 1.5708; part('caja', PL.x + Math.cos(t) * 0.95, 0.5 + 0.9 * ((i & 1) + Math.sin(time * 3 + i)) * 0.5, PL.z + Math.sin(t) * 0.95, 0.12, 0.12, 0.12, t, au, 1); }
+  if (ra && PL.walk !== RASTRO.w) { RASTRO.w = PL.walk; if (!RASTRO.length || Math.hypot(RASTRO[0].x - PL.x, RASTRO[0].z - PL.z) > 0.5) RASTRO.unshift({ x: PL.x, z: PL.z, l: 1 }); }
+  RASTRO.forEach(function (r) { r.l -= dt * 1.6; if (ra && r.l > 0) part('caja', r.x, 0.08, r.z, 0.32 * r.l, 0.05, 0.32 * r.l, r.l * 3, ra, 1); });
+  while (RASTRO.length && RASTRO[RASTRO.length - 1].l <= 0) RASTRO.pop();
+}
 
 /* ---------------- simulación ---------------- */
 /* Ánima: las zonas se abren con la historia (igual que zoneOpen() del 2D) */
@@ -350,9 +493,10 @@ function draw() {
   var eb = C.eqB(S);
   if (!PL.dead || Math.floor(time * 10) % 2) person(PL.x, PL.z, PL.a, look3(), hexRGB(C.EL[eb.el].c), PL.walk, PL.hitT, 1);
   part('cil', PL.x, 0.06, PL.z, 0.75, 0.02, 0.75, 0, TIERC[eb.t] || TIERC[0], 1);
+  if (!PL.dead) cosmeticos(DT);
   if (near && !ARENA[near.k]) part('cono', near.x, 3.4 + Math.sin(time * 4) * 0.2, near.z, 0.35, -0.6, 0.35, time, hexRGB('#f0b429'), 1);
 }
-var VPm = null, QUAL = 1, NIEBLA = 0;
+var VPm = null, QUAL = 1, NIEBLA = 0, DT = 0.016;
 function proj(x, y, z) { var m = VPm, X = m[0] * x + m[4] * y + m[8] * z + m[12], Y = m[1] * x + m[5] * y + m[9] * z + m[13], Wc = m[3] * x + m[7] * y + m[11] * z + m[15]; if (Wc <= 0) return null; return [(X / Wc * 0.5 + 0.5) * innerWidth, (0.5 - Y / Wc * 0.5) * innerHeight]; }
 function fx(dt) {
   FX = FX.filter(function (f) {
@@ -364,13 +508,13 @@ function fx(dt) {
 }
 var fpsT = 0, fpsN = 0, FPS = 60;
 function frame(t) {
-  var dt = Math.min(0.05, (t - last) / 1000 || 0.016); last = t;
-  if (running) { step(dt); draw(); fx(dt); hud(); }
+  var dt = Math.min(0.05, (t - last) / 1000 || 0.016); last = t; DT = dt;
+  if (running) { if (!busy()) { step(dt); if ((chkT += dt) > 0.5) { chkT = 0; storyCheck(); questBox(); } } draw(); fx(dt); hud(); }
   fpsN++; fpsT += dt; if (fpsT > 2) { FPS = fpsN / fpsT; fpsN = 0; fpsT = 0; if (FPS < 40 && QUAL === 1) QUAL = 0.75; }
   requestAnimationFrame(frame);
 }
 var running = false;
-function start() { $('cover').hidden = true; running = true; if (VISITA) toast('Modo visita: no se guarda'); }
+function start() { $('cover').hidden = true; running = true; questBox(); storyCheck(); if (VISITA) toast('Modo visita: no se guarda'); }
 function boot() {
   if (!gl) { $('cvTxt').textContent = 'Este dispositivo no tiene WebGL: juega la versión 2D, que funciona en todos.'; $('cvGo').hidden = true; return; }
   try { initGL(); } catch (e) { $('cvTxt').textContent = 'No se pudo iniciar el 3D en este dispositivo. Juega la versión 2D.'; $('cvGo').hidden = true; return; }
@@ -378,6 +522,6 @@ function boot() {
 }
 if (QA) window.__bdp3d = {
   C: C, W: W, get S() { return S; }, PL: PL, CAM: CAM, get near() { return near; }, get foes() { return FOE; }, get draws() { return DRAWS; }, get fps() { return FPS; }, get visita() { return VISITA; },
-  start: start, act: act, hit: hit, buy: buy, save: save, get bag() { return BAG; }, get ct() { return CT; }, tp: function (x, z) { PL.x = x; PL.z = z; }
+  start: start, act: act, hit: hit, buy: buy, save: save, get bag() { return BAG; }, get ct() { return CT; }, tp: function (x, z) { PL.x = x; PL.z = z; }, talk: talk, dlgNext: dlgNext, openPan: openPan, closePan: closePan, acts: ACTS, get dlg() { return DLG; }, get pan() { return PAN && PAN.n; }, set crw(v) { CRW = v; }, set quiet(v) { QUIET = v; }, storyCheck: storyCheck
 };
 boot();

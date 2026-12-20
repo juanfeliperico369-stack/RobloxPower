@@ -40,6 +40,9 @@ cil('plaza', 0, 0, 0, 3.4, 0.7, PAL.piedra, 1); cil('plaza', 0, 0.7, 0, 2.9, 0.0
 [[-7, -6], [7, -6], [-7, 6], [7, 6]].forEach(function (b) { caja('plaza', b[0], 0, b[1], 3, 0.5, 1, PAL.madera, 1); caja('plaza', b[0], 0.5, b[1] + 0.4, 3, 0.7, 0.2, PAL.madera, 0); });
 [[-11, -11], [11, -11], [-11, 11], [11, 11]].forEach(function (f) { cil('plaza', f[0], 0, f[1], 0.18, 3.6, PAL.tinta, 1); cil('plaza', f[0], 3.6, f[1], 0.45, 0.6, PAL.mostaza, 0); });
 caja('plaza', 5, 0, -11.5, 3.6, 2.6, 0.3, PAL.madera, 1); caja('plaza', 5, 1, -11.3, 3, 1.4, 0.1, PAL.papel, 0);
+est('pip', 'plaza', 4.5, 8.5, 2, 'info', 'Pip: «¡Hola! Si te pierdes, sigue el rombo amarillo: siempre apunta a tu misión.»', { npc: 'pip' });
+est('nima', 'plaza', -4.5, 8.5, 2, 'info', 'Oráculo Nima: «El poder no define tu valor. Lo que haces con él, sí.»', { npc: 'nima' });
+est('sol', 'plaza', -9.5, 0.5, 2, 'info', 'Capitana Sol: «Los clanes se eligen en el 2D. Aquí se entrena para ellos.»', { npc: 'sol' });
 est('fuente', 'plaza', 0, 3.6, 2.6, 'info', 'Fuente del Ágora: aquí empieza todo. Las zonas están al oeste (Dojo), este (Forja), norte (Coliseo) y sur (Tierras Rotas).');
 /* ---------- Dojo de la Cumbre: pagoda, saco, postes de kata, cascada ---------- */
 caja('dojo', -44, 0, -6, 9, 0.6, 7, PAL.madera, 1); caja('dojo', -44, 0.6, -6, 8, 3.4, 6, PAL.rojo, 1); cono('dojo', -44, 4, -6, 7, 2.6, PAL.tinta, 0); caja('dojo', -44, 6.6, -6, 0.4, 0.8, 0.4, PAL.mostaza, 0);
@@ -64,10 +67,13 @@ est('tobias', 'forja', 33, -2.6, 2, 'info', 'Don Tobías: «Cada edificio trabaj
 for (i = 0; i < 16; i++) { var b = i / 16 * Math.PI * 2; if (Math.abs(Math.sin(b)) < 0.2 && Math.cos(b) > 0) continue; /* hueco de entrada al sur */
   caja('coliseo', Math.sin(b) * 13, 0, -40 + Math.cos(b) * 13, 4.8, 4 + (i % 2) * 1.4, 1.2, i % 2 ? PAL.purpura : '#3b2a52', 1, b); }
 cil('coliseo', 0, 0, -40, 6, 0.3, '#5a4675', 0); cil('coliseo', 0, 0.3, -40, 0.5, 5, PAL.tinta, 1); cil('coliseo', 0, 5.3, -40, 1.3, 0.4, PAL.purpura, 0);
+est('vant', 'coliseo', 6, -46, 2, 'info', 'Vant: «Cien entran. Uno gana. Todos aprenden lo que valen.»', { npc: 'vant' });
 est('heraldo', 'coliseo', 0, -34, 2.4, 'torneo', 'El Heraldo: el Torneo Mundial (La Noche, El Cerco y los duelos) se juega en la versión completa.', { npc: 'heraldo' });
 /* ---------- Tierras Rotas: rocas, grietas, Ecos ---------- */
 [[-9, 36, 2.2, 3], [8, 34, 1.6, 2.2], [11, 47, 2.6, 3.6], [-12, 49, 1.8, 2.4], [-3, 54, 2.4, 1.8], [5, 52, 1.2, 1.6]].forEach(function (r, k) { caja('tierras', r[0], 0, r[1], r[2] * 1.4, r[3], r[2], k % 2 ? PAL.piedra2 : '#4a3d36', 1, k * 0.7); });
 [[-4, 40, 0.5], [3, 45, 1.1], [-6, 46, 2.2]].forEach(function (g) { caja('tierras', g[0], 0.02, g[1], 6, 0.06, 0.35, '#ff7a2e', 0, g[2]); });
+est('kira', 'tierras', -6, 30.5, 2, 'info', 'Kira: «Si te tumban, te levantas. Así se aprende aquí.»', { npc: 'kira' });
+est('dax', 'tierras', 7, 30.5, 2, 'info', 'Dax: «Hace un mes yo estaba en el Top 10. Hoy aprendo de nuevo.»', { npc: 'dax' });
 est('anillo', 'tierras', 0, 42, 9, 'pelea', 'Tierras Rotas: los Ecos atacan. Pelea para ganar poder, oro y chispas.');
 /* ---------- Villa Serena: casa ---------- */
 caja('villa', -33, 0, -34, 7, 3.4, 5.5, PAL.papel, 1); cono('villa', -33, 3.4, -34, 5.4, 2.4, PAL.rojo, 0); caja('villa', -33, 0, -31.2, 1.4, 2.2, 0.2, PAL.madera, 0);

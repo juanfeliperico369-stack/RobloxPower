@@ -58,21 +58,45 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--mus);outline-offset
 #cover p{margin:6px 0;font-size:14px;line-height:1.4}
 #cover .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 .calm .f,.calm .t{animation:none}
+#qc{position:fixed;left:calc(8px + var(--sal));top:calc(112px + var(--sat));width:min(58vw,250px);background:var(--pap);color:var(--ink);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--acc);padding:5px 8px;font-size:12px;line-height:1.25;text-align:left;font-weight:600}
+#qc small{display:block;font-weight:900;letter-spacing:.16em;font-size:9px;color:#8a1219}
+#qc b{display:block;font-family:var(--fd);font-weight:400;font-size:17px;text-transform:uppercase;line-height:1}
+.qb{height:5px;background:rgba(0,0,0,.2);margin-top:4px}.qb i{display:block;height:100%;width:0;background:var(--red)}
+#dlg{position:fixed;left:0;right:0;bottom:calc(150px + var(--sab));display:flex;justify-content:center;padding:0 10px}
+.dp{max-width:560px;width:100%;background:var(--pap);color:var(--ink);border:4px solid var(--ink);border-left:14px solid var(--npc,var(--acc));box-shadow:6px 6px 0 var(--ink);padding:10px 14px;cursor:pointer}
+.dp b{font-family:var(--fd);font-weight:400;font-size:20px;text-transform:uppercase;color:#8a1219}
+.dp p{margin:4px 0;font-size:16px;font-weight:600;line-height:1.35}.dp small{display:block;text-align:right;font-weight:900;font-size:11px}
+#pan{position:fixed;inset:0;background:rgba(11,11,15,.78);display:grid;place-items:center;padding:12px}
+.pc{width:min(96vw,520px);max-height:86vh;overflow:auto;background:var(--pap);color:var(--ink);border:4px solid var(--ink);box-shadow:8px 8px 0 var(--acc);padding:14px}
+.pc h2{font-family:var(--fd);font-weight:400;font-size:32px;margin:2px 0 6px;text-transform:uppercase;line-height:.95}
+.pc .k{font-weight:900;letter-spacing:.16em;font-size:11px;color:#8a1219}
+.pc p{margin:6px 0;font-size:14px;line-height:1.4}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px}.tabs button{min-height:44px;padding:4px 10px;border:3px solid var(--ink);background:var(--pap);font-weight:900}.tabs .on{background:var(--ink);color:var(--pap)}
+.vin{background:var(--pap) radial-gradient(#0b0b0f 1px,transparent 1.4px) 0 0/7px 7px;background-blend-mode:multiply;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:8px 10px;margin:8px 2px;font-size:14px;line-height:1.4;transform:rotate(-.5deg)}
+.vin:nth-of-type(even){transform:rotate(.5deg)}.calm .vin{transform:none}.vin b{color:#8a1219}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:10px;min-height:48px;border:3px solid var(--ink);background:var(--tea);color:#fff;font-weight:800;box-shadow:4px 4px 0 var(--ink)}.opt.b{background:#12061f}.opt small{display:block;font-weight:600;opacity:.85}
+.it{display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:2px dashed rgba(11,11,15,.2)}.it .tx{flex:1;font-size:12px}.it .tx b{display:block;font-size:14px}
+.sw{width:18px;height:18px;border:2px solid var(--ink);flex:none}
+.pc .btn{font-size:15px;min-height:44px;padding:4px 10px}
+.tag{font-weight:900;font-size:12px;padding:2px 6px;border:2px solid var(--ink)}
 @media (prefers-reduced-motion:reduce){.t{animation:none}}
 </style></head><body class="ed-{{ED}}"><noscript>La vista 3D necesita JavaScript y WebGL.</noscript>
 <canvas id="cv" aria-label="Mundo 3D"></canvas><div id="tone"></div><div id="fl"></div>
 <div class="top"><div class="zb"><small>3D BETA</small><b id="zN">Plaza Ágora</b></div>
   <span class="chip pw">⚡ <b id="cP">0</b></span><span class="chip">● <b id="cO">0</b></span></div>
 <div class="bars"><div class="bar"><i id="bHp"></i><span>VIDA</span></div><div class="bar en"><i id="bEn"></i><span>ENERGÍA</span></div></div>
-<div class="side"><a class="btn blk" id="b2d" href="../index.html" aria-label="Volver al juego 2D">2D</a>
+<div class="side"><button class="btn blk" id="bMenu" aria-label="Menú: misión, crónicas y armario">☰</button><a class="btn blk" id="b2d" href="../index.html" aria-label="Volver al juego 2D">2D</a>
   <button class="btn blk" id="bZin" aria-label="Acercar la cámara">＋</button><button class="btn blk" id="bZout" aria-label="Alejar la cámara">－</button></div>
 <div id="joy" aria-hidden="true"><i></i></div>
 <div class="acts"><button class="btn tea" id="bBuy" hidden></button><button class="btn" id="bAct" hidden></button><button class="btn red" id="bHit" aria-label="Golpe">GOLPE</button></div>
 <div id="meter" hidden><span id="mtT">¡PEGA EN LO VERDE!</span><div class="g" id="mtG"></div><div class="k" id="mtK"></div></div>
+<button id="qc" hidden aria-label="Tu misión"><small id="qA"></small><b id="qT"></b><span id="qH"></span><span class="qb"><i id="qP"></i></span></button>
+<div id="dlg" hidden><div class="dp" role="dialog" aria-live="polite"><b id="dW"></b><p id="dT"></p><small>▸ TOCA</small></div></div>
+<div id="pan" hidden><div class="pc" id="pc" role="dialog"></div></div>
 <div id="msg" hidden></div><div id="toasts" aria-live="polite"></div>
 <div id="cover"><div class="card"><h1>{{NAME}}<br>3D</h1>
   <p id="cvTxt">Cargando…</p>
-  <p><b>Mover:</b> joystick o WASD · <b>Cámara:</b> arrastra, rueda o ＋/－ · <b>Golpe:</b> J o espacio · <b>Acción:</b> E</p>
+  <p><b>Mover:</b> joystick o WASD · <b>Cámara:</b> arrastra, rueda o ＋/－ · <b>Golpe:</b> J o espacio · <b>Acción:</b> E · <b>Menú:</b> M</p>
   <div class="row"><button class="btn" id="cvGo">JUGAR EN 3D</button><a class="btn blk" href="../index.html">VOLVER AL 2D</a></div></div></div>
 <script>{{CORE}}</script>
 <script>{{MUNDO}}</script>

@@ -2379,6 +2379,33 @@ return {
 			ry = 0
 		}},
 	ESTACIONES = {{
+			id = "pip",
+			zona = "plaza",
+			x = 4.5,
+			z = 8.5,
+			r = 2,
+			k = "info",
+			txt = "Pip: «¡Hola! Si te pierdes, sigue el rombo amarillo: siempre apunta a tu misión.»",
+			npc = "pip"
+		}, {
+			id = "nima",
+			zona = "plaza",
+			x = -4.5,
+			z = 8.5,
+			r = 2,
+			k = "info",
+			txt = "Oráculo Nima: «El poder no define tu valor. Lo que haces con él, sí.»",
+			npc = "nima"
+		}, {
+			id = "sol",
+			zona = "plaza",
+			x = -9.5,
+			z = 0.5,
+			r = 2,
+			k = "info",
+			txt = "Capitana Sol: «Los clanes se eligen en el 2D. Aquí se entrena para ellos.»",
+			npc = "sol"
+		}, {
 			id = "fuente",
 			zona = "plaza",
 			x = 0,
@@ -2440,6 +2467,15 @@ return {
 			txt = "Don Tobías: «Cada edificio trabaja por ti. El oro llega también mientras duermes.»",
 			npc = "tobias"
 		}, {
+			id = "vant",
+			zona = "coliseo",
+			x = 6,
+			z = -46,
+			r = 2,
+			k = "info",
+			txt = "Vant: «Cien entran. Uno gana. Todos aprenden lo que valen.»",
+			npc = "vant"
+		}, {
 			id = "heraldo",
 			zona = "coliseo",
 			x = 0,
@@ -2448,6 +2484,24 @@ return {
 			k = "torneo",
 			txt = "El Heraldo: el Torneo Mundial (La Noche, El Cerco y los duelos) se juega en la versión completa.",
 			npc = "heraldo"
+		}, {
+			id = "kira",
+			zona = "tierras",
+			x = -6,
+			z = 30.5,
+			r = 2,
+			k = "info",
+			txt = "Kira: «Si te tumban, te levantas. Así se aprende aquí.»",
+			npc = "kira"
+		}, {
+			id = "dax",
+			zona = "tierras",
+			x = 7,
+			z = 30.5,
+			r = 2,
+			k = "info",
+			txt = "Dax: «Hace un mes yo estaba en el Top 10. Hoy aprendo de nuevo.»",
+			npc = "dax"
 		}, {
 			id = "anillo",
 			zona = "tierras",
