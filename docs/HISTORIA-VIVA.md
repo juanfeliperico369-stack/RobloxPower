@@ -81,7 +81,16 @@ En Roblox, cada uno es un Developer Product con el precio sugerido. Los trofeos 
 | Aura de Viento | aura | temporada «Vientos de la Cumbre», 4 sellos | 99 |
 | Capa del Cronista | capa | temporada «Vientos de la Cumbre», 6 sellos | 149 |
 
-**Lo demás que se vende en Roblox** (ya estaba en `SHOP`): brazaletes de Plata y Oro (multiplican el poder, pero **nunca se pierden** y también se ganan con gemas) y la caja fuerte +1 h.
+**Lo demás que se vende en Roblox** (ya estaba en `SHOP`): la caja fuerte +1 h.
+
+**Decisión (20-dic-2026, el autor la delegó en Claude A): en Roblox los brazaletes de Plata y Oro NO se venden; solo se ganan jugando.**
+- **Por qué:** multiplican el poder (×1.4 y ×2), y el poder decide el Torneo, donde se pierde poder según el puesto. Si se pudieran comprar con Robux, el Torneo sería de pago para ganar. Eso rompe la promesa del juego («el poder no define tu valor»), aleja a los jugadores que no pagan y es un riesgo con las reglas de Roblox para menores y con las tiendas.
+- **Cómo:**
+  - las gemas compradas con Robux sirven para cosméticos y la caja fuerte;
+  - Plata y Oro solo se pagan con gemas ganadas jugando (torneos, Crónicas, logros y misiones);
+  - en Roblox el servidor lleva aparte las gemas compradas (`gemasCompradas`) y no deja gastarlas en `plata` ni en `oro`.
+- **En la web y en la APK no cambia nada:** allí las gemas no se compran con dinero.
+- **Se puede deshacer:** si el autor cambia de idea, basta con quitar la restricción en el servidor de Roblox.
 - Los brazaletes son la única compra que da ventaja.
 - Por la misión del autor, en Roblox se recomienda **limitarlos a gemas ganadas jugando** o venderlos solo como paquete de gemas con tope diario.
 - **Lo decide el autor** antes de F3. Queda anotado en el relevo.
