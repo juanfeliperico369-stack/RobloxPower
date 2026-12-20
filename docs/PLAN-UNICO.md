@@ -21,9 +21,9 @@
 | 17-dic | Seguridad, dos ediciones, Biblia, patentes, derechos, mercado | Completado |
 | 19-dic | 3D propio + mismo mundo en Roblox (v0.9) | Completado |
 | 19-dic | APK y web de las dos ediciones | Completado (oficiales esperan las llaves del autor) |
-| 20-dic | Estabilizar el proyecto | En proceso (F1, B) |
+| 20-dic | Estabilizar el proyecto | En proceso (F1, Claude A) |
 | 20-dic | Skills y plugins compartidos con instrucciones por IA | Completado (`docs/SKILLS-IA.md`, kit del 20-dic unido) |
-| 20-dic | Terminar la historia y un mundo que cree historia no escrita (procedural, con calidad) | En proceso: Crónicas del Valle hechas (10 temas × 3 objetos × 2 giros × 2 decisiones, memoria y lazos); falta llevarlas al 3D y a Roblox |
+| 20-dic | Terminar la historia y un mundo que cree historia no escrita (procedural, con calidad) | En proceso: Crónicas del Valle hechas (10 temas × 3 objetos × 2 giros × 2 decisiones, memoria y lazos); ya están en Roblox (Luau); falta llevarlas al 3D |
 | 20-dic | Elegir los cosméticos de pago en Roblox | Completado (decisión en `docs/DISENO-VIVO.md` §3 y catálogo JSON) |
 | 20-dic | Enganches para seguir jugando | Completado en diseño (§4); en código: Crónicas, diarias, ligas, clanes, eventos ya existen |
 | 20-dic | Recopilar la propuesta principal del autor y hacerla realidad | Completado (§1; todo lo de la idea original está jugable en 2D) |
