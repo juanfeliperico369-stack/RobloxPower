@@ -97,6 +97,30 @@ const until = async (p, f, ms) => { const t0 = Date.now(); while (Date.now() - t
   await p.click('#pc [data-a=cosm]'); await sleep(80); check(await E(() => !!(__bdp3d.S.vis.capa || __bdp3d.S.vis.aura || __bdp3d.S.vis.rastro)), 'Armario: comprar un cosmético lo pone en el avatar');
   if (SHOTS) { await p.screenshot({ path: path.join(SHOTS, '3d-armario-' + EDN + '.png') }); }
   await p.keyboard.press('Escape'); check(await E(() => !__bdp3d.pan), 'Esc cierra el menú');
+  // Pesca en la fuente (fishRoll/fishCatch) y cocina en el horno (cookRound), con los controles reales
+  await E(() => { __bdp3d.quiet = true; __bdp3d.tp(0, 6.0); }); await sleep(150);
+  check(await E(() => __bdp3d.near && __bdp3d.near.k === 'pesca'), 'llega a la fuente para pescar');
+  const fc0 = await E(() => Object.values(__bdp3d.S.fish || {}).reduce((a, b) => a + b, 0));
+  for (let tries = 0; tries < 4 && await E(fc0 => Object.values(__bdp3d.S.fish || {}).reduce((a, b) => a + b, 0) === fc0, fc0); tries++) {
+    await p.keyboard.down('e'); await sleep(60); await p.keyboard.up('e');
+    if (!(await until(p, () => __bdp3d.pz && __bdp3d.pz.ph === 'bite', 6000))) continue;
+    await p.keyboard.down('e'); await sleep(40); await p.keyboard.up('e');
+    for (let i = 0; i < 400 && await E(() => __bdp3d.pz && __bdp3d.pz.ph === 'reel'); i++) { const up = await E(() => __bdp3d.pz.fy < __bdp3d.pz.zy); if (up) await p.keyboard.down('e'); else await p.keyboard.up('e'); await sleep(30); }
+    await p.keyboard.up('e');
+  }
+  check(await E(fc0 => Object.values(__bdp3d.S.fish || {}).reduce((a, b) => a + b, 0) > fc0, fc0), 'pesca un pez (lanzar, pique y mantener)');
+  await E(() => __bdp3d.tp(30, 6.4)); await sleep(150); check(await E(() => __bdp3d.near && __bdp3d.near.k === 'cocina'), 'llega al horno');
+  const ck0 = await E(() => __bdp3d.S.cnt.cook || 0); await p.click('#bAct'); await p.click('#pc [data-a=ckGo]');
+  for (let r = 0; r < 2; r++) {
+    await until(p, () => __bdp3d.ck && __bdp3d.ck.ph === 'input', 6000);
+    const seq = await E(() => __bdp3d.ck.seq.slice()); for (const v of seq) await p.click('#pc [data-a=ck][data-v="' + v + '"]');
+    if (r === 0) await p.click('#pc [data-a=ckGo]');
+  }
+  check(await E(ck0 => (__bdp3d.S.cnt.cook || 0) === ck0 + 2, ck0), 'cocina dos recetas (cookRound)');
+  if (SHOTS) await p.screenshot({ path: path.join(SHOTS, '3d-cocina-' + EDN + '.png') });
+  await p.click('#pc [data-a=ckFin]');
+  await E(() => __bdp3d.tp(34.8, -5.6)); await sleep(150); const y0 = await E(() => __bdp3d.S.cnt.oroTot); await p.click('#bAct');
+  check(await E(y0 => __bdp3d.near && __bdp3d.near.k === 'yunque' && __bdp3d.S.cnt.oroTot > y0, y0), 'el yunque da oro');
   // Torneo en 3D: la Noche, el Cerco y los duelos, con applyTour real
   await E(() => { const S = __bdp3d.S; S.stats.fue += 3000; S.stats.tec += 3000; S.stats.esp += 3000; __bdp3d.tp(0, -33.5); });
   await sleep(150); await p.click('#bAct'); check(await E(() => __bdp3d.pan === 'tour'), 'el Heraldo abre el Torneo');
@@ -124,6 +148,11 @@ const until = async (p, f, ms) => { const t0 = Date.now(); while (Date.now() - t
   const pw2 = await E(() => { const C = __bdp.C, raw = localStorage.getItem(C.SAVE_KEY + (location.pathname.includes('/anima/') ? '-anima' : '')); return C.poder(C.deserialize(raw)); });
   check(pw2 === pw, 'el 2D abre la misma partida (poder ' + pw + ')');
   check(await p.$('#cv3d') !== null, 'la portada 2D enlaza al 3D');
+  // sin conexión: el service worker de la edición guarda también la vista 3D
+  await p.goto(U + '?qa=1'); await p.evaluate(() => navigator.serviceWorker.ready); await sleep(600);
+  await p.goto(U + '3d/?qa=1'); await sleep(400); await ctx.setOffline(true);
+  await p.goto(U + '3d/'); const off3d = await E(() => !!document.getElementById('cv') && !!window.BDP); await ctx.setOffline(false);
+  check(off3d, 'la vista 3D abre sin conexión (PWA)');
   // CPU 4× más lenta (celular modesto)
   await p.goto(U + '3d/?qa=1'); await sleep(300); await E(() => __bdp3d.start());
   const cdp = await ctx.newCDPSession(p); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 }); await sleep(4500);

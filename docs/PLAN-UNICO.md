@@ -18,7 +18,7 @@ De la Guía, §1 a §4, y de su lista de control §9 bis:
 | 2 | Torneo Mundial de 100 jugadores: pierdes el % de poder igual a tu puesto | `applyTour`, la Noche, el Cerco y los duelos | Completado |
 | 3 | El poder perdido es la trama: lo absorbe Vant | Actos I a IV, final «compartir» o «corona» | Completado |
 | 4 | Historia que madura con el jugador (7 a 25 años) | 4 actos, 7 secundarias, Códice de 7 fragmentos | Completado |
-| 5 | Mundo con zonas: Dojo, Forja, Tierras, Coliseo, Plaza, Bosque, Huertos y Villa | 2D completo; 3D beta con 6 zonas; Roblox con el mismo mapa | 2D completado; 3D y Roblox en F2 y F3 |
+| 5 | Mundo con zonas: Dojo, Forja, Tierras, Coliseo, Plaza, Bosque, Huertos y Villa | 2D y 3D con las 8 zonas; Roblox con el mismo mapa | 2D y 3D completados; Roblox en F3 |
 | 6 | Tycoon, clicker, granja, pesca, cocina, roleplay, terror leve | Forja, yunque, Huertos, fuente, panadería, Villa, Bosque | Completado |
 | 7 | Sin cajas aleatorias pagadas ni FOMO; lo comprado nunca se pierde | Misión §2 de la Guía, tienda, temporadas que vuelven | Completado |
 | 8 | Estética EMSAY + Doc Element evolucionada a cómic y anime crudo | `src/style.css`, dibujo en `game.js`, 3D con tinta, `docs/ESTILO.md` | Completado y con guía |
@@ -33,7 +33,7 @@ Cada fase tiene un dueño. Las IA trabajan **al mismo tiempo en fases distintas*
 |---|---|---|---|
 | **H · Historia viva** | Crónicas procedurales, temporadas narrativas, Anales, rival que recuerda, armario de cosméticos, enganches y guía de estilo | **Claude A** (esta sesión) | Completado en 0.10.0 / Ánima 1.2.0 |
 | **F1 · Estabilizar** | Unir a `main` y publicar; secretos de firma (los crea el autor); skills compartidas con los otros repos | Claude A | En proceso (falta el visto bueno del autor para `main`) |
-| **F2 · 3D completo** | Torneo (la Noche), Bosque, Huertos, paneles y Crónicas en la vista 3D; 3D sin conexión | Claude A | No empezado |
+| **F2 · 3D completo** | Torneo (la Noche), Bosque, Huertos, paneles y Crónicas en la vista 3D; 3D sin conexión | Claude A | Completado en 0.11.0 / Ánima 1.3.0 (`docs/3D-Y-ROBLOX.md` §0) |
 | **F3 · Roblox jugable** | Ver §2.1 | **Claude B** (la otra IA) | No empezado |
 | **F4 · Beta** | Medir retención (2D, 3D y Roblox), idiomas EN/PT, pruebas con personas | Las dos | No empezado |
 | **F5 · Auditoría y lanzamiento** | Prueba completa, tiendas, DNDA y SIC, campaña | Las dos, al final | No empezado |

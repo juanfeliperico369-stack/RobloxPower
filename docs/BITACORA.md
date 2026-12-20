@@ -2,6 +2,13 @@
 
 Formato: una entrada por sesión, la más reciente arriba. Máximo ~10 líneas: qué cambió, qué se probó, qué falta.
 
+## 2026-12-20 (noche) · v0.11.0 + Ánima 1.3.0 · F2: el 3D completo
+1. Mundo 3D: Huertos y Bosque de la Niebla, 6 NPC más, horno y yunque (287 piezas, 25 estaciones; `Mundo.luau` regenerado).
+2. Historia en 3D: tarjeta de misión, diálogos en viñeta, misiones de hablar y dar oro, decisión final y rombo amarillo de misión. Crónicas completas y Armario con capa, aura y rastro visibles.
+3. Torneo Mundial en 3D: la Noche (oscuridad por jugador en el sombreador), el Cerco y los duelos por llaves con pausa estratégica, resultados con `applyTour`, abandono cobrado al volver y el duelo contra Vant. El rival JcJ avisa su golpe y el tercer golpe hace combo.
+4. Pesca en la fuente, cocina en el horno y yunque, con las mismas funciones del núcleo. El service worker guarda también `3d/` (sin conexión).
+5. Probado: check, sim, Luau 5573/5573 + análisis, bot 2D (Original y Ánima) y bot3d Original 51 y Ánima 52 ( con torneo y crónica de punta a punta).
+
 ## 2026-12-20 · v0.10.0 + Ánima 1.2.0 · Historia viva, cosméticos y plan único
 1. **Plan único con la otra IA** (`docs/PLAN-UNICO.md`): se recopiló la propuesta del autor, una fase por IA (A: historia viva, 3D y estabilizar; B: Roblox jugable), partición de archivos y buzón. Se trajo su kit de skills (PR #4).
 2. Nuevo: **Crónicas de Ánima** (`HILOS`, `cronNew…cronFinish` en `core.js`). Historias procedurales de 3 capítulos con fragmentos escritos a mano: quién pide, dónde, tus amigos, **un rival que te recuerda**, memoria de bondad, valor e ingenio, continuidad y **Anales** con tu nombre. Se abren en la invitación al Torneo.

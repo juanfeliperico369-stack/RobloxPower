@@ -1,6 +1,6 @@
 # RELEVO · estado del proyecto para quien continúe (persona o IA)
 
-**Fecha:** 2026-12-20 · **Rama de trabajo:** `claude/lucid-albattani-hnk0pk` (pendiente de unir a `main` con PR; ver §0) · **Versiones:** Original 0.10.0 · Ánima 1.2.0 · reglas 0.10.0.
+**Fecha:** 2026-12-20 · **Rama de trabajo:** `claude/lucid-albattani-hnk0pk` (pendiente de unir a `main` con PR; ver §0) · **Versiones:** Original 0.11.0 · Ánima 1.3.0 · reglas 0.11.0.
 
 > **Plan vigente entre las IA:** `docs/PLAN-UNICO.md` (una fase por IA, partición de archivos, buzón en `docs/buzon/`). Historia, cosméticos y enganches: `docs/HISTORIA-VIVA.md`. Estilo: `docs/ESTILO.md`.
 
@@ -23,7 +23,8 @@
 | Pedido | Estado |
 |---|---|
 | Seguridad, dos ediciones, Biblia, patentes, derechos, mercado (17-dic) | Completado |
-| 3D propio + el mismo mundo en Roblox (v0.9 / Ánima 1.1) | Completado (beta: faltan Torneo, Bosque y Huertos en 3D) |
+| 3D propio + el mismo mundo en Roblox (v0.9 / Ánima 1.1) | Completado |
+| F2 · 3D completo: historia, Crónicas, Armario, Torneo, Bosque, Huertos, pesca, cocina y sin conexión (20-dic) | Completado (0.11.0 / Ánima 1.3.0) |
 | APK y web de las dos ediciones (19-dic) | Completado (las de prueba se instalan ya; las oficiales esperan las llaves del autor) |
 | Estabilizar el proyecto para los siguientes pasos (20-dic) | En proceso |
 | Plan único con la otra IA, una fase cada una (20-dic) | Completado (`docs/PLAN-UNICO.md`) |
@@ -41,7 +42,7 @@
   - secretos de firma en GitHub (el autor);
   - probar `ConstruirMundo` en Roblox Studio;
   - skills compartidas.
-- **F2 · 3D completo:** Torneo (la Noche), Bosque, Huertos y paneles en 3D; 3D sin conexión en la web.
+- **F2 · 3D completo:** completado en 0.11.0 (`docs/3D-Y-ROBLOX.md` §0).
 - **F3 · Roblox jugable:**
   - combate en el servidor y avatar R15;
   - interfaz propia;
@@ -49,7 +50,12 @@
 - **F4 · Beta con jugadores:** medir retención 2D frente a 3D; idiomas EN/PT.
 - **F5 · Auditoría y lanzamiento:** prueba completa, tiendas, DNDA y SIC, campaña.
 
-## 0. Lo último (20-dic-2026)
+## 0. Lo último (20-dic-2026, noche) · F2 terminada
+- **0.11.0 / Ánima 1.3.0 · El 3D completo:** Huertos y Bosque; historia con diálogos y rombo de misión; Crónicas y Armario visibles; Torneo Mundial entero (la Noche, el Cerco, duelos y Vant); pesca, cocina y yunque; 3D sin conexión. Todo con las funciones de `core.js`. Detalle: `docs/3D-Y-ROBLOX.md` §0.
+- **Probado:** check, sim, Luau 5573/5573 + análisis, bot 2D de las dos ediciones y `bot3d` (51 en la Original y 52 en Ánima; ≈44 fps con CPU 4× sin GPU).
+- **Lo siguiente de Claude A:** F1 (unir a `main` con el visto bueno del autor) y, si el autor quiere, la forja, el tablón y la tienda dentro del menú 3D. **De Claude B:** F3 sigue igual. El mundo tiene 6 NPC, 4 estaciones y 2 zonas más: `Mundo.luau` ya los trae.
+
+## 0a. Antes (20-dic-2026)
 - **0.10.0 / Ánima 1.2.0 · Historia viva:**
   - Crónicas de Ánima: historia procedural, rival que recuerda y Anales;
   - temporadas narrativas con sellos;

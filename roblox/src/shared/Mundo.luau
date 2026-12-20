@@ -2411,8 +2411,8 @@ return {
 			x = 0,
 			z = 3.6,
 			r = 2.6,
-			k = "info",
-			txt = "Fuente del Ágora: aquí empieza todo. Las zonas están al oeste (Dojo), este (Forja), norte (Coliseo) y sur (Tierras Rotas)."
+			k = "pesca",
+			txt = "Fuente del Ágora: aquí se pesca. Lanza en lo verde para sacar peces más raros."
 		}, {
 			id = "saco",
 			zona = "dojo",
@@ -2458,6 +2458,22 @@ return {
 			k = "oro",
 			txt = "Mesa del tycoon: toca para ganar oro; compra edificios que producen aunque no juegues."
 		}, {
+			id = "horno",
+			zona = "forja",
+			x = 30,
+			z = 4.9,
+			r = 2,
+			k = "cocina",
+			txt = "El horno de la Forja: repite las recetas y gana oro y energía."
+		}, {
+			id = "yunque",
+			zona = "forja",
+			x = 34.8,
+			z = -4.6,
+			r = 1.6,
+			k = "yunque",
+			txt = "El yunque: cada golpe da oro."
+		}, {
 			id = "tobias",
 			zona = "forja",
 			x = 33,
@@ -2482,7 +2498,7 @@ return {
 			z = -34,
 			r = 2.4,
 			k = "torneo",
-			txt = "El Heraldo: el Torneo Mundial (La Noche, El Cerco y los duelos) se juega en la versión completa.",
+			txt = "El Heraldo: el Torneo Mundial. La Noche, El Cerco y los duelos: cien entran, uno gana.",
 			npc = "heraldo"
 		}, {
 			id = "kira",

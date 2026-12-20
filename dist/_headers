@@ -3,4 +3,4 @@
   Referrer-Policy: no-referrer
   X-Frame-Options: DENY
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
-  Content-Security-Policy: default-src 'none'; script-src 'sha256-iXZc78iT+NR/5jCf9NwdEHyNitlptOex9pp486D46KM=' 'sha256-d+BNz9gRmIkRjnr19SvOohsyFxp1NuEcZ+0CEPZtIF8='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; media-src 'self' data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'none'; script-src 'sha256-kWrvJ6e0uTW/pHX4S/GjV1/oJZJaaMORD3aGgc6eGbM=' 'sha256-0vfusjiIADo5dhfC4kV/SftHponKqYXRYQLnR99qN1Q='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; media-src 'self' data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'; frame-ancestors 'none'

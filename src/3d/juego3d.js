@@ -142,7 +142,7 @@ function hud() {
   var z = zonaDe(PL.x, PL.z); if (z !== zonaAct) { zonaAct = z; if (z && !VISITA) C.ev(S, 'visit', { z: z }); $('zN').textContent = z ? C.ZONES[z].n : 'Camino'; }
   var a = $('bAct'), by = $('bBuy');
   if (zonaAct === 'bosque' && BAG.n) $('zN').textContent = C.ZONES.bosque.n + ' · bolsa ● ' + C.fmt(BAG.o) + ' ✧' + BAG.ch;
-  if (near && !ARENA[near.k]) { a.hidden = false; a.textContent = near.k === 'cofre' ? (CT[near.cofre] > 0 ? 'VACÍO · ' + Math.ceil(CT[near.cofre]) + ' s' : 'ABRIR COFRE') : near.k === 'huerto' ? (S.farm.p.some(function (x) { return x >= 1; }) ? 'COSECHAR' : 'REGAR') : ({ entrenar: 'ENTRENAR', oro: 'GANAR ORO', info: 'HABLAR', torneo: 'TORNEO' })[near.k] || 'ACCIÓN'; } else a.hidden = true;
+  if (near && !ARENA[near.k]) { a.hidden = false; a.textContent = near.k === 'cofre' ? (CT[near.cofre] > 0 ? 'VACÍO · ' + Math.ceil(CT[near.cofre]) + ' s' : 'ABRIR COFRE') : near.k === 'huerto' ? (S.farm.p.some(function (x) { return x >= 1; }) ? 'COSECHAR' : 'REGAR') : ({ entrenar: 'ENTRENAR', oro: 'GANAR ORO', info: 'HABLAR', torneo: 'TORNEO', cocina: 'COCINAR', yunque: 'GOLPEAR YUNQUE', pesca: PZ ? { cast: 'LANZAR', wait: 'ESPERA…', bite: '¡TIRA!', reel: 'MANTÉN' }[PZ.ph] : 'PESCAR' })[near.k] || 'ACCIÓN'; } else a.hidden = true;
   if (near && near.k === 'oro') { var nb = nextBuy(); by.hidden = !nb; if (nb) { by.textContent = 'COMPRAR ' + nb.b.n + ' · ● ' + C.fmt(nb.c); by.disabled = nb.c > S.oro; } }
   else if (near && near.k === 'huerto') { var fc = C.farmCost(S, 'plot'); by.hidden = !fc; if (fc) { by.textContent = 'COMPRAR PARCELA · ● ' + C.fmt(fc); by.disabled = fc > S.oro; } } else by.hidden = true;
 }
@@ -172,6 +172,9 @@ function act() {
   if (near.k === 'oro') { var o = C.tapOro(S); float('+● ' + C.fmt(o), 38, 2.4, 1.6); PL.hitT = 0.2; return; }
   if (near.npc && talk(near.npc)) return;
   if (near.k === 'torneo') { openPan('tour'); return; }
+  if (near.k === 'cocina') { cocinaGo(); return; }
+  if (near.k === 'yunque') { var oy = C.tapOro(S); C.ev(S, 'anvil', {}); float('+● ' + C.fmt(oy), near.x, 2.4, near.z, 'g'); PL.hitT = 0.2; return; }
+  if (near.k === 'pesca') return;
   if (near.k === 'info') { var n = near.npc && C.NPC[near.npc] ? C.NPC[near.npc].n : C.ZONES[near.zona].n; say(n, near.txt.replace(/^[^:]+: ?/, ''), near.k === 'torneo'); }
 }
 function buy() { if (near && near.k === 'huerto') { if (C.farmBuy(S, 'plot')) { toast('¡Parcela nueva! Ya tienes ' + S.farm.p.length); save(); } return; } var nb = nextBuy(); if (nb && C.buyB(S, nb.b.id)) { var pr = C.prod(S); toast('¡' + nb.b.n + ' construido! Ahora produce ● ' + (pr < 10 ? pr.toFixed(1) : C.fmt(pr)) + '/s'); save(); } }
@@ -230,12 +233,13 @@ function foes(dt) {
 addEventListener('keydown', function (e) {
   var k = e.key.toLowerCase(); INP.k[k] = 1;
   if (DLG && (k === 'e' || k === 'enter' || k === ' ')) { dlgNext(); e.preventDefault(); return; }
+  if ((k === 'e' || k === 'enter') && near && near.k === 'pesca') { if (!e.repeat) pescaAct(true); return; }
   if (k === 'escape' && PAN && MENU[PAN.n]) { closePan(); return; } if (k === 'm' && !DLG) { if (PAN && MENU[PAN.n]) closePan(); else if (!PAN) openPan('mision'); return; }
   if (busy()) return;
   if (k === 'j' || k === ' ') { hit(); e.preventDefault(); } if (k === 'e' || k === 'enter') act(); if (k === 'q') CAM.yaw += 0.4;
   if (k === '+' || k === '=') CAM.tz = Math.min(1, CAM.tz + 0.15); if (k === '-') CAM.tz = Math.max(0, CAM.tz - 0.15);
 });
-addEventListener('keyup', function (e) { INP.k[e.key.toLowerCase()] = 0; });
+addEventListener('keyup', function (e) { var k = e.key.toLowerCase(); INP.k[k] = 0; if (PZ && (k === 'e' || k === 'enter')) pescaAct(false); });
 var PTR = {}, joyId = null, joy0 = null, pinch = 0;
 cv.addEventListener('pointerdown', function (e) {
   cv.setPointerCapture(e.pointerId); PTR[e.pointerId] = { x: e.clientX, y: e.clientY };
@@ -254,6 +258,7 @@ cv.addEventListener('pointermove', function (e) {
 function up(e) { delete PTR[e.pointerId]; if (e.pointerId === joyId) { joyId = null; INP.x = INP.y = 0; $('joy').firstChild.style.transform = ''; } }
 cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
 cv.addEventListener('wheel', function (e) { CAM.tz = C.clamp(CAM.tz - e.deltaY * 0.0012, 0, 1); e.preventDefault(); }, { passive: false });
+$('bAct').addEventListener('pointerdown', function () { pescaAct(true); }); ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (t) { $('bAct').addEventListener(t, function () { if (PZ) pescaAct(false); }); });
 $('bHit').addEventListener('click', hit); $('bAct').addEventListener('click', act); $('bBuy').addEventListener('click', buy);
 $('bZin').addEventListener('click', function () { CAM.tz = Math.min(1, CAM.tz + 0.2); }); $('bZout').addEventListener('click', function () { CAM.tz = Math.max(0, CAM.tz - 0.2); });
 $('msg').addEventListener('click', function (e) { if (e.target.tagName !== 'A') $('msg').hidden = true; });
@@ -284,7 +289,7 @@ function questBox() {
   if ((!o || o.k === 'none') && u) { pr = C.cronProg(S); A = 'CRÓNICA Nº ' + (S.cron.n + 1) + ' · CAPÍTULO ' + (u.c + 1) + '/3'; T = C.HILOI[u.h].t; H = C.cronHint(S); }
   else { pr = C.stepProg(S); A = (st.act <= 4 ? 'ACTO ' + ['I', 'II', 'III', 'IV'][st.act - 1] : 'EPÍLOGO') + ' · MISIÓN ' + (S.story.i + 1); T = st.t; H = C.stepHint(S); }
   $('qA').textContent = A; $('qT').textContent = T; $('qH').textContent = H + (pr[1] > 1 ? ' · ' + C.fmt(pr[0]) + '/' + C.fmt(pr[1]) : '');
-  $('qP').style.width = Math.min(100, pr[0] / pr[1] * 100) + '%'; $('qc').hidden = !!TR;
+  $('qP').style.width = Math.min(100, pr[0] / pr[1] * 100) + '%'; $('qc').hidden = !!TR; META = VISITA ? null : meta();
 }
 function storyCheck() {
   if (busy() || VISITA || QUIET) return;
@@ -538,6 +543,67 @@ function drawTour() {
   if (TR.ph === 'duel' && TR.opp && TR.opp.hp > 0) { var f = TR.opp, vt = f.t === 'vant'; if (f.wd > 0) part('cil', f.x, 0.05, f.z, 1.7, 0.03, 1.7, 0, hexRGB('#e0262f'), 1); person(f.x, f.z, f.a, { skin: f.h % 5, shirt: vt ? 4 : f.h % 8, hair: vt ? 0 : f.h % 6 }, hexRGB(C.EL[f.el] ? C.EL[f.el].c : '#a42cff'), time * (f.kb ? 0 : 9), f.cd > (C.FOES[f.t].cd - 0.2) ? 0.2 : 0, vt ? 1.25 : 1); part('caja', f.x, vt ? 3.1 : 2.6, f.z, 1.4 * C.clamp(f.hp / f.max, 0.02, 1), 0.14, 0.14, CAM.yaw + 1.5708, hexRGB('#e0262f'), 1); }
 }
 
+/* ---------------- pesca en la fuente y cocina en el horno (fishRoll, fishCatch y cookRound de core.js) ---------------- */
+var PZ = null, CK = null, CKC = ['🍞', '🧀', '🍅', '🌶️'];
+function pescaAct(down) {
+  if (!near || near.k !== 'pesca' || busy()) return;
+  if (!PZ) PZ = { ph: 'cast', t: 0 };
+  if (!down) { PZ.hold = 0; return; } PZ.hold = 1;
+  if (PZ.ph === 'cast') { PZ.q = 0.5 + 0.5 * Math.sin(PZ.t * 3.2); PZ.ph = 'wait'; PZ.wt = rnd(1.3, 4); float(PZ.q > 0.85 ? '¡LANZAMIENTO PERFECTO!' : 'Lanzado', PL.x, 2.6, PL.z, PZ.q > 0.85 ? 'g' : ''); PL.hitT = 0.2; }
+  else if (PZ.ph === 'wait') { PZ.ph = 'cast'; float('¡Muy pronto! El pez se asustó', PL.x, 2.6, PL.z, 'r'); }
+  else if (PZ.ph === 'bite') { PZ.ph = 'reel'; PZ.pr = 0.35; PZ.zy = 0.5; PZ.fy = 0.5; PZ.fv = 0; }
+}
+function pescaStep(dt) {
+  if (!PZ) return;
+  if (!near || near.k !== 'pesca') { PZ = null; $('meter').hidden = true; return; }
+  PZ.t += dt; $('meter').hidden = false; var K = $('mtK').style, G = $('mtG').style, T = $('mtT');
+  if (PZ.ph === 'cast') { T.textContent = 'LANZA EN LO VERDE: PEZ MÁS RARO'; G.left = '85%'; G.width = '15%'; K.left = (0.5 + 0.5 * Math.sin(PZ.t * 3.2)) * 100 + '%'; }
+  else if (PZ.ph === 'wait') { T.textContent = 'ESPERA EL PIQUE…'; if ((PZ.wt -= dt) <= 0) { PZ.ph = 'bite'; PZ.bt = 0.75; PZ.fid = C.fishRoll(Math.random, PZ.q || 0); float('¡PICÓ!', 0, 2.4, 3.6, 'g'); } }
+  else if (PZ.ph === 'bite') { T.textContent = '¡TIRA YA!'; if ((PZ.bt -= dt) <= 0) { PZ.ph = 'cast'; float('Se escapó… toca apenas pique', PL.x, 2.6, PL.z, 'r'); } }
+  else if (PZ.ph === 'reel') {
+    var F = C.FISHI[PZ.fid], sp = F.sp;
+    PZ.fv += (Math.random() - 0.5) * 4.2 * sp * dt; PZ.fv *= 0.96; PZ.fy = C.clamp(PZ.fy + PZ.fv * dt, 0.05, 0.95); if (PZ.fy <= 0.05 || PZ.fy >= 0.95) PZ.fv *= -0.6;
+    PZ.zy = C.clamp(PZ.zy + (PZ.hold ? -1.1 : 0.9) * dt, 0.14, 0.86);
+    PZ.pr = C.clamp(PZ.pr + (Math.abs(PZ.fy - PZ.zy) < 0.14 ? 0.3 : -0.12 * sp) * dt, 0, 1);
+    T.textContent = 'MANTÉN EL PEZ EN LO VERDE · ' + Math.round(PZ.pr * 100) + '%'; G.left = (PZ.zy - 0.14) * 100 + '%'; G.width = '28%'; K.left = PZ.fy * 100 + '%';
+    if (PZ.pr >= 1) { var o = C.fishCatch(S, PZ.fid); float('¡' + F.ic + ' ' + F.n + '! +● ' + C.fmt(o), PL.x, 2.8, PL.z, 'g'); PZ.ph = 'cast'; save(); }
+    else if (PZ.pr <= 0) { float('El pez rompió el sedal', PL.x, 2.6, PL.z, 'r'); PZ.ph = 'cast'; }
+  }
+}
+function cocinaGo() { CK = { seq: [], k: 0, ph: 'next', n: 0, gain: 0, id: Math.random() }; openPan('cocina'); }
+function cocinaNext() {
+  CK.seq.push(Math.random() * 4 | 0); CK.ph = 'show'; CK.k = 0; renderPan(); var id = CK.id;
+  CK.seq.forEach(function (x, i) {
+    setTimeout(function () { if (CK && CK.id === id) luz(x); }, 500 + i * 620);
+  });
+  setTimeout(function () { if (CK && CK.id === id && CK.ph === 'show') { CK.ph = 'input'; renderPan(); } }, 500 + CK.seq.length * 620);
+}
+function luz(i) { var b = $('pc').querySelector('[data-a=ck][data-v="' + i + '"]'); if (!b) return; b.classList.add('on'); setTimeout(function () { b.classList.remove('on'); }, 380); }
+PANS.cocina = function () {
+  var msg = { next: CK.seq.length ? '¡Ronda ' + CK.seq.length + '! Lista la siguiente receta.' : 'Mira la receta y repítela en orden. Cada ronda da oro y +8 ⚡.', show: 'Mirando la receta de ' + CK.seq.length + '…', input: '¡Tu turno! ' + CK.k + '/' + CK.seq.length, fail: '¡Se quemó! La receta era de ' + CK.seq.length + '.' }[CK.ph];
+  var h = '<span class="k">CIUDAD FORJA · EL HORNO · ' + CK.n + ' RONDAS · +● ' + C.fmt(CK.gain) + '</span><h2>Cocina</h2><p>' + msg + '</p><div class="ckg">';
+  CKC.forEach(function (c, i) { h += '<button class="ck" data-a="ck" data-v="' + i + '"' + (CK.ph === 'input' ? '' : ' disabled') + ' aria-label="Ingrediente ' + (i + 1) + '">' + c + '</button>'; });
+  return h + '</div>' + (CK.ph === 'next' || CK.ph === 'fail' ? bt('ckGo', '', CK.ph === 'fail' ? 'Otra vez' : 'Siguiente receta', 'red') + ' ' : '') + bt('ckFin', '', 'Listo', 'blk');
+};
+ACTS.ckGo = function () { if (CK.ph === 'fail') CK.seq = []; cocinaNext(); };
+ACTS.ckFin = function () { CK = null; save(); closePan(); };
+ACTS.ck = function (v) {
+  if (!CK || CK.ph !== 'input') return; luz(+v);
+  if (+v !== CK.seq[CK.k]) { CK.ph = 'fail'; renderPan(); return; }
+  if (++CK.k >= CK.seq.length) { var o = C.cookRound(S, CK.seq.length); CK.gain += o; CK.n++; CK.ph = 'next'; save(); }
+  renderPan();
+};
+
+/* el rombo amarillo: siempre apunta a tu misión (historia o Crónica), como objTarget() del 2D */
+var META = null, ESTI = {}; W.ESTACIONES.forEach(function (e) { ESTI[e.id] = e; if (e.npc) ESTI['npc:' + e.npc] = e; });
+function meta() {
+  var o = C.stepObj(S); if ((!o || o.k === 'none') && S.cron.cur) o = C.cronObj(S); if (!o) return null;
+  var id = { build: 'mesa', oro: 'mesa', kill: 'anillo', forge: 'npc:tobias', tourney: 'heraldo', boss: 'heraldo', fish: 'fuente', anvil: 'yunque', cook: 'horno', harvest: 'huerto', chest: 'bosque' }[o.k];
+  if (o.k === 'talk' || o.k === 'give' || o.k === 'choice') id = 'npc:' + (o.k === 'choice' ? 'nima' : C.who(S, o.who));
+  else if (o.k === 'train' || o.k === 'perf') id = { fue: 'saco', tec: 'kata', esp: 'cascada' }[o.st] || 'saco';
+  else if (o.k === 'visit') { var Z = W.ZONAS.filter(function (q) { return q.id === o.z; })[0]; return Z ? { x: Z.x, z: Z.z } : null; }
+  return ESTI[id] ? { x: ESTI[id].x, z: ESTI[id].z } : null;
+}
 /* ---------------- simulación ---------------- */
 /* Ánima: las zonas se abren con la historia (igual que zoneOpen() del 2D) */
 var ZREQ = { tierras: 3, huertos: 5, coliseo: 7, bosque: 7, villa: 8 }, lockT = 0;
@@ -574,7 +640,7 @@ function step(dt) {
   if (TR) { near = null; tourStep(dt); }
   if (meter && (!near || near.k !== 'entrenar' || near.act !== meter.act)) { meter = null; $('meter').hidden = true; }
   if (meter) { meter.t += dt; $('mtK').style.left = ((Math.sin(meter.t * 2.6) + 1) / 2 * 100) + '%'; }
-  spawnFoes(dt); foes(dt); bolsa(dt);
+  spawnFoes(dt); foes(dt); bolsa(dt); pescaStep(dt);
   CAM.zoom += (CAM.tz - CAM.zoom) * Math.min(1, dt * 6);
   if (msgT > 0 && (msgT -= dt) <= 0) $('msg').hidden = true;
   saveT += dt; if (saveT > 10) { saveT = 0; save(); }
@@ -629,6 +695,9 @@ function draw() {
   /* NPC */
   NPCPOS.forEach(function (e, i) { var c = hexRGB(C.NPC[e.npc].c); person(e.x, e.z, Math.atan2(PL.x - e.x, PL.z - e.z), { skin: i % 5, shirt: 0, hair: 0 }, null, 0, 0, 1); part('cil', e.x, 2.6, e.z, 0.12, 0.5 + Math.sin(time * 3 + i) * 0.1, 0.12, 0, c, 1); });
   drawTour();
+  if (META && !TR) { var md = Math.hypot(META.x - PL.x, META.z - PL.z), yb = 5 + Math.sin(time * 3) * 0.3, my = hexRGB('#f0b429');
+    if (md > 3) { part('cono', META.x, yb, META.z, 0.7, 0.9, 0.7, time * 2, my, 1); part('cono', META.x, yb, META.z, 0.7, -0.9, 0.7, time * 2, my, 1); }
+    if (md > 9) { var ma = Math.atan2(META.x - PL.x, META.z - PL.z); part('cono', PL.x + Math.sin(ma) * 1.7, 0.9, PL.z + Math.cos(ma) * 1.7, 0.28, 0.08, 0.28, ma, my, 1); part('caja', PL.x + Math.sin(ma) * 2.1, 0.92, PL.z + Math.cos(ma) * 2.1, 0.22, 0.06, 0.5, ma, my, 1); } }
   /* enemigos */
   FOE.forEach(function (f) {
     var k = f.hp > 0 ? 1 : Math.max(0.01, f.die / 0.6), bob = Math.sin(time * 6 + f.x) * 0.08;
@@ -670,6 +739,6 @@ function boot() {
 }
 if (QA) window.__bdp3d = {
   C: C, W: W, get S() { return S; }, PL: PL, CAM: CAM, get near() { return near; }, get foes() { return FOE; }, get draws() { return DRAWS; }, get fps() { return FPS; }, get visita() { return VISITA; },
-  start: start, act: act, hit: hit, buy: buy, save: save, get bag() { return BAG; }, get ct() { return CT; }, tp: function (x, z) { PL.x = x; PL.z = z; }, talk: talk, dlgNext: dlgNext, openPan: openPan, closePan: closePan, acts: ACTS, get dlg() { return DLG; }, get pan() { return PAN && PAN.n; }, set crw(v) { CRW = v; }, set quiet(v) { QUIET = v; }, storyCheck: storyCheck, get tr() { return TR; }, tourStart: tourStart
+  start: start, act: act, hit: hit, buy: buy, save: save, get bag() { return BAG; }, get ct() { return CT; }, tp: function (x, z) { PL.x = x; PL.z = z; }, talk: talk, dlgNext: dlgNext, openPan: openPan, closePan: closePan, acts: ACTS, get dlg() { return DLG; }, get pan() { return PAN && PAN.n; }, set crw(v) { CRW = v; }, set quiet(v) { QUIET = v; }, storyCheck: storyCheck, get tr() { return TR; }, get pz() { return PZ; }, get ck() { return CK; }, tourStart: tourStart
 };
 boot();
