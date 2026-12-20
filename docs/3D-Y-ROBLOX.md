@@ -3,6 +3,19 @@
 > Respuesta a la pregunta del autor (19-dic-2026): *¿podemos pasar el juego a 3D sin Roblox, con nuestro propio motor, y después llevarlo a Roblox sin depender de sus gráficos, casi copiando y pegando, con estilo propio y sin verse genérico?*
 > Respuesta corta: **sí en la lógica y en el mundo, no en el dibujo.** Desde la v0.9 eso ya no es teoría: hay un 3D jugable y el mismo mundo se levanta en Roblox.
 
+## 0. El 3D completo (0.11.0 · Ánima 1.3.0, fase F2)
+| Qué | Cómo, con las reglas de `core.js` |
+|---|---|
+| **8 zonas** | Se suman los Huertos (6 parcelas reales de `S.farm.p`, regar, cosechar y comprar) y el Bosque de la Niebla (bruma, Sombras, 3 cofres con `chestLoot` a la bolsa; salir con vida cobra con `bankBag`). 287 piezas y 25 estaciones. |
+| **Historia** | Tarjeta de misión, diálogos en viñeta, misiones de hablar y dar oro (`stepObj`, `stepDialog`, `ev`), la decisión del Brazalete del Origen (`choose`) y el rombo amarillo que apunta a la misión. |
+| **Crónicas y Armario** | Nacen, se juegan en 3 capítulos y se deciden en 3D (`cronNew…cronFinish`); Anales y menú (Misión, Crónicas, Armario). Capa, aura y rastro se ven en el avatar (`visColor`). |
+| **Torneo Mundial** | La Noche (la luz congela a las Sombras; oscuridad alrededor del jugador en el sombreador), el Cerco que se cierra y los duelos por llaves con pausa estratégica: `makeField`, `nightOrder`, `aliveAt`, `aliveAt2`, `duelP`, `rankLoss`, `applyTour`. Abandonar se cobra al volver, igual que en 2D. El duelo contra Vant cierra el Acto IV. Sin botón de esquiva: el rival JcJ avisa su golpe con un anillo rojo y el tercer golpe hace combo (`combo3`). |
+| **Pesca, cocina y yunque** | En la fuente: lanzar, esperar el pique y mantener (`fishRoll`, `fishCatch`). En el horno: recetas de memoria (`cookRound`). El yunque da oro (`tapOro`, `ev('anvil')`). |
+| **Sin conexión** | El service worker de cada edición guarda también `3d/`. En la APK ya iba dentro. |
+| **Pruebas** | `bot3d`: 51 comprobaciones en la Original y 52 en Ánima (torneo completo, crónica completa, pesca real con el teclado y sin conexión). |
+
+Lo que sigue solo en 2D: la forja de brazaletes, el tablón, las secundarias, los clanes, la tienda y la casa por dentro. El menú 3D lo dice y el botón «2D» lleva allá con la misma partida.
+
 ## 1. Lo que se hizo en la v0.9 (Original 0.9.0 · Ánima 1.1.0)
 | Pieza | Archivo | Qué es |
 |---|---|---|
@@ -42,14 +55,14 @@ Falta en Studio:
 - **avatar R15** (lo exige el bono de DevEx de 2026).
 
 ## 4. Riesgos y límites honestos
-- El 3D web es una **beta**: hoy cubre Plaza, Dojo, Forja, Coliseo (solo el Heraldo), Tierras Rotas (Ecos) y Villa (solo la casa). El Torneo, el Bosque, los Huertos, la pesca, la forja de brazaletes y los paneles siguen en el 2D, al que lleva el botón «2D».
-- En la web, el 3D aún **no funciona sin conexión** (el service worker solo guarda la página 2D). En la APK sí funciona, porque va dentro.
+- Desde la 0.11 el 3D cubre las 8 zonas, la historia, las Crónicas, el Torneo, la pesca y la cocina (§0). La forja de brazaletes, el tablón, las secundarias, los clanes y la tienda siguen en el 2D.
+- Desde la 0.11 el 3D también funciona **sin conexión** en la web.
 - En Ánima, el 3D aplica el mismo bloqueo de zonas por historia que el 2D (`zonaAbierta`, comprobado por el bot).
 - ConstruirMundo **no se ha probado dentro de Roblox Studio**: en este entorno no hay Studio. Pasa `luau-analyze` y usa solo APIs documentadas. Al conectar con Rojo debe imprimir `🌍 Mundo 3D construido: 219 piezas, 10 estaciones`.
 
 ## 5. Siguientes pasos (en orden)
 1. Abrir en Studio con Rojo y comprobar ConstruirMundo (5 min). Corregir giros o escalas si algo se ve raro.
-2. 3D web: el Torneo (la Noche con la linterna en 3D), el Bosque y los Huertos. Añadir las zonas que faltan a `mundo3d.js`; Roblox las recibe solas.
+2. Hecho en 0.11 (§0). Lo que queda para el 3D: la forja, el tablón y la tienda dentro del menú 3D, y la casa por dentro.
 3. Edificios del negocio que crecen en Roblox (como ya pasa en la web), Ecos con combate en el servidor.
 4. Medir en la beta la retención del 2D frente al 3D. Es lo que decide si el escenario `base_3d` del mercado es real.
 5. Opcional: llevar el render 3D al motor Motor City 6 del autor, si se quiere una sola base para todos los juegos; `mundo3d.js` sirve igual.

@@ -1,7 +1,7 @@
 # Biblia del proyecto · Brazaletes del Poder
 
 > Documento maestro del videojuego: visión, mundo, historia, personajes, sistemas, economía, ética, estética, tecnología y ediciones.
-> Las tablas de datos se generan del código real (`src/core.js`, versión de reglas **0.10.0**) con `node tools/biblia.js`, así que no se desactualizan.
+> Las tablas de datos se generan del código real (`src/core.js`, versión de reglas **0.11.0**) con `node tools/biblia.js`, así que no se desactualizan.
 > Autor y titular: el creador del proyecto (GitHub `juanfeliperico369-stack`). Desarrollo asistido por IA bajo su dirección (ver `docs/DERECHOS-DE-AUTOR.md`).
 
 ## 1. Identidad
@@ -175,7 +175,7 @@ Daño ×1,25 si eres fuerte contra el rival, ×0,8 si eres débil.
 - **Un solo núcleo de reglas** (`src/core.js`, sin DOM) usado por el juego, el simulador, el bot y la generación de datos para Roblox.
 - **Juego web:** `src/game.js` (motor, mapas, combate, torneo) + `src/ui.js` (interfaz) + `src/style.css` → un solo HTML offline por edición (`tools/build.js`), PWA con service worker y CSP por hash.
 - **Crónicas de Ánima (v0.10):** historia procedural de 3 capítulos armada con fragmentos escritos a mano (6 hilos, 6 temporadas narrativas, rival que recuerda, Anales con tu nombre) y armario de 24 cosméticos que nunca dan poder. Detalle: `docs/HISTORIA-VIVA.md`; estilo: `docs/ESTILO.md`; reparto entre IA: `docs/PLAN-UNICO.md`.
-- **Vista 3D (beta, v0.9):** `src/3d/juego3d.js`, un motor WebGL 1 propio y sin librerías (tonos de cómic + contorno de tinta), sobre el MISMO `core.js` y la MISMA partida. El mundo 3D se describe una sola vez en `src/mundo3d.js` (287 piezas, 24 estaciones) y se traduce a Roblox (`Mundo.luau` + `ConstruirMundo`). Detalle: `docs/3D-Y-ROBLOX.md`.
+- **Vista 3D (v0.9; completa en 0.11):** `src/3d/juego3d.js`, un motor WebGL 1 propio y sin librerías (tonos de cómic + contorno de tinta), sobre el MISMO `core.js` y la MISMA partida. Desde la 0.11 trae las 8 zonas, la historia con diálogos, las Crónicas, el Armario visible, el Torneo completo, la pesca, la cocina y funciona sin conexión. El mundo 3D se describe una sola vez en `src/mundo3d.js` (287 piezas, 25 estaciones) y se traduce a Roblox (`Mundo.luau` + `ConstruirMundo`). Detalle: `docs/3D-Y-ROBLOX.md`.
 - **Roblox:** `roblox/` (Rojo). `Reglas.luau` es la traducción del núcleo; `Datos.luau` y `Golden.luau` se generan desde JS; 3745 casos verifican que Luau = JS.
 - **Calidad:** verificador estático, simulador (120 partidas), bot de navegador (todas las zonas y modos, sin conexión, celular modesto con CPU 4× más lenta), verificación del sitio publicado.
 - **Android:** Capacitor 6, dos apps con firmas distintas.
@@ -184,7 +184,7 @@ Daño ×1,25 si eres fuerte contra el rival, ×0,8 si eres débil.
 |  | Original | Ánima |
 |---|---|---|
 | Nombre | Brazaletes del Poder | Brazalete del Poder: Ánima |
-| Versión | 0.10.0 | 1.2.0 (reglas 0.10.0) |
+| Versión | 0.11.0 | 1.3.0 (reglas 0.11.0) |
 | Web | https://juanfeliperico369-stack.github.io/RobloxPower/ | https://juanfeliperico369-stack.github.io/RobloxPower/anima/ |
 | Android | com.juanfeliperico.brazaletes | com.juanfeliperico.brazalete.anima |
 | Firma | Llave «bdp-original» | Llave «bdp-anima» |
@@ -195,30 +195,31 @@ Daño ×1,25 si eres fuerte contra el rival, ×0,8 si eres débil.
 ### 9.1 El mundo en 3D (de `src/mundo3d.js`, el mismo en la web y en Roblox)
 | Estación | Zona | Qué hace | Regla que usa |
 |---|---|---|---|
-| pip | Plaza Ágora | Pip: «¡Hola! Si te pierdes, sigue el rombo amarillo: siempre apunta a tu misión.» | texto |
-| nima | Plaza Ágora | Oráculo Nima: «El poder no define tu valor. Lo que haces con él, sí.» | texto |
-| sol | Plaza Ágora | Capitana Sol: «Los clanes se eligen en el 2D. Aquí se entrena para ellos.» | texto |
-| pesca | Plaza Ágora | Fuente del Ágora: lanza el anzuelo, espera la picada y tira a tiempo. Un buen lanzamiento atrae peces raros. |  |
-| fuente | Plaza Ágora | Fuente del Ágora: aquí empieza todo. Las zonas están al oeste (Dojo), este (Forja), norte (Coliseo) y sur (Tierras Rotas). | texto |
+| pip | Plaza Ágora | Pip: «¡Hola! Si te pierdes, sigue el rombo amarillo: siempre apunta a tu misión.» | texto · stepObj/ev(talk) |
+| nima | Plaza Ágora | Oráculo Nima: «El poder no define tu valor. Lo que haces con él, sí.» | texto · stepObj/ev(talk) |
+| sol | Plaza Ágora | Capitana Sol: «Los clanes se eligen en el 2D. Aquí se entrena para ellos.» | texto · stepObj/ev(talk) |
+| fuente | Plaza Ágora | Fuente del Ágora: aquí se pesca. Lanza en lo verde para sacar peces más raros. | fishRoll · fishCatch |
 | saco | Dojo de la Cumbre | Saco de arena: pega a tiempo para ganar Fuerza. | train(saco) |
 | kata | Dojo de la Cumbre | Postes de kata: precisión para ganar Técnica. | train(kata) |
 | cascada | Dojo de la Cumbre | Cascada Serena: respira en calma para ganar Espíritu y recuperar energía. | train(medita) |
-| ren | Dojo de la Cumbre | Maestra Ren: «La fuerza sin ritmo se pierde. Entrena con el compás.» | texto |
+| ren | Dojo de la Cumbre | Maestra Ren: «La fuerza sin ritmo se pierde. Entrena con el compás.» | texto · stepObj/ev(talk) |
 | mesa | Ciudad Forja | Mesa del tycoon: toca para ganar oro; compra edificios que producen aunque no juegues. | tapOro + buyB |
-| tobias | Ciudad Forja | Don Tobías: «Cada edificio trabaja por ti. El oro llega también mientras duermes.» | texto |
-| vant | Coliseo del Eclipse | Vant: «Cien entran. Uno gana. Todos aprenden lo que valen.» | texto |
-| heraldo | Coliseo del Eclipse | El Heraldo: el Torneo Mundial (La Noche, El Cerco y los duelos) se juega en la versión completa. | enlace al Torneo (2D) |
-| kira | Tierras Rotas | Kira: «Si te tumban, te levantas. Así se aprende aquí.» | texto |
-| dax | Tierras Rotas | Dax: «Hace un mes yo estaba en el Top 10. Hoy aprendo de nuevo.» | texto |
+| horno | Ciudad Forja | El horno de la Forja: repite las recetas y gana oro y energía. | cookRound |
+| yunque | Ciudad Forja | El yunque: cada golpe da oro. | tapOro · ev(anvil) |
+| tobias | Ciudad Forja | Don Tobías: «Cada edificio trabaja por ti. El oro llega también mientras duermes.» | texto · stepObj/ev(talk) |
+| vant | Coliseo del Eclipse | Vant: «Cien entran. Uno gana. Todos aprenden lo que valen.» | texto · stepObj/ev(talk) |
+| heraldo | Coliseo del Eclipse | El Heraldo: el Torneo Mundial. La Noche, El Cerco y los duelos: cien entran, uno gana. | makeField · nightOrder · aliveAt · duelP · rankLoss · applyTour |
+| kira | Tierras Rotas | Kira: «Si te tumban, te levantas. Así se aprende aquí.» | texto · stepObj/ev(talk) |
+| dax | Tierras Rotas | Dax: «Hace un mes yo estaba en el Top 10. Hoy aprendo de nuevo.» | texto · stepObj/ev(talk) |
 | anillo | Tierras Rotas | Tierras Rotas: los Ecos atacan. Pelea para ganar poder, oro y chispas. | combat · foeStats · killReward |
-| casa | Villa Serena | Villa Serena: tu casa. Los muebles y las mascotas se manejan en la versión completa. | texto |
-| huerto | Huertos del Valle | Huertos del Valle: riega tocando y cosecha lo maduro. El Espíritu hace crecer más rápido. |  |
-| rosa | Huertos del Valle | Abuela Rosa: «La tierra no tiene prisa. Riega, espera y comparte la cosecha.» | texto |
-| bosque | Bosque de la Niebla | Bosque de la Niebla: los cofres solo son tuyos si sales con vida. Si una Sombra te toca, se te cae la bolsa. |  |
-| cofre0 | Bosque de la Niebla | Cofre de la niebla |  |
-| cofre1 | Bosque de la Niebla | Cofre de la niebla |  |
-| cofre2 | Bosque de la Niebla | Cofre de la niebla |  |
-| elio | Bosque de la Niebla | Guardabosques Elio: «El miedo avisa, pero no manda. Sal con vida y la bolsa será tuya.» | texto |
+| casa | Villa Serena | Villa Serena: tu casa. Los muebles y las mascotas se manejan en la versión completa. | texto · stepObj/ev(talk) |
+| huerto | Huertos del Valle | Huertos del Valle: riega tocando y cosecha lo maduro. El Espíritu hace crecer más rápido. | farmWater · farmHarvest · farmBuy |
+| rosa | Huertos del Valle | Abuela Rosa: «La tierra no tiene prisa. Riega, espera y comparte la cosecha.» | texto · stepObj/ev(talk) |
+| bosque | Bosque de la Niebla | Bosque de la Niebla: los cofres solo son tuyos si sales con vida. Si una Sombra te toca, se te cae la bolsa. | foeStats(sombra) · bankBag |
+| cofre0 | Bosque de la Niebla | Cofre de la niebla | chestLoot |
+| cofre1 | Bosque de la Niebla | Cofre de la niebla | chestLoot |
+| cofre2 | Bosque de la Niebla | Cofre de la niebla | chestLoot |
+| elio | Bosque de la Niebla | Guardabosques Elio: «El miedo avisa, pero no manda. Sal con vida y la bolsa será tuya.» | texto · stepObj/ev(talk) |
 
 ## 10. Hoja de ruta
 Ver `docs/MERCADO-Y-LANZAMIENTO.md` (futuro, mercado y lanzamiento), `docs/RELEVO.md` (estado y próximos pasos) y `docs/GUIA.md` (manual técnico).

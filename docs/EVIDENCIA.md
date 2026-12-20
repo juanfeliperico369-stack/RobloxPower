@@ -1,29 +1,29 @@
 # Evidencia de autoría · Brazaletes del Poder
 
-Generado: 2026-12-20T22:54:54.519Z · reglas 0.10.0 · Ánima 1.2.0
+Generado: 2026-12-20T22:55:36.791Z · reglas 0.11.0 · Ánima 1.3.0
 
 Cada línea es la huella SHA-256 de un archivo. Cualquier cambio en el archivo cambia la huella: sirve para demostrar qué versión existía en esta fecha.
 
 ## Archivos del proyecto
 ```
-cb32075f449885dea3445ff2f1d3549e927f24898d1c5e319318e010264a7141  src/3d/juego3d.js
-6a74568b00fbe9af5431c332826af7d252c92907c8c0c7d019f1956c3234ef6c  src/3d/shell.html
-4b1ce09caba6039a3380ecdeaee0cb0e0a942c9e2d012c04dc2481d3fbc21f52  src/core.js
+1fd5cd1c06c644ddeabaa56df9e5bd90bd8713584441321e99446f68df92faf9  src/3d/juego3d.js
+75d88ce480f100f478611b0a09661fc7cfd45e0a01b6754a5447008a70dbf2ab  src/3d/shell.html
+ab058762703f808a1199096622f2d457d62ceb82e081187502bd59956dc4838f  src/core.js
 3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62  src/fonts/cuerpo.woff2
 1b04064ccb99b501826aab4a38f9fdf69f8b13b95010ace9b8fd44edb80514f4  src/fonts/titulos.woff
 427c2eb6a8170031b6112f479aa4eb2af15b896ecb522f33e02d8a20bc859dd6  src/game.js
-d9194d888527699b0e6267979a04573e3d94ec2605a48a5ef762eba122064d6f  src/mundo3d.js
+0841e92732bee38e762701007d48b052098ab4db480c884a1b6d62e3bfe52b8e  src/mundo3d.js
 afba994eb370e521f3eb05069defb61d97674cd83efc43d07a1b44033dadbd29  src/shell.html
 ffa9cc64231c16a09a7984315e630091a8dc20e0d9f98294a59f1d9b52539c1b  src/style.css
 a1199cf90a07954664ea756c4342f442400045a11c1084c6cfb8b7af9cc80910  src/ui.js
 11f6bfe0dd4e9487beccb428a5c349b042a78a1cc67c13647bd4a876b2bf851e  tools/assets-anima.js
 22dfe8df3b31dec9a3584278e4de6bf75de9e91f3c6de65fa632a74021c38118  tools/assets.js
-97f9b0a0107ceea0eea7b72742053cd3be265ad6b20fa1c49ebd409b2d8501f0  tools/biblia.js
+68cb7590a6820f452aa00796295508efc1232761627faa0baa2b99dc4716e851  tools/biblia.js
 b4edad88ed8b35eaef8f9835db775e3e946bf545247ca74720a03d68c529270d  tools/bot.js
-67f9adeda4530ccb6876ae39ba084c96ff43dbe209d4fc99066618afec08dbc6  tools/bot3d.js
+7afd196aefc3626f39e1eae3f7db233849e83bba3b5700935574b1766746f5cc  tools/bot3d.js
 d5c17b47a5face04b41c37025febdf3346c593b9fa9a190d8a04c0603d4fdc5b  tools/build.js
 3edb536dbd036d0002143ceb82adad4844dbf1866559029868f950ebc1864db8  tools/check.js
-9b54a1ddcb243d65b5ec1720eb909dbe10ac204c4ec78fa035c3734858af9017  tools/editions.js
+46ad13c6c807a8e793f40b5e39c6d7a57af576c518c4ce37eb010728da7255a4  tools/editions.js
 e57c7bdd9d6ed5f62492265a90b1579fd0cce4faf8c0a6086b0ac31e93b4736a  tools/evidencia.js
 598b376d495bdc001deb08e97d318b63fb47f6136597ad06a0fed67b732448eb  tools/firmar.sh
 f83f74da0402be9893bbc7cad9c1d8845c8029f44e1e5d7899b68b5e606c5567  tools/gen-roblox.js
@@ -37,12 +37,12 @@ e9825d3ddf0f009d4417660890ed762f392fabc6fe2564c9e37ac720abfe9615  roblox/README.
 161db77e7ee59a4a6b1752878454d6af3f3c15f3fdb0436f0a7fcb9d0d09459c  roblox/default.project.json
 33c697ecfb179603cf67985a1155a11a39da167e0417f29e8a3ad38ef05460a5  roblox/src/client/Cliente.client.luau
 b8ecfe56b8dd4a2666d89e2caf8de9ea51e481d6db1591facf44afced02c143a  roblox/src/server/ConstruirMundo.server.luau
-4389e7ae50c72514ebde0cfe466d4599a8fe6e21028a15c23efd57d07807513e  roblox/src/server/Golden.luau
+b4bccd8492a270c61bbc4f8dcc26bfbb48fffaf2d164025653166f8c14704342  roblox/src/server/Golden.luau
 7e0f472198c6e13ed6fd186e0aeb7dc990b9f8304d6af317650ae463007bb9c6  roblox/src/server/Pruebas.server.luau
 08f1bb47e4f60bbc93f0006bdd4191d3dc4b20bf64cce5b281383fd35d602c56  roblox/src/server/PruebasNucleo.luau
 2a2289d2ef6adfcc7708a44c7e99fc5b9bdfa07e12b0fd42bf124018d8377cfd  roblox/src/server/Servidor.server.luau
-7223e126b7a481b72d594c4f6db7d57ceddc98b6443b9462f5d6a832de7d8563  roblox/src/shared/Datos.luau
-373c48a5122cee8800d6c964d6e6a6b10216e2ef4e078024a8c6c9dac8372a03  roblox/src/shared/Mundo.luau
+149b264d325422d4f020034faf63f190a3609884d2a8d7c0c8bc7e6355496b17  roblox/src/shared/Datos.luau
+b382b43fa2ee72c980d0f8aa33d736b46f87cf1882cba76478baac8abb80016a  roblox/src/shared/Mundo.luau
 987ee4909162d42c68c4a484c374f9dd5e659b1e2aef1dfead08a2e8c9daf5ca  roblox/src/shared/Reglas.luau
 82d152972c3d7c672842ec0fec7800a4d5a3af9b1501cacb7805b8b545c8a3cc  roblox/tests/run.luau
 1ff4ba61b003829e1f39cf5901786b761b6168992fed8907325aa9563a6b572a  pwa/android/res/mipmap-hdpi/ic_launcher.png
@@ -66,7 +66,7 @@ af315cdca32c2616012749fb85826bfb610c4f1000a4f08c892e922c7e63d204  pwa/android/re
 918108559c70833ceb9f18879d4bdaed8a200fe621292de5efcb722a03048b6a  pwa/icon-192.png
 58ec8aa0020d88bdf35b4d5e31af0fb759b36935a9373935bbd244c21e211235  pwa/icon-512.png
 ef7df043b4d5464760640e2be42fd610b403ef348ee838505d0aa815b88c60c8  pwa/icon-maskable-512.png
-8023dc84517ead1589e29f3cb442396403d7691747855d0dbb64ae4962c0cf47  pwa/sw.js
+e39fe99308ddb1340006114d187f06b3e8a1a458391db7ba0f1750d2a3e29e40  pwa/sw.js
 36c445c074b409bc957f8bc443a60afa61154e3a3f43e454e4e517da73e5b30d  pwa-anima/android/res/mipmap-hdpi/ic_launcher.png
 c7ca09849b7b66f0262a196b1e5a22cd020d71ef602b5d032494f4beba6c124f  pwa-anima/android/res/mipmap-hdpi/ic_launcher_foreground.png
 36c445c074b409bc957f8bc443a60afa61154e3a3f43e454e4e517da73e5b30d  pwa-anima/android/res/mipmap-hdpi/ic_launcher_round.png
@@ -88,14 +88,14 @@ ae5610824a5c79eeb155ea0cd76d9c129279ae962a07a2f47697aedf99205de7  pwa-anima/favi
 17f65a4d75f89190f4eff0a07cb4f1aaa05f5bbd5e09669699ac080d5fda4395  pwa-anima/icon-192.png
 14091bf26b5d4d653304a842e41476a9be1f0b3fda8518f5e22081bc21ef2fc3  pwa-anima/icon-512.png
 e9b15127bee2591f83d9150a621543b2abb13ee428ed5e351e1b8007b5ebf47a  pwa-anima/icon-maskable-512.png
-a9593729d6f2a2888af3ff2b82a03d1bcc13b8fbbe08408e9e9ea303216899c5  dist/index.html
-80b4dbba62ef8c4c69a5908b0bb7bbd57ee175e28f3042c2e799a43c515163c2  dist/anima/index.html
-b49eca28a605773c1e82a88242b2c422544346f81a5182eb0ae6d27fc1462725  dist/3d/index.html
-b6a6a31c0795fca0d8929d8d8b87f105abd5d8136b0fbca8f9808e583de49620  dist/anima/3d/index.html
-d9c094fc6108f2926a026306a51eb3c1fddec7e88ab9e03b0fa047e93283c3b4  docs/BIBLIA.md
-6de3fe888d28cf232aaa718eb4cc72be125030d972f072707b57ce0c8825720b  docs/BIBLIA.pdf
+ff16ff807df9752c1bb07bec8f51a26b04c511278a05a7380505687eeffa9f99  dist/index.html
+d8ab89babe47647faa89531855021119002d7267bd20471390798c11def9ef7d  dist/anima/index.html
+6e4185555e6e988c302c614d50984ca582aacd08ad4e8f1c1f1748eeaa3250b6  dist/3d/index.html
+8781386e4e2cccee105ec38192d0cd72c79fc20f6f8166918b19c95b1f824526  dist/anima/3d/index.html
+0bc249ce278d5b06c2d8a3995ad5d036a24ce25d802d05a8453b695453ee12a0  docs/BIBLIA.md
+885947224f4fc00479f675a2af50e195471561ae4ea9946f7a6333f9f97ad8a4  docs/BIBLIA.pdf
 1bd40f99a137f666432e59aa5c32a0eeeca17255c39036b6edbdd73b9e5f5ceb  LICENSE
-6190f8545322f265698675d7c7410cf49ac01f98d4cb82c3d57cacb922fe83b5  README.md
+749ca887bad3c07b73aab492d27cfd1687e1b3d6ea0ab59e53be2c7c4fbf6da2  README.md
 ```
 
 ## Historial (commits)
@@ -125,9 +125,15 @@ a2f9c73 2026-12-19T14:01:30+00:00 v0.9.0 + Ánima 1.1.0: vista 3D propia y el mi
 f793d3d 2026-12-20T04:13:38+00:00 Kit de skills y plugins para cualquier IA (desde el motor, 20-dic)
 5c1ab3f 2026-12-20T21:58:56+00:00 v0.10.0 + Ánima 1.2.0: Huertos, Bosque de la Niebla y pesca en 3D; 3D sin conexión; CSP por página en _headers; Huertos y pesca en Roblox
 5971ee9 2026-12-20T21:58:56+00:00 Merge remote-tracking branches 'origin/claude/lucid-albattani-hnk0pk' and 'origin/ia/claude/kit-skills-20261220' into claude/sleepy-ritchie-zihp05
+9515380 2026-12-20T04:13:38+00:00 Kit de skills y plugins para cualquier IA (desde el motor, 20-dic)
 39f6c6e 2026-12-20T22:03:11+00:00 v0.10.0: Crónicas del Valle (historia procedural), plan único con Claude B, diseño vivo (cosméticos Roblox, enganches, estilo Tinta Viva)
 10b5dbd 2026-12-20T22:09:07+00:00 F1 estabilizar: port Luau de Crónicas (4763/4763 Luau = JS), arreglos de desborde, CI en ramas de trabajo; plan con A en F1
 fe10b88 2026-12-20T22:09:14+00:00 Plan único: estados al día
+fdd84aa 2026-12-20T22:21:45+00:00 v0.10.0 + Ánima 1.2.0: historia viva (Crónicas de Ánima), temporadas, armario de cosméticos, estilo «Tinta Viva» y plan único entre IA
+d644d3c 2026-12-20T22:24:32+00:00 F2.1: Bosque de la Niebla y Huertos del Valle en el mundo 3D (y en Roblox)
+df647e3 2026-12-20T22:30:49+00:00 F2.2: historia, Crónicas y Armario en la vista 3D
+27d9b84 2026-12-20T22:38:29+00:00 F2.3: Torneo Mundial en la vista 3D
+4ca2a5e 2026-12-20T22:54:54+00:00 Unión de las dos ramas del 20-dic y F1: Crónicas de Ánima, Torneo y armario en 3D (Claude A) + pesca 3D, 3D sin conexión, CSP por página, CI en ramas y Huertos/pesca en Roblox (Claude B); Luau 5573/5573
 ```
 
-Huella de este listado (sin esta línea): 8e5d626bdf5b217cb0f2798af3ddeb7c5856550671314784e793ef5bb909b5a1
+Huella de este listado (sin esta línea): 72ef8ff6ba965834113f2caf3c4395dda64e9797dc8c8aaf1524b2a84c8e51ce

@@ -43,8 +43,7 @@ caja('plaza', 5, 0, -11.5, 3.6, 2.6, 0.3, PAL.madera, 1); caja('plaza', 5, 1, -1
 est('pip', 'plaza', 4.5, 8.5, 2, 'info', 'Pip: «¡Hola! Si te pierdes, sigue el rombo amarillo: siempre apunta a tu misión.»', { npc: 'pip' });
 est('nima', 'plaza', -4.5, 8.5, 2, 'info', 'Oráculo Nima: «El poder no define tu valor. Lo que haces con él, sí.»', { npc: 'nima' });
 est('sol', 'plaza', -9.5, 0.5, 2, 'info', 'Capitana Sol: «Los clanes se eligen en el 2D. Aquí se entrena para ellos.»', { npc: 'sol' });
-est('pesca', 'plaza', 0, -4.4, 2.2, 'pesca', 'Fuente del Ágora: lanza el anzuelo, espera la picada y tira a tiempo. Un buen lanzamiento atrae peces raros.');
-est('fuente', 'plaza', 0, 3.6, 2.6, 'info', 'Fuente del Ágora: aquí empieza todo. Las zonas están al oeste (Dojo), este (Forja), norte (Coliseo) y sur (Tierras Rotas).');
+est('fuente', 'plaza', 0, 3.6, 2.6, 'pesca', 'Fuente del Ágora: aquí se pesca. Lanza en lo verde para sacar peces más raros.');
 /* ---------- Dojo de la Cumbre: pagoda, saco, postes de kata, cascada ---------- */
 caja('dojo', -44, 0, -6, 9, 0.6, 7, PAL.madera, 1); caja('dojo', -44, 0.6, -6, 8, 3.4, 6, PAL.rojo, 1); cono('dojo', -44, 4, -6, 7, 2.6, PAL.tinta, 0); caja('dojo', -44, 6.6, -6, 0.4, 0.8, 0.4, PAL.mostaza, 0);
 [[-48.5, -2.5], [-39.5, -2.5]].forEach(function (c) { cil('dojo', c[0], 0.6, c[1], 0.3, 3.4, PAL.rojo2, 1); });
@@ -63,13 +62,15 @@ cil('forja', 30, 0, 3, 1.2, 1.2, PAL.rojo2, 1); cil('forja', 30, 1.2, 3, 0.9, 0.
 var LOTES = [];
 for (var i = 0; i < 6; i++) { var a = -Math.PI * 0.42 + i * (Math.PI * 0.84 / 5), lx = 38 + Math.cos(a) * 10, lz = Math.sin(a) * 10; LOTES.push({ i: i, x: +lx.toFixed(2), z: +lz.toFixed(2) }); caja('forja', lx, 0, lz, 3.6, 0.2, 3.6, PAL.piedra2, 0); }
 est('mesa', 'forja', 38, 1.6, 2.6, 'oro', 'Mesa del tycoon: toca para ganar oro; compra edificios que producen aunque no juegues.');
+est('horno', 'forja', 30, 4.9, 2, 'cocina', 'El horno de la Forja: repite las recetas y gana oro y energía.');
+est('yunque', 'forja', 34.8, -4.6, 1.6, 'yunque', 'El yunque: cada golpe da oro.');
 est('tobias', 'forja', 33, -2.6, 2, 'info', 'Don Tobías: «Cada edificio trabaja por ti. El oro llega también mientras duermes.»', { npc: 'tobias' });
 /* ---------- Coliseo del Eclipse ---------- */
 for (i = 0; i < 16; i++) { var b = i / 16 * Math.PI * 2; if (Math.abs(Math.sin(b)) < 0.2 && Math.cos(b) > 0) continue; /* hueco de entrada al sur */
   caja('coliseo', Math.sin(b) * 13, 0, -40 + Math.cos(b) * 13, 4.8, 4 + (i % 2) * 1.4, 1.2, i % 2 ? PAL.purpura : '#3b2a52', 1, b); }
 cil('coliseo', 0, 0, -40, 6, 0.3, '#5a4675', 0); cil('coliseo', 0, 0.3, -40, 0.5, 5, PAL.tinta, 1); cil('coliseo', 0, 5.3, -40, 1.3, 0.4, PAL.purpura, 0);
 est('vant', 'coliseo', 6, -46, 2, 'info', 'Vant: «Cien entran. Uno gana. Todos aprenden lo que valen.»', { npc: 'vant' });
-est('heraldo', 'coliseo', 0, -34, 2.4, 'torneo', 'El Heraldo: el Torneo Mundial (La Noche, El Cerco y los duelos) se juega en la versión completa.', { npc: 'heraldo' });
+est('heraldo', 'coliseo', 0, -34, 2.4, 'torneo', 'El Heraldo: el Torneo Mundial. La Noche, El Cerco y los duelos: cien entran, uno gana.', { npc: 'heraldo' });
 /* ---------- Tierras Rotas: rocas, grietas, Ecos ---------- */
 [[-9, 36, 2.2, 3], [8, 34, 1.6, 2.2], [11, 47, 2.6, 3.6], [-12, 49, 1.8, 2.4], [-3, 54, 2.4, 1.8], [5, 52, 1.2, 1.6]].forEach(function (r, k) { caja('tierras', r[0], 0, r[1], r[2] * 1.4, r[3], r[2], k % 2 ? PAL.piedra2 : '#4a3d36', 1, k * 0.7); });
 [[-4, 40, 0.5], [3, 45, 1.1], [-6, 46, 2.2]].forEach(function (g) { caja('tierras', g[0], 0.02, g[1], 6, 0.06, 0.35, '#ff7a2e', 0, g[2]); });

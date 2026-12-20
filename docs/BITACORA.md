@@ -6,7 +6,15 @@ Formato: una entrada por sesión, la más reciente arriba. Máximo ~10 líneas: 
 1. Unión de las dos ramas del 20-dic. Las dos IA hicieron unas Crónicas sobre el mismo `s.cron`: quedan **las Crónicas de Ánima** (más completas, ya en 3D y Luau); las «Crónicas del Valle» de B se retiraron sin tocar partidas publicadas (nunca llegaron a `main`). También se retiraron `DISENO-VIVO.md` y el catálogo JSON (manda `COSM` de core.js y `HISTORIA-VIVA.md`).
 2. Se conservó de B: pesca en la fuente en 3D, el 3D guardado para jugar sin conexión (service worker), `_headers` con CSP por página, CI de pruebas en `claude/**` e `ia/**`, `Random` en `.luaurc`, estaciones de huerto y pesca en el servidor de Roblox (tirada en el servidor) y parcelas en ConstruirMundo.
 3. Verificado: check OK, sim OK, **Luau 5573/5573**, análisis Luau OK, bot3d Original 45/45.
-4. Publicado: `main` (fast-forward), `gh-pages` con `/3d/` y `/anima/3d/`; el APK/AAB lo compila la CI al cambiar `dist/` en `main`.
+4. Después se unió también la v0.11.0 de Claude A (pesca, cocina y yunque en 3D y su 3D sin conexión, que reemplaza la pesca 3D de B).
+5. Publicado: `main` (fast-forward), `gh-pages` con `/3d/` y `/anima/3d/`; el APK/AAB lo compila la CI al cambiar `dist/` en `main`.
+
+## 2026-12-20 (noche) · v0.11.0 + Ánima 1.3.0 · F2: el 3D completo
+1. Mundo 3D: Huertos y Bosque de la Niebla, 6 NPC más, horno y yunque (287 piezas, 25 estaciones; `Mundo.luau` regenerado).
+2. Historia en 3D: tarjeta de misión, diálogos en viñeta, misiones de hablar y dar oro, decisión final y rombo amarillo de misión. Crónicas completas y Armario con capa, aura y rastro visibles.
+3. Torneo Mundial en 3D: la Noche (oscuridad por jugador en el sombreador), el Cerco y los duelos por llaves con pausa estratégica, resultados con `applyTour`, abandono cobrado al volver y el duelo contra Vant. El rival JcJ avisa su golpe y el tercer golpe hace combo.
+4. Pesca en la fuente, cocina en el horno y yunque, con las mismas funciones del núcleo. El service worker guarda también `3d/` (sin conexión).
+5. Probado: check, sim, Luau 5573/5573 + análisis, bot 2D (Original y Ánima) y bot3d Original 51 y Ánima 52 ( con torneo y crónica de punta a punta).
 
 ## 2026-12-20 · v0.10.0 + Ánima 1.2.0 · Historia viva, cosméticos y plan único
 1. **Plan único con la otra IA** (`docs/PLAN-UNICO.md`): se recopiló la propuesta del autor, una fase por IA (A: historia viva, 3D y estabilizar; B: Roblox jugable), partición de archivos y buzón. Se trajo su kit de skills (PR #4).
