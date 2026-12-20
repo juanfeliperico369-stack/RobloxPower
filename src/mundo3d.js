@@ -18,7 +18,9 @@ var ZONAS = [ /* centro y radio del piso de cada zona; las mismas zonas de core.
   { id: 'forja',   x: 38,  z: 0,   r: 14, c: PAL.piedra },
   { id: 'coliseo', x: 0,   z: -40, r: 16, c: '#4a3b5c' },
   { id: 'tierras', x: 0,   z: 42,  r: 17, c: PAL.ceniza },
-  { id: 'villa',   x: -32, z: -32, r: 10, c: '#d9c59a' }
+  { id: 'villa',   x: -32, z: -32, r: 10, c: '#d9c59a' },
+  { id: 'huertos', x: 34,  z: -32, r: 11, c: '#9a7b4f' },
+  { id: 'bosque',  x: 34,  z: 36,  r: 12, c: '#2b3a33' }
 ];
 var ISLA = { r: 66, c: PAL.pasto, borde: PAL.pasto2 };
 var P = [], EST = [];
@@ -32,7 +34,7 @@ function camino(x0, z0, x1, z1) { /* losas de camino entre zonas */
 }
 /* ---------- pisos ---------- */
 ZONAS.forEach(function (Z) { cil(Z.id, Z.x, 0, Z.z, Z.r, 0.1, Z.c, 0); });
-camino(0, 0, -38, 0); camino(0, 0, 38, 0); camino(0, 0, 0, -40); camino(0, 0, 0, 42); camino(0, 0, -32, -32);
+camino(0, 0, -38, 0); camino(0, 0, 38, 0); camino(0, 0, 0, -40); camino(0, 0, 0, 42); camino(0, 0, -32, -32); camino(38, 0, 34, -32); camino(0, 42, 34, 36);
 /* ---------- Plaza Ágora: fuente, bancas, faroles, tablón ---------- */
 cil('plaza', 0, 0, 0, 3.4, 0.7, PAL.piedra, 1); cil('plaza', 0, 0.7, 0, 2.9, 0.05, PAL.agua, 0); cil('plaza', 0, 0.7, 0, 0.6, 2.2, PAL.papel, 1); cil('plaza', 0, 2.9, 0, 1.3, 0.25, PAL.mostaza, 0);
 [[-7, -6], [7, -6], [-7, 6], [7, 6]].forEach(function (b) { caja('plaza', b[0], 0, b[1], 3, 0.5, 1, PAL.madera, 1); caja('plaza', b[0], 0.5, b[1] + 0.4, 3, 0.7, 0.2, PAL.madera, 0); });
@@ -71,6 +73,27 @@ est('anillo', 'tierras', 0, 42, 9, 'pelea', 'Tierras Rotas: los Ecos atacan. Pel
 caja('villa', -33, 0, -34, 7, 3.4, 5.5, PAL.papel, 1); cono('villa', -33, 3.4, -34, 5.4, 2.4, PAL.rojo, 0); caja('villa', -33, 0, -31.2, 1.4, 2.2, 0.2, PAL.madera, 0);
 cil('villa', -27, 0, -36, 0.3, 1.6, PAL.madera, 1); cil('villa', -27, 1.4, -36, 1.4, 2, PAL.hoja, 0);
 est('casa', 'villa', -33, -30, 2.4, 'info', 'Villa Serena: tu casa. Los muebles y las mascotas se manejan en la versión completa.');
+/* ---------- Huertos del Valle: parcelas que crecen con tu granja real (S.farm) ---------- */
+var PARCELAS = [];
+for (i = 0; i < 6; i++) { var px = 29.5 + (i % 3) * 4.5, pz = -35 + Math.floor(i / 3) * 5; PARCELAS.push({ i: i, x: px, z: pz }); caja('huertos', px, 0, pz, 3.4, 0.25, 3.6, '#5a3a22', 0); }
+[[-1, 1], [1, 1], [-1, -1], [1, -1]].forEach(function (q) { cil('huertos', 34 + q[0] * 10, 0, -32 + q[1] * 9, 0.2, 1.2, PAL.madera, 1); });
+caja('huertos', 41, 0, -27, 2.6, 2.2, 2.2, PAL.madera, 1); cono('huertos', 41, 2.2, -27, 2.1, 1.2, PAL.rojo2, 0); /* granero */
+cil('huertos', 26, 0, -27, 0.9, 1.4, PAL.madera, 1); cil('huertos', 26, 1.4, -27, 0.95, 0.12, PAL.agua, 0); /* pozo */
+est('huerto', 'huertos', 34, -32.5, 6.5, 'huerto', 'Huertos del Valle: riega tocando y cosecha lo maduro. El Espíritu hace crecer más rápido.');
+est('rosa', 'huertos', 41, -24.5, 2, 'info', 'Abuela Rosa: «La tierra no tiene prisa. Riega, espera y comparte la cosecha.»', { npc: 'rosa' });
+/* ---------- Bosque de la Niebla: árboles oscuros, cofres y Sombras (terror leve) ---------- */
+var COFRES = [{ i: 0, x: 28, z: 33, d: 0 }, { i: 1, x: 40, z: 31, d: 1 }, { i: 2, x: 35, z: 44, d: 2 }];
+COFRES.forEach(function (c) { caja('bosque', c.x, 0, c.z, 1.2, 0.7, 0.8, PAL.madera, 1); caja('bosque', c.x, 0.7, c.z, 1.25, 0.12, 0.85, PAL.mostaza2, 0); });
+var sb = 11; function rb() { sb = (sb * 16807) % 2147483647; return sb / 2147483647; }
+for (i = 0; i < 26; i++) {
+  var ba = rb() * Math.PI * 2, br = 3 + rb() * 9, bx = 34 + Math.cos(ba) * br, bz = 36 + Math.sin(ba) * br, lejos = true;
+  COFRES.concat([{ x: 34, z: 36 }, { x: 22.5, z: 38.7 }]).forEach(function (c) { if (Math.hypot(c.x - bx, c.z - bz) < 2.8) lejos = false; });
+  if (!lejos) continue; var bh = 3 + rb() * 2.4;
+  cil('bosque', +bx.toFixed(2), 0, +bz.toFixed(2), 0.3, bh * 0.5, '#2a1d16', 1); cono('bosque', +bx.toFixed(2), bh * 0.4, +bz.toFixed(2), 1.3 + rb() * 0.5, bh, i % 2 ? '#1f3328' : '#263d2f', 0);
+}
+est('bosque', 'bosque', 34, 36, 12, 'bosque', 'Bosque de la Niebla: los cofres solo son tuyos si sales con vida. Si una Sombra te toca, se te cae la bolsa.');
+COFRES.forEach(function (c) { est('cofre' + c.i, 'bosque', c.x, c.z, 1.9, 'cofre', 'Cofre de la niebla', { cofre: c.i }); });
+est('elio', 'bosque', 25, 38, 2, 'info', 'Guardabosques Elio: «El miedo avisa, pero no manda. Sal con vida y la bolsa será tuya.»', { npc: 'elio' });
 /* ---------- árboles alrededor (deterministas) ---------- */
 var sd = 7; function rnd() { sd = (sd * 16807) % 2147483647; return sd / 2147483647; }
 for (i = 0; i < 46; i++) {
@@ -80,8 +103,8 @@ for (i = 0; i < 46; i++) {
   cil('arbol', +tx.toFixed(2), 0, +tz.toFixed(2), 0.3, h * 0.45, PAL.madera, 1); cono('arbol', +tx.toFixed(2), h * 0.35, +tz.toFixed(2), 1.4 + rnd() * 0.6, h, i % 3 ? PAL.hoja : PAL.pasto2, 0);
 }
 /* inicio del jugador por zona de origen (ORIG.z de core.js) */
-var INICIO = { plaza: [0, 6], dojo: [-34, 0], forja: [34, 4], tierras: [0, 30], coliseo: [0, -28], villa: [-30, -27] };
-var M = { version: 1, escalaRoblox: 3, PAL: PAL, ZONAS: ZONAS, ISLA: ISLA, PIEZAS: P, ESTACIONES: EST, LOTES: LOTES, INICIO: INICIO };
+var INICIO = { plaza: [0, 6], dojo: [-34, 0], forja: [34, 4], tierras: [0, 30], coliseo: [0, -28], villa: [-30, -27], huertos: [34, -22], bosque: [23, 38] };
+var M = { version: 1, escalaRoblox: 3, PAL: PAL, ZONAS: ZONAS, ISLA: ISLA, PIEZAS: P, ESTACIONES: EST, LOTES: LOTES, PARCELAS: PARCELAS, COFRES: COFRES, INICIO: INICIO };
 root.MUNDO3D = M;
 if (typeof module !== 'undefined' && module.exports) module.exports = M;
 })(typeof window !== 'undefined' ? window : globalThis);

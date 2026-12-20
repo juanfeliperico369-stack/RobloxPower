@@ -56,6 +56,24 @@ const until = async (p, f, ms) => { const t0 = Date.now(); while (Date.now() - t
   for (let i = 0; i < 80 && !(await E(k0 => __bdp3d.S.cnt.kills > k0, k0)); i++) { await E(() => { const f = __bdp3d.foes.find(q => q.hp > 0); if (f) __bdp3d.tp(f.x + 1, f.z); }); await p.click('#bHit'); await sleep(120); }
   check(await E(k0 => __bdp3d.S.cnt.kills > k0, k0), 'derrota un Eco con killReward');
   if (SHOTS) { await E(() => { __bdp3d.CAM.tz = 0.9; }); await sleep(600); await p.screenshot({ path: path.join(SHOTS, '3d-tierras-' + EDN + '.png') }); }
+  // Huertos: regar y cosechar con la granja real; comprar parcela
+  await E(() => { __bdp3d.S.story.i = 10; __bdp3d.S.en = 100; __bdp3d.tp(34, -30); }); await sleep(150);
+  check(await E(() => __bdp3d.near && __bdp3d.near.id === 'huerto'), 'llega a los Huertos');
+  const w0 = await E(() => __bdp3d.S.farm.p[0]); await p.click('#bAct'); await sleep(80);
+  check(await E(w0 => __bdp3d.S.farm.p[0] > w0, w0), 'regar hace crecer la parcela');
+  await E(() => { __bdp3d.S.farm.p[0] = 1; }); const h0 = await E(() => __bdp3d.S.cnt.harvest); await p.click('#bAct'); await sleep(80);
+  check(await E(h0 => __bdp3d.S.cnt.harvest > h0, h0), 'cosechar con farmHarvest');
+  await E(() => { __bdp3d.S.oro += 5000; }); await p.click('#bBuy'); await sleep(80); check(await E(() => __bdp3d.S.farm.p.length === 2), 'compra una parcela');
+  // Bosque: cofre a la bolsa, salir con vida = se cobra; una Sombra la tumba
+  await E(() => __bdp3d.tp(28, 34.8)); await sleep(200);
+  check(await E(() => __bdp3d.near && __bdp3d.near.k === 'cofre'), 'llega a un cofre del Bosque');
+  const c0 = await E(() => __bdp3d.S.cnt.chest); await p.click('#bAct'); await sleep(80);
+  check(await E(() => __bdp3d.bag.n === 1), 'el cofre va a la bolsa (aún no es tuyo)');
+  await E(() => __bdp3d.tp(18, 40)); await sleep(300);
+  check(await E(c0 => __bdp3d.S.cnt.chest === c0 + 1 && __bdp3d.bag.n === 0, c0), 'al salir con vida se cobra con bankBag');
+  check(await E(() => __bdp3d.ct[0] > 0), 'el cofre abierto espera antes de llenarse');
+  await E(() => __bdp3d.tp(34, 36)); check(await until(p, () => __bdp3d.foes.some(f => f.t === 'sombra' && f.hp > 0), 12000), 'aparecen Sombras en el Bosque');
+  if (SHOTS) { await E(() => { __bdp3d.CAM.tz = 0.5; }); await sleep(900); await p.screenshot({ path: path.join(SHOTS, '3d-bosque-' + EDN + '.png') }); }
   // Ánima: una zona cerrada por la historia no deja entrar (se camina de verdad hacia ella)
   if (EDN === 'anima') {
     await E(() => { const S = __bdp3d.S; S.story.i = 0; S.zone = 'dojo'; __bdp3d.CAM.yaw = 0; __bdp3d.tp(-30, -18); });
