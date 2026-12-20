@@ -34,7 +34,7 @@
 | Proponer y aplicar un estilo artístico y técnico (20-dic) | Completado (`docs/ESTILO.md`; Roblox lo aplica en F3) |
 | Decidir si en Roblox los brazaletes Plata/Oro se venden o solo se ganan | No completado (lo decide el autor) |
 | Compartir skills y plugins con los otros repositorios + instrucciones por IA | En proceso (el kit de la otra IA ya está aquí: `docs/SKILLS-IA.md`) |
-| Unir la rama a `main` y publicar en `gh-pages` | No completado (falta el visto bueno del autor) |
+| Unir la rama a `main` y publicar en `gh-pages` | Completado (20-dic: `main` en `8635b6c`; web 0.11.0 y Ánima 1.3.0 en línea, 2D y 3D) |
 
 ### Fases (flexibles)
 - **F1 · Estabilizar:**
