@@ -151,7 +151,7 @@ PPS.PromptTriggered:Connect(function(prompt, p)
 	local tipo, nombre, a1, a2 = prompt:GetAttribute("Tipo"), nil, nil, nil
 	if tipo == "entrenar" then nombre, a1, a2 = "train", prompt:GetAttribute("Act"), 0.6
 	elseif tipo == "oro" then nombre = "tapOro"
-	elseif tipo == "granja" then -- Huertos: cosecha lo maduro; si nada está maduro, riega la primera parcela que falte (como la vista 3D web)
+	elseif tipo == "huerto" then -- Huertos: cosecha lo maduro; si nada está maduro, riega la primera parcela que falte (como la vista 3D web)
 		if not limitar(p, "*", 25) or not limitar(p, "granja", 4) then return end
 		local ok, r = pcall(function()
 			local tot = 0

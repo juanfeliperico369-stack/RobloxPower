@@ -26,7 +26,7 @@ const until = async (p, f, ms) => { const t0 = Date.now(); while (Date.now() - t
   await E(() => { const C = __bdp3d.C, s = C.newState({ name: 'Bot3D', origin: 'discipulo', el: 'rayo', now: Date.now() }); s.oro = 5000; localStorage.setItem(C.SAVE_KEY + (location.pathname.includes('/anima/') ? '-anima' : ''), C.serialize(s)); });
   await p.reload(); await sleep(400);
   check(!(await E(() => __bdp3d.visita)), 'con partida abre la misma partida');
-  await E(() => __bdp3d.start()); await sleep(400);
+  await E(() => { __bdp3d.quiet = true; __bdp3d.start(); }); await sleep(400);
   if (SHOTS) await p.screenshot({ path: path.join(SHOTS, '3d-dojo-' + EDN + '.png') });
   const px = await E(() => { const c = document.getElementById('cv'), g = c.getContext('webgl'), w = c.width, h = c.height, a = new Uint8Array(4 * 64), s = new Set(); for (let i = 0; i < 64; i++) { g.readPixels((i * 37) % w, (i * 53) % h, 1, 1, g.RGBA, g.UNSIGNED_BYTE, a.subarray(i * 4, i * 4 + 4)); s.add(a.slice(i * 4, i * 4 + 3).join(',')); } return s.size; });
   check(px > 4, 'el mundo se dibuja (' + px + ' colores muestreados)');
@@ -56,37 +56,66 @@ const until = async (p, f, ms) => { const t0 = Date.now(); while (Date.now() - t
   for (let i = 0; i < 80 && !(await E(k0 => __bdp3d.S.cnt.kills > k0, k0)); i++) { await E(() => { const f = __bdp3d.foes.find(q => q.hp > 0); if (f) __bdp3d.tp(f.x + 1, f.z); }); await p.click('#bHit'); await sleep(120); }
   check(await E(k0 => __bdp3d.S.cnt.kills > k0, k0), 'derrota un Eco con killReward');
   if (SHOTS) { await E(() => { __bdp3d.CAM.tz = 0.9; }); await sleep(600); await p.screenshot({ path: path.join(SHOTS, '3d-tierras-' + EDN + '.png') }); }
-  // Huertos (v0.10): cosechar, regar y comprar parcela con farmHarvest / farmWater / farmBuy
-  await E(() => { const S = __bdp3d.S; S.farm.p[0] = 1; S.oro += 5000; S.en = 20; __bdp3d.tp(__bdp3d.W.PARCELAS[0].x, __bdp3d.W.PARCELAS[0].z + 1.3); }); await sleep(150);
-  check(await E(() => __bdp3d.near && __bdp3d.near.k === 'granja' && __bdp3d.plotNear() === 0), 'llega a la parcela 1 de los Huertos');
-  const h0 = await E(() => __bdp3d.S.cnt.harvest); await p.click('#bAct'); await sleep(100);
-  check(await E(h0 => __bdp3d.S.cnt.harvest > h0, h0), 'cosecha una parcela madura');
-  await p.click('#bAct'); await sleep(100); check(await E(() => __bdp3d.S.farm.p[0] > 0.1), 'riega la parcela');
-  await p.click('#bBuy'); await sleep(150); check(await E(() => __bdp3d.S.farm.p.length === 2), 'compra una parcela nueva');
-  // pesca en la fuente (v0.10): lanzar → esperar la picada → tirar
-  await E(() => __bdp3d.tp(0, -4.6)); await sleep(150);
-  check(await E(() => __bdp3d.near && __bdp3d.near.k === 'pesca'), 'llega a la fuente para pescar');
-  const fc = await E(() => Object.values(__bdp3d.S.fish).reduce((a, b) => a + b, 0));
-  await p.click('#bAct'); await sleep(300); await p.click('#bAct');
-  check(await until(p, () => __bdp3d.pesca && __bdp3d.pesca.ph === 'bite', 6000), 'el pez pica');
-  await p.click('#bAct'); await sleep(100);
-  check(await E(fc => Object.values(__bdp3d.S.fish).reduce((a, b) => a + b, 0) > fc, fc), 'pesca un pez con fishRoll/fishCatch');
-  // Bosque de la Niebla (v0.10): cofre → salir con vida → bankBag
-  const c0 = await E(() => __bdp3d.S.cnt.chest);
-  await E(() => __bdp3d.tp(-32, 32)); await sleep(200);
-  check(await E(() => __bdp3d.bosque.on && __bdp3d.bosque.ch.length > 0), 'la niebla se cierra y aparecen cofres');
-  await E(() => { const c = __bdp3d.bosque.ch[0]; __bdp3d.tp(c.x, c.z); }); await sleep(150);
-  check(await E(() => __bdp3d.bosque.bag.n === 1), 'recoge un cofre (va en la bolsa)');
-  await E(() => { __bdp3d.bosque.sh.length = 0; __bdp3d.tp(-14, 14); }); await sleep(200);
-  check(await E(c0 => __bdp3d.S.cnt.chest === c0 + 1 && !__bdp3d.bosque.on, c0), 'al salir con vida se cobra la bolsa');
+  // Huertos: regar y cosechar con la granja real; comprar parcela
+  await E(() => { __bdp3d.S.story.i = 10; __bdp3d.S.en = 100; __bdp3d.tp(34, -30); }); await sleep(150);
+  check(await E(() => __bdp3d.near && __bdp3d.near.id === 'huerto'), 'llega a los Huertos');
+  const w0 = await E(() => __bdp3d.S.farm.p[0]); await p.click('#bAct'); await sleep(80);
+  check(await E(w0 => __bdp3d.S.farm.p[0] > w0, w0), 'regar hace crecer la parcela');
+  await E(() => { __bdp3d.S.farm.p[0] = 1; }); const h0 = await E(() => __bdp3d.S.cnt.harvest); await p.click('#bAct'); await sleep(80);
+  check(await E(h0 => __bdp3d.S.cnt.harvest > h0, h0), 'cosechar con farmHarvest');
+  await E(() => { __bdp3d.S.oro += 5000; }); await p.click('#bBuy'); await sleep(80); check(await E(() => __bdp3d.S.farm.p.length === 2), 'compra una parcela');
+  // Bosque: cofre a la bolsa, salir con vida = se cobra; una Sombra la tumba
+  await E(() => __bdp3d.tp(28, 34.8)); await sleep(200);
+  check(await E(() => __bdp3d.near && __bdp3d.near.k === 'cofre'), 'llega a un cofre del Bosque');
+  const c0 = await E(() => __bdp3d.S.cnt.chest); await p.click('#bAct'); await sleep(80);
+  check(await E(() => __bdp3d.bag.n === 1), 'el cofre va a la bolsa (aún no es tuyo)');
+  await E(() => __bdp3d.tp(18, 40)); await sleep(300);
+  check(await E(c0 => __bdp3d.S.cnt.chest === c0 + 1 && __bdp3d.bag.n === 0, c0), 'al salir con vida se cobra con bankBag');
+  check(await E(() => __bdp3d.ct[0] > 0), 'el cofre abierto espera antes de llenarse');
+  await E(() => __bdp3d.tp(34, 36)); check(await until(p, () => __bdp3d.foes.some(f => f.t === 'sombra' && f.hp > 0), 12000), 'aparecen Sombras en el Bosque');
+  if (SHOTS) { await E(() => { __bdp3d.CAM.tz = 0.5; }); await sleep(900); await p.screenshot({ path: path.join(SHOTS, '3d-bosque-' + EDN + '.png') }); }
   // Ánima: una zona cerrada por la historia no deja entrar (se camina de verdad hacia ella)
   if (EDN === 'anima') {
     await E(() => { const S = __bdp3d.S; S.story.i = 0; S.zone = 'dojo'; __bdp3d.CAM.yaw = 0; __bdp3d.tp(-30, -18); });
     await p.keyboard.down('w'); await sleep(2500); await p.keyboard.up('w');
     check(await E(() => Math.hypot(__bdp3d.PL.x + 32, __bdp3d.PL.z + 32) > 10), 'Ánima: la Villa cerrada por la historia no deja entrar');
   }
+  // Historia y Crónicas en 3D: las mismas reglas del 2D, con diálogos y paneles reales
+  const flush = async () => { for (let i = 0; i < 40 && await E(() => !!__bdp3d.dlg); i++) { await p.click('#dlg .dp'); await sleep(40); } };
+  const tk = await E(() => { const C = __bdp3d.C, S = __bdp3d.S, W = __bdp3d.W; for (let i = 0; i < C.STORY.length; i++) { S.story.i = i; const o = C.stepObj(S); if (o && o.k === 'talk') { const k = C.who(S, o.who), e = W.ESTACIONES.find(q => q.npc === k); if (e) { S.story.n = 0; S.story.seen = C.STORY[i].id; __bdp3d.tp(e.x, e.z + 0.8); __bdp3d.quiet = false; return [i, k]; } } } return null; });
+  check(!!tk, 'hay una misión de hablar con un NPC del mundo 3D'); await sleep(150);
+  if (tk) { await p.click('#bAct'); await sleep(100); check(await E(() => !!__bdp3d.dlg), 'Historia: el diálogo en viñeta se abre (' + tk[1] + ')'); await flush(); await sleep(700); await flush(); check(await E(i => __bdp3d.S.story.i > i, tk[0]), 'Historia: hablar con ' + tk[1] + ' completa la misión'); }
+  await E(() => { const C = __bdp3d.C, S = __bdp3d.S; S.story.i = C.STORY.length - 1; S.story.seen = C.STORY[S.story.i].id; S.ending = 'compartir'; __bdp3d.crw = 0; __bdp3d.closePan(); });
+  check(await until(p, () => !!__bdp3d.dlg, 3000), 'Crónicas: nace una crónica con su diálogo'); await flush();
+  check(await E(() => !!__bdp3d.S.cron.cur && !document.getElementById('qc').hidden), 'Crónicas: la tarjeta de misión la muestra');
+  for (let i = 0; i < 6 && await E(() => __bdp3d.pan !== 'cronFin'); i++) { await E(() => { const u = __bdp3d.S.cron.cur; if (u) u.n = 9999; }); await sleep(700); await flush(); }
+  check(await E(() => __bdp3d.pan === 'cronFin'), 'Crónicas: tres capítulos y la decisión final');
+  await p.click('#pc .opt'); await sleep(100); check(await E(() => __bdp3d.pan === 'cronRes' && __bdp3d.S.cron.an.length === 1), 'Crónicas: la decisión queda en los Anales');
+  await p.click("#pc [data-a=cronOk]"); await E(() => { __bdp3d.quiet = true; });
+  await p.click('#bMenu'); await sleep(100); check(await E(() => __bdp3d.pan === 'mision'), 'el menú abre la misión');
+  await p.click('#pc [data-v=armario]'); await E(() => { __bdp3d.S.gemas = 500; __bdp3d.openPan('armario'); });
+  await p.click('#pc [data-a=cosm]'); await sleep(80); check(await E(() => !!(__bdp3d.S.vis.capa || __bdp3d.S.vis.aura || __bdp3d.S.vis.rastro)), 'Armario: comprar un cosmético lo pone en el avatar');
+  if (SHOTS) { await p.screenshot({ path: path.join(SHOTS, '3d-armario-' + EDN + '.png') }); }
+  await p.keyboard.press('Escape'); check(await E(() => !__bdp3d.pan), 'Esc cierra el menú');
+  // Torneo en 3D: la Noche, el Cerco y los duelos, con applyTour real
+  await E(() => { const S = __bdp3d.S; S.stats.fue += 3000; S.stats.tec += 3000; S.stats.esp += 3000; __bdp3d.tp(0, -33.5); });
+  await sleep(150); await p.click('#bAct'); check(await E(() => __bdp3d.pan === 'tour'), 'el Heraldo abre el Torneo');
+  const t0 = await E(() => __bdp3d.S.cnt.tours);
+  await p.click('#pc [data-a=tourGo]'); await p.click('#pc [data-a=cineOk]');
+  check(await until(p, () => __bdp3d.tr && __bdp3d.tr.sh.length > 0, 9000), 'la Noche: aparecen Sombras y cae la oscuridad');
+  if (SHOTS) await p.screenshot({ path: path.join(SHOTS, '3d-noche-' + EDN + '.png') });
+  await E(() => { __bdp3d.tr.t = __bdp3d.tr.L.night - 0.3; }); check(await until(p, () => __bdp3d.pan === 'cine', 3000), 'sobrevive la Noche: top 32');
+  await p.click('#pc [data-a=cineOk]'); check(await until(p, () => __bdp3d.tr.ph === 'cerco' && __bdp3d.tr.out >= 67, 3000), 'el Cerco empieza con 32');
+  await E(() => { __bdp3d.tr.ct = 59.7; }); check(await until(p, () => __bdp3d.pan === 'strat', 3000), 'pasa el Cerco: duelos');
+  for (let r = 0; r < 6 && await E(() => __bdp3d.pan === 'strat'); r++) {
+    await p.click('#pc [data-a=strat]');
+    for (let i = 0; i < 160 && await E(() => __bdp3d.tr && __bdp3d.tr.ph === 'duel' && __bdp3d.tr.go); i++) { await E(() => { const f = __bdp3d.tr.opp; if (__bdp3d.tr.cd <= 0) { __bdp3d.tp(f.x - 1, f.z); __bdp3d.hit(); } }); await sleep(90); }
+  }
+  check(await until(p, () => __bdp3d.pan === 'tres', 3000), 'el torneo termina con resultados');
+  check(await E(t0 => __bdp3d.S.cnt.tours === t0 + 1 && !__bdp3d.S.pend, t0), 'applyTour registra el torneo (puesto ' + await E(() => __bdp3d.S.tours[0] && __bdp3d.S.tours[0].r) + ')');
+  await p.click('#pc [data-a=resOk]'); await flush(); await E(() => __bdp3d.closePan());
+  check(await E(() => !__bdp3d.tr || !__bdp3d.tr.ph), 'vuelve al Coliseo');
   // NPC
-  await E(() => __bdp3d.tp(0, -33.5)); await sleep(150); await p.click('#bAct'); check(await E(() => !document.getElementById('msg').hidden), 'habla con el Heraldo');
   // guardar y abrir en 2D
   await E(() => __bdp3d.save()); const pw = await E(() => __bdp3d.C.poder(__bdp3d.S));
   const valid = await E(() => { const C = __bdp3d.C, raw = localStorage.getItem(C.SAVE_KEY + (location.pathname.includes('/anima/') ? '-anima' : '')), s = C.deserialize(raw); return !!s && C.serialize(C.migrate(JSON.parse(raw))) === C.serialize(s); });

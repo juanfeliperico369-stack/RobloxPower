@@ -68,9 +68,9 @@ for i, p in M.PIEZAS do
 end
 
 -- estaciones: ProximityPrompt (el servidor decide qué pasa)
-local TEXTO = { entrenar = "Entrenar", oro = "Ganar oro", info = "Hablar", torneo = "Hablar", granja = "Cuidar el huerto", pesca = "Pescar" }
+local TEXTO = { entrenar = "Entrenar", oro = "Ganar oro", info = "Hablar", torneo = "Hablar", huerto = "Cuidar el huerto", pesca = "Pescar" }
 for _, e in M.ESTACIONES do
-	if e.k ~= "pelea" and e.k ~= "cofres" then
+	if e.k ~= "pelea" and e.k ~= "cofre" and e.k ~= "bosque" then -- cofres y bosque: pendientes de simular en el servidor
 		local ancla = parte("Estacion_" .. e.id, Vector3.new(1, 1, 1), CFrame.new(e.x * K, 1.5 * K, e.z * K), "#f0b429", false, grupo(e.zona))
 		ancla.Transparency = 1; ancla.CastShadow = false
 		local pp = Instance.new("ProximityPrompt"); pp.ActionText = TEXTO[e.k] or "Usar"; pp.ObjectText = e.id

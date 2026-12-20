@@ -79,7 +79,31 @@ async function run(b, i, port) {
     for (let t = 0; t < 30; t++) { await E(() => { const P = __bdp.P, f = __bdp.ents().find(e => e.k === 'foe' && !e.dead); if (f) { P.x = f.x - 40; P.y = f.y; } }); await sleep(100); }
     await p.click('#mini'); await sleep(100); await p.click('#mini');
   });
-  await step('menú', async () => { for (const t of ['perfil', 'mis', 'amigos', 'clan', 'logros', 'codice', 'brz', 'rank', 'shop', 'cfg', 'guia']) { await E(t => __bdp.panel('menu', t), t); await sleep(80); } await E(() => __bdp.close()); });
+  await step('menú', async () => { for (const t of ['perfil', 'mis', 'amigos', 'clan', 'logros', 'codice', 'brz', 'rank', 'shop', 'cron', 'armario', 'cfg', 'guia']) { await E(t => __bdp.panel('menu', t), t); await sleep(80); } await E(() => __bdp.close()); });
+  await step('crónicas', async () => {
+    /* historia procedural: abrir, jugar 3 capítulos con eventos reales, decidir, quedar en los Anales, temporada y armario */
+    const r = await E(async () => {
+      const C = __bdp.C, S = __bdp.S, bad = []; S.story.i = C.STI.a7; __bdp.close(); __bdp.go('plaza');
+      for (let k = 0; k < 2; k++) {
+        __bdp.crw = 0; for (let w = 0; w < 300 && !S.cron.cur; w++) { while (__bdp.dlg) __bdp.dlgNext(); if (__bdp.paused) __bdp.close(); __bdp.storyCheck(); await new Promise(r => setTimeout(r, 40)); }
+        if (!S.cron.cur) { bad.push('no nace la crónica'); break; }
+        for (let c = 0; c < 3; c++) {
+          while (__bdp.dlg) { __bdp.dlgNext(); await new Promise(r => setTimeout(r, 15)); }
+          const o = C.cronObj(S); if (!/\S/.test(document.getElementById('qH').textContent)) bad.push('pista vacía');
+          C.ev(S, o.k, { st: o.st, type: o.type, z: o.z, rank: 3, n: o.n });
+          for (let w = 0; w < 30 && S.cron.cur && S.cron.cur.c === c && !__bdp.paused; w++) { __bdp.storyCheck(); await new Promise(r => setTimeout(r, 30)); }
+        }
+        const b = document.querySelector('[data-a="cronOpt"]'); if (!b) { bad.push('sin decisión final'); break; }
+        b.click(); await new Promise(r => setTimeout(r, 60));
+        if (!document.querySelector('.cronfilm')) bad.push('sin anal'); document.querySelector('[data-a="cronOk"]').click();
+      }
+      __bdp.panel('menu', 'cron'); if (document.querySelectorAll('#ov .cronfilm').length < 2) bad.push('anales no se ven');
+      S.gemas += 200; __bdp.act('cosm', 'capa_tinta'); __bdp.act('vis', 'rastro:rastro_tinta'); __bdp.panel('menu', 'armario');
+      if (S.vis.capa !== 'capa_tinta') bad.push('capa no se pone'); __bdp.close();
+      return { bad, an: S.cron.an.length };
+    });
+    if (r.bad.length || r.an !== 2) errs.push('crónicas: ' + r.bad.join(', ') + ' · anales ' + r.an);
+  });
   await step('torneo', async () => {
     await E(() => { __bdp.S.stats.fue += 150; __bdp.go('coliseo'); }); await sleep(200); await flush();
     await E(() => __bdp.tourStart()); await sleep(200); await p.click('#ov [data-a="cineOk"]'); await sleep(300);

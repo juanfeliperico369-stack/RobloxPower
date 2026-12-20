@@ -2,19 +2,19 @@
 
 Formato: una entrada por sesión, la más reciente arriba. Máximo ~10 líneas: qué cambió, qué se probó, qué falta.
 
-## 2026-12-20 · F1 Estabilizar (Claude A)
-1. Port Luau de Crónicas del Valle (`cron*`, `cronClean` en migrate, `cronEv` en ev) y escenario guionizado en el Golden: **4763/4763 Luau = JS**, análisis sin errores (`Random` declarado en `.luaurc`).
-2. Arreglos encontrados por la paridad: el premio de las crónicas podía desbordar 32 bits (`| 0` → `Math.floor`); el texto de la memoria llamaba `fmt` sin número.
-3. CI de pruebas también en los push a `claude/**` e `ia/**`. Check y sim OK.
-4. Falta: publicar (`main`, `gh-pages`, APK por CI) cuando el autor lo ordene.
+## 2026-12-20 · F1 Estabilizar y publicar (Claude B, rama `claude/sleepy-ritchie-zihp05`)
+1. Unión de las dos ramas del 20-dic. Las dos IA hicieron unas Crónicas sobre el mismo `s.cron`: quedan **las Crónicas de Ánima** (más completas, ya en 3D y Luau); las «Crónicas del Valle» de B se retiraron sin tocar partidas publicadas (nunca llegaron a `main`). También se retiraron `DISENO-VIVO.md` y el catálogo JSON (manda `COSM` de core.js y `HISTORIA-VIVA.md`).
+2. Se conservó de B: pesca en la fuente en 3D, el 3D guardado para jugar sin conexión (service worker), `_headers` con CSP por página, CI de pruebas en `claude/**` e `ia/**`, `Random` en `.luaurc`, estaciones de huerto y pesca en el servidor de Roblox (tirada en el servidor) y parcelas en ConstruirMundo.
+3. Verificado: check OK, sim OK, **Luau 5573/5573**, análisis Luau OK, bot3d Original 45/45.
+4. Publicado: `main` (fast-forward), `gh-pages` con `/3d/` y `/anima/3d/`; el APK/AAB lo compila la CI al cambiar `dist/` en `main`.
 
-## 2026-12-20 · v0.10.0 + Ánima 1.2.0 · Mundo vivo (Claude A)
-1. Nuevo: **Crónicas del Valle**, historia procedural escrita a mano por piezas (10 temas, giros, dilemas sin castigo), memoria de decisiones, lazos por vecino y ánimo del valle; pestaña «Crónicas» con el libro del jugador. Guardado validado en `migrate()` (`cronClean`).
-2. Nuevo en 3D: Huertos (16 parcelas que crecen con `s.farm.p`, regar/cosechar/comprar), Bosque de la Niebla (la bruma se cierra, cofres, sombras que quitan la bolsa) y pesca en la fuente (lanzar → picada → tirar). En Roblox: estaciones de huerto y pesca (tirada en el servidor) y parcelas.
-3. Seguridad/PWA: el 3D se guarda para jugar sin conexión; `_headers` con CSP por página (la regla `/*` rompía el 3D en hostings que la aplican), COOP y más permisos negados.
-4. Plan único con Claude B (`PLAN-UNICO.md`) y diseño (`DISENO-VIVO.md`): cosméticos de Roblox decididos (`roblox/catalogo-cosmeticos.json`), enganches y estilo «Tinta Viva». Unidos el relevo de B y el kit de skills del 20-dic.
-5. Verificado: check OK (4 páginas), sim OK (5,7 capítulos de media), Luau 3745/3745, bot3d Original 29/29.
-6. Falta: Crónicas y Torneo en 3D (A), port Luau de Crónicas y cosméticos en el servidor (B), publicar en `main`/`gh-pages`.
+## 2026-12-20 · v0.10.0 + Ánima 1.2.0 · Historia viva, cosméticos y plan único
+1. **Plan único con la otra IA** (`docs/PLAN-UNICO.md`): se recopiló la propuesta del autor, una fase por IA (A: historia viva, 3D y estabilizar; B: Roblox jugable), partición de archivos y buzón. Se trajo su kit de skills (PR #4).
+2. Nuevo: **Crónicas de Ánima** (`HILOS`, `cronNew…cronFinish` en `core.js`). Historias procedurales de 3 capítulos con fragmentos escritos a mano: quién pide, dónde, tus amigos, **un rival que te recuerda**, memoria de bondad, valor e ingenio, continuidad y **Anales** con tu nombre. Se abren en la invitación al Torneo.
+3. Nuevo: **temporadas narrativas** (6 de 4 semanas que vuelven) con sellos, y **Armario** de 24 cosméticos (capa, aura y rastro) que nunca dan poder. Precio en Robux sugerido para Roblox y todos se ganan jugando. Logros +3.
+4. La historia escrita queda cerrada (Actos I a IV) y el epílogo sigue con las Crónicas. Docs: `HISTORIA-VIVA.md` (historia, cosméticos y enganches) y `ESTILO.md` («Tinta Viva»: arte y técnica, aplicada a las viñetas de los Anales).
+5. Roblox: `Reglas.luau` con las Crónicas y el armario; `Datos.luau` con `HILOS`, `TEMPS` y `COSM`. Paridad **5573/5573** (escenario de 16 crónicas y partidas hostiles).
+6. Probado: check OK, sim OK, Luau 5573/5573 + análisis OK y bot 2D (Original) con el paso nuevo «crónicas».
 
 ## 2026-12-19 · v0.9.0 + Ánima 1.1.0 · El 3D propio y el mismo mundo en Roblox
 1. Nuevo: **vista 3D (beta)** en `/3d/` y `/anima/3d/`. Motor WebGL 1 propio y sin librerías (tonos de cómic + contorno de tinta, bruma, trama de puntos) y una sola cámara que se acerca hasta casi tercera persona. Joystick y teclado. Dojo (saco, katas y cascada con barra de tiempo), Forja (oro y edificios que crecen con tu negocio real), Tierras Rotas (Ecos), NPC y el Heraldo con enlace al Torneo 2D.

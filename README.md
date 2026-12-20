@@ -21,7 +21,7 @@ Las dos son el mismo juego (mismas reglas y mismo formato de partida) con distin
 - **Roblox:** el núcleo de reglas ya está traducido a Luau y verificado (3745 casos idénticos a la versión web) en [`roblox/`](roblox/), y el mundo 3D ya se construye allí con estilo propio.
 
 ## Documentos
-[Plan único](docs/PLAN-UNICO.md) · [Diseño vivo](docs/DISENO-VIVO.md) · [Biblia del proyecto](docs/BIBLIA.md) · [3D y Roblox](docs/3D-Y-ROBLOX.md) ([PDF](docs/BIBLIA.pdf)) · [Guía técnica](docs/GUIA.md) · [Bitácora](docs/BITACORA.md) · [Relevo](docs/RELEVO.md) · [Mercado y lanzamiento](docs/MERCADO-Y-LANZAMIENTO.md) · [Derechos de autor](docs/DERECHOS-DE-AUTOR.md) · [Patentes](docs/PATENTES.md) · [Evidencia SHA-256](docs/EVIDENCIA.md) · [Seguridad](SECURITY.md)
+[Plan único](docs/PLAN-UNICO.md) · [Historia viva](docs/HISTORIA-VIVA.md) · [Estilo](docs/ESTILO.md) · [Biblia del proyecto](docs/BIBLIA.md) · [3D y Roblox](docs/3D-Y-ROBLOX.md) ([PDF](docs/BIBLIA.pdf)) · [Guía técnica](docs/GUIA.md) · [Bitácora](docs/BITACORA.md) · [Relevo](docs/RELEVO.md) · [Mercado y lanzamiento](docs/MERCADO-Y-LANZAMIENTO.md) · [Derechos de autor](docs/DERECHOS-DE-AUTOR.md) · [Patentes](docs/PATENTES.md) · [Evidencia SHA-256](docs/EVIDENCIA.md) · [Seguridad](SECURITY.md)
 
 ## Desarrollo
 ```

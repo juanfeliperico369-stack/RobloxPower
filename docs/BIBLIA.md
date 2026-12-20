@@ -157,7 +157,7 @@ Daño ×1,25 si eres fuerte contra el rival, ×0,8 si eres débil.
 - **Eventos semanales:** Semana del Dojo (Entrenar rinde +25%.) · Feria de la Forja (Tu negocio produce +25% de oro.) · Luna de los Ecos (Derrotar enemigos da +25% de poder y chispas dobles.) · Semana de la Amistad (La amistad crece el doble y los puntos de clan valen doble.).
 - **Casa (Villa Serena):** Planta feliz, Cama mullida, Lámpara cálida, Mesa de té, Alfombra de cómic, Estante de trofeos, Sofá para amigos, Acuario. **Mascotas:** Bigotes Jr., Zorrito del Valle, Luciérnaga (se ganan con secundarias, no se compran).
 - **Estilos marciales:** Estilo Tigre: Golpes pesados: el tercer golpe del combo hace ×2.2 (normal ×1.7). · Estilo Grulla: Golpes veloces: 12% menos de espera entre golpes y +5% de crítico. · Estilo Dragón: El aura fluye: +50% de aura por golpe y poder especial +10%.
-- **Pesca:** Pez Linterna, Carpa de Tinta, Trucha Arcoíris, Pez Brazalete, Anguila Rayo, Koi del Eclipse, Pez Fantasma, Leviatán Bebé. **Cocina**, **logros** (24), **misiones diarias** (3 al día) y **amistad** con los 99 jugadores-bot.
+- **Pesca:** Pez Linterna, Carpa de Tinta, Trucha Arcoíris, Pez Brazalete, Anguila Rayo, Koi del Eclipse, Pez Fantasma, Leviatán Bebé. **Cocina**, **logros** (27), **misiones diarias** (3 al día) y **amistad** con los 99 jugadores-bot.
 
 ## 6. Ética y bienestar (no negociables)
 - Sin cajas de botín pagadas, sin «gacha», sin presión de tiempo para pagar, sin castigo por no entrar un día.
@@ -174,7 +174,8 @@ Daño ×1,25 si eres fuerte contra el rival, ×0,8 si eres débil.
 ## 8. Tecnología
 - **Un solo núcleo de reglas** (`src/core.js`, sin DOM) usado por el juego, el simulador, el bot y la generación de datos para Roblox.
 - **Juego web:** `src/game.js` (motor, mapas, combate, torneo) + `src/ui.js` (interfaz) + `src/style.css` → un solo HTML offline por edición (`tools/build.js`), PWA con service worker y CSP por hash.
-- **Vista 3D (beta, v0.9):** `src/3d/juego3d.js`, un motor WebGL 1 propio y sin librerías (tonos de cómic + contorno de tinta), sobre el MISMO `core.js` y la MISMA partida. El mundo 3D se describe una sola vez en `src/mundo3d.js` (333 piezas, 15 estaciones) y se traduce a Roblox (`Mundo.luau` + `ConstruirMundo`). Detalle: `docs/3D-Y-ROBLOX.md`.
+- **Crónicas de Ánima (v0.10):** historia procedural de 3 capítulos armada con fragmentos escritos a mano (6 hilos, 6 temporadas narrativas, rival que recuerda, Anales con tu nombre) y armario de 24 cosméticos que nunca dan poder. Detalle: `docs/HISTORIA-VIVA.md`; estilo: `docs/ESTILO.md`; reparto entre IA: `docs/PLAN-UNICO.md`.
+- **Vista 3D (beta, v0.9):** `src/3d/juego3d.js`, un motor WebGL 1 propio y sin librerías (tonos de cómic + contorno de tinta), sobre el MISMO `core.js` y la MISMA partida. El mundo 3D se describe una sola vez en `src/mundo3d.js` (287 piezas, 24 estaciones) y se traduce a Roblox (`Mundo.luau` + `ConstruirMundo`). Detalle: `docs/3D-Y-ROBLOX.md`.
 - **Roblox:** `roblox/` (Rojo). `Reglas.luau` es la traducción del núcleo; `Datos.luau` y `Golden.luau` se generan desde JS; 3745 casos verifican que Luau = JS.
 - **Calidad:** verificador estático, simulador (120 partidas), bot de navegador (todas las zonas y modos, sin conexión, celular modesto con CPU 4× más lenta), verificación del sitio publicado.
 - **Android:** Capacitor 6, dos apps con firmas distintas.
@@ -194,6 +195,9 @@ Daño ×1,25 si eres fuerte contra el rival, ×0,8 si eres débil.
 ### 9.1 El mundo en 3D (de `src/mundo3d.js`, el mismo en la web y en Roblox)
 | Estación | Zona | Qué hace | Regla que usa |
 |---|---|---|---|
+| pip | Plaza Ágora | Pip: «¡Hola! Si te pierdes, sigue el rombo amarillo: siempre apunta a tu misión.» | texto |
+| nima | Plaza Ágora | Oráculo Nima: «El poder no define tu valor. Lo que haces con él, sí.» | texto |
+| sol | Plaza Ágora | Capitana Sol: «Los clanes se eligen en el 2D. Aquí se entrena para ellos.» | texto |
 | pesca | Plaza Ágora | Fuente del Ágora: lanza el anzuelo, espera la picada y tira a tiempo. Un buen lanzamiento atrae peces raros. |  |
 | fuente | Plaza Ágora | Fuente del Ágora: aquí empieza todo. Las zonas están al oeste (Dojo), este (Forja), norte (Coliseo) y sur (Tierras Rotas). | texto |
 | saco | Dojo de la Cumbre | Saco de arena: pega a tiempo para ganar Fuerza. | train(saco) |
@@ -202,13 +206,19 @@ Daño ×1,25 si eres fuerte contra el rival, ×0,8 si eres débil.
 | ren | Dojo de la Cumbre | Maestra Ren: «La fuerza sin ritmo se pierde. Entrena con el compás.» | texto |
 | mesa | Ciudad Forja | Mesa del tycoon: toca para ganar oro; compra edificios que producen aunque no juegues. | tapOro + buyB |
 | tobias | Ciudad Forja | Don Tobías: «Cada edificio trabaja por ti. El oro llega también mientras duermes.» | texto |
+| vant | Coliseo del Eclipse | Vant: «Cien entran. Uno gana. Todos aprenden lo que valen.» | texto |
 | heraldo | Coliseo del Eclipse | El Heraldo: el Torneo Mundial (La Noche, El Cerco y los duelos) se juega en la versión completa. | enlace al Torneo (2D) |
+| kira | Tierras Rotas | Kira: «Si te tumban, te levantas. Así se aprende aquí.» | texto |
+| dax | Tierras Rotas | Dax: «Hace un mes yo estaba en el Top 10. Hoy aprendo de nuevo.» | texto |
 | anillo | Tierras Rotas | Tierras Rotas: los Ecos atacan. Pelea para ganar poder, oro y chispas. | combat · foeStats · killReward |
 | casa | Villa Serena | Villa Serena: tu casa. Los muebles y las mascotas se manejan en la versión completa. | texto |
-| huerto | Huertos del Valle | Huertos del Valle: riega tus parcelas, cosecha lo maduro y compra más tierra. Los ayudantes cosechan aunque no juegues. |  |
-| rosa | Huertos del Valle | Abuela Rosa: «El Espíritu hace crecer la tierra. Riega con calma y la cosecha llega sola.» | texto |
-| bosque | Bosque de la Niebla | Bosque de la Niebla: busca cofres en la niebla. Lo que llevas solo es tuyo si sales con vida; si te alcanza una sombra, lo pierdes. |  |
-| elio | Bosque de la Niebla | Guardabosques Elio: «El miedo avisa, pero no manda. Mira bien antes de correr.» | texto |
+| huerto | Huertos del Valle | Huertos del Valle: riega tocando y cosecha lo maduro. El Espíritu hace crecer más rápido. |  |
+| rosa | Huertos del Valle | Abuela Rosa: «La tierra no tiene prisa. Riega, espera y comparte la cosecha.» | texto |
+| bosque | Bosque de la Niebla | Bosque de la Niebla: los cofres solo son tuyos si sales con vida. Si una Sombra te toca, se te cae la bolsa. |  |
+| cofre0 | Bosque de la Niebla | Cofre de la niebla |  |
+| cofre1 | Bosque de la Niebla | Cofre de la niebla |  |
+| cofre2 | Bosque de la Niebla | Cofre de la niebla |  |
+| elio | Bosque de la Niebla | Guardabosques Elio: «El miedo avisa, pero no manda. Sal con vida y la bolsa será tuya.» | texto |
 
 ## 10. Hoja de ruta
 Ver `docs/MERCADO-Y-LANZAMIENTO.md` (futuro, mercado y lanzamiento), `docs/RELEVO.md` (estado y próximos pasos) y `docs/GUIA.md` (manual técnico).

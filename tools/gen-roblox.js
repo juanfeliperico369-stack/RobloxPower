@@ -51,7 +51,7 @@ const norm = v => JSON.parse(JSON.stringify(v, (k, x) => (x && typeof x === 'obj
 const DATA = { VERSION: C.VERSION, SAVE_KEY: C.SAVE_KEY, M: C.M, EL: C.EL, ELK5: C.ELK5, TIERS: C.TIERS, RANKS: C.RANKS, ORIG: C.ORIG, NPC: C.NPC, ZONES: C.ZONES, FOES: C.FOES, RINGS: C.RINGS,
   BLD: C.BLD, ACT: C.ACT, GEAR: C.GEAR, SHOP: C.SHOPL, TOUR: C.TOUR, LOOK: C.LOOK, CHAT: C.CHAT, BOTCHAT: C.BOTCHAT, REPLY: C.REPLY, STORY: C.STORY, SIDE: C.SIDE, DQ: C.DQ,
   FORGE: C.FORGE.slice(1), NEWB: C.NEWB, NA: C.NA, NB: C.NB, BAD: C.BAD, CYCLE: C.CYCLE, FOE_EL: C.FOE_EL, FRAG: C.FRAG, CLANS: C.CLANS, CLANPTS: C.CLANPTS, EVENTS: C.EVENTS, ACH: C.ACH, FISH: C.FISH, LEAGUES: C.LEAGUES, FURN: C.FURN, PETS: C.PETS, STYLES: C.STYLES,
-  CRON: C.CRON, CRON_REQ: C.CRON_REQ, CRON_ECO: C.CRON_ECO, CRON_AM: C.CRON_AM };
+  TEMPS: C.TEMPS, TEMPSEL: C.TEMPSEL, ZOBJ: C.ZOBJ, COSAS: C.COSAS, FALL: C.FALL, HILOS: C.HILOS, CRONLV: C.CRONLV, COSM: C.COSM, VISK: C.VISK, KPL: C.KPL };
 const datosSrc = '--!nonstrict\n-- ARCHIVO GENERADO por tools/gen-roblox.js desde src/core.js — NO EDITAR A MANO.\n-- Índices: BLD[i].i y STI son base 0 (igual que en la versión HTML) para que las partidas sean compatibles.\nreturn ' + lua(DATA) + '\n';
 const back = parseLua(datosSrc.slice(datosSrc.indexOf('return ') + 7));
 if (JSON.stringify(norm(back)) !== JSON.stringify(norm(DATA))) { console.error('✖ Datos.luau no coincide al releerlo'); process.exit(1); }
@@ -127,7 +127,7 @@ function scenario(origin, seed, el, nops) {
       const d = { st: pk(STS), type: pk(TYPES), n: pk([undefined, 1, 3, 250]), who: R() < .6 ? C.who(s, o.who || 'pip') : 'pip', t: Math.floor(R() * 4), rank: Math.floor(R() * 100) + 1, z: pk(['plaza', 'coliseo']), id: 'gato' };
       if (t === 'oro' && d.n === undefined) d.n = 100;
       a = [t, JSON.parse(JSON.stringify(d))]; r = C.ev(s, t, d); }
-    else if (x < .68) { const y = R(); now += Math.round(R() * 2e8); if (y < .02) { f = 'furnBuy'; a = [pk(C.FURN.map(q => q.id).concat('nada'))]; r = C.furnBuy(s, a[0]); } else if (y < .03) { f = 'styleBuy'; a = [pk(['tigre', 'grulla', 'dragon', 'nada'])]; r = C.styleBuy(s, a[0]); } else if (y < .035) { f = 'styleSet'; a = [pk(['tigre', 'grulla', 'dragon', ''])]; r = C.styleSet(s, a[0]); } else if (y < .04) { f = 'setLook'; a = [pk(['skin', 'shirt', 'hair', 'x']), Math.floor(R() * 9)]; r = C.setLook(s, a[0], a[1]); } else if (y < .045) { f = 'setPet'; a = [pk(['gato', 'zorro', 'luci', ''])]; r = C.setPet(s, a[0]); } else if (y < .06) { f = 'farmBuy'; a = [pk(['plot', 'lv', 'auto', 'nada'])]; r = C.farmBuy(s, a[0]); } else if (y < .07) { f = 'farmTick'; a = [Math.round(R() * 9000) / 100]; r = C.farmTick(s, a[0]); } else if (y < .09) { f = 'farmHarvest'; a = [Math.floor(R() * 5)]; r = C.farmHarvest(s, a[0]); } else if (y < .1) { f = 'farmWater'; a = [Math.floor(R() * 5)]; r = C.farmWater(s, a[0]); } else if (y < .12) { f = 'chestLoot'; a = [Math.floor(R() * 1e6), Math.floor(R() * 3)]; r = C.chestLoot(s, C.mulberry(a[0]), a[1]); } else if (y < .13) { f = 'bankBag'; a = [{ o: Math.round(R() * 900), ch: Math.floor(R() * 9), gem: Math.floor(R() * 3), n: Math.floor(R() * 4) }]; r = C.bankBag(s, a[0]); } else if (y < .16) { f = 'fishRoll'; a = [Math.floor(R() * 1e6), Math.round(R() * 100) / 100]; r = C.fishRoll(C.mulberry(a[0]), a[1]); } else if (y < .12) { f = 'fishCatch'; a = [R() < .9 ? pk(C.FISH).id : 'nada']; r = C.fishCatch(s, a[0]); } else if (y < .15) { f = 'cookRound'; a = [Math.floor(R() * 6)]; r = C.cookRound(s, a[0]); } else if (y < .2) { f = 'eventSync'; a = [now]; r = C.eventSync(s, now); } else if (y < .3) { f = 'achCheck'; r = C.achCheck(s); } else if (y < .5) { f = 'clanJoin'; a = [pk(['llama', 'viento', 'marea', 'nada']), now]; r = C.clanJoin(s, a[0], now); } else if (y < .55) { f = 'cronNew'; r = C.cronNew(s); } else if (y < .6) { const cu = s.cron.cur; if (cu) { const co = C.CRONI[cu.k].o; f = 'ev'; const d = { st: co.st, n: R() < .5 ? cu.n : 2 }; a = [co.k, d]; r = C.ev(s, co.k, d); } else { f = 'cronMood'; r = C.cronMood(s); } } else if (y < .65) { f = 'cronChoose'; a = [Math.floor(R() * 3)]; r = C.cronChoose(s, a[0]); } else if (y < .67) { f = 'cronSkip'; r = C.cronSkip(s); } else if (y < .7) { f = 'cronView'; r = C.cronView(s); } else if (y < .72) { f = 'cronLibro'; r = C.cronLibro(s); } else if (y < .8) { f = 'clanWeek'; a = [now]; r = C.clanWeek(s, now); } else { f = 'clanStand'; a = [now]; r = C.clanStand(s, now); } }
+    else if (x < .68) { const y = R(); now += Math.round(R() * 2e8); if (y < .02) { f = 'furnBuy'; a = [pk(C.FURN.map(q => q.id).concat('nada'))]; r = C.furnBuy(s, a[0]); } else if (y < .03) { f = 'styleBuy'; a = [pk(['tigre', 'grulla', 'dragon', 'nada'])]; r = C.styleBuy(s, a[0]); } else if (y < .035) { f = 'styleSet'; a = [pk(['tigre', 'grulla', 'dragon', ''])]; r = C.styleSet(s, a[0]); } else if (y < .04) { f = 'setLook'; a = [pk(['skin', 'shirt', 'hair', 'x']), Math.floor(R() * 9)]; r = C.setLook(s, a[0], a[1]); } else if (y < .045) { f = 'setPet'; a = [pk(['gato', 'zorro', 'luci', ''])]; r = C.setPet(s, a[0]); } else if (y < .06) { f = 'farmBuy'; a = [pk(['plot', 'lv', 'auto', 'nada'])]; r = C.farmBuy(s, a[0]); } else if (y < .07) { f = 'farmTick'; a = [Math.round(R() * 9000) / 100]; r = C.farmTick(s, a[0]); } else if (y < .09) { f = 'farmHarvest'; a = [Math.floor(R() * 5)]; r = C.farmHarvest(s, a[0]); } else if (y < .1) { f = 'farmWater'; a = [Math.floor(R() * 5)]; r = C.farmWater(s, a[0]); } else if (y < .12) { f = 'chestLoot'; a = [Math.floor(R() * 1e6), Math.floor(R() * 3)]; r = C.chestLoot(s, C.mulberry(a[0]), a[1]); } else if (y < .13) { f = 'bankBag'; a = [{ o: Math.round(R() * 900), ch: Math.floor(R() * 9), gem: Math.floor(R() * 3), n: Math.floor(R() * 4) }]; r = C.bankBag(s, a[0]); } else if (y < .16) { f = 'fishRoll'; a = [Math.floor(R() * 1e6), Math.round(R() * 100) / 100]; r = C.fishRoll(C.mulberry(a[0]), a[1]); } else if (y < .12) { f = 'fishCatch'; a = [R() < .9 ? pk(C.FISH).id : 'nada']; r = C.fishCatch(s, a[0]); } else if (y < .15) { f = 'cookRound'; a = [Math.floor(R() * 6)]; r = C.cookRound(s, a[0]); } else if (y < .2) { f = 'eventSync'; a = [now]; r = C.eventSync(s, now); } else if (y < .3) { f = 'achCheck'; r = C.achCheck(s); } else if (y < .5) { f = 'clanJoin'; a = [pk(['llama', 'viento', 'marea', 'nada']), now]; r = C.clanJoin(s, a[0], now); } else if (y < .8) { f = 'clanWeek'; a = [now]; r = C.clanWeek(s, now); } else { f = 'clanStand'; a = [now]; r = C.clanStand(s, now); } }
     else if (x < .70) { f = 'fragTake'; a = [R() < .9 ? pk(C.FRAG).id : 'zz']; r = C.fragTake(s, a[0]); }
     else if (x < .74) { f = 'advance'; r = C.stepDone(s) || R() < .5 ? C.advance(s).id : (f = 'stepDone', C.stepDone(s)); }
     else if (x < .75) { f = 'choose'; a = [pk(['compartir', 'corona'])]; r = C.choose(s, a[0]); }
@@ -190,26 +190,45 @@ cases.sc.push(scenario('discipulo', 11, 'fuego', 300), scenario('mercader', 22, 
   s.cnt.taps = 600; s.cnt.kills = 1200; op('setCnt', [{ taps: 600, kills: 1200 }]); op('achCheck', [], C.achCheck(s)); op('achCheck', [], C.achCheck(s));
   cases.sc.push(sc);
 }
-/* escenario guionizado: Crónicas del Valle (encargos, memoria, lazos, ánimo, saltos y migrate) */
+/* escenario guionizado: Crónicas de Ánima (historia procedural), temporadas y cosméticos */
 {
-  const s = C.newState({ name: 'Prueba cronica', origin: 'superviviente', seed: 2027, el: 'agua', now: NOW });
-  const sc = { origin: 'superviviente', seed: 2027, el: 'agua', now: NOW, name: 'Prueba cronica', init: snap(s), ops: [] };
+  const s = C.newState({ name: 'Prueba cronica', origin: 'superviviente', seed: 55, el: 'tierra', now: NOW, skin: 2, shirt: 3, hair: 1 });
+  const sc = { origin: 'superviviente', seed: 55, el: 'tierra', now: NOW, name: 'Prueba cronica', init: snap(s), ops: [] };
   const op = (f, a, r) => sc.ops.push({ f, a, r: r === undefined ? null : JSON.parse(JSON.stringify(r)), s: snap(s), p: C.poder(s), v: C.validate(s).length });
-  op('cronNew', [], C.cronNew(s)); /* aún no se abre */
-  s.story.i = 12; s.ending = ''; op('setStory', [12, ''], C.stepDialog(s, 'd'));
-  op('buyB', ['pan'], C.buyB(s, 'pan'));
-  for (let k = 0; k < 46; k++) {
-    op('cronNew', [], C.cronNew(s)); op('cronView', [], C.cronView(s));
-    if (k % 7 === 3) { op('cronSkip', [], C.cronSkip(s)); continue; }
-    const cu = s.cron.cur, co = C.CRONI[cu.k].o, d = { st: co.st, n: cu.n };
-    op('ev', [co.k, d], C.ev(s, co.k, JSON.parse(JSON.stringify(d))));
-    op('cronChoose', [5], C.cronChoose(s, 5)); op('cronView', [], C.cronView(s));
-    op('cronChoose', [k % 3 ? 0 : 1], C.cronChoose(s, k % 3 ? 0 : 1));
-    if (k % 9 === 0) { op('cronMood', [], C.cronMood(s)); op('cronLibro', [], C.cronLibro(s)); op('migrate', [], C.serialize(C.migrate(JSON.parse(C.serialize(s)))) === C.serialize(s) ? 1 : 0); }
+  op('cronNew', [], C.cronNew(s));
+  s.story.i = C.STI.a7; s.ending = ''; op('setStory', [C.STI.a7, ''], C.stepDialog(s, 'd'));
+  op('tempSync', [NOW], C.tempSync(s, NOW)); op('tempSync', [NOW], C.tempSync(s, NOW));
+  s.gemas += 500; op('cheat', [{ oro: 0, gemas: 500, chispas: 0, fue: 0 }]);
+  for (const id of ['rastro_tinta', 'capa_tinta', 'capa_tinta', 'aura_oro', 'zz']) op('cosmBuy', [id], C.cosmBuy(s, id));
+  for (const [cat, id] of [['capa', 'capa_tinta'], ['aura', 'aura_oro'], ['rastro', ''], ['zz', 'capa'], ['capa', 'rastro_tinta']]) op('visSet', [cat, id], C.visSet(s, cat, id));
+  op('visColor', ['capa'], C.visColor(s, 'capa')); op('visColor', ['aura'], C.visColor(s, 'aura'));
+  for (let k = 0; k < 16; k++) {
+    if (k === 3) op('addFriend', [7], C.addFriend(s, 7));
+    if (k === 6) op('addFriend', [40], C.addFriend(s, 40));
+    if (k === 9) { s.story.i = C.STI.d1; s.ending = 'compartir'; op('setStory', [C.STI.d1, 'compartir'], C.stepDialog(s, 'd')); }
+    if (k === 12) op('tempSync', [NOW + 30 * 864e5], C.tempSync(s, NOW + 30 * 864e5));
+    op('cronNew', [], C.cronNew(s)); op('cronText', [], C.cronText(s)); op('cronHint', [], C.cronHint(s));
+    for (let c = 0; c < 3; c++) {
+      const o = C.cronObj(s); op('cronObj', [], o); op('cronStep', [], C.cronStep(s));
+      const d = JSON.parse(JSON.stringify({ st: o.st, type: o.type, z: o.z, rank: 5, n: o.n }));
+      op('ev', [o.k, JSON.parse(JSON.stringify(d))], C.ev(s, o.k, d));
+      op('cronProg', [], C.cronProg(s)); op('cronDone', [], C.cronDone(s));
+      if (c < 2) { op('cronStep', [], C.cronStep(s)); op('cronText', [], C.cronText(s)); }
+    }
+    op('cronOpts', [], C.cronOpts(s)); op('cronFinish', [2], C.cronFinish(s, 2));
+    const r = C.cronFinish(s, k % 3 === 0 ? 1 : 0); op('cronFinish', [k % 3 === 0 ? 1 : 0], r);
+    op('cronAnal', [r.e], C.cronAnal(s, r.e)); op('achCheck', [], C.achCheck(s));
+    op('migrate', [], C.serialize(C.migrate(JSON.parse(C.serialize(s)))) === C.serialize(s) ? 1 : 0);
   }
-  op('cronLibro', [], C.cronLibro(s));
+  for (const cat of ['capa', 'aura', 'rastro']) op('visColor', [cat], C.visColor(s, cat));
   cases.sc.push(sc);
 }
+/* partidas manipuladas: las crónicas se reparan igual en Luau */
+[7, 'x', { n: -3, mem: { b: 2.5, v: 'x', i: 4 }, nem: 120, sel: 3, temp: 'zzz', last: 'rival', an: [{ h: 'rival', w: 'kira', z: 'coliseo', a: -1, r: 4, x: 2, o: 1, t: 3 }, { h: 'nada', w: 'kira', z: 'coliseo', a: 0, r: 0, x: 0, o: 0, t: 1 }, { h: 'fiesta', w: '<b>', z: 'villa', a: 0, r: 0, x: 0, o: 0, t: 1 }] },
+ { cur: { h: 'perdido', c: 1, n: 4, w: 'pip', a: 3, r: -1, x: 9, v: 1, z: ['plaza', 'bosque', 'tierras'], o: [0, 0, 2] } },
+ { cur: { h: 'perdido', c: 1, n: 4, w: 'pip', a: 3, r: -1, x: 9, v: 1, z: ['plaza', 'coliseo', 'tierras'], o: [0, 0, 2] } },
+ { cur: { h: 'perdido', c: 1, n: 4, w: 'pip', a: 3, r: -1, x: 9, v: 1, z: ['plaza', 'bosque', 'tierras'], o: [0, 0, 9] } }
+].forEach(c => fn('cleanCron', [c], C.cleanCron(c)));
 const goldSrc = '--!nocheck\n-- ARCHIVO GENERADO por tools/gen-roblox.js — casos calculados con el núcleo JS (versión ' + C.VERSION + '). NO EDITAR.\nreturn ' + lua(cases, '', 1) + '\n';
 fs.writeFileSync(OUT('server/Golden.luau'), goldSrc);
 const nOps = cases.sc.reduce((a, s) => a + s.ops.length, 0);

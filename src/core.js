@@ -231,10 +231,10 @@ function newState(o) {
     stats: { fue: O.st.fue, tec: O.st.tec, esp: O.st.esp }, legado: 0, en: 100, hp: -1,
     oro: O.oro, gemas: 10, chispas: 0,
     brz: [{ id: 1, el: el, t: 0, m: 0 }], eq: 1, nid: 2,
-    gear: { fue: 0, tec: 0, esp: 0 }, elix: 0, tyc: {}, caja: 0, cos: { aura: 0, capa: 0 }, friends: [], party: [], side: {}, tips: {}, compras: {}, frag: {}, clan: { id: '', since: 0, week: 0, pts: 0, last: {} }, evt: '', ach: {}, fish: {}, farm: { p: [0], lv: 0, auto: 0 }, trof: {}, house: { f: {} }, pet: '', style: '', styles: {}, cron: { n: 0, sk: 0, am: 0, rel: {}, h: [], cur: null },
+    gear: { fue: 0, tec: 0, esp: 0 }, elix: 0, tyc: {}, caja: 0, cos: { aura: 0, capa: 0 }, friends: [], party: [], side: {}, tips: {}, compras: {}, frag: {}, clan: { id: '', since: 0, week: 0, pts: 0, last: {} }, evt: '', ach: {}, fish: {}, farm: { p: [0], lv: 0, auto: 0 }, trof: {}, house: { f: {} }, pet: '', style: '', styles: {}, vis: { capa: '', aura: '', rastro: '' }, cron: { n: 0, cur: null, mem: { b: 0, v: 0, i: 0 }, an: [], nem: -1, sel: 0, temp: '', last: '' },
     zone: O.z, story: { i: 0, n: 0, seen: '' }, unlock: {}, ending: '',
     daily: { day: '', q: [] },
-    cnt: { taps: 0, kills: 0, deaths: 0, oroTot: 0, play: 0, tours: 0, wins: 0, best: 0, cook: 0, harvest: 0, chest: 0 },
+    cnt: { taps: 0, kills: 0, deaths: 0, oroTot: 0, play: 0, tours: 0, wins: 0, best: 0, cook: 0, harvest: 0, chest: 0, cron: 0, paz: 0 },
     tours: [], title: '', pend: null,
     bots: makeBots(seed),
     cfg: { snd: 1, mus: 1, q: 1, vib: 1, big: 0, calm: 0, dif: 1 }
@@ -334,7 +334,8 @@ function migrate(o) {
   if (!titleOk(d.title)) d.title = '';
   if (d.ending !== 'compartir' && d.ending !== 'corona') d.ending = '';
   d.daily = cleanDaily(d.daily);
-  d.cron = cronClean(d.cron);
+  var cs = onlyNums(o.cos && typeof o.cos === 'object' ? o.cos : {}, function (k) { return has(COSMI, k); }); d.cos = { aura: 0, capa: 0 }; for (var ck in cs) d.cos[ck] = cs[ck] > 0 ? 1 : 0;
+  d.cron = cleanCron(o.cron); d.vis = cleanVis(o.vis, d);
   d.tours = d.tours.filter(function (x) { return x && isNum(x.d) && isNum(x.r) && isNum(x.pct) && isNum(x.lost) && isNum(x.p0); }).slice(0, 20).map(function (x) { var r = { d: x.d, r: clamp(x.r, 1, 100), pct: x.pct, lost: x.lost, p0: x.p0 }; if (has(LEAGUEI, x.lg)) r.lg = x.lg; return r; });
   d.pend = d.pend && isNum(d.pend.r) && isNum(d.pend.t) ? { r: clamp(Math.round(d.pend.r), 1, 100), t: d.pend.t } : null;
   d.name = cleanName(d.name) || 'Heroe'; d.v = 1; d.ver = VERSION;
@@ -470,7 +471,7 @@ function shopBuy(s, id, el) {
     ev(s, 'forge', { t: t }); return 'ok';
   }
   if (id === 'caja') { if (s.caja >= 8) return 'max'; s.gemas -= it.g; s.caja++; return 'ok'; }
-  if (s.cos[id]) return 'tienes'; s.gemas -= it.g; s.cos[id] = 1; return 'ok';
+  if (s.cos[id]) return 'tienes'; s.gemas -= it.g; s.cos[id] = 1; if ((id === 'aura' || id === 'capa') && !s.vis[id]) s.vis[id] = id; return 'ok';
 }
 
 /* ---------- jugadores-bot del mundo (ranking) ---------- */
@@ -552,7 +553,7 @@ function ev(s, type, d) {
   var q = s.daily.q;
   for (var i = 0; i < q.length; i++) if (!q[i].done && match(q[i], type, d)) q[i].p += type === 'oro' ? d.n : (d.n || 1);
   for (var id in s.side) { var sq = s.side[id], so = SIDEI[id]; if (sq.s === 1 && so && match(so.o, type, d)) sq.n += type === 'tourney' ? 1 : (d.n || 1); }
-  if (s.cron) cronEv(s, type, d);
+  var cu = s.cron && s.cron.cur; if (cu) { var co = cronObj(s); if (match(co, type, d)) cu.n += type === 'oro' ? d.n : (type === 'tourney' ? 1 : (d.n || 1)); }
   if (s.clan.id) { var cp = type === 'tourney' ? Math.max(1, (101 - d.rank) / 5) : (CLANPTS[type] || 0) * (d.n || 1); s.clan.pts += cp * evMul(s, 'clan'); }
 }
 function stepNeed(s) { var o = stepObj(s); if (!o) return 1; return o.k === 'oro' || o.k === 'train' || o.k === 'kill' || o.k === 'build' || o.k === 'fish' ? o.n : 1; }
@@ -624,120 +625,6 @@ function sideReady(s, id) { var st = s.side[id], q = SIDEI[id]; return !!(st && 
 function sideFinish(s, id) { if (!sideReady(s, id)) return false; var q = SIDEI[id]; s.side[id].s = 2; giveReward(s, q.r); if (q.title) s.title = q.title; return true; }
 function giveChispas(s, id) { var st = s.side[id], q = SIDEI[id]; if (!st || st.s !== 1 || q.o.k !== 'giveCh' || s.chispas < q.o.n) return false; s.chispas -= q.o.n; st.n = q.o.n; return true; }
 
-/* ---------- CRÓNICAS DEL VALLE: historia procedural que el mundo escribe contigo ----------
-   Después de la historia escrita (o en paralelo, desde la misión 3), los vecinos piden ayuda con encargos que se arman
-   de piezas escritas a mano (tema + objeto + giro + dilema), con la semilla de la partida. Cada decisión queda en la
-   memoria del valle (s.cron.h): los vecinos la recuerdan en encargos futuros, cambia su lazo contigo (rel) y el ánimo
-   del valle (am). Nada se pierde: las dos salidas de cada dilema son válidas (una da reputación, la otra oro).
-   Datos guardados: solo índices pequeños (k, w, g, t, o) → el texto se reconstruye igual en cualquier plataforma. */
-var CRON_REQ = 2; /* misión desde la que se abren las crónicas */
-var CRON = [
-  { k: 'niebla', z: 'bosque', req: 7, o: { k: 'chest' }, n: 2, w: ['tobias', 'pip', 'rosa', 'dax'],
-    t: ['Lo que quedó en la niebla', 'El encargo del bosque'], obj: ['la caja de herramientas de su abuelo', 'el farol de la feria', 'un cuaderno lleno de dibujos'],
-    a: ['Dejé {OBJ} en el Bosque de la Niebla cuando las sombras me persiguieron.', 'Tú sabes moverte allá adentro. Trae {N} cofres y seguro {OBJ} está en alguno.'],
-    g: [{ x: 'Entre los cofres aparece {OBJ}… y una nota de otro viajero que también lo busca para su familia.', A: ['Dejar la nota y avisarle', 'le devolviste {OBJ} y avisaste al otro viajero'], B: ['Entregarlo y cobrar el rescate', 'cobraste el rescate de {OBJ}'] },
-        { x: 'Encuentras {OBJ}, pero está roto. En el taller de las Tierras pueden arreglarlo, si pagas.', A: ['Pagar el arreglo', 'pagaste para que {OBJ} volviera entero'], B: ['Entregarlo así y cobrar', 'entregaste {OBJ} roto pero a tiempo'] }] },
-  { k: 'lobos', z: 'tierras', req: 2, o: { k: 'kill' }, n: 8, w: ['kira', 'rosa', 'sol', 'pip'],
-    t: ['Ecos en el camino', 'La ronda de la tarde'], obj: ['el camino de los Huertos', 'la escuela de la Plaza', 'el puente de las Tierras'],
-    a: ['Los Ecos rondan {OBJ}. Los niños ya no quieren salir.', 'Derrota {N} enemigos en las Tierras Rotas y la gente volverá a caminar tranquila.'],
-    g: [{ x: 'Al caer el último Eco, su luz se queda flotando, como si no supiera adónde ir.', A: ['Acompañar la luz al Dojo', 'guiaste una luz perdida hasta el Dojo'], B: ['Guardar la chispa para ti', 'te quedaste con la chispa del Eco'] },
-        { x: 'Una patrulla del Consejo llega tarde y quiere el crédito de tu trabajo.', A: ['Dejar que lo cuenten como suyo', 'dejaste que la patrulla se llevara el crédito'], B: ['Pedir la recompensa del Consejo', 'cobraste la recompensa del Consejo'] }] },
-  { k: 'feria', z: 'huertos', req: 5, o: { k: 'harvest' }, n: 6, w: ['rosa', 'tobias', 'pip'],
-    t: ['La feria de los domingos', 'Mesa para todos'], obj: ['la feria de la Plaza', 'el comedor de la escuela', 'la fiesta del barrio'],
-    a: ['Se acerca {OBJ} y no hay verduras suficientes.', 'Cosecha {N} veces en los Huertos del Valle. El Espíritu hace crecer la tierra.'],
-    g: [{ x: 'Sobran canastos. Unos vecinos que vienen de lejos no tienen con qué pagar.', A: ['Regalar lo que sobra', 'regalaste la cosecha que sobró'], B: ['Venderlo a buen precio', 'vendiste la cosecha extra'] },
-        { x: 'Un comerciante de Ciudad Forja ofrece comprarlo todo antes de la feria, al doble.', A: ['Cumplir con la feria', 'cumpliste con {OBJ} aunque te ofrecían el doble'], B: ['Vender al comerciante', 'le vendiste la cosecha al comerciante'] }] },
-  { k: 'fuente', z: 'plaza', req: 2, o: { k: 'fish' }, n: 4, w: ['pip', 'nima', 'heraldo'],
-    t: ['Peces para el acuario', 'Lo que guarda la fuente'], obj: ['el acuario de la escuela', 'la fuente del Ágora', 'la vitrina del Heraldo'],
-    a: ['Queremos llenar {OBJ} con peces de la fuente.', 'Pesca {N} peces. Dicen que un buen lanzamiento atrae a los raros.'],
-    g: [{ x: 'Uno de los peces brilla como un brazalete pequeño. Nima dice que es muy viejo.', A: ['Devolverlo al agua', 'devolviste al agua el pez más viejo de la fuente'], B: ['Llevarlo a la vitrina', 'llevaste el pez antiguo a la vitrina'] },
-        { x: 'Los niños quieren poner nombre a los peces; un coleccionista los quiere sin nombre, para revenderlos.', A: ['Dejar que los niños los nombren', 'dejaste que los niños nombraran los peces'], B: ['Vender al coleccionista', 'vendiste los peces al coleccionista'] }] },
-  { k: 'herraduras', z: 'forja', req: 2, o: { k: 'anvil' }, n: 40, w: ['tobias', 'dax', 'sol'],
-    t: ['Golpes a tiempo', 'El pedido del Consejo'], obj: ['herraduras para la patrulla', 'bisagras para la escuela', 'clavos para el puente'],
-    a: ['Me llegó un pedido de {OBJ} y el yunque no da abasto.', 'Golpea el yunque {N} veces en Ciudad Forja. Trabajo honesto, paga honesta.'],
-    g: [{ x: 'Terminas antes de tiempo. Un aprendiz te pide que le enseñes el ritmo del martillo.', A: ['Enseñarle', 'le enseñaste el ritmo del martillo a un aprendiz'], B: ['Cobrar y seguir', 'cobraste a tiempo y seguiste tu camino'] },
-        { x: 'El metal que mandó el Consejo es de mala calidad. Puedes usarlo o pagar uno mejor.', A: ['Pagar el metal bueno', 'pagaste de tu bolsillo un metal mejor'], B: ['Usar el que hay', 'usaste el metal que había'] }] },
-  { k: 'aprendiz', z: 'dojo', req: 2, o: { k: 'train', st: 'fue' }, n: 40, w: ['ren', 'kira', 'pip'],
-    t: ['El saco del aprendiz', 'Fuerza prestada'], obj: ['un aprendiz que no se atreve', 'la hija del panadero', 'un chico de las Tierras Rotas'],
-    a: ['Tengo {OBJ} que no cree en su propia fuerza.', 'Golpea el saco {N} veces a su lado. A veces basta con que alguien empiece.'],
-    g: [{ x: 'Tu compañero de entrenamiento te pide la revancha… y se nota que quiere ganar.', A: ['Dejarlo ganar esta vez', 'dejaste ganar a tu compañero para darle confianza'], B: ['Pelear en serio', 'peleaste en serio y le enseñaste a perder'] },
-        { x: 'La familia quiere pagarte las clases. No tienen mucho.', A: ['No cobrar', 'enseñaste sin cobrar'], B: ['Aceptar el pago', 'aceptaste el pago de la familia'] }] },
-  { k: 'kata', z: 'dojo', req: 3, o: { k: 'perf', st: 'tec' }, n: 6, w: ['ren', 'nima'],
-    t: ['La kata olvidada', 'Precisión'], obj: ['una kata que nadie practica', 'la kata de la grulla vieja', 'la primera kata del Dojo'],
-    a: ['Encontré los pasos de {OBJ} en un pergamino.', 'Logra {N} katas perfectas y veremos si todavía tiene sentido.'],
-    g: [{ x: 'Al terminar, entiendes que la kata se hace en pareja. Ren pregunta si la enseñarás.', A: ['Enseñarla en la Plaza', 'enseñaste {OBJ} en la Plaza'], B: ['Guardarla para ti', 'guardaste {OBJ} como técnica propia'] },
-        { x: 'Un visitante quiere copiar el pergamino para venderlo en otras ciudades.', A: ['Dejar que lo copie gratis', 'dejaste que el pergamino se copiara gratis'], B: ['Venderle una copia', 'vendiste una copia del pergamino'] }] },
-  { k: 'cocina', z: 'plaza', req: 3, o: { k: 'cook' }, n: 5, w: ['rosa', 'pip', 'sol'],
-    t: ['Pan para la Noche', 'La receta de la abuela'], obj: ['los que vuelven del torneo', 'la vigilia del Coliseo', 'el cumpleaños de Pip'],
-    a: ['Mañana es {OBJ} y la panadería está sola.', 'Completa {N} rondas de cocina en la Panadería. Sin prisa, con cariño.'],
-    g: [{ x: 'Te quedó un pan perfecto. Rosa dice que es igual al que hacía su madre.', A: ['Dárselo a Rosa', 'le diste a Rosa el pan que le recordó a su madre'], B: ['Venderlo en la feria', 'vendiste el pan perfecto en la feria'] },
-        { x: 'Un concursante que perdió en el torneo mira el pan desde la puerta, sin entrar.', A: ['Invitarlo a la mesa', 'invitaste a la mesa a alguien que había perdido'], B: ['Seguir con el pedido', 'cumpliste el pedido a tiempo'] }] },
-  { k: 'obra', z: 'forja', req: 4, o: { k: 'build' }, n: 3, w: ['tobias', 'dax', 'sol'],
-    t: ['Techo para el taller', 'Ladrillo a ladrillo'], obj: ['el taller de los aprendices', 'la escuela del valle', 'la casa de una familia nueva'],
-    a: ['Queremos levantar {OBJ} y faltan manos.', 'Mejora {N} edificios o parcelas. Lo que construyes trabaja por todos.'],
-    g: [{ x: 'Queda un espacio libre. Los niños quieren un patio; el Consejo, una bodega.', A: ['Hacer el patio', 'dejaste un patio para los niños en {OBJ}'], B: ['Hacer la bodega', 'construiste una bodega en {OBJ}'] },
-        { x: 'Al terminar, ponen una placa con tu nombre. Puedes cambiarla por los nombres de todos.', A: ['Poner los nombres de todos', 'pusiste los nombres de todos en la placa'], B: ['Dejar tu nombre', 'dejaste tu nombre en la placa'] }] },
-  { k: 'colecta', z: 'plaza', req: 4, o: { k: 'oro' }, n: 0, w: ['heraldo', 'sol', 'nima', 'tobias'],
-    t: ['La colecta del puente', 'Monedas para el faro'], obj: ['el puente de las Tierras Rotas', 'el faro del Coliseo', 'la biblioteca del Ágora'],
-    a: ['El Consejo junta oro para {OBJ}.', 'Gana {N} de oro con tu trabajo y aporta lo que puedas.'],
-    g: [{ x: 'Falta poco. Alguien propone cobrar peaje para siempre a quien use {OBJ}.', A: ['Que sea gratis', 'pediste que {OBJ} fuera gratis para todos'], B: ['Que cobren peaje', 'apoyaste el peaje de {OBJ}'] },
-        { x: 'Sobra oro de la colecta. Hay que decidir qué hacer con él.', A: ['Una fiesta para el valle', 'usaste lo que sobró para una fiesta del valle'], B: ['Devolverte tu parte', 'recuperaste tu parte de la colecta'] }] }
-];
-var CRONI = {}; CRON.forEach(function (c, i) { CRONI[c.k] = c; c.i = i; });
-var CRON_ECO = [['Todavía me acuerdo de cuando {M}. Por eso te busqué a ti.', 'Desde que {M}, en el valle se habla bien de ti.'],
-                ['Me contaron que {M}. Cada quien hace lo suyo… pero esta vez te pido algo distinto.', 'Sé que {M}. No te juzgo: necesito a alguien que cumpla.']];
-var CRON_AM = [[-99, 'receloso'], [-2, 'tranquilo'], [3, 'esperanzado'], [8, 'unido']];
-function cronOn(s) { return s.story.i >= CRON_REQ; }
-function cronTxt(t, c, cur) { return t.split('{OBJ}').join(c.obj[cur.o] || '').split('{N}').join(isNum(cur.n) ? fmt(cur.n) : '').split('{W}').join(NPC[cur.w] ? NPC[cur.w].n : ''); }
-function cronObj(c, cur) { var o = { k: c.o.k, n: cur.n }; if (c.o.st) o.st = c.o.st; return o; }
-function cronMood(s) { var m = CRON_AM[0][1]; for (var i = 0; i < CRON_AM.length; i++) if (s.cron.am >= CRON_AM[i][0]) m = CRON_AM[i][1]; return m; }
-function cronNew(s) {
-  if (!cronOn(s) || s.cron.cur) return s.cron.cur;
-  var R = mulberry((s.seed ^ Math.imul(s.cron.n + 1, 2654435761) ^ Math.imul(s.cron.sk, 40503)) >>> 0), last = s.cron.h.length ? s.cron.h[s.cron.h.length - 1].k : '';
-  var pool = CRON.filter(function (c) { return s.story.i >= c.req && c.k !== last; }); if (!pool.length) return null;
-  var c = pool[Math.floor(R() * pool.length)], tot = 0, ws = c.w.map(function (w) { var v = 1 + Math.max(0, s.cron.rel[w] || 0) * 0.3; tot += v; return v; }), x = R() * tot, w = c.w[0];
-  for (var i = 0; i < ws.length; i++) { x -= ws[i]; if (x < 0) { w = c.w[i]; break; } }
-  var sc = 1 + Math.min(s.cron.n, 16) * 0.12, n = c.o.k === 'oro' ? Math.max(500, Math.round(prod(s) * 400 * sc)) : Math.max(1, Math.round(c.n * sc));
-  s.cron.cur = { k: c.k, w: w, g: Math.floor(R() * c.g.length), t: Math.floor(R() * c.t.length), o: Math.floor(R() * c.obj.length), n: n, p: 0, ph: 0 };
-  return s.cron.cur;
-}
-function cronEv(s, type, d) {
-  var cur = s.cron.cur; if (!cur || cur.ph !== 0) return;
-  var c = CRONI[cur.k]; if (!c || !match(cronObj(c, cur), type, d)) return;
-  cur.p = Math.min(cur.n, cur.p + (type === 'oro' ? d.n : (d.n || 1))); if (cur.p >= cur.n) cur.ph = 1;
-}
-function cronSkip(s) { if (!s.cron.cur || s.cron.cur.ph !== 0) return false; s.cron.cur = null; s.cron.sk = (s.cron.sk + 1) % 1e6; cronNew(s); return true; }
-function cronPremio(s, ch) { var r = s.cron.rel[s.cron.cur.w] || 0, b = Math.floor(Math.max(0, r) / 3); return ch === 0 ? { oro: Math.round(120 + prod(s) * 40), gemas: 4 + b, chispas: 3 } : { oro: Math.floor(Math.round(300 + prod(s) * 120) * (1 + b * 0.1)), gemas: 1 + b }; }
-function cronChoose(s, ch) {
-  var cur = s.cron.cur; if (!cur || cur.ph !== 1 || (ch !== 0 && ch !== 1)) return null;
-  var r = cronPremio(s, ch); giveReward(s, r);
-  s.cron.rel[cur.w] = clamp((s.cron.rel[cur.w] || 0) + (ch === 0 ? 2 : 1), -10, 12); s.cron.am = clamp(s.cron.am + (ch === 0 ? 1 : -1), -10, 10);
-  s.cron.h.push({ k: cur.k, w: cur.w, g: cur.g, t: cur.t, o: cur.o, c: ch }); if (s.cron.h.length > 40) s.cron.h.shift();
-  s.cron.n++; s.cron.cur = null; cronNew(s);
-  return r;
-}
-function cronMem(f) { var c = CRONI[f.k]; return c ? cronTxt(c.g[f.g][f.c ? 'B' : 'A'][1], c, f) : ''; }
-/* lo que ve el jugador del encargo actual */
-function cronView(s) {
-  var cur = s.cron.cur; if (!cur) return null; var c = CRONI[cur.k], G = c.g[cur.g], L = c.a.map(function (t) { return cronTxt(t, c, cur); });
-  for (var i = s.cron.h.length - 1; i >= 0; i--) { var f = s.cron.h[i]; if (f.w === cur.w) { L.unshift(CRON_ECO[f.c][s.cron.n % 2].split('{M}').join(cronMem(f))); break; } }
-  return { t: c.t[cur.t], w: cur.w, who: NPC[cur.w].n, z: c.z, d: L, p: cur.p, n: cur.n, ph: cur.ph, giro: cronTxt(G.x, c, cur), A: G.A[0], B: G.B[0], rA: cronPremio(s, 0), rB: cronPremio(s, 1) };
-}
-/* el libro: la historia que escribiste, capítulo por capítulo */
-function cronLibro(s) {
-  var base = s.cron.n - s.cron.h.length;
-  return s.cron.h.map(function (f, i) { var c = CRONI[f.k], m = cronMem(f); return { cap: base + i + 1, t: c ? c.t[f.t] : '', who: NPC[f.w] ? NPC[f.w].n : '', txt: m.charAt(0).toUpperCase() + m.slice(1) + '.', c: f.c }; });
-}
-function cronClean(cr) {
-  var d = { n: 0, sk: 0, am: 0, rel: {}, h: [], cur: null }; if (!cr || typeof cr !== 'object') return d;
-  d.n = clamp(cr.n | 0, 0, 1e6); d.sk = clamp(cr.sk | 0, 0, 1e6); d.am = clamp(cr.am | 0, -10, 10);
-  d.rel = onlyNums(cr.rel, function (k) { return has(NPC, k); }); for (var w in d.rel) d.rel[w] = clamp(d.rel[w] | 0, -10, 12);
-  var ok = function (f) { var c = f && has(CRONI, f.k) ? CRONI[f.k] : null; return !!c && c.w.indexOf(f.w) >= 0 && (f.g | 0) === f.g && f.g >= 0 && f.g < c.g.length && (f.t | 0) === f.t && f.t >= 0 && f.t < c.t.length && (f.o | 0) === f.o && f.o >= 0 && f.o < c.obj.length; };
-  if (Array.isArray(cr.h)) d.h = cr.h.filter(function (f) { return ok(f) && (f.c === 0 || f.c === 1); }).slice(-40).map(function (f) { return { k: f.k, w: f.w, g: f.g, t: f.t, o: f.o, c: f.c }; });
-  var u = cr.cur; if (ok(u) && isNum(u.n) && u.n >= 1 && isNum(u.p) && (u.ph === 0 || u.ph === 1)) d.cur = { k: u.k, w: u.w, g: u.g, t: u.t, o: u.o, n: Math.min(Math.round(u.n), 1e15), p: clamp(u.p, 0, u.n), ph: u.ph };
-  return d;
-}
-
 /* ---------- fragmentos del Brazalete del Origen (exploración + Códice de historia) ---------- */
 var FRAG = [
   { id: 'f1', z: 'plaza', x: 2, y: 26, t: 'El reparto', p: ['Hace mil años, el Brazalete del Origen se rompió en mil luces.', 'Cada recién nacido de Ánima recibió una. Nadie recibió más que nadie.', 'Por eso los brazaletes responden a lo que haces, no a quién eres.'] },
@@ -808,7 +695,10 @@ var ACH = [
   { id: 'hogar', t: 'Hogar, dulce hogar', d: 'Compra 5 muebles para tu casa', v: 'furn', n: 5, g: 10 },
   { id: 'maestria', t: 'Uno con el brazalete', d: 'Llega a maestría 5 con un brazalete', v: 'mast', n: 5, g: 10 },
   { id: 'mejores', t: 'Entre los mejores', d: 'Compite en la Liga de Oro', v: 'lgoro', n: 1, g: 15 },
-  { id: 'artes', t: 'Artista marcial', d: 'Aprende los 3 estilos de combate', v: 'styles', n: 3, g: 15 }
+  { id: 'artes', t: 'Artista marcial', d: 'Aprende los 3 estilos de combate', v: 'styles', n: 3, g: 15 },
+  { id: 'cronica', t: 'Primera crónica', d: 'Termina una Crónica de Ánima', v: 'cron', n: 1, g: 5 },
+  { id: 'cronista', t: 'Cronista', d: 'Termina 10 Crónicas de Ánima', v: 'cron', n: 10, g: 15 },
+  { id: 'paz', t: 'De rival a amigo', d: 'Dale la mano a tu rival en una crónica', v: 'paz', n: 1, g: 10 }
 ];
 var ACHI = {}; ACH.forEach(function (a) { ACHI[a.id] = a; });
 function achVal(s, a) {
@@ -968,6 +858,206 @@ function dailyCheck(s, now) {
 }
 function dailyClaim(s, i) { var q = s.daily.q[i]; if (!q || q.done || q.p < q.n) return false; q.done = 1; s.gemas += 3; addOro(s, Math.round(100 + prod(s) * 60)); return true; }
 
+/* ---------- Crónicas de Ánima: historia procedural que nace del estado del mundo ----------
+   Cada crónica es un hilo de 3 capítulos escrito a mano en fragmentos; el generador elige el hilo, quién lo pide, dónde
+   pasa y con quién (tus amigos, tu rival), según la temporada y lo que Ánima recuerda de ti (bondad, valor, ingenio).
+   Al final eliges cómo termina, y queda escrito en tus Anales: la historia que nadie escribió antes que tú. */
+var TEMPS = [
+  { id: 'marea', n: 'La Marea de Ecos', ic: '🌊', hilo: 'amenaza', c: '#39c8ff', d: 'Los Ecos se juntan en las Tierras Rotas. Las crónicas de peligro llegan más seguido.', it: ['Rastro de Espuma', 'Aura de Marea', 'Capa de Marea'] },
+  { id: 'brasas', n: 'Brasas de la Forja', ic: '⚒️', hilo: 'encargo', c: '#ff7a2e', d: 'Llueven pedidos raros en la Forja. Las crónicas de encargos llegan más seguido.', it: ['Rastro de Chispas', 'Aura de Brasa', 'Capa de Herrero'] },
+  { id: 'niebla', n: 'La Niebla Larga', ic: '🌫️', hilo: 'perdido', c: '#9fb3c8', d: 'La niebla baja del bosque y alguien siempre se pierde.', it: ['Rastro de Bruma', 'Aura de Linterna', 'Capa de Niebla'] },
+  { id: 'cosecha', n: 'Cosecha de Luces', ic: '🌾', hilo: 'fiesta', c: '#f0b429', d: 'Tiempo de fiestas en el valle. Todos quieren una mano.', it: ['Rastro de Pétalos', 'Aura de Trigo', 'Capa de la Cosecha'] },
+  { id: 'eclipse', n: 'El Eco del Coliseo', ic: '🌑', hilo: 'rival', c: '#a42cff', d: 'Los rivales vuelven a buscarte. Las crónicas de duelo llegan más seguido.', it: ['Rastro de Sombra', 'Aura de Eclipse', 'Capa del Retador'] },
+  { id: 'cumbre', n: 'Vientos de la Cumbre', ic: '🏔️', hilo: 'rumor', c: '#2dffb3', d: 'El viento trae rumores del Códice. Las crónicas de misterio llegan más seguido.', it: ['Rastro de Hojas', 'Aura de Viento', 'Capa del Cronista'] }
+];
+var TEMPI = {}; TEMPS.forEach(function (t, i) { TEMPI[t.id] = t; t.i = i; });
+var TEMPSEL = [2, 4, 6]; /* sellos de la temporada para cada premio (rastro, aura, capa) */
+function tempOf(now) { return TEMPS[Math.floor(weekKey(now) / 4) % TEMPS.length]; } /* 4 semanas cada una; el ciclo vuelve: nada se pierde para siempre */
+function tempSync(s, now) { var t = tempOf(now); if (s.cron.temp !== t.id) { s.cron.temp = t.id; s.cron.sel = 0; return t.id; } return ''; }
+/* objetivos por zona: el capítulo ocurre en una zona y se juega con lo que esa zona ofrece */
+var ZOBJ = {
+  tierras: [{ k: 'kill', type: 'eco', n: 12 }, { k: 'kill', type: 'lobo', n: 6 }, { k: 'kill', type: 'bandido', n: 5 }, { k: 'kill', n: 15 }],
+  dojo: [{ k: 'train', st: 'fue', n: 60 }, { k: 'perf', st: 'tec', n: 6 }, { k: 'train', st: 'esp', n: 4 }],
+  forja: [{ k: 'anvil', n: 30 }, { k: 'build', n: 2 }, { k: 'cook', n: 4 }],
+  plaza: [{ k: 'fish', n: 3 }],
+  huertos: [{ k: 'harvest', n: 12 }],
+  bosque: [{ k: 'chest', n: 2 }],
+  villa: [{ k: 'cook', n: 4 }, { k: 'visit', z: 'villa', n: 1 }],
+  coliseo: [{ k: 'tourney', r: 60, n: 1 }]
+};
+var COSAS = ['una campana de tinta', 'un farol que no se apaga', 'una pluma de grulla', 'un mapa dibujado a mano', 'una semilla de luz', 'un brazalete sin elemento', 'una flauta de hueso', 'una piedra que canta', 'un tambor del Festival', 'una cometa roja'];
+var FALL = ['Tico, el aprendiz', 'Mara, la de la panadería', 'el pequeño Ilo', 'Nube, la cartera'];
+var CRONLV = { b: 'Sé que eres de las personas que ayudan. Aquí eso vale más que el poder.', v: 'Dicen que no te echas para atrás. Hoy lo vamos a necesitar.', i: 'Siempre encuentras otra forma. Úsala.' };
+var HILOS = [
+  { id: 'amenaza', t: 'La marea de Ecos', m: 'v', w: ['kira', 'elio', 'sol', 'dax'], z: [['tierras', 'bosque'], ['dojo', 'forja'], ['tierras']], lab: 'la marea de {lugar}',
+    cap: [[[['{quien}', '{yo}, algo está mal en {lugar}: los Ecos se juntan como si alguien los llamara.'], ['{quien}', 'Ve y calma a los más cercanos. Quiero ver si vuelven.']],
+           [['{quien}', 'Anoche vi brillar {cosa} entre los Ecos de {lugar}. No es normal.'], ['{quien}', 'Despeja la zona y mira de cerca. Con cuidado.']]],
+          [[['{quien}', 'Vuelven. Y cada vez son más. Hay que estar listos.'], ['{quien}', 'Prepárate en {lugar}: lo que viene no se gana a la carrera.']],
+           [['{quien}', '{amigo} dice que se puede pelear sin miedo si uno se prepara bien.'], ['{quien}', 'Ve a {lugar}. Yo vigilo mientras tanto.']]],
+          [[['{quien}', 'Ahí está: el corazón de la marea, en {lugar}.'], ['{quien}', 'Si lo calmas, los Ecos descansarán. Si no… volverán más fuertes.']],
+           [['{quien}', 'Todo apunta a {lugar}. Es ahora o nunca.'], ['{quien}', 'No estás sola ni solo: mira a tu alrededor.']]]],
+    op: [{ t: 'Liberar a los Ecos con calma', m: 'b', an: '{yo} calmó la marea de Ecos de {lugar}, con {quien} vigilando. Los Ecos por fin descansaron.' },
+         { t: 'Romper la marea de un golpe', m: 'v', an: '{yo} rompió la marea de Ecos de {lugar} de un solo golpe. {quien} todavía lo cuenta en las fogatas.' }] },
+  { id: 'perdido', t: 'Alguien no ha vuelto', m: 'b', w: ['pip', 'rosa', 'nima', 'elio'], z: [['plaza', 'villa'], ['bosque', 'huertos'], ['bosque', 'tierras']], lab: 'la búsqueda de {amigo}',
+    cap: [[[['{quien}', '¿Has visto a {amigo}? Salió hacia {lugar} y no ha vuelto.'], ['{quien}', 'Pregunta por ahí y ayuda a quien te encuentres. La gente habla más cuando le das una mano.']],
+           [['{quien}', '{amigo} perdió {cosa}. Dice que no importa, pero lleva dos días sin sonreír.'], ['{quien}', 'Empieza por {lugar}. Alguien tuvo que verlo.']]],
+          [[['{quien}', 'Encontraron huellas cerca de {lugar}. Pequeñas, como de alguien con prisa.'], ['{quien}', 'Sigue el rastro. Sin hacer ruido.']],
+           [['{quien}', 'Una pista: {cosa} brilla de noche. Por eso lo buscan los Ecos.'], ['{quien}', 'Ve a {lugar}. Si está ahí, lo verás.']]],
+          [[['{quien}', '¡Ya sé dónde está! {amigo} está en {lugar} y no encuentra la salida.'], ['{quien}', 'Ve por {amigo}. Yo preparo algo caliente para cuando vuelvan.']],
+           [['{quien}', '{amigo} mandó una señal desde {lugar}. Está bien, pero tiene miedo.'], ['{quien}', 'Una voz amiga vale más que cualquier brazalete. Ve.']]]],
+    op: [{ t: 'Acompañar a {amigo} hasta su casa', m: 'b', an: '{yo} encontró a {amigo} en {lugar} y caminó a su lado hasta la casa. {quien} lloró de alegría.' },
+         { t: 'Enseñarle a {amigo} el camino de vuelta', m: 'i', an: '{yo} encontró a {amigo} en {lugar} y le enseñó a leer las estrellas para no perderse nunca más.' }] },
+  { id: 'encargo', t: 'Un encargo imposible', m: 'i', w: ['tobias', 'rosa', 'dax', 'ren'], z: [['forja', 'huertos'], ['tierras', 'plaza'], ['forja', 'dojo']], lab: 'el encargo de {cosa}',
+    cap: [[[['{quien}', 'Me llegó un pedido raro: {cosa} para el Festival. Nadie en Ánima lo ha hecho nunca.'], ['{quien}', 'Empecemos por lo básico en {lugar}. Las manos aprenden antes que la cabeza.']],
+           [['{quien}', '{amigo} quiere {cosa} y yo ya no tengo la fuerza de antes.'], ['{quien}', 'Ven a {lugar} y trabajemos juntos.']]],
+          [[['{quien}', 'Falta un material que solo se consigue en {lugar}.'], ['{quien}', 'Tráelo y no le digas a nadie para qué es: es sorpresa.']],
+           [['{quien}', 'El encargo necesita algo de valor. Y el valor se gana en {lugar}.'], ['{quien}', 'Ve con calma. Yo sigo con lo mío.']]],
+          [[['{quien}', 'Último paso: terminarlo en {lugar}. Tú das los golpes finales.'], ['{quien}', 'Un trabajo bien hecho lleva el nombre de quien lo hizo.']],
+           [['{quien}', 'Casi está. Lo terminamos en {lugar}, con paciencia.'], ['{quien}', 'Lo que se hace con cariño se nota de lejos.']]]],
+    op: [{ t: 'Firmar la obra con tu nombre', m: 'v', an: '{yo} terminó {cosa} en {lugar} y firmó la obra con su nombre. Hoy se exhibe en la Plaza.' },
+         { t: 'Dejar la firma de {quien}', m: 'b', an: '{yo} terminó {cosa} en {lugar} y le dejó la firma a {quien}. Nadie supo quién lo hizo… salvo {quien}.' }] },
+  { id: 'fiesta', t: 'Una fiesta para todos', m: 'b', w: ['rosa', 'pip', 'sol', 'tobias'], z: [['huertos', 'plaza'], ['forja', 'plaza'], ['villa']], lab: 'la fiesta de {lugar}',
+    cap: [[[['{quien}', '¡Se viene la fiesta de {lugar}! Y como siempre, falta de todo.'], ['{quien}', '¿Me ayudas? Empezamos aquí mismo.']],
+           [['{quien}', '{amigo} cumple años y quiere una fiesta sencilla en {lugar}. Sencilla… dice.'], ['{quien}', 'Manos a la obra.']]],
+          [[['{quien}', 'Falta lo más importante: comida para todos.'], ['{quien}', 'En {lugar} se consigue. ¡Corre!']],
+           [['{quien}', 'La música ya está. Falta {cosa} para la mesa principal.'], ['{quien}', 'Búscalo en {lugar}.']]],
+          [[['{quien}', 'Ya casi. Solo queda lo último en {lugar}.'], ['{quien}', 'Y luego… ¡a bailar!']],
+           [['{quien}', 'Los invitados ya vienen en camino a {lugar}.'], ['{quien}', 'Un empujón más y será la mejor fiesta del año.']]]],
+    op: [{ t: 'Invitar a todo Ánima', m: 'b', an: '{yo} ayudó a {quien} con la fiesta de {lugar}. Vino todo Ánima, incluso quien nunca va a ninguna parte.' },
+         { t: 'Organizar un concurso de talentos', m: 'i', an: '{yo} organizó un concurso de talentos en la fiesta de {lugar}. {amigo} ganó con un baile que nadie olvidará.' }] },
+  { id: 'rival', t: 'El rival que recuerda', m: 'v', w: ['heraldo', 'ren', 'kira', 'vant'], z: [['coliseo', 'tierras'], ['dojo'], ['coliseo']], lab: 'tu duelo con {rival}',
+    cap: [[[['{quien}', 'Alguien pregunta por ti: {rival}. Dice que te vio en el torneo y que no le impresionaste.'], ['{quien}', 'Si quieres que cambie de opinión, empieza en {lugar}.']],
+           [['{quien}', '{rival} dejó un mensaje en el muro del Coliseo: «{yo}, te espero».'], ['{quien}', 'No tienes que aceptar. Pero si aceptas, prepárate en {lugar}.']]],
+          [[['{quien}', '{rival} entrena día y noche en {lugar}.'], ['{quien}', 'Haz lo mismo y veremos quién llega mejor.']],
+           [['{quien}', 'Me dicen que {rival} pelea con {el}, como tú.'], ['{quien}', 'Aprende a pelear contra tu reflejo. El sitio para eso es {lugar}.']]],
+          [[['{quien}', 'Llegó el día. {rival} te espera en {lugar}.'], ['{quien}', 'Ganes o pierdas, termina con la cabeza en alto.']],
+           [['{quien}', 'Todo {lugar} sabe que {rival} y tú se van a ver las caras.'], ['{quien}', 'Respira. El miedo avisa, pero no manda.']]]],
+    op: [{ t: 'Darle la mano a {rival}', m: 'b', an: '{yo} y {rival} se enfrentaron en {lugar}. Al final se dieron la mano: hoy entrenan juntos.' },
+         { t: 'Prometer la revancha', m: 'v', an: '{yo} y {rival} se enfrentaron en {lugar} y se prometieron revancha. Esta historia no ha terminado.' }] },
+  { id: 'rumor', t: 'Un rumor en la noche', m: 'i', w: ['nima', 'heraldo', 'pip', 'ren'], z: [['plaza', 'dojo'], ['bosque', 'huertos'], ['tierras', 'bosque']], lab: 'el secreto de {cosa}',
+    cap: [[[['{quien}', 'Hay una página del Códice que nadie ha leído. Habla de {cosa}.'], ['{quien}', 'Dicen que la pista empieza en {lugar}.']],
+           [['{quien}', 'Escuché un rumor: en {lugar} se oye cantar a alguien de noche. Ahí no vive nadie.'], ['{quien}', '¿Me ayudas a averiguarlo?']]],
+          [[['{quien}', 'La pista dice: «donde el agua no se mueve y el viento no habla».'], ['{quien}', 'Creo que es {lugar}. Ve a ver.']],
+           [['{quien}', 'Otra pista: {cosa} aparece en un dibujo antiguo… de {lugar}.'], ['{quien}', 'Revisa bien. Lo pequeño importa.']]],
+          [[['{quien}', 'Ya entiendo: el secreto está en {lugar}.'], ['{quien}', 'Lo que encuentres ahí, decide tú qué hacer con ello.']],
+           [['{quien}', 'Todas las pistas llevan a {lugar}.'], ['{quien}', 'Hay secretos que pesan y secretos que alivian. Ya verás cuál es este.']]]],
+    op: [{ t: 'Contarlo en la Plaza', m: 'i', an: '{yo} descubrió el secreto de {cosa} en {lugar} y lo contó en la Plaza. Desde entonces lo cantan los niños.' },
+         { t: 'Guardar el secreto', m: 'b', an: '{yo} descubrió el secreto de {cosa} en {lugar} y lo guardó. {quien} dice que fue lo más sabio.' }] }
+];
+var HILOI = {}; HILOS.forEach(function (h, i) { HILOI[h.id] = h; h.i = i; });
+/* cosméticos: nunca dan poder. Todos se ganan jugando; en Roblox, además, se pueden comprar (rbx = Robux sugeridos) */
+var COSM = [
+  { id: 'aura', cat: 'aura', n: 'Aura de Tinta', c: '', g: 40, rbx: 99 }, { id: 'capa', cat: 'capa', n: 'Capa del Eclipse', c: '#a42cff', g: 60, rbx: 149 },
+  { id: 'capa_tinta', cat: 'capa', n: 'Capa de Tinta Roja', c: '#e0262f', g: 120, rbx: 149 }, { id: 'rastro_tinta', cat: 'rastro', n: 'Rastro de Tinta', c: '#0b0b0f', g: 30, rbx: 49 },
+  { id: 'aura_oro', cat: 'aura', n: 'Aura de Campeón', c: '#f0b429', ach: 'campeon', rbx: 0 }, { id: 'capa_cronista', cat: 'capa', n: 'Capa de Papel Viejo', c: '#f2e8d5', ach: 'cronista', rbx: 0 }
+];
+TEMPS.forEach(function (t) { ['rastro', 'aura', 'capa'].forEach(function (cat, k) { COSM.push({ id: cat + '_' + t.id, cat: cat, n: t.it[k], c: t.c, t: t.id, s: TEMPSEL[k], rbx: [49, 99, 149][k] }); }); });
+var COSMI = {}; COSM.forEach(function (c, i) { COSMI[c.id] = c; c.i = i; });
+var VISK = ['capa', 'aura', 'rastro'];
+function cosmOwned(s, id) { var c = COSMI[id]; return !!(c && (s.cos[id] || (c.ach && s.ach[c.ach]))); }
+function cosmBuy(s, id) { var c = COSMI[id]; if (!c || !c.g) return 'x'; if (cosmOwned(s, id)) return 'tienes'; if (s.gemas < c.g) return 'falta'; s.gemas -= c.g; s.cos[id] = 1; if (!s.vis[c.cat]) s.vis[c.cat] = id; return 'ok'; }
+function visSet(s, cat, id) { if (VISK.indexOf(cat) < 0) return false; if (id === '') { s.vis[cat] = ''; return true; } var c = COSMI[id]; if (!c || c.cat !== cat || !cosmOwned(s, id)) return false; s.vis[cat] = id; return true; }
+function visColor(s, cat) { var c = COSMI[s.vis[cat]]; return c ? (c.c || 'el') : ''; }
+
+function cronOpen(s) { return s.story.i >= STI.a7; }
+function giverOk(s, w) { if (w === 'vant') return !!s.ending; if (w === 'dax') return s.story.i >= STI.b1; if (w === 'nima') return s.story.i >= STI.c1; return true; }
+function isFriend(s, bi) { for (var i = 0; i < s.friends.length; i++) if (s.friends[i].bi === bi) return true; return false; }
+function cronNew(s) {
+  var c = s.cron; if (c.cur || !cronOpen(s)) return null;
+  var R = mulberry((s.seed + (c.n + 1) * 7919) >>> 0), tp = TEMPI[c.temp], tot = 0;
+  var ws = HILOS.map(function (h) { var w = h.id === c.last ? 0 : 1 + (tp && tp.hilo === h.id ? 2 : 0) + Math.min(2, Math.floor(c.mem[h.m] / 3)); tot += w; return w; });
+  var x = R() * tot, hi = 0; while (hi < HILOS.length - 1 && x >= ws[hi]) { x -= ws[hi]; hi++; }
+  var h = HILOS[hi], gs = h.w.filter(function (w) { return giverOk(s, w); }), w = gs[Math.floor(R() * gs.length)], zs = [], os = [];
+  for (var k = 0; k < 3; k++) { var zl = h.z[k], z = zl[Math.floor(R() * zl.length)]; zs.push(z); os.push(Math.floor(R() * ZOBJ[z].length)); }
+  var a = s.friends.length ? s.friends[Math.floor(R() * s.friends.length)].bi : -1;
+  if (h.id === 'rival' && c.nem < 0) { var r0 = Math.floor(R() * 99), g = 0; while (isFriend(s, r0) && g < 99) { r0 = (r0 + 1) % 99; g++; } c.nem = r0; }
+  c.cur = { h: h.id, c: 0, n: 0, w: w, a: a, r: c.nem, x: Math.floor(R() * COSAS.length), v: Math.floor(R() * 2), z: zs, o: os };
+  c.last = h.id; return c.cur;
+}
+function cronObj(s) {
+  var u = s.cron.cur; if (!u) return null; var b = ZOBJ[u.z[u.c]][u.o[u.c]], o = { k: b.k, n: b.n };
+  if (b.st) o.st = b.st; if (b.type) o.type = b.type; if (b.z) o.z = b.z; if (b.r) o.r = b.r;
+  if (b.k !== 'tourney' && b.k !== 'visit') o.n = Math.ceil(b.n * (1 + Math.min(s.cron.n, 20) / 20));
+  return o;
+}
+var KPL = { eco: 'Ecos', lobo: 'Lobos de Ceniza', bandido: 'Bandidos' };
+function cronHint(s) {
+  var o = cronObj(s); if (!o) return ''; var n = o.n;
+  if (o.k === 'kill') return 'Derrota ' + n + ' ' + (KPL[o.type] || 'enemigos') + ' (Tierras Rotas)';
+  if (o.k === 'train') return o.st === 'fue' ? 'Golpea el saco ' + n + ' veces (Dojo)' : o.st === 'tec' ? 'Logra ' + n + ' katas (Dojo)' : 'Completa ' + n + ' respiraciones (Dojo)';
+  if (o.k === 'perf') return 'Logra ' + n + ' katas perfectas (Dojo)';
+  if (o.k === 'anvil') return 'Golpea el yunque ' + n + ' veces (Forja)';
+  if (o.k === 'build') return 'Mejora ' + n + ' edificios (Forja)';
+  if (o.k === 'cook') return 'Completa ' + n + ' rondas de cocina (Panadería)';
+  if (o.k === 'fish') return 'Pesca ' + n + ' peces (fuente de la Plaza)';
+  if (o.k === 'harvest') return 'Cosecha ' + n + ' veces (Huertos del Valle)';
+  if (o.k === 'chest') return 'Saca ' + n + ' cofres del Bosque de la Niebla';
+  if (o.k === 'tourney') return 'Queda entre los ' + o.r + ' mejores de un torneo (Coliseo)';
+  return 'Visita ' + ZONES[o.z].n;
+}
+function cronProg(s) { var o = cronObj(s); if (!o) return [0, 1]; return [Math.min(s.cron.cur.n, o.n), o.n]; }
+function cronDone(s) { var o = cronObj(s); return !!o && s.cron.cur.n >= o.n; }
+function cronSlots(s, u, z) {
+  var b = s.bots;
+  return { yo: s.name, quien: NPC[u.w].n, lugar: ZONES[z].n, amigo: u.a >= 0 && b[u.a] ? b[u.a].n : FALL[u.x % FALL.length], rival: u.r >= 0 && b[u.r] ? b[u.r].n : 'un rival sin nombre', cosa: COSAS[u.x], el: EL[eqB(s).el].n };
+}
+function fill(t, sl) { return t.replace(/\{(\w+)\}/g, function (m, k) { return sl[k] || ''; }).replace(/ de el /g, ' del '); }
+function cronDom(s) { var m = s.cron.mem, best = '', bv = 0; ['b', 'v', 'i'].forEach(function (k) { if (m[k] > bv) { bv = m[k]; best = k; } }); return best; }
+/* líneas del capítulo actual, ya con nombres: [[quien, texto], …] */
+function cronText(s) {
+  var u = s.cron.cur; if (!u) return null; var h = HILOI[u.h], sl = cronSlots(s, u, u.z[u.c]), out = [];
+  if (u.c === 0 && s.cron.an.length) out.push([u.w, fill('Me contaron lo de ' + HILOI[s.cron.an[0].h].lab + '. Por eso te busqué a ti.', cronSlots(s, s.cron.an[0], s.cron.an[0].z))]);
+  h.cap[u.c][u.v].forEach(function (l) { out.push([u.w, fill(l[1], sl)]); });
+  var dm = cronDom(s); if (u.c === 2 && dm) out.push([u.w, CRONLV[dm]]);
+  return out;
+}
+function cronOpts(s) { var u = s.cron.cur; if (!u) return []; var sl = cronSlots(s, u, u.z[2]); return HILOI[u.h].op.map(function (o) { return fill(o.t, sl); }); }
+function cronAnal(s, e) { return fill(HILOI[e.h].op[e.o].an, cronSlots(s, e, e.z)); }
+/* cierra un capítulo (0 o 1). El último se cierra con cronFinish y una decisión */
+function cronStep(s) {
+  var u = s.cron.cur; if (!u || u.c >= 2 || !cronDone(s)) return false;
+  addOro(s, Math.round(150 + prod(s) * 90)); s.gemas += 2; u.c++; u.n = 0; return true;
+}
+function cronFinish(s, opt) {
+  var c = s.cron, u = c.cur; if (!u || u.c !== 2 || !cronDone(s) || (opt !== 0 && opt !== 1)) return null;
+  var h = HILOI[u.h], e = { h: u.h, w: u.w, z: u.z[2], a: u.a, r: u.r, x: u.x, o: opt, t: c.n + 1 };
+  c.mem[h.op[opt].m]++;
+  if (u.h === 'perdido' && u.a >= 0) friendXP(s, u.a, 10);
+  if (u.h === 'rival' && u.r >= 0) { if (opt === 0) { addFriend(s, u.r); c.nem = -1; s.cnt.paz = (s.cnt.paz || 0) + 1; } else s.bots[u.r].p *= 1.15; }
+  addOro(s, Math.round(300 + prod(s) * 180)); s.gemas += 8; s.chispas += 3;
+  c.an.unshift(e); if (c.an.length > 30) c.an.length = 30;
+  c.n++; c.cur = null; s.cnt.cron = (s.cnt.cron || 0) + 1;
+  var got = [];
+  if (c.temp) { c.sel++; ['rastro', 'aura', 'capa'].forEach(function (cat, k) { var id = cat + '_' + c.temp; if (c.sel >= TEMPSEL[k] && !s.cos[id]) { s.cos[id] = 1; got.push(id); } }); }
+  return { e: e, got: got };
+}
+function intIn(v, a, b) { return isNum(v) && Math.floor(v) === v && v >= a && v <= b; }
+function cleanCron(c) {
+  var d = { n: 0, cur: null, mem: { b: 0, v: 0, i: 0 }, an: [], nem: -1, sel: 0, temp: '', last: '' };
+  if (!c || typeof c !== 'object') return d;
+  if (intIn(c.n, 0, 1e6)) d.n = c.n;
+  if (c.mem && typeof c.mem === 'object') ['b', 'v', 'i'].forEach(function (k) { if (intIn(c.mem[k], 0, 1e6)) d.mem[k] = c.mem[k]; });
+  if (intIn(c.nem, -1, 98)) d.nem = c.nem;
+  if (intIn(c.sel, 0, 99)) d.sel = c.sel;
+  if (typeof c.temp === 'string' && has(TEMPI, c.temp)) d.temp = c.temp;
+  if (typeof c.last === 'string' && has(HILOI, c.last)) d.last = c.last;
+  var ok = function (e) { return e && typeof e === 'object' && typeof e.h === 'string' && has(HILOI, e.h) && typeof e.w === 'string' && has(NPC, e.w) && intIn(e.a, -1, 98) && intIn(e.r, -1, 98) && intIn(e.x, 0, COSAS.length - 1); };
+  if (Array.isArray(c.an)) c.an.forEach(function (e) { if (d.an.length < 30 && ok(e) && typeof e.z === 'string' && has(ZONES, e.z) && intIn(e.o, 0, 1) && intIn(e.t, 1, 1e6)) d.an.push({ h: e.h, w: e.w, z: e.z, a: e.a, r: e.r, x: e.x, o: e.o, t: e.t }); });
+  var u = c.cur;
+  if (ok(u) && intIn(u.c, 0, 2) && isNum(u.n) && intIn(u.v, 0, 1) && Array.isArray(u.z) && Array.isArray(u.o) && u.z.length === 3 && u.o.length === 3) {
+    var h = HILOI[u.h], good = true;
+    for (var k = 0; k < 3; k++) if (typeof u.z[k] !== 'string' || h.z[k].indexOf(u.z[k]) < 0 || !intIn(u.o[k], 0, ZOBJ[u.z[k]].length - 1)) good = false;
+    if (good) d.cur = { h: u.h, c: u.c, n: nn(u.n), w: u.w, a: u.a, r: u.r, x: u.x, v: u.v, z: u.z.slice(), o: u.o.slice() };
+  }
+  return d;
+}
+function cleanVis(v, s) {
+  var d = { capa: '', aura: '', rastro: '' };
+  if (!v || typeof v !== 'object') { if (s.cos.capa) d.capa = 'capa'; if (s.cos.aura) d.aura = 'aura'; return d; } /* partidas de antes: se ve lo que ya tenías */
+  VISK.forEach(function (k) { var id = v[k]; if (typeof id === 'string' && has(COSMI, id) && COSMI[id].cat === k && cosmOwned(s, id)) d[k] = id; });
+  return d;
+}
+
 /* ---------- tiempo ---------- */
 function tick(s, dt) {
   if (!(dt > 0)) return; dt = Math.min(dt, 5);
@@ -997,6 +1087,9 @@ var API = {
   lossPct: lossPct, makeField: makeField, nightOrder: nightOrder, aliveAt: aliveAt, duelP: duelP, rankLoss: rankLoss, setPend: setPend, applyTour: applyTour,
   mentor: mentor, stepObj: stepObj, stepHint: stepHint, stepDialog: stepDialog, ev: ev, stepProg: stepProg, stepDone: stepDone, advance: advance, choose: choose, who: who,
   dailyCheck: dailyCheck, dailyClaim: dailyClaim, tick: tick, offline: offline,
+  TEMPS: TEMPS, TEMPI: TEMPI, TEMPSEL: TEMPSEL, tempOf: tempOf, tempSync: tempSync, ZOBJ: ZOBJ, COSAS: COSAS, FALL: FALL, HILOS: HILOS, HILOI: HILOI, CRONLV: CRONLV, COSM: COSM, COSMI: COSMI, VISK: VISK, KPL: KPL,
+  cosmOwned: cosmOwned, cosmBuy: cosmBuy, visSet: visSet, visColor: visColor, cronOpen: cronOpen, cronNew: cronNew, cronObj: cronObj, cronHint: cronHint, cronProg: cronProg, cronDone: cronDone,
+  cronText: cronText, cronOpts: cronOpts, cronAnal: cronAnal, cronStep: cronStep, cronFinish: cronFinish, cleanCron: cleanCron,
   SIDE: SIDE, SIDEI: SIDEI, sideFor: sideFor, sideAccept: sideAccept, sideReady: sideReady, sideFinish: sideFinish, giveChispas: giveChispas,
   addFriend: addFriend, friendXP: friendXP, setParty: setParty,
   NA: NA, NB: NB, BAD: BAD, DQ: DQ, M: M, SHOPL: SHOP,
@@ -1006,7 +1099,6 @@ var API = {
   FISH: FISH, FISHI: FISHI, fishRoll: fishRoll, fishValue: fishValue, fishCatch: fishCatch, cookRound: cookRound,
   farmG: farmG, farmVal: farmVal, farmCost: farmCost, farmBuy: farmBuy, farmTick: farmTick, farmHarvest: farmHarvest, farmWater: farmWater, chestLoot: chestLoot, bankBag: bankBag,
   LEAGUES: LEAGUES, LEAGUEI: LEAGUEI, league: league, leagueOpen: leagueOpen, aliveAt2: aliveAt2, mastLv: mastLv,
-  CRON: CRON, CRONI: CRONI, CRON_REQ: CRON_REQ, CRON_ECO: CRON_ECO, CRON_AM: CRON_AM, cronOn: cronOn, cronNew: cronNew, cronEv: cronEv, cronSkip: cronSkip, cronChoose: cronChoose, cronView: cronView, cronLibro: cronLibro, cronMood: cronMood, cronPremio: cronPremio, cronClean: cronClean,
   FURN: FURN, FURNI: FURNI, comfort: comfort, furnBuy: furnBuy, setLook: setLook, PETS: PETS, PETI: PETI, petOwned: petOwned, setPet: setPet, STYLES: STYLES, styleBuy: styleBuy, styleSet: styleSet
 };
 root.BDP = API;

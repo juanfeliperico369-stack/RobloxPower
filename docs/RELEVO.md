@@ -1,6 +1,8 @@
 # RELEVO · estado del proyecto para quien continúe (persona o IA)
 
-**Fecha:** 2026-12-20 · **Ramas:** A `claude/sleepy-ritchie-zihp05` (incluye todo lo de B) · B `claude/lucid-albattani-hnk0pk` · **Versiones:** Original 0.10.0 · Ánima 1.2.0 · reglas 0.10.0.
+**Fecha:** 2026-12-20 · **Rama de trabajo:** `claude/lucid-albattani-hnk0pk` (pendiente de unir a `main` con PR; ver §0) · **Versiones:** Original 0.10.0 · Ánima 1.2.0 · reglas 0.10.0.
+
+> **Plan vigente entre las IA:** `docs/PLAN-UNICO.md` (una fase por IA, partición de archivos, buzón en `docs/buzon/`). Historia, cosméticos y enganches: `docs/HISTORIA-VIVA.md`. Estilo: `docs/ESTILO.md`.
 
 ## 00. Reglas de trabajo del autor (20-dic-2026) · mandan sobre todo lo demás
 1. **Ágil y sin desperdicio:** leer el código a fondo y confiar en la buena sintaxis y la conexión entre archivos (`check.js`, `sim.js`). Las pruebas largas (bots, APK) solo cuando el autor lo pida o en la auditoría final. Pocos mensajes de avance y casi ninguna captura.
@@ -24,7 +26,13 @@
 | 3D propio + el mismo mundo en Roblox (v0.9 / Ánima 1.1) | Completado (beta: faltan Torneo, Bosque y Huertos en 3D) |
 | APK y web de las dos ediciones (19-dic) | Completado (las de prueba se instalan ya; las oficiales esperan las llaves del autor) |
 | Estabilizar el proyecto para los siguientes pasos (20-dic) | En proceso |
-| Compartir skills y plugins con los otros repositorios + instrucciones por IA | No completado (siguiente) |
+| Plan único con la otra IA, una fase cada una (20-dic) | Completado (`docs/PLAN-UNICO.md`) |
+| Terminar la historia + mundo que crea historia procedural (20-dic) | Completado (Crónicas de Ánima, 0.10.0) |
+| Elegir cosméticos de pago en Roblox y enganches (20-dic) | Completado (`docs/HISTORIA-VIVA.md` §3–4; la venta en Roblox es F3) |
+| Recopilar la propuesta del autor y hacerla realidad (20-dic) | Completado (`docs/PLAN-UNICO.md` §1) |
+| Proponer y aplicar un estilo artístico y técnico (20-dic) | Completado (`docs/ESTILO.md`; Roblox lo aplica en F3) |
+| Decidir si en Roblox los brazaletes Plata/Oro se venden o solo se ganan | No completado (lo decide el autor) |
+| Compartir skills y plugins con los otros repositorios + instrucciones por IA | En proceso (el kit de la otra IA ya está aquí: `docs/SKILLS-IA.md`) |
 | Unir la rama a `main` y publicar en `gh-pages` | No completado (falta el visto bueno del autor) |
 
 ### Fases (flexibles)
@@ -41,15 +49,21 @@
 - **F4 · Beta con jugadores:** medir retención 2D frente a 3D; idiomas EN/PT.
 - **F5 · Auditoría y lanzamiento:** prueba completa, tiendas, DNDA y SIC, campaña.
 
-## 0a. Lo último (20-dic-2026, Claude A) · v0.10.0 + Ánima 1.2.0
-- **Manda el plan único:** `docs/PLAN-UNICO.md` (fases, reparto A/B y pedidos con estado). Diseño: `docs/DISENO-VIVO.md`.
-- **Hecho:** Huertos, Bosque de la Niebla y pesca en 3D (y Huertos/pesca en Roblox); el 3D funciona sin conexión; `_headers` con CSP por página; **Crónicas del Valle** (historia procedural con memoria, lazos y ánimo del valle; pestaña «Crónicas» del 2D); catálogo de cosméticos de Roblox (`roblox/catalogo-cosmeticos.json`).
-- **Reparto nuevo (el autor, 20-dic: «Tú haces la fase 01»):** A = F1 y luego F3; B = F2 y F2b.
-- **A ya hizo en F1:** port Luau de Crónicas con escenario propio en el Golden (4763/4763 Luau = JS), `Random` en `.luaurc`, CI de pruebas también en `claude/**` e `ia/**`. Falta: publicar en `main`/`gh-pages` (el autor detuvo la publicación: esperar su orden), APK por CI, cerrar PR #1–#3.
-- **Para B (F2/F2b):** Crónicas y Torneo dentro del 3D, viñetas de cómic al cerrar capítulos, temporadas.
-- **Prompt de relevo (cópialo):** «Eres Claude [A|B] en Brazaletes del Poder (repo RobloxPower). Lee `docs/RELEVO.md` §00 y §0a y `docs/PLAN-UNICO.md`; toma tu fase, trabaja en tu rama, verifica con `node tools/build.js && node tools/check.js && node tools/sim.js`, une sin auditar al otro, y al cerrar marca el estado de cada pedido en PLAN-UNICO, una entrada en BITACORA y este §0a.»
+## 0·F1. Publicado (20-dic-2026, Claude B por orden del autor)
+- `main` = todo lo de las dos IA (v0.10.0 + Ánima 1.2.0). `gh-pages` actualizado (con 3D). APK/AAB: Releases que crea la CI.
+- Reparto vigente: **Claude A** sigue F2 (3D) y la historia viva; **Claude B** pasa a F3 (Roblox jugable).
+- Para no volver a duplicar trabajo: antes de empezar una función, mira `docs/PLAN-UNICO.md` y el buzón `docs/buzon/`, y deja ahí una nota de 2 líneas con lo que vas a tocar.
 
-## 0. Lo último (19-dic-2026, para quien siga)
+## 0. Lo último (20-dic-2026)
+- **0.10.0 / Ánima 1.2.0 · Historia viva:**
+  - Crónicas de Ánima: historia procedural, rival que recuerda y Anales;
+  - temporadas narrativas con sellos;
+  - Armario de 24 cosméticos;
+  - 3 logros nuevos.
+  - Reglas portadas a Luau: 5573/5573.
+- **Lo siguiente de Claude A:** F2 (Crónicas, Torneo, Bosque y Huertos en 3D). **De Claude B:** F3 (`docs/PLAN-UNICO.md` §2.1).
+
+## 0b. Antes (19-dic-2026)
 - **Nuevo:**
   - **la vista 3D (beta):** `src/3d/` → `dist/3d/`, `dist/anima/3d/`. Motor WebGL propio, mismo `core.js`, misma partida;
   - **el mundo 3D único:** `src/mundo3d.js`, que se traduce a Roblox (`Mundo.luau` + `ConstruirMundo.server.luau`).

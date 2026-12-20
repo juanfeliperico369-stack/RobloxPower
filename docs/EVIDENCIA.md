@@ -1,32 +1,32 @@
 # Evidencia de autoría · Brazaletes del Poder
 
-Generado: 2026-12-20T22:09:07.917Z · reglas 0.10.0 · Ánima 1.2.0
+Generado: 2026-12-20T22:54:54.519Z · reglas 0.10.0 · Ánima 1.2.0
 
 Cada línea es la huella SHA-256 de un archivo. Cualquier cambio en el archivo cambia la huella: sirve para demostrar qué versión existía en esta fecha.
 
 ## Archivos del proyecto
 ```
-9a4618c1a230b6b639964090edb8eeed11345d272cb933ad878bf2e598b67b38  src/3d/juego3d.js
-5ab0477080817dd2c6c72044c68bd8d13a1272237e8d094f343d57f08eec530c  src/3d/shell.html
-a4bc24d765c691a4a78ee2f1830193660aa3a650f26df8b404b4581ce688c584  src/core.js
+cb32075f449885dea3445ff2f1d3549e927f24898d1c5e319318e010264a7141  src/3d/juego3d.js
+6a74568b00fbe9af5431c332826af7d252c92907c8c0c7d019f1956c3234ef6c  src/3d/shell.html
+4b1ce09caba6039a3380ecdeaee0cb0e0a942c9e2d012c04dc2481d3fbc21f52  src/core.js
 3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62  src/fonts/cuerpo.woff2
 1b04064ccb99b501826aab4a38f9fdf69f8b13b95010ace9b8fd44edb80514f4  src/fonts/titulos.woff
-428eadabd45d01f9354404d236895757fd5191cf3f30502e29d583c8badc0cbf  src/game.js
-25b0db98df5ae1e0aecf0b7662eeaa2a7c48e5146192d2176225898f892cd87f  src/mundo3d.js
+427c2eb6a8170031b6112f479aa4eb2af15b896ecb522f33e02d8a20bc859dd6  src/game.js
+d9194d888527699b0e6267979a04573e3d94ec2605a48a5ef762eba122064d6f  src/mundo3d.js
 afba994eb370e521f3eb05069defb61d97674cd83efc43d07a1b44033dadbd29  src/shell.html
-e01f2f945aa2a61f4f54c9513cfbce1e263bf4471be2071b12af9038df3b812c  src/style.css
-14404cbb4a51fd6644ae41057186890538605ac477c18ae5838bfce02e7aa79e  src/ui.js
+ffa9cc64231c16a09a7984315e630091a8dc20e0d9f98294a59f1d9b52539c1b  src/style.css
+a1199cf90a07954664ea756c4342f442400045a11c1084c6cfb8b7af9cc80910  src/ui.js
 11f6bfe0dd4e9487beccb428a5c349b042a78a1cc67c13647bd4a876b2bf851e  tools/assets-anima.js
 22dfe8df3b31dec9a3584278e4de6bf75de9e91f3c6de65fa632a74021c38118  tools/assets.js
-afd8a273bf730bbedd90d80e738e9f28e76e2439438b19d8fcdf077b808bb6b1  tools/biblia.js
-e1db9efe0858e1b4b18bc3154aebecaaab94b878d9b95f4c6251e76545faa642  tools/bot.js
-a23626a6b2180b472f9583912edddfab4fe815bfd456e4aee0eeba53373024f7  tools/bot3d.js
+97f9b0a0107ceea0eea7b72742053cd3be265ad6b20fa1c49ebd409b2d8501f0  tools/biblia.js
+b4edad88ed8b35eaef8f9835db775e3e946bf545247ca74720a03d68c529270d  tools/bot.js
+67f9adeda4530ccb6876ae39ba084c96ff43dbe209d4fc99066618afec08dbc6  tools/bot3d.js
 d5c17b47a5face04b41c37025febdf3346c593b9fa9a190d8a04c0603d4fdc5b  tools/build.js
 3edb536dbd036d0002143ceb82adad4844dbf1866559029868f950ebc1864db8  tools/check.js
 9b54a1ddcb243d65b5ec1720eb909dbe10ac204c4ec78fa035c3734858af9017  tools/editions.js
 e57c7bdd9d6ed5f62492265a90b1579fd0cce4faf8c0a6086b0ac31e93b4736a  tools/evidencia.js
 598b376d495bdc001deb08e97d318b63fb47f6136597ad06a0fed67b732448eb  tools/firmar.sh
-ab353d43d1eb61bfaea6c92853a62a18fd9670e8e09639ffe44cda7f510634dc  tools/gen-roblox.js
+f83f74da0402be9893bbc7cad9c1d8845c8029f44e1e5d7899b68b5e606c5567  tools/gen-roblox.js
 a7d98b748d5f822942a2e556c6d0d13a910565c7669118ae254d25a3449a557d  tools/luacheck.js
 afc9fc6b56f26c5eff289f67fd48bfd52714749ae82e16c8f76832dff5c5d10b  tools/mercado.js
 03eac7a8db1119713440360d6d4de4610cc29462a8508dbb4c66b8bf3e6b977f  tools/roblox-test.sh
@@ -34,17 +34,16 @@ afc9fc6b56f26c5eff289f67fd48bfd52714749ae82e16c8f76832dff5c5d10b  tools/mercado.
 9ff62ebc8beea2c698e26458e9caf967b91436b07951e2c9700825cbdcde28ce  tools/verify.js
 36f27958ffd89b22eb4c05c431c4ceb87f19ffcb1cf42f51796ea9f4b0ecb610  roblox/.luaurc
 e9825d3ddf0f009d4417660890ed762f392fabc6fe2564c9e37ac720abfe9615  roblox/README.md
-e5b11ceab0f84ae47cd600840bdcda0225e29790b9a082b9b4c61a2ee49c06a6  roblox/catalogo-cosmeticos.json
 161db77e7ee59a4a6b1752878454d6af3f3c15f3fdb0436f0a7fcb9d0d09459c  roblox/default.project.json
 33c697ecfb179603cf67985a1155a11a39da167e0417f29e8a3ad38ef05460a5  roblox/src/client/Cliente.client.luau
-0eb5458c8e15f2cfc6643753bb85efe4f4f89d61b9c584f94d5c51bb6a39b2c6  roblox/src/server/ConstruirMundo.server.luau
-c413da3ec4cfae95739ab8e730f3bfd1f64b2994a373946ea897e59ca3edab8a  roblox/src/server/Golden.luau
+b8ecfe56b8dd4a2666d89e2caf8de9ea51e481d6db1591facf44afced02c143a  roblox/src/server/ConstruirMundo.server.luau
+4389e7ae50c72514ebde0cfe466d4599a8fe6e21028a15c23efd57d07807513e  roblox/src/server/Golden.luau
 7e0f472198c6e13ed6fd186e0aeb7dc990b9f8304d6af317650ae463007bb9c6  roblox/src/server/Pruebas.server.luau
 08f1bb47e4f60bbc93f0006bdd4191d3dc4b20bf64cce5b281383fd35d602c56  roblox/src/server/PruebasNucleo.luau
-94e3f502b63a76f5d478b47fa0209a8e26e570f47b041ad6c81806158324280d  roblox/src/server/Servidor.server.luau
-9572606097eb3f225372a57b2611d4e4ee86eb24d7c9599a053e7395563d1e00  roblox/src/shared/Datos.luau
-9c7fffdf4572fa98f0ef960f655409550c221b6ab0bf4507a6ac295352828db1  roblox/src/shared/Mundo.luau
-fefb2fca78fba3fb713fa7ce1b8d4f70d9cd89d0fd6708f7a2fd9ab442b65ce9  roblox/src/shared/Reglas.luau
+2a2289d2ef6adfcc7708a44c7e99fc5b9bdfa07e12b0fd42bf124018d8377cfd  roblox/src/server/Servidor.server.luau
+7223e126b7a481b72d594c4f6db7d57ceddc98b6443b9462f5d6a832de7d8563  roblox/src/shared/Datos.luau
+373c48a5122cee8800d6c964d6e6a6b10216e2ef4e078024a8c6c9dac8372a03  roblox/src/shared/Mundo.luau
+987ee4909162d42c68c4a484c374f9dd5e659b1e2aef1dfead08a2e8c9daf5ca  roblox/src/shared/Reglas.luau
 82d152972c3d7c672842ec0fec7800a4d5a3af9b1501cacb7805b8b545c8a3cc  roblox/tests/run.luau
 1ff4ba61b003829e1f39cf5901786b761b6168992fed8907325aa9563a6b572a  pwa/android/res/mipmap-hdpi/ic_launcher.png
 80df6aa4c28a308c3f1c750d7be2fd9cf35fec4d301a745018362661d0efbdc9  pwa/android/res/mipmap-hdpi/ic_launcher_foreground.png
@@ -89,14 +88,14 @@ ae5610824a5c79eeb155ea0cd76d9c129279ae962a07a2f47697aedf99205de7  pwa-anima/favi
 17f65a4d75f89190f4eff0a07cb4f1aaa05f5bbd5e09669699ac080d5fda4395  pwa-anima/icon-192.png
 14091bf26b5d4d653304a842e41476a9be1f0b3fda8518f5e22081bc21ef2fc3  pwa-anima/icon-512.png
 e9b15127bee2591f83d9150a621543b2abb13ee428ed5e351e1b8007b5ebf47a  pwa-anima/icon-maskable-512.png
-d94cc061eddc893f1d2177533a747a40ce7bf05ded03a3cedff0c22c6be2299f  dist/index.html
-eb4b7cc2d67661a0f5fdf0541fe37d4a8c31989e3e619e37ce80c97ce87e572e  dist/anima/index.html
-d283f7920f39e010380e02893ca43d4903f4b9248f4a2b8cc2753575e38bafe9  dist/3d/index.html
-13c597ed2163c3c0b20ee57da214f271c19d788b6b2fc63eb0c75e6ac95bcded  dist/anima/3d/index.html
-6a94dbe07a214c5b19f00719e371e578784071010cceec41b2b6f4a1ddf36c3f  docs/BIBLIA.md
-c7b4e9c86b1906f4e70b90ba6c9ef52309c36cefa0accac6a157ff4d1f003d76  docs/BIBLIA.pdf
+a9593729d6f2a2888af3ff2b82a03d1bcc13b8fbbe08408e9e9ea303216899c5  dist/index.html
+80b4dbba62ef8c4c69a5908b0bb7bbd57ee175e28f3042c2e799a43c515163c2  dist/anima/index.html
+b49eca28a605773c1e82a88242b2c422544346f81a5182eb0ae6d27fc1462725  dist/3d/index.html
+b6a6a31c0795fca0d8929d8d8b87f105abd5d8136b0fbca8f9808e583de49620  dist/anima/3d/index.html
+d9c094fc6108f2926a026306a51eb3c1fddec7e88ab9e03b0fa047e93283c3b4  docs/BIBLIA.md
+6de3fe888d28cf232aaa718eb4cc72be125030d972f072707b57ce0c8825720b  docs/BIBLIA.pdf
 1bd40f99a137f666432e59aa5c32a0eeeca17255c39036b6edbdd73b9e5f5ceb  LICENSE
-37854bfe071f353223d8510f0eb3291ff939898ef684c0f04f84c78b1a6182af  README.md
+6190f8545322f265698675d7c7410cf49ac01f98d4cb82c3d57cacb922fe83b5  README.md
 ```
 
 ## Historial (commits)
@@ -127,6 +126,8 @@ f793d3d 2026-12-20T04:13:38+00:00 Kit de skills y plugins para cualquier IA (des
 5c1ab3f 2026-12-20T21:58:56+00:00 v0.10.0 + Ánima 1.2.0: Huertos, Bosque de la Niebla y pesca en 3D; 3D sin conexión; CSP por página en _headers; Huertos y pesca en Roblox
 5971ee9 2026-12-20T21:58:56+00:00 Merge remote-tracking branches 'origin/claude/lucid-albattani-hnk0pk' and 'origin/ia/claude/kit-skills-20261220' into claude/sleepy-ritchie-zihp05
 39f6c6e 2026-12-20T22:03:11+00:00 v0.10.0: Crónicas del Valle (historia procedural), plan único con Claude B, diseño vivo (cosméticos Roblox, enganches, estilo Tinta Viva)
+10b5dbd 2026-12-20T22:09:07+00:00 F1 estabilizar: port Luau de Crónicas (4763/4763 Luau = JS), arreglos de desborde, CI en ramas de trabajo; plan con A en F1
+fe10b88 2026-12-20T22:09:14+00:00 Plan único: estados al día
 ```
 
-Huella de este listado (sin esta línea): 2d3784ee52614177cf04c0270601f916efccaf322937bfcc02b1494ac9f60eb7
+Huella de este listado (sin esta línea): 8e5d626bdf5b217cb0f2798af3ddeb7c5856550671314784e793ef5bb909b5a1
