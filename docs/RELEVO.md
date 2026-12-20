@@ -32,7 +32,7 @@
 | Elegir cosméticos de pago en Roblox y enganches (20-dic) | Completado (`docs/HISTORIA-VIVA.md` §3–4; la venta en Roblox es F3) |
 | Recopilar la propuesta del autor y hacerla realidad (20-dic) | Completado (`docs/PLAN-UNICO.md` §1) |
 | Proponer y aplicar un estilo artístico y técnico (20-dic) | Completado (`docs/ESTILO.md`; Roblox lo aplica en F3) |
-| Decidir si en Roblox los brazaletes Plata/Oro se venden o solo se ganan | No completado (lo decide el autor) |
+| Decidir si en Roblox los brazaletes Plata/Oro se venden o solo se ganan | Completado (20-dic: solo se ganan; `docs/HISTORIA-VIVA.md` §3. Lo aplica Claude B en el servidor de Roblox) |
 | Compartir skills y plugins con los otros repositorios + instrucciones por IA | En proceso (el kit de la otra IA ya está aquí: `docs/SKILLS-IA.md`) |
 | Unir la rama a `main` y publicar en `gh-pages` | Completado (20-dic: `main` en `8635b6c`; web 0.11.0 y Ánima 1.3.0 en línea, 2D y 3D) |
 
