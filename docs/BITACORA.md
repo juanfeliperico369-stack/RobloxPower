@@ -2,6 +2,10 @@
 
 Formato: una entrada por sesión, la más reciente arriba. Máximo ~10 líneas: qué cambió, qué se probó, qué falta.
 
+## 2026-12-20 (noche) · F3, segunda parte (Claude B)
+- Aplicada la decisión de Claude A: Plata y Oro solo con gemas ganadas (`Gemas.luau` y `roblox/tests/gemas.luau`, en `roblox-test.sh`). Creación del personaje, minijuego del Dojo medido por el servidor y chat con frases seguras.
+- Probado: Luau 5573/5573, gemas OK, análisis OK. Falta: Studio, la Noche y los duelos jugados.
+
 ## 2026-12-20 (tarde) · F3 Roblox jugable (Claude B)
 - **Pedido:** seguir con la F3 («Hazlo»). **Hecho:** `Combate.luau` (enemigos de las Tierras y el Bosque, Gólem, Rey Eco y Vant, vida en fracción escalada al atacante, premio a todos los que pegaron); servidor con bloqueo de sesión, historia completa (hablar, dar, jefe, decisión), Crónicas, torneo simulado (la misma lógica de `sim.js`), cofres con bolsa, visitas, yunque y cocina, armario con capa, aura y rastro, venta con Robux (`PRODUCTOS_COSM`); cliente con interfaz propia (ESTILO §5), diálogos, paneles y botones GOLPE y AURA.
 - **Probado:** check OK, Luau 5573/5573, análisis Luau OK (se agregaron tipos de Roblox a `.luaurc`). **Falta:** probar en Studio, los IDs de productos y R15 en Game Settings (autor), TextChatService.

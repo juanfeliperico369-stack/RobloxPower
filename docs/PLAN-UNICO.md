@@ -44,7 +44,7 @@ Lo que ya está listo para usar:
 - `Datos.luau`, con `COSM`, `TEMPS` y `HILOS`.
 - `Mundo.luau` y `ConstruirMundo.server.luau`.
 
-Estado al 20-dic (Claude B): **Completado** en código: puntos 2 (combate en el servidor, `Combate.luau`; R15 se activa en Game Settings), 3 (interfaz propia), 4 (Crónicas), 5 (venta: faltan solo los IDs de los Developer Products) y 7 (bloqueo de sesión). **En proceso:** 6 (PolicyService oculta Robux; faltan TextChatService con frases seguras y el cuestionario). **No completado:** 1 (probar en Studio) y 8. Además: historia completa, torneo simulado en el servidor y cofres del Bosque. Detalle en `roblox/README.md`.
+Estado al 20-dic (Claude B): **Completado** en código: puntos 2 (combate en el servidor, `Combate.luau`; R15 se activa en Game Settings), 3 (interfaz propia), 4 (Crónicas), 5 (venta: faltan solo los IDs de los Developer Products) y 7 (bloqueo de sesión). **En proceso:** 6 (PolicyService oculta Robux y el chat tiene frases seguras; falta el cuestionario, que hace el autor). También: Plata y Oro solo con gemas ganadas (decisión del 20-dic), creación del personaje y minijuego del Dojo. **No completado:** 1 (probar en Studio) y 8. Además: historia completa, torneo simulado en el servidor y cofres del Bosque. Detalle en `roblox/README.md`.
 
 Lo que falta:
 1. **Probar `ConstruirMundo` en Roblox Studio** y ajustar escala y luz.
