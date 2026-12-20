@@ -1668,5 +1668,231 @@ return {
 			c = 9000,
 			d = "El aura fluye: +50% de aura por golpe y poder especial +10%."
 		}
-	}
+	},
+	CRON = {{
+			k = "niebla",
+			z = "bosque",
+			req = 7,
+			o = {
+				k = "chest"
+			},
+			n = 2,
+			w = {"tobias", "pip", "rosa", "dax"},
+			t = {"Lo que quedó en la niebla", "El encargo del bosque"},
+			obj = {"la caja de herramientas de su abuelo", "el farol de la feria", "un cuaderno lleno de dibujos"},
+			a = {"Dejé {OBJ} en el Bosque de la Niebla cuando las sombras me persiguieron.", "Tú sabes moverte allá adentro. Trae {N} cofres y seguro {OBJ} está en alguno."},
+			g = {{
+					x = "Entre los cofres aparece {OBJ}… y una nota de otro viajero que también lo busca para su familia.",
+					A = {"Dejar la nota y avisarle", "le devolviste {OBJ} y avisaste al otro viajero"},
+					B = {"Entregarlo y cobrar el rescate", "cobraste el rescate de {OBJ}"}
+				}, {
+					x = "Encuentras {OBJ}, pero está roto. En el taller de las Tierras pueden arreglarlo, si pagas.",
+					A = {"Pagar el arreglo", "pagaste para que {OBJ} volviera entero"},
+					B = {"Entregarlo así y cobrar", "entregaste {OBJ} roto pero a tiempo"}
+				}},
+			i = 0
+		}, {
+			k = "lobos",
+			z = "tierras",
+			req = 2,
+			o = {
+				k = "kill"
+			},
+			n = 8,
+			w = {"kira", "rosa", "sol", "pip"},
+			t = {"Ecos en el camino", "La ronda de la tarde"},
+			obj = {"el camino de los Huertos", "la escuela de la Plaza", "el puente de las Tierras"},
+			a = {"Los Ecos rondan {OBJ}. Los niños ya no quieren salir.", "Derrota {N} enemigos en las Tierras Rotas y la gente volverá a caminar tranquila."},
+			g = {{
+					x = "Al caer el último Eco, su luz se queda flotando, como si no supiera adónde ir.",
+					A = {"Acompañar la luz al Dojo", "guiaste una luz perdida hasta el Dojo"},
+					B = {"Guardar la chispa para ti", "te quedaste con la chispa del Eco"}
+				}, {
+					x = "Una patrulla del Consejo llega tarde y quiere el crédito de tu trabajo.",
+					A = {"Dejar que lo cuenten como suyo", "dejaste que la patrulla se llevara el crédito"},
+					B = {"Pedir la recompensa del Consejo", "cobraste la recompensa del Consejo"}
+				}},
+			i = 1
+		}, {
+			k = "feria",
+			z = "huertos",
+			req = 5,
+			o = {
+				k = "harvest"
+			},
+			n = 6,
+			w = {"rosa", "tobias", "pip"},
+			t = {"La feria de los domingos", "Mesa para todos"},
+			obj = {"la feria de la Plaza", "el comedor de la escuela", "la fiesta del barrio"},
+			a = {"Se acerca {OBJ} y no hay verduras suficientes.", "Cosecha {N} veces en los Huertos del Valle. El Espíritu hace crecer la tierra."},
+			g = {{
+					x = "Sobran canastos. Unos vecinos que vienen de lejos no tienen con qué pagar.",
+					A = {"Regalar lo que sobra", "regalaste la cosecha que sobró"},
+					B = {"Venderlo a buen precio", "vendiste la cosecha extra"}
+				}, {
+					x = "Un comerciante de Ciudad Forja ofrece comprarlo todo antes de la feria, al doble.",
+					A = {"Cumplir con la feria", "cumpliste con {OBJ} aunque te ofrecían el doble"},
+					B = {"Vender al comerciante", "le vendiste la cosecha al comerciante"}
+				}},
+			i = 2
+		}, {
+			k = "fuente",
+			z = "plaza",
+			req = 2,
+			o = {
+				k = "fish"
+			},
+			n = 4,
+			w = {"pip", "nima", "heraldo"},
+			t = {"Peces para el acuario", "Lo que guarda la fuente"},
+			obj = {"el acuario de la escuela", "la fuente del Ágora", "la vitrina del Heraldo"},
+			a = {"Queremos llenar {OBJ} con peces de la fuente.", "Pesca {N} peces. Dicen que un buen lanzamiento atrae a los raros."},
+			g = {{
+					x = "Uno de los peces brilla como un brazalete pequeño. Nima dice que es muy viejo.",
+					A = {"Devolverlo al agua", "devolviste al agua el pez más viejo de la fuente"},
+					B = {"Llevarlo a la vitrina", "llevaste el pez antiguo a la vitrina"}
+				}, {
+					x = "Los niños quieren poner nombre a los peces; un coleccionista los quiere sin nombre, para revenderlos.",
+					A = {"Dejar que los niños los nombren", "dejaste que los niños nombraran los peces"},
+					B = {"Vender al coleccionista", "vendiste los peces al coleccionista"}
+				}},
+			i = 3
+		}, {
+			k = "herraduras",
+			z = "forja",
+			req = 2,
+			o = {
+				k = "anvil"
+			},
+			n = 40,
+			w = {"tobias", "dax", "sol"},
+			t = {"Golpes a tiempo", "El pedido del Consejo"},
+			obj = {"herraduras para la patrulla", "bisagras para la escuela", "clavos para el puente"},
+			a = {"Me llegó un pedido de {OBJ} y el yunque no da abasto.", "Golpea el yunque {N} veces en Ciudad Forja. Trabajo honesto, paga honesta."},
+			g = {{
+					x = "Terminas antes de tiempo. Un aprendiz te pide que le enseñes el ritmo del martillo.",
+					A = {"Enseñarle", "le enseñaste el ritmo del martillo a un aprendiz"},
+					B = {"Cobrar y seguir", "cobraste a tiempo y seguiste tu camino"}
+				}, {
+					x = "El metal que mandó el Consejo es de mala calidad. Puedes usarlo o pagar uno mejor.",
+					A = {"Pagar el metal bueno", "pagaste de tu bolsillo un metal mejor"},
+					B = {"Usar el que hay", "usaste el metal que había"}
+				}},
+			i = 4
+		}, {
+			k = "aprendiz",
+			z = "dojo",
+			req = 2,
+			o = {
+				k = "train",
+				st = "fue"
+			},
+			n = 40,
+			w = {"ren", "kira", "pip"},
+			t = {"El saco del aprendiz", "Fuerza prestada"},
+			obj = {"un aprendiz que no se atreve", "la hija del panadero", "un chico de las Tierras Rotas"},
+			a = {"Tengo {OBJ} que no cree en su propia fuerza.", "Golpea el saco {N} veces a su lado. A veces basta con que alguien empiece."},
+			g = {{
+					x = "Tu compañero de entrenamiento te pide la revancha… y se nota que quiere ganar.",
+					A = {"Dejarlo ganar esta vez", "dejaste ganar a tu compañero para darle confianza"},
+					B = {"Pelear en serio", "peleaste en serio y le enseñaste a perder"}
+				}, {
+					x = "La familia quiere pagarte las clases. No tienen mucho.",
+					A = {"No cobrar", "enseñaste sin cobrar"},
+					B = {"Aceptar el pago", "aceptaste el pago de la familia"}
+				}},
+			i = 5
+		}, {
+			k = "kata",
+			z = "dojo",
+			req = 3,
+			o = {
+				k = "perf",
+				st = "tec"
+			},
+			n = 6,
+			w = {"ren", "nima"},
+			t = {"La kata olvidada", "Precisión"},
+			obj = {"una kata que nadie practica", "la kata de la grulla vieja", "la primera kata del Dojo"},
+			a = {"Encontré los pasos de {OBJ} en un pergamino.", "Logra {N} katas perfectas y veremos si todavía tiene sentido."},
+			g = {{
+					x = "Al terminar, entiendes que la kata se hace en pareja. Ren pregunta si la enseñarás.",
+					A = {"Enseñarla en la Plaza", "enseñaste {OBJ} en la Plaza"},
+					B = {"Guardarla para ti", "guardaste {OBJ} como técnica propia"}
+				}, {
+					x = "Un visitante quiere copiar el pergamino para venderlo en otras ciudades.",
+					A = {"Dejar que lo copie gratis", "dejaste que el pergamino se copiara gratis"},
+					B = {"Venderle una copia", "vendiste una copia del pergamino"}
+				}},
+			i = 6
+		}, {
+			k = "cocina",
+			z = "plaza",
+			req = 3,
+			o = {
+				k = "cook"
+			},
+			n = 5,
+			w = {"rosa", "pip", "sol"},
+			t = {"Pan para la Noche", "La receta de la abuela"},
+			obj = {"los que vuelven del torneo", "la vigilia del Coliseo", "el cumpleaños de Pip"},
+			a = {"Mañana es {OBJ} y la panadería está sola.", "Completa {N} rondas de cocina en la Panadería. Sin prisa, con cariño."},
+			g = {{
+					x = "Te quedó un pan perfecto. Rosa dice que es igual al que hacía su madre.",
+					A = {"Dárselo a Rosa", "le diste a Rosa el pan que le recordó a su madre"},
+					B = {"Venderlo en la feria", "vendiste el pan perfecto en la feria"}
+				}, {
+					x = "Un concursante que perdió en el torneo mira el pan desde la puerta, sin entrar.",
+					A = {"Invitarlo a la mesa", "invitaste a la mesa a alguien que había perdido"},
+					B = {"Seguir con el pedido", "cumpliste el pedido a tiempo"}
+				}},
+			i = 7
+		}, {
+			k = "obra",
+			z = "forja",
+			req = 4,
+			o = {
+				k = "build"
+			},
+			n = 3,
+			w = {"tobias", "dax", "sol"},
+			t = {"Techo para el taller", "Ladrillo a ladrillo"},
+			obj = {"el taller de los aprendices", "la escuela del valle", "la casa de una familia nueva"},
+			a = {"Queremos levantar {OBJ} y faltan manos.", "Mejora {N} edificios o parcelas. Lo que construyes trabaja por todos."},
+			g = {{
+					x = "Queda un espacio libre. Los niños quieren un patio; el Consejo, una bodega.",
+					A = {"Hacer el patio", "dejaste un patio para los niños en {OBJ}"},
+					B = {"Hacer la bodega", "construiste una bodega en {OBJ}"}
+				}, {
+					x = "Al terminar, ponen una placa con tu nombre. Puedes cambiarla por los nombres de todos.",
+					A = {"Poner los nombres de todos", "pusiste los nombres de todos en la placa"},
+					B = {"Dejar tu nombre", "dejaste tu nombre en la placa"}
+				}},
+			i = 8
+		}, {
+			k = "colecta",
+			z = "plaza",
+			req = 4,
+			o = {
+				k = "oro"
+			},
+			n = 0,
+			w = {"heraldo", "sol", "nima", "tobias"},
+			t = {"La colecta del puente", "Monedas para el faro"},
+			obj = {"el puente de las Tierras Rotas", "el faro del Coliseo", "la biblioteca del Ágora"},
+			a = {"El Consejo junta oro para {OBJ}.", "Gana {N} de oro con tu trabajo y aporta lo que puedas."},
+			g = {{
+					x = "Falta poco. Alguien propone cobrar peaje para siempre a quien use {OBJ}.",
+					A = {"Que sea gratis", "pediste que {OBJ} fuera gratis para todos"},
+					B = {"Que cobren peaje", "apoyaste el peaje de {OBJ}"}
+				}, {
+					x = "Sobra oro de la colecta. Hay que decidir qué hacer con él.",
+					A = {"Una fiesta para el valle", "usaste lo que sobró para una fiesta del valle"},
+					B = {"Devolverte tu parte", "recuperaste tu parte de la colecta"}
+				}},
+			i = 9
+		}},
+	CRON_REQ = 2,
+	CRON_ECO = {{"Todavía me acuerdo de cuando {M}. Por eso te busqué a ti.", "Desde que {M}, en el valle se habla bien de ti."}, {"Me contaron que {M}. Cada quien hace lo suyo… pero esta vez te pido algo distinto.", "Sé que {M}. No te juzgo: necesito a alguien que cumpla."}},
+	CRON_AM = {{-99, "receloso"}, {-2, "tranquilo"}, {3, "esperanzado"}, {8, "unido"}}
 }

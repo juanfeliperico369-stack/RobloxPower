@@ -1,6 +1,6 @@
 # Evidencia de autoría · Brazaletes del Poder
 
-Generado: 2026-12-20T22:03:11.538Z · reglas 0.10.0 · Ánima 1.2.0
+Generado: 2026-12-20T22:09:07.917Z · reglas 0.10.0 · Ánima 1.2.0
 
 Cada línea es la huella SHA-256 de un archivo. Cualquier cambio en el archivo cambia la huella: sirve para demostrar qué versión existía en esta fecha.
 
@@ -8,7 +8,7 @@ Cada línea es la huella SHA-256 de un archivo. Cualquier cambio en el archivo c
 ```
 9a4618c1a230b6b639964090edb8eeed11345d272cb933ad878bf2e598b67b38  src/3d/juego3d.js
 5ab0477080817dd2c6c72044c68bd8d13a1272237e8d094f343d57f08eec530c  src/3d/shell.html
-6c693da0857f0c94e2c91f92bb334019c7c485fc1d8a3e98afbd062401589291  src/core.js
+a4bc24d765c691a4a78ee2f1830193660aa3a650f26df8b404b4581ce688c584  src/core.js
 3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62  src/fonts/cuerpo.woff2
 1b04064ccb99b501826aab4a38f9fdf69f8b13b95010ace9b8fd44edb80514f4  src/fonts/titulos.woff
 428eadabd45d01f9354404d236895757fd5191cf3f30502e29d583c8badc0cbf  src/game.js
@@ -26,25 +26,25 @@ d5c17b47a5face04b41c37025febdf3346c593b9fa9a190d8a04c0603d4fdc5b  tools/build.js
 9b54a1ddcb243d65b5ec1720eb909dbe10ac204c4ec78fa035c3734858af9017  tools/editions.js
 e57c7bdd9d6ed5f62492265a90b1579fd0cce4faf8c0a6086b0ac31e93b4736a  tools/evidencia.js
 598b376d495bdc001deb08e97d318b63fb47f6136597ad06a0fed67b732448eb  tools/firmar.sh
-fb2e96a55e370d627c16f8c0e54a7be1b1df3bcc144f9c151979bd6e0a94e6d1  tools/gen-roblox.js
+ab353d43d1eb61bfaea6c92853a62a18fd9670e8e09639ffe44cda7f510634dc  tools/gen-roblox.js
 a7d98b748d5f822942a2e556c6d0d13a910565c7669118ae254d25a3449a557d  tools/luacheck.js
 afc9fc6b56f26c5eff289f67fd48bfd52714749ae82e16c8f76832dff5c5d10b  tools/mercado.js
 03eac7a8db1119713440360d6d4de4610cc29462a8508dbb4c66b8bf3e6b977f  tools/roblox-test.sh
 8e6701ae2f4d1380e7073d44454014fe47df4c6334f89ecc027cda8a94cddb0e  tools/sim.js
 9ff62ebc8beea2c698e26458e9caf967b91436b07951e2c9700825cbdcde28ce  tools/verify.js
-26446bf162d0be22e5ee0c1df3c2b701c01aefce50a2fe39892e55472fe4ac64  roblox/.luaurc
+36f27958ffd89b22eb4c05c431c4ceb87f19ffcb1cf42f51796ea9f4b0ecb610  roblox/.luaurc
 e9825d3ddf0f009d4417660890ed762f392fabc6fe2564c9e37ac720abfe9615  roblox/README.md
 e5b11ceab0f84ae47cd600840bdcda0225e29790b9a082b9b4c61a2ee49c06a6  roblox/catalogo-cosmeticos.json
 161db77e7ee59a4a6b1752878454d6af3f3c15f3fdb0436f0a7fcb9d0d09459c  roblox/default.project.json
 33c697ecfb179603cf67985a1155a11a39da167e0417f29e8a3ad38ef05460a5  roblox/src/client/Cliente.client.luau
 0eb5458c8e15f2cfc6643753bb85efe4f4f89d61b9c584f94d5c51bb6a39b2c6  roblox/src/server/ConstruirMundo.server.luau
-aa2506bf2caaa2753f7e2d8d1b59e1585c25008fe812309865c2fe6da1c43e60  roblox/src/server/Golden.luau
+c413da3ec4cfae95739ab8e730f3bfd1f64b2994a373946ea897e59ca3edab8a  roblox/src/server/Golden.luau
 7e0f472198c6e13ed6fd186e0aeb7dc990b9f8304d6af317650ae463007bb9c6  roblox/src/server/Pruebas.server.luau
 08f1bb47e4f60bbc93f0006bdd4191d3dc4b20bf64cce5b281383fd35d602c56  roblox/src/server/PruebasNucleo.luau
-292aff87c31c125c69f0a37630259a076ac932bb30a57848302fd5cf80118b94  roblox/src/server/Servidor.server.luau
-f7c6464f19224228cb89938fc7cb39e620a3e4289fa7c8624e5e47d2afd242b3  roblox/src/shared/Datos.luau
+94e3f502b63a76f5d478b47fa0209a8e26e570f47b041ad6c81806158324280d  roblox/src/server/Servidor.server.luau
+9572606097eb3f225372a57b2611d4e4ee86eb24d7c9599a053e7395563d1e00  roblox/src/shared/Datos.luau
 9c7fffdf4572fa98f0ef960f655409550c221b6ab0bf4507a6ac295352828db1  roblox/src/shared/Mundo.luau
-bed312075af8ea305060aca42ad59f0e7b3e058a7a69e25f70e55d0cea4d2c4f  roblox/src/shared/Reglas.luau
+fefb2fca78fba3fb713fa7ce1b8d4f70d9cd89d0fd6708f7a2fd9ab442b65ce9  roblox/src/shared/Reglas.luau
 82d152972c3d7c672842ec0fec7800a4d5a3af9b1501cacb7805b8b545c8a3cc  roblox/tests/run.luau
 1ff4ba61b003829e1f39cf5901786b761b6168992fed8907325aa9563a6b572a  pwa/android/res/mipmap-hdpi/ic_launcher.png
 80df6aa4c28a308c3f1c750d7be2fd9cf35fec4d301a745018362661d0efbdc9  pwa/android/res/mipmap-hdpi/ic_launcher_foreground.png
@@ -89,10 +89,10 @@ ae5610824a5c79eeb155ea0cd76d9c129279ae962a07a2f47697aedf99205de7  pwa-anima/favi
 17f65a4d75f89190f4eff0a07cb4f1aaa05f5bbd5e09669699ac080d5fda4395  pwa-anima/icon-192.png
 14091bf26b5d4d653304a842e41476a9be1f0b3fda8518f5e22081bc21ef2fc3  pwa-anima/icon-512.png
 e9b15127bee2591f83d9150a621543b2abb13ee428ed5e351e1b8007b5ebf47a  pwa-anima/icon-maskable-512.png
-ff589506e54c9af28d7e1dd14a474f2ee3c191253c3de3a069c0de9443c0f217  dist/index.html
-258415309bc980ef1dfd49c50fa885e5dffa84b700e506da5f970e2a19a4b22f  dist/anima/index.html
-b69ad7c04dd33f03920998310d5c1979323079abda1607a1c046f437d19ba30f  dist/3d/index.html
-a21491639dac0c05beb8d0c2c3d5070fab1b48f57abe41b550eef92ee03202f3  dist/anima/3d/index.html
+d94cc061eddc893f1d2177533a747a40ce7bf05ded03a3cedff0c22c6be2299f  dist/index.html
+eb4b7cc2d67661a0f5fdf0541fe37d4a8c31989e3e619e37ce80c97ce87e572e  dist/anima/index.html
+d283f7920f39e010380e02893ca43d4903f4b9248f4a2b8cc2753575e38bafe9  dist/3d/index.html
+13c597ed2163c3c0b20ee57da214f271c19d788b6b2fc63eb0c75e6ac95bcded  dist/anima/3d/index.html
 6a94dbe07a214c5b19f00719e371e578784071010cceec41b2b6f4a1ddf36c3f  docs/BIBLIA.md
 c7b4e9c86b1906f4e70b90ba6c9ef52309c36cefa0accac6a157ff4d1f003d76  docs/BIBLIA.pdf
 1bd40f99a137f666432e59aa5c32a0eeeca17255c39036b6edbdd73b9e5f5ceb  LICENSE
@@ -126,6 +126,7 @@ a2f9c73 2026-12-19T14:01:30+00:00 v0.9.0 + Ánima 1.1.0: vista 3D propia y el mi
 f793d3d 2026-12-20T04:13:38+00:00 Kit de skills y plugins para cualquier IA (desde el motor, 20-dic)
 5c1ab3f 2026-12-20T21:58:56+00:00 v0.10.0 + Ánima 1.2.0: Huertos, Bosque de la Niebla y pesca en 3D; 3D sin conexión; CSP por página en _headers; Huertos y pesca en Roblox
 5971ee9 2026-12-20T21:58:56+00:00 Merge remote-tracking branches 'origin/claude/lucid-albattani-hnk0pk' and 'origin/ia/claude/kit-skills-20261220' into claude/sleepy-ritchie-zihp05
+39f6c6e 2026-12-20T22:03:11+00:00 v0.10.0: Crónicas del Valle (historia procedural), plan único con Claude B, diseño vivo (cosméticos Roblox, enganches, estilo Tinta Viva)
 ```
 
-Huella de este listado (sin esta línea): a1a38b5c518898be9b80d46449e27d507d1055afe5f3f00f1a1f36d4cd63c876
+Huella de este listado (sin esta línea): 2d3784ee52614177cf04c0270601f916efccaf322937bfcc02b1494ac9f60eb7

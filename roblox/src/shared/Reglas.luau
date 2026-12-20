@@ -154,7 +154,7 @@ function Reglas.newState(o)
 		stats = { fue = O.st.fue, tec = O.st.tec, esp = O.st.esp }, legado = 0, en = 100, hp = -1,
 		oro = O.oro, gemas = 10, chispas = 0,
 		brz = { { id = 1, el = el, t = 0, m = 0 } }, eq = 1, nid = 2,
-		gear = { fue = 0, tec = 0, esp = 0 }, elix = 0, tyc = {}, caja = 0, cos = { aura = 0, capa = 0 }, friends = {}, party = {}, side = {}, tips = {}, compras = {}, frag = {}, clan = { id = "", since = 0, week = 0, pts = 0, last = {} }, evt = "", ach = {}, fish = {}, farm = { p = { 0 }, lv = 0, auto = 0 }, trof = {}, house = { f = {} }, pet = "", style = "", styles = {},
+		gear = { fue = 0, tec = 0, esp = 0 }, elix = 0, tyc = {}, caja = 0, cos = { aura = 0, capa = 0 }, friends = {}, party = {}, side = {}, tips = {}, compras = {}, frag = {}, clan = { id = "", since = 0, week = 0, pts = 0, last = {} }, evt = "", ach = {}, fish = {}, farm = { p = { 0 }, lv = 0, auto = 0 }, trof = {}, house = { f = {} }, pet = "", style = "", styles = {}, cron = { n = 0, sk = 0, am = 0, rel = {}, h = {} },
 		zone = O.z, story = { i = 0, n = 0, seen = "" }, unlock = {}, ending = "",
 		daily = { day = "", q = {} },
 		cnt = { taps = 0, kills = 0, deaths = 0, oroTot = 0, play = 0, tours = 0, wins = 0, best = 0, cook = 0, harvest = 0, chest = 0 },
@@ -230,6 +230,7 @@ sanitize = function(d)
 	if type(d.title) ~= "string" or not titleOk(d.title) then d.title = "" end
 	if d.ending ~= "compartir" and d.ending ~= "corona" then d.ending = "" end
 	d.daily = cleanDaily(d.daily)
+	d.cron = Reglas.cronClean(d.cron)
 	local tr = {}
 	for _, x in ipairs(d.tours) do
 		if #tr < 20 and type(x) == "table" and isNum(x.d) and isNum(x.r) and isNum(x.pct) and isNum(x.lost) and isNum(x.p0) then
@@ -247,6 +248,7 @@ function Reglas.migrate(o)
 	local d = Reglas.newState({ origin = o.origin, name = o.name, seed = o.seed, el = el0, now = o.created })
 	merge(d, o)
 	if type(o.pend) == "table" and isNum(o.pend.r) then d.pend = o.pend end
+	if type(o.cron) == "table" and type(d.cron) == "table" then d.cron.cur = o.cron.cur end -- cur vale nil por defecto: merge no lo ve
 	for _, k in ipairs({ "tyc", "cos" }) do for q, v in pairs(d[k]) do if not isNum(v) or v < 0 then d[k][q] = 0 end end end
 	local brz = {}
 	for _, b in ipairs(d.brz or {}) do
@@ -395,6 +397,7 @@ function Reglas.ev(s, t, d)
 		local so = SIDEI[id]
 		if sq.s == 1 and so and match(so.o, t, d) then sq.n = sq.n + (t == "tourney" and 1 or nOr1(d.n)) end
 	end
+	if s.cron then Reglas.cronEv(s, t, d) end
 	if T(s.clan.id) then
 		local cp = 0
 		if t == "tourney" then cp = math.max(1, (101 - d.rank) / 5) else cp = (D.CLANPTS[t] or 0) * nOr1(d.n) end
@@ -601,6 +604,133 @@ local function giveReward(s, r)
 	if T(r.oro) then Reglas.addOro(s, r.oro) end
 	if T(r.gemas) then s.gemas = s.gemas + r.gemas end
 	if T(r.chispas) then s.chispas = s.chispas + r.chispas end
+end
+
+---------------------------------------------------------------- Crónicas del Valle (historia procedural; port fiel de core.js)
+-- Índices guardados (g, t, o) son base 0, como en JS: el texto se reconstruye igual en las dos plataformas.
+local CRONI = {}
+for _, c in ipairs(D.CRON) do CRONI[c.k] = c end
+Reglas.CRONI = CRONI
+local function i32(v) -- equivalente a (v | 0) de JS
+	if not isNum(v) then return 0 end
+	local x = trunc(v) % 4294967296
+	if x >= 2147483648 then x -= 4294967296 end
+	return x
+end
+local function isInt(v) return isNum(v) and math.floor(v) == v and math.abs(v) < 2147483648 end
+local function rep(str, a, b) -- split/join literal
+	local out, i = {}, 1
+	while true do
+		local j, k = string.find(str, a, i, true)
+		if not j then table.insert(out, string.sub(str, i)) break end
+		table.insert(out, string.sub(str, i, j - 1)); table.insert(out, b); i = k + 1
+	end
+	return table.concat(out)
+end
+function Reglas.cronOn(s) return s.story.i >= D.CRON_REQ end
+local function cronTxt(t, c, cur)
+	local w = D.NPC[cur.w]
+	return rep(rep(rep(t, "{OBJ}", c.obj[cur.o + 1] or ""), "{N}", isNum(cur.n) and Reglas.fmt(cur.n) or ""), "{W}", w and w.n or "")
+end
+local function cronObj(c, cur) local o = { k = c.o.k, n = cur.n }; if T(c.o.st) then o.st = c.o.st end; return o end
+function Reglas.cronMood(s)
+	local m = D.CRON_AM[1][2]
+	for _, a in ipairs(D.CRON_AM) do if s.cron.am >= a[1] then m = a[2] end end
+	return m
+end
+function Reglas.cronNew(s)
+	if not Reglas.cronOn(s) or s.cron.cur then return s.cron.cur end
+	local R = Reglas.mulberry(bit32.bxor(toU32(s.seed), imul(s.cron.n + 1, 2654435761), imul(s.cron.sk, 40503)))
+	local h = s.cron.h; local last = #h > 0 and h[#h].k or ""
+	local pool = {}
+	for _, c in ipairs(D.CRON) do if s.story.i >= c.req and c.k ~= last then table.insert(pool, c) end end
+	if #pool == 0 then return nil end
+	local c = pool[math.floor(R() * #pool) + 1]
+	local tot, ws = 0, {}
+	for i, w in ipairs(c.w) do local v = 1 + math.max(0, s.cron.rel[w] or 0) * 0.3; tot += v; ws[i] = v end
+	local x, w = R() * tot, c.w[1]
+	for i = 1, #ws do x -= ws[i]; if x < 0 then w = c.w[i]; break end end
+	local sc = 1 + math.min(s.cron.n, 16) * 0.12
+	local n = (c.o.k == "oro") and math.max(500, round(Reglas.prod(s) * 400 * sc)) or math.max(1, round(c.n * sc))
+	s.cron.cur = { k = c.k, w = w, g = math.floor(R() * #c.g), t = math.floor(R() * #c.t), o = math.floor(R() * #c.obj), n = n, p = 0, ph = 0 }
+	return s.cron.cur
+end
+function Reglas.cronEv(s, t, d)
+	local cur = s.cron.cur
+	if not cur or cur.ph ~= 0 then return end
+	local c = CRONI[cur.k]
+	if not c or not match(cronObj(c, cur), t, d) then return end
+	cur.p = math.min(cur.n, cur.p + (t == "oro" and d.n or nOr1(d.n)))
+	if cur.p >= cur.n then cur.ph = 1 end
+end
+function Reglas.cronSkip(s)
+	if not s.cron.cur or s.cron.cur.ph ~= 0 then return false end
+	s.cron.cur = nil; s.cron.sk = (s.cron.sk + 1) % 1e6; Reglas.cronNew(s)
+	return true
+end
+function Reglas.cronPremio(s, ch)
+	local r = s.cron.rel[s.cron.cur.w] or 0
+	local b = math.floor(math.max(0, r) / 3)
+	if ch == 0 then return { oro = round(120 + Reglas.prod(s) * 40), gemas = 4 + b, chispas = 3 } end
+	return { oro = math.floor(round(300 + Reglas.prod(s) * 120) * (1 + b * 0.1)), gemas = 1 + b }
+end
+function Reglas.cronChoose(s, ch)
+	local cur = s.cron.cur
+	if not cur or cur.ph ~= 1 or (ch ~= 0 and ch ~= 1) then return nil end
+	local r = Reglas.cronPremio(s, ch); giveReward(s, r)
+	s.cron.rel[cur.w] = clamp((s.cron.rel[cur.w] or 0) + (ch == 0 and 2 or 1), -10, 12)
+	s.cron.am = clamp(s.cron.am + (ch == 0 and 1 or -1), -10, 10)
+	table.insert(s.cron.h, { k = cur.k, w = cur.w, g = cur.g, t = cur.t, o = cur.o, c = ch })
+	if #s.cron.h > 40 then table.remove(s.cron.h, 1) end
+	s.cron.n += 1; s.cron.cur = nil; Reglas.cronNew(s)
+	return r
+end
+local function cronMem(f)
+	local c = CRONI[f.k]; if not c then return "" end
+	local G = c.g[f.g + 1]
+	return cronTxt((f.c == 1 and G.B or G.A)[2], c, f)
+end
+function Reglas.cronView(s)
+	local cur = s.cron.cur; if not cur then return nil end
+	local c = CRONI[cur.k]; local G = c.g[cur.g + 1]
+	local L = {}
+	for _, t in ipairs(c.a) do table.insert(L, cronTxt(t, c, cur)) end
+	for i = #s.cron.h, 1, -1 do
+		local f = s.cron.h[i]
+		if f.w == cur.w then table.insert(L, 1, rep(D.CRON_ECO[f.c + 1][(s.cron.n % 2) + 1], "{M}", cronMem(f))); break end
+	end
+	return { t = c.t[cur.t + 1], w = cur.w, who = D.NPC[cur.w].n, z = c.z, d = L, p = cur.p, n = cur.n, ph = cur.ph, giro = cronTxt(G.x, c, cur), A = G.A[1], B = G.B[1], rA = Reglas.cronPremio(s, 0), rB = Reglas.cronPremio(s, 1) }
+end
+function Reglas.cronLibro(s)
+	local base, out = s.cron.n - #s.cron.h, {}
+	for i, f in ipairs(s.cron.h) do
+		local c = CRONI[f.k]; local m = cronMem(f)
+		table.insert(out, { cap = base + i, t = c and c.t[f.t + 1] or "", who = D.NPC[f.w] and D.NPC[f.w].n or "", txt = string.upper(string.sub(m, 1, 1)) .. string.sub(m, 2) .. ".", c = f.c })
+	end
+	return out
+end
+local function cronFact(f)
+	if type(f) ~= "table" or type(f.k) ~= "string" then return false end
+	local c = CRONI[f.k]; if not c then return false end
+	local wOk = false; for _, w in ipairs(c.w) do if w == f.w then wOk = true end end
+	return wOk and isInt(f.g) and f.g >= 0 and f.g < #c.g and isInt(f.t) and f.t >= 0 and f.t < #c.t and isInt(f.o) and f.o >= 0 and f.o < #c.obj
+end
+function Reglas.cronClean(cr)
+	local d = { n = 0, sk = 0, am = 0, rel = {}, h = {}, cur = nil }
+	if type(cr) ~= "table" then return d end
+	d.n = clamp(i32(cr.n), 0, 1e6); d.sk = clamp(i32(cr.sk), 0, 1e6); d.am = clamp(i32(cr.am), -10, 10)
+	if type(cr.rel) == "table" then for k, v in pairs(cr.rel) do if type(k) == "string" and D.NPC[k] and isNum(v) then d.rel[k] = clamp(i32(v), -10, 12) end end end
+	if type(cr.h) == "table" then
+		local h = {}
+		for _, f in ipairs(cr.h) do if cronFact(f) and (f.c == 0 or f.c == 1) then table.insert(h, { k = f.k, w = f.w, g = f.g, t = f.t, o = f.o, c = f.c }) end end
+		while #h > 40 do table.remove(h, 1) end
+		d.h = h
+	end
+	local u = cr.cur
+	if cronFact(u) and isNum(u.n) and u.n >= 1 and isNum(u.p) and (u.ph == 0 or u.ph == 1) then
+		d.cur = { k = u.k, w = u.w, g = u.g, t = u.t, o = u.o, n = math.min(round(u.n), 1e15), p = clamp(u.p, 0, u.n), ph = u.ph }
+	end
+	return d
 end
 function Reglas.advance(s)
 	local st = D.STORY[s.story.i + 1]; giveReward(s, st.r)

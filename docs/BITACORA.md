@@ -2,6 +2,12 @@
 
 Formato: una entrada por sesión, la más reciente arriba. Máximo ~10 líneas: qué cambió, qué se probó, qué falta.
 
+## 2026-12-20 · F1 Estabilizar (Claude A)
+1. Port Luau de Crónicas del Valle (`cron*`, `cronClean` en migrate, `cronEv` en ev) y escenario guionizado en el Golden: **4763/4763 Luau = JS**, análisis sin errores (`Random` declarado en `.luaurc`).
+2. Arreglos encontrados por la paridad: el premio de las crónicas podía desbordar 32 bits (`| 0` → `Math.floor`); el texto de la memoria llamaba `fmt` sin número.
+3. CI de pruebas también en los push a `claude/**` e `ia/**`. Check y sim OK.
+4. Falta: publicar (`main`, `gh-pages`, APK por CI) cuando el autor lo ordene.
+
 ## 2026-12-20 · v0.10.0 + Ánima 1.2.0 · Mundo vivo (Claude A)
 1. Nuevo: **Crónicas del Valle**, historia procedural escrita a mano por piezas (10 temas, giros, dilemas sin castigo), memoria de decisiones, lazos por vecino y ánimo del valle; pestaña «Crónicas» con el libro del jugador. Guardado validado en `migrate()` (`cronClean`).
 2. Nuevo en 3D: Huertos (16 parcelas que crecen con `s.farm.p`, regar/cosechar/comprar), Bosque de la Niebla (la bruma se cierra, cofres, sombras que quitan la bolsa) y pesca en la fuente (lanzar → picada → tirar). En Roblox: estaciones de huerto y pesca (tirada en el servidor) y parcelas.

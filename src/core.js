@@ -688,7 +688,7 @@ var CRON_ECO = [['Todavía me acuerdo de cuando {M}. Por eso te busqué a ti.', 
                 ['Me contaron que {M}. Cada quien hace lo suyo… pero esta vez te pido algo distinto.', 'Sé que {M}. No te juzgo: necesito a alguien que cumpla.']];
 var CRON_AM = [[-99, 'receloso'], [-2, 'tranquilo'], [3, 'esperanzado'], [8, 'unido']];
 function cronOn(s) { return s.story.i >= CRON_REQ; }
-function cronTxt(t, c, cur) { return t.split('{OBJ}').join(c.obj[cur.o] || '').split('{N}').join(fmt(cur.n)).split('{W}').join(NPC[cur.w] ? NPC[cur.w].n : ''); }
+function cronTxt(t, c, cur) { return t.split('{OBJ}').join(c.obj[cur.o] || '').split('{N}').join(isNum(cur.n) ? fmt(cur.n) : '').split('{W}').join(NPC[cur.w] ? NPC[cur.w].n : ''); }
 function cronObj(c, cur) { var o = { k: c.o.k, n: cur.n }; if (c.o.st) o.st = c.o.st; return o; }
 function cronMood(s) { var m = CRON_AM[0][1]; for (var i = 0; i < CRON_AM.length; i++) if (s.cron.am >= CRON_AM[i][0]) m = CRON_AM[i][1]; return m; }
 function cronNew(s) {
@@ -707,7 +707,7 @@ function cronEv(s, type, d) {
   cur.p = Math.min(cur.n, cur.p + (type === 'oro' ? d.n : (d.n || 1))); if (cur.p >= cur.n) cur.ph = 1;
 }
 function cronSkip(s) { if (!s.cron.cur || s.cron.cur.ph !== 0) return false; s.cron.cur = null; s.cron.sk = (s.cron.sk + 1) % 1e6; cronNew(s); return true; }
-function cronPremio(s, ch) { var r = s.cron.rel[s.cron.cur.w] || 0, b = Math.floor(Math.max(0, r) / 3); return ch === 0 ? { oro: Math.round(120 + prod(s) * 40), gemas: 4 + b, chispas: 3 } : { oro: Math.round(300 + prod(s) * 120) * (1 + b * 0.1) | 0, gemas: 1 + b }; }
+function cronPremio(s, ch) { var r = s.cron.rel[s.cron.cur.w] || 0, b = Math.floor(Math.max(0, r) / 3); return ch === 0 ? { oro: Math.round(120 + prod(s) * 40), gemas: 4 + b, chispas: 3 } : { oro: Math.floor(Math.round(300 + prod(s) * 120) * (1 + b * 0.1)), gemas: 1 + b }; }
 function cronChoose(s, ch) {
   var cur = s.cron.cur; if (!cur || cur.ph !== 1 || (ch !== 0 && ch !== 1)) return null;
   var r = cronPremio(s, ch); giveReward(s, r);
@@ -1006,7 +1006,7 @@ var API = {
   FISH: FISH, FISHI: FISHI, fishRoll: fishRoll, fishValue: fishValue, fishCatch: fishCatch, cookRound: cookRound,
   farmG: farmG, farmVal: farmVal, farmCost: farmCost, farmBuy: farmBuy, farmTick: farmTick, farmHarvest: farmHarvest, farmWater: farmWater, chestLoot: chestLoot, bankBag: bankBag,
   LEAGUES: LEAGUES, LEAGUEI: LEAGUEI, league: league, leagueOpen: leagueOpen, aliveAt2: aliveAt2, mastLv: mastLv,
-  CRON: CRON, CRONI: CRONI, CRON_REQ: CRON_REQ, cronOn: cronOn, cronNew: cronNew, cronEv: cronEv, cronSkip: cronSkip, cronChoose: cronChoose, cronView: cronView, cronLibro: cronLibro, cronMood: cronMood, cronPremio: cronPremio, cronClean: cronClean,
+  CRON: CRON, CRONI: CRONI, CRON_REQ: CRON_REQ, CRON_ECO: CRON_ECO, CRON_AM: CRON_AM, cronOn: cronOn, cronNew: cronNew, cronEv: cronEv, cronSkip: cronSkip, cronChoose: cronChoose, cronView: cronView, cronLibro: cronLibro, cronMood: cronMood, cronPremio: cronPremio, cronClean: cronClean,
   FURN: FURN, FURNI: FURNI, comfort: comfort, furnBuy: furnBuy, setLook: setLook, PETS: PETS, PETI: PETI, petOwned: petOwned, setPet: setPet, STYLES: STYLES, styleBuy: styleBuy, styleSet: styleSet
 };
 root.BDP = API;

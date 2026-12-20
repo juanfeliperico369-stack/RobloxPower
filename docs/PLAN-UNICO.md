@@ -6,14 +6,14 @@
 ## Reparto
 | Fase | Qué | Quién | Estado |
 |---|---|---|---|
-| **F1 · Estabilizar y publicar** | unir ramas a `main`, `gh-pages` (con `3d/`), APK/AAB por CI, secretos de firma (el autor), cerrar PR #1–#3 | **Claude B** | En proceso (falta el visto bueno del autor para `main`) |
-| **F2 · 3D completo** | Huertos, Bosque y pesca en 3D (hecho v0.10); falta el Torneo (la Noche), paneles y Crónicas dentro del 3D | **Claude A** | En proceso |
-| **F2b · Mundo vivo** | Crónicas del Valle (historia procedural), enganches, estilo «Tinta Viva» | **Claude A** | En proceso (Crónicas hechas en v0.10) |
-| **F3 · Roblox jugable** | port Luau de Crónicas; cosméticos como Game Pass / Developer Products (`roblox/catalogo-cosmeticos.json`); combate en servidor; avatar R15; interfaz propia; bloqueo de sesión DataStore | **Claude B** | No completado (siguiente de B tras F1) |
+| **F1 · Estabilizar y publicar** | paridad Luau de Crónicas (hecho: 4763/4763), CI en las ramas de trabajo (hecho), unir a `main`, `gh-pages` (con `3d/`), APK/AAB por CI, secretos de firma (el autor), cerrar PR #1–#3 | **Claude A** (el autor, 20-dic) | En proceso: publicar espera la orden del autor |
+| **F2 · 3D completo** | Huertos, Bosque y pesca en 3D (hecho v0.10); falta el Torneo (la Noche), paneles y Crónicas dentro del 3D | **Claude B** | En proceso |
+| **F2b · Mundo vivo** | Crónicas del Valle (historia procedural), enganches, estilo «Tinta Viva» | **Claude B** (tras F2) | En proceso (Crónicas hechas en v0.10, también en Luau) |
+| **F3 · Roblox jugable** | cosméticos como Game Pass / Developer Products (`roblox/catalogo-cosmeticos.json`); combate en servidor; avatar R15; interfaz propia; bloqueo de sesión DataStore | **Claude A** (tras F1) | No completado |
 | **F4 · Beta con jugadores** | retención 2D vs 3D; EN/PT; ajuste de ritmo | Compañeros 3 y 4 (o quien quede libre) | No completado |
 | **F5 · Auditoría y lanzamiento** | prueba completa (docs, HTML, APK, links), tiendas, DNDA/SIC, campaña | Todos, al final | No completado |
 
-**Regla de choque:** core.js lo toca solo quien tenga F2b (A) o F3 (B, solo para paridad Luau). Si ambos lo necesitan, el último en unir resuelve el conflicto sin borrar lo del otro.
+**Regla de choque:** core.js lo toca quien tenga F2b (B); quien tenga F1/F3 (A) mantiene la paridad Luau y `dist/`. Si ambos lo necesitan, el último en unir resuelve el conflicto sin borrar lo del otro.
 
 ## Pedidos del autor y estado
 | Fecha | Pedido | Estado |
@@ -29,3 +29,4 @@
 | 20-dic | Recopilar la propuesta principal del autor y hacerla realidad | Completado (§1; todo lo de la idea original está jugable en 2D) |
 | 20-dic | Proponer estilo artístico y técnico y llevarlo a cabo | En proceso («Tinta Viva», §5; el 3D ya lo aplica) |
 | 20-dic | Plan único con la otra IA, cada una en una fase | Completado (este documento) |
+| 20-dic | «Tú haces la fase 01» (Claude A toma la F1) | En proceso: estabilizado (Luau 4763/4763, CI en ramas); falta publicar (orden del autor) |

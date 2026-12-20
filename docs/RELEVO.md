@@ -44,8 +44,9 @@
 ## 0a. Lo último (20-dic-2026, Claude A) · v0.10.0 + Ánima 1.2.0
 - **Manda el plan único:** `docs/PLAN-UNICO.md` (fases, reparto A/B y pedidos con estado). Diseño: `docs/DISENO-VIVO.md`.
 - **Hecho:** Huertos, Bosque de la Niebla y pesca en 3D (y Huertos/pesca en Roblox); el 3D funciona sin conexión; `_headers` con CSP por página; **Crónicas del Valle** (historia procedural con memoria, lazos y ánimo del valle; pestaña «Crónicas» del 2D); catálogo de cosméticos de Roblox (`roblox/catalogo-cosmeticos.json`).
-- **Para B (F1 → F3):** unir a `main` y publicar; luego port Luau de Crónicas (`cron*` de core.js; hoy `gen-roblox.js` las excluye del Golden con `delete o.cron`), cosméticos en `Servidor.server.luau`.
-- **Para A (F2/F2b):** Crónicas y Torneo dentro del 3D, viñetas de cómic al cerrar capítulos, temporadas.
+- **Reparto nuevo (el autor, 20-dic: «Tú haces la fase 01»):** A = F1 y luego F3; B = F2 y F2b.
+- **A ya hizo en F1:** port Luau de Crónicas con escenario propio en el Golden (4763/4763 Luau = JS), `Random` en `.luaurc`, CI de pruebas también en `claude/**` e `ia/**`. Falta: publicar en `main`/`gh-pages` (el autor detuvo la publicación: esperar su orden), APK por CI, cerrar PR #1–#3.
+- **Para B (F2/F2b):** Crónicas y Torneo dentro del 3D, viñetas de cómic al cerrar capítulos, temporadas.
 - **Prompt de relevo (cópialo):** «Eres Claude [A|B] en Brazaletes del Poder (repo RobloxPower). Lee `docs/RELEVO.md` §00 y §0a y `docs/PLAN-UNICO.md`; toma tu fase, trabaja en tu rama, verifica con `node tools/build.js && node tools/check.js && node tools/sim.js`, une sin auditar al otro, y al cerrar marca el estado de cada pedido en PLAN-UNICO, una entrada en BITACORA y este §0a.»
 
 ## 0. Lo último (19-dic-2026, para quien siga)

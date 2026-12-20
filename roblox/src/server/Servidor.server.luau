@@ -144,7 +144,7 @@ end
 -- Sin minijuego en el prompt, el entrenamiento usa la calidad media (0.6), una de las calidades válidas.
 -- v0.10: Huertos (granja) y pesca. Los cofres del Bosque necesitan simular las sombras en el servidor (pendiente): su prompt no se crea.
 local PPS = game:GetService("ProximityPromptService")
-local pesca, rng = {}, (Random :: any).new() -- próxima pesca permitida por jugador (os.clock)
+local pesca, rng = {}, Random.new() -- próxima pesca permitida por jugador (os.clock)
 Players.PlayerRemoving:Connect(function(p) pesca[p] = nil end)
 PPS.PromptTriggered:Connect(function(prompt, p)
 	local s = estados[p]; if not s then return end
