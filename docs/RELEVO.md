@@ -96,6 +96,16 @@
   - detalle en `SECURITY.md`.
 - **Idiomas EN/PT de la web:** no están hechos. Son unas 1.500 frases entre `core.js`, `ui.js` y el 3D, y conviene hacerlas con más esfuerzo o en una sesión dedicada.
 - **Prueba intermitente:** `bot.js anima` a veces marca 1 problema por tiempos; al repetirla pasa.
+- **Auditoría del 21-dic, todo en verde:**
+  - en vivo, las 4 páginas muestran 0.13.1 / 1.5.1;
+  - `verify.js` OK en las dos ediciones (sin conexión, sin errores);
+  - en GitHub, las acciones Pruebas, CodeQL y APK Android pasaron sobre `main`.
+- **Solo lo puede hacer el autor:**
+  - los 4 secretos de firma (`BDP_ORIGINAL_KEYSTORE`/`_PASSWORD`, `BDP_ANIMA_KEYSTORE`/`_PASSWORD`);
+  - las cuentas de Play y de Roblox, y los IDs de los Developer Products;
+  - probar en Roblox Studio;
+  - el registro en la DNDA y la SIC;
+  - las pruebas con 20 a 50 personas.
 
 ## 0z. Antes (21-dic-2026) · 0.12.0 / Ánima 1.4.0
 - **El 3D ya no depende del 2D para progresar:** equipo y estilos con Maestra Ren, forja de brazaletes con Don Tobías, tablón diario (con el regalo del día al abrir el 3D) y tienda de gemas, en el menú 3D. Mismas funciones del núcleo (`buyGear`, `styleBuy`, `forgeUp`, `forgeNew`, `dailyCheck`, `dailyClaim`, `shopBuy`).
