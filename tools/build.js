@@ -45,7 +45,7 @@ function build(e) {
 function build3d(e, ver) {
   const edition = { id: e.id, ver: ver, core: VER, name: e.name, short: e.short, save: e.saveSuffix };
   const coreJs = '\n' + core + '\n', mundoJs = '\n' + rd('src/mundo3d.js') + '\n';
-  const juegoJs = "\n(function(){'use strict';\nvar ED = " + JSON.stringify(edition) + ";\n" + rd('src/3d/juego3d.js') + '\n})();\n';
+  const juegoJs = "\n(function(){'use strict';\nvar ED = " + JSON.stringify(edition) + ";\n" + rd('src/3d/juego3d.js') + '\n' + rd('src/3d/vida3d.js') + '\n})();\n';
   const csp = ["default-src 'none'", 'script-src ' + sha(coreJs) + ' ' + sha(mundoJs) + ' ' + sha(juegoJs), "style-src 'unsafe-inline'", "img-src 'self' data:",
     "connect-src 'none'", "base-uri 'none'", "form-action 'none'", "object-src 'none'"].join('; ');
   const html = rd('src/3d/shell.html').split('{{NAME}}').join(e.name).replace('{{THEME}}', e.theme).replace('{{ACCENT}}', e.accent).replace('{{ED}}', e.id)

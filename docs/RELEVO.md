@@ -50,6 +50,17 @@
 - **F4 · Beta con jugadores:** medir retención 2D frente a 3D; idiomas EN/PT.
 - **F5 · Auditoría y lanzamiento:** prueba completa, tiendas, DNDA y SIC, campaña.
 
+## 0·A. Lo último de Claude B (21-dic-2026, tarde): el 3D a la par del 2D
+- **Pedido del autor:** «Por ahora eso va al final, por ahora debes de tener el juego terminado y completo antes de adaptarlo a Roblox». Roblox queda para el final; primero, el juego web completo.
+- **Hecho:** `src/3d/vida3d.js` (fase F2b). La historia ya se termina entera en 3D (Gólem y Rey Eco). Detalle en `docs/3D-Y-ROBLOX.md` y en la bitácora.
+- **Cómo se conecta:** `tools/build.js` pega `vida3d.js` dentro del mismo cierre que `juego3d.js`, después de él. Envuelve `act`, `hit`, `hud`, `foes`, `draw`, `step`, `talk`, `meta` y `tabs`; `juego3d.js` no cambió.
+- **Falta en 3D:** amigos y grupo (aliados). Después, la revisión completa del juego web antes de volver a Roblox.
+
+| Pedido | Estado |
+|---|---|
+| 3D a la par del 2D (21-dic) | Completado, salvo amigos y grupo |
+| Roblox | En pausa por orden del autor: va al final |
+
 ## 0·B. Estado de Claude B (21-dic-2026): F1 y F3 terminadas, F4 de Roblox hecha
 - **En `main`:** Roblox a la par de la web: combate, historia, secundarias, Crónicas y Anales, torneo jugable, cofres, Dojo, menú completo, armario y Robux (sin pagar por poder), bloqueo de sesión, medición y relojes a prueba de errores.
 - **Solo el autor puede:**
