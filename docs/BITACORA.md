@@ -2,6 +2,9 @@
 
 Formato: una entrada por sesión, la más reciente arriba. Máximo ~10 líneas: qué cambió, qué se probó, qué falta.
 
+## 2026-12-21 (c) · Roblox a la par de la web (Claude B)
+- Calendario cada 10 s (logros, evento, clan, regalo diario), Anales y logros en el tablón, aviso de acto, personajes visibles, mascota y huerto por jugador. Probado: Luau 5573/5573, gemas y análisis OK.
+
 ## 2026-12-21 (b) · Roblox completo y F4 en Roblox (Claude B)
 - MENÚ con 5 pestañas que usan todas las acciones que el servidor ya validaba; consulta `menu` de solo lectura. Secundarias al hablar con los personajes, Bigotes en la Plaza y el Alfa de Ceniza. `Medicion.luau` (AnalyticsService). Nota: en Luau, `FORGE` empieza en el nivel 1 (en JS el primero es null), así que el índice es `b.t + 1`.
 - Probado: Luau 5573/5573, gemas OK, análisis OK. Falta: Studio (autor).

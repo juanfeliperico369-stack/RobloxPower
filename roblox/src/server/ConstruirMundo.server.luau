@@ -13,6 +13,7 @@
 local RS = game:GetService("ReplicatedStorage")
 local Lighting = game:GetService("Lighting")
 local M = require(RS:WaitForChild("Shared"):WaitForChild("Mundo"))
+local D = require(RS:WaitForChild("Shared"):WaitForChild("Datos"))
 local K = M.escalaRoblox -- metros → studs
 
 local TINTA = Color3.fromHex("0b0b0f")
@@ -78,6 +79,24 @@ for _, e in M.ESTACIONES do
 		pp.MaxActivationDistance = e.r * K; pp.RequiresLineOfSight = false; pp.HoldDuration = 0
 		pp:SetAttribute("Estacion", e.id); pp:SetAttribute("Tipo", e.k); pp:SetAttribute("Act", e.act or "")
 		pp.Parent = ancla
+	end
+end
+
+-- personajes: figura de bloques con el color de cada uno (D.NPC[id].c) y su nombre encima
+for _, e in M.ESTACIONES do
+	local n = e.npc and D.NPC[e.npc]
+	if n then
+		local g, x, z = grupo(e.zona), e.x * K, e.z * K
+		local a = math.atan2(-x, -z) -- miran hacia el centro de la isla
+		local base = CFrame.new(x, 0, z) * CFrame.Angles(0, a, 0)
+		parte("NPC_" .. e.npc .. "_piernas", Vector3.new(0.5, 0.8, 0.28) * K, base * CFrame.new(0, 0.4 * K, 0), "#0b0b0f", true, g)
+		parte("NPC_" .. e.npc .. "_torso", Vector3.new(0.62, 0.72, 0.34) * K, base * CFrame.new(0, 1.16 * K, 0), n.c, true, g)
+		parte("NPC_" .. e.npc .. "_cabeza", Vector3.new(0.4, 0.4, 0.4) * K, base * CFrame.new(0, 1.74 * K, 0), "#e0ac69", true, g)
+		local cab = g:FindFirstChild("NPC_" .. e.npc .. "_cabeza")
+		local b = Instance.new("BillboardGui"); b.Size = UDim2.fromOffset(160, 26); b.StudsOffset = Vector3.new(0, 1.6 * K, 0)
+		b.MaxDistance = 70; b.AlwaysOnTop = false; b.Parent = cab
+		local t = Instance.new("TextLabel"); t.Size = UDim2.fromScale(1, 1); t.BackgroundTransparency = 1; t.Font = Enum.Font.GothamBlack
+		t.TextSize = 15; t.TextColor3 = Color3.fromHex("f2e8d5"); t.TextStrokeTransparency = 0; t.Text = n.n; t.Parent = b
 	end
 end
 

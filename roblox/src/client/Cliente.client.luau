@@ -429,8 +429,30 @@ CAS:BindAction("DojoBDP", function(_, e) if e == Enum.UserInputState.Begin then 
 
 ---------------------------------------------------------------- estado del servidor
 local ultimo = nil
+-- tu huerto: el cultivo de cada parcela según s.farm.p (solo lo ves tú; cada jugador tiene el suyo)
+local brotes = {}
+local function verHuerto(g)
+	if type(g) ~= "table" then return end
+	for i = 0, 15 do
+		local base = workspace:FindFirstChild("Parcela" .. i, true)
+		local v = g[i + 1]
+		local b = brotes[i]
+		if base and v then
+			if not b then
+				b = Instance.new("Part"); b.Name = "Brote"; b.Anchored = true; b.CanCollide = false; b.CastShadow = false
+				b.Material = Enum.Material.SmoothPlastic; b.Parent = workspace; brotes[i] = b
+			end
+			local alto = 0.4 + math.clamp(v, 0, 1) * 2.6
+			b.Size = Vector3.new(1.4, alto, 1.4)
+			b.Color = v >= 1 and C.mostaza or C.hoja
+			b.CFrame = base.CFrame * CFrame.new(0, base.Size.Y / 2 + alto / 2, 0)
+		elseif b then b:Destroy(); brotes[i] = nil end
+	end
+end
+
 Estado.OnClientEvent:Connect(function(r)
 	ultimo = r
+	verHuerto(r.granja)
 	tPoder.Text = ("⚡ %d"):format(r.poder)
 	tRango.Text = r.rango .. (r.bolsa > 0 and ("  ·  bolsa: %d cofre(s)"):format(r.bolsa) or "")
 	tRecursos.Text = ("● %d   ◆ %d   ✧ %d"):format(math.floor(r.oro), r.gemas, math.floor(r.chispas))

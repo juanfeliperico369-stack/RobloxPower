@@ -146,7 +146,7 @@ local function resumen(p, s)
 	local b = bolsa[p]
 	return { poder = Reglas.poder(s), oro = s.oro, gemas = s.gemas, gemasGanadas = Gemas.ganadas(s), chispas = s.chispas, en = s.en, enMax = Reglas.enMax(s),
 		rango = D.RANKS[Reglas.rankOf(Reglas.poder(s)) + 1][2], mision = st.t, pista = Reglas.stepHint(s),
-		prog = Reglas.stepProg(s), prod = Reglas.prod(s), vida = Combate.vida(p), cron = cron,
+		prog = Reglas.stepProg(s), prod = Reglas.prod(s), granja = s.farm.p, vida = Combate.vida(p), cron = cron,
 		eleccion = st.id == "c6" and s.ending == "", nuevo = nuevo[p] or false, bolsa = b and b.n or 0, torneo = Torneo.activo(p) }
 end
 local function avisar(p) local s = estados[p]; if s then Estado:FireClient(p, resumen(p, s)) end end
@@ -175,6 +175,15 @@ local function vestir(p)
 	if cAura then
 		local e = Instance.new("ParticleEmitter"); e.Color = ColorSequence.new(cAura); e.Rate = 14; e.Lifetime = NumberRange.new(0.6, 1)
 		e.Speed = NumberRange.new(1, 2); e.Size = NumberSequence.new(0.5, 0); e.LightEmission = 0.6; e:SetAttribute("CosmBDP", 1); e.Parent = raiz
+	end
+	if s.pet ~= "" then -- la mascota flota junto al hombro (la ven todos)
+		local PCOL = { gato = "f0b429", zorro = "ff7a2e", luci = "fff1a8" }
+		local m = Instance.new("Part"); m.Name = "Mascota"; m.Shape = Enum.PartType.Ball; m.Size = Vector3.new(0.9, 0.9, 0.9)
+		m.Color = Color3.fromHex(PCOL[s.pet] or "f2e8d5"); m.Material = s.pet == "luci" and Enum.Material.Neon or Enum.Material.SmoothPlastic
+		m.CanCollide = false; m.Massless = true; m:SetAttribute("CosmBDP", 1)
+		m.CFrame = raiz.CFrame * CFrame.new(1.6, 1.4, 0.6)
+		local w = Instance.new("WeldConstraint"); w.Part0 = raiz; w.Part1 = m; w.Parent = m
+		m.Parent = ch
 	end
 	if cCapa then
 		local capa = Instance.new("Part"); capa.Name = "Capa"; capa.Size = Vector3.new(1.8, 2.6, 0.12); capa.Color = cCapa
@@ -385,7 +394,7 @@ local ACCIONES = {
 	-- Dan recursos: el servidor las llama solo cuando SU simulación confirma el combate, el cofre, la pesca o el torneo.
 }
 local LIMITE = { train = 8, tapOro = 10, dojoGolpe = 5 }
-local VISTE = { cosmBuy = true, visSet = true, equip = true, elegir = true }
+local VISTE = { cosmBuy = true, visSet = true, equip = true, elegir = true, setPet = true }
 
 -- consultas de solo lectura para los paneles
 local CONSULTAS = {
