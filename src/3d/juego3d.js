@@ -122,7 +122,9 @@ function load() {
     : 'Hola, <b>' + esc(S.name) + '</b>. Es tu misma partida (⚡ ' + C.fmt(C.poder(S)) + '): lo que ganes aquí también vale en el 2D.';
   if (S.cfg && S.cfg.calm) document.body.classList.add('calm');
 }
-function save() { if (VISITA || !S) return; S.last = Date.now(); S.hp = Math.round(PL.hp); try { localStorage.setItem(SKEY, C.serialize(S)); } catch (e) { } }
+var MKEY = 'bdp.med' + (ED.save || '');
+function med(s) { try { var m = null; try { m = JSON.parse(localStorage.getItem(MKEY)); } catch (e) { } localStorage.setItem(MKEY, JSON.stringify(C.medNote(m, s, Date.now(), '3d'))); } catch (e) { } }
+function save() { if (VISITA || !S) return; med(S); S.last = Date.now(); S.hp = Math.round(PL.hp); try { localStorage.setItem(SKEY, C.serialize(S)); } catch (e) { } }
 
 /* ---------------- interfaz ---------------- */
 function toast(t, bad) { var d = document.createElement('div'); d.className = 't' + (bad ? ' bad' : ''); d.textContent = t; $('toasts').appendChild(d); setTimeout(function () { d.remove(); }, 2700); }
@@ -143,7 +145,7 @@ function hud() {
   var z = zonaDe(PL.x, PL.z); if (z !== zonaAct) { zonaAct = z; if (z && !VISITA) C.ev(S, 'visit', { z: z }); $('zN').textContent = z ? C.ZONES[z].n : 'Camino'; }
   var a = $('bAct'), by = $('bBuy');
   if (zonaAct === 'bosque' && BAG.n) $('zN').textContent = C.ZONES.bosque.n + ' · bolsa ● ' + C.fmt(BAG.o) + ' ✧' + BAG.ch;
-  if (near && !ARENA[near.k]) { a.hidden = false; a.textContent = near.k === 'cofre' ? (CT[near.cofre] > 0 ? 'VACÍO · ' + Math.ceil(CT[near.cofre]) + ' s' : 'ABRIR COFRE') : near.k === 'huerto' ? (S.farm.p.some(function (x) { return x >= 1; }) ? 'COSECHAR' : 'REGAR') : ({ entrenar: 'ENTRENAR', oro: 'GANAR ORO', info: 'HABLAR', torneo: 'TORNEO', cocina: 'COCINAR', yunque: 'GOLPEAR YUNQUE', pesca: PZ ? { cast: 'LANZAR', wait: 'ESPERA…', bite: '¡TIRA!', reel: 'MANTÉN' }[PZ.ph] : 'PESCAR' })[near.k] || 'ACCIÓN'; } else a.hidden = true;
+  if (near && !ARENA[near.k]) { a.hidden = false; a.textContent = near.k === 'cofre' ? (CT[near.cofre] > 0 ? 'VACÍO · ' + Math.ceil(CT[near.cofre]) + ' s' : 'ABRIR COFRE') : near.k === 'huerto' ? (S.farm.p.some(function (x) { return x >= 1; }) ? 'COSECHAR' : 'REGAR') : ({ entrenar: 'ENTRENAR', oro: 'GANAR ORO', info: 'HABLAR', torneo: 'TORNEO', casa: 'ENTRAR A CASA', gato: 'BUSCAR', cocina: 'COCINAR', yunque: 'GOLPEAR YUNQUE', pesca: PZ ? { cast: 'LANZAR', wait: 'ESPERA…', bite: '¡TIRA!', reel: 'MANTÉN' }[PZ.ph] : 'PESCAR' })[near.k] || 'ACCIÓN'; } else a.hidden = true;
   if (near && near.k === 'oro') { var nb = nextBuy(); by.hidden = !nb; if (nb) { by.textContent = 'COMPRAR ' + nb.b.n + ' · ● ' + C.fmt(nb.c); by.disabled = nb.c > S.oro; } }
   else if (near && near.k === 'huerto') { var fc = C.farmCost(S, 'plot'); by.hidden = !fc; if (fc) { by.textContent = 'COMPRAR PARCELA · ● ' + C.fmt(fc); by.disabled = fc > S.oro; } } else by.hidden = true;
 }
@@ -155,6 +157,7 @@ function act() {
     if (!meter) { meter = { act: near.act, t: 0, g0: 0.35 + Math.random() * 0.3 }; $('meter').hidden = false; $('mtG').style.left = (meter.g0 * 100) + '%'; $('mtG').style.width = '18%'; return; }
     var pos = (Math.sin(meter.t * 2.6) + 1) / 2, inG = pos >= meter.g0 && pos <= meter.g0 + 0.18, cerca = pos >= meter.g0 - 0.12 && pos <= meter.g0 + 0.3;
     var q = inG ? 1 : cerca ? 0.6 : 0.25, g = C.train(S, meter.act, q), A = C.ACT[meter.act];
+    if (inG && g >= 0 && A.st !== 'fue') C.ev(S, 'perf', { st: A.st });
     if (g === -1) { toast('Sin energía: medita en la Cascada Serena', true); return; }
     float('+' + (g >= 0.1 ? g.toFixed(1) : g.toFixed(2)) + ' ' + ({ fue: 'FUERZA', tec: 'TÉCNICA', esp: 'ESPÍRITU' })[A.st] + (inG ? ' ¡PERFECTO!' : ''), PL.x, 2.6, PL.z, inG ? 'g' : '');
     meter.g0 = 0.1 + Math.random() * 0.7; $('mtG').style.left = (meter.g0 * 100) + '%'; PL.hitT = 0.25; return;
@@ -172,7 +175,10 @@ function act() {
   }
   if (near.k === 'oro') { var o = C.tapOro(S); float('+● ' + C.fmt(o), 38, 2.4, 1.6); PL.hitT = 0.2; return; }
   if (near.npc && talk(near.npc)) return;
-  if (near.npc === 'ren' || near.npc === 'tobias') { openPan(near.npc === 'ren' ? 'gear' : 'forge'); return; }
+  if (near.npc && secundaria(near.npc, NPCPAN[near.npc])) return;
+  if (near.npc && NPCPAN[near.npc]) { openPan(NPCPAN[near.npc]); return; }
+  if (near.k === 'casa') { openPan('casa'); return; }
+  if (near.k === 'gato') { if (gatoVisible()) { C.ev(S, 'find', { id: 'gato' }); toast('¡Encontraste a Bigotes! Llévale la noticia a Pip'); save(); } else float('…solo hojas', near.x, 2, near.z); return; }
   if (near.k === 'torneo') { openPan('tour'); return; }
   if (near.k === 'cocina') { cocinaGo(); return; }
   if (near.k === 'yunque') { var oy = C.tapOro(S); C.ev(S, 'anvil', {}); float('+● ' + C.fmt(oy), near.x, 2.4, near.z, 'g'); PL.hitT = 0.2; return; }
@@ -295,6 +301,7 @@ function questBox() {
 }
 function storyCheck() {
   if (busy() || VISITA || QUIET) return;
+  avisoSecundarias();
   var st = C.STORY[S.story.i];
   if (S.story.seen !== st.id) { S.story.seen = st.id; var i = C.stepDialog(S, 'i'); if (i) { dialog(i, questBox); return; } }
   if (C.stepDone(S)) {
@@ -330,13 +337,13 @@ function talk(key) {
 /* paneles: la misión, las Crónicas y el Armario */
 var CAT = { capa: 'Capas', aura: 'Auras', rastro: 'Rastros' }, MEMN = { b: 'bondad', v: 'valor', i: 'ingenio' };
 function bt(a, v, txt, cls, dis) { return '<button class="btn ' + (cls || 'blk') + '" data-a="' + a + '" data-v="' + esc(v) + '"' + (dis ? ' disabled' : '') + '>' + txt + '</button>'; }
-function tabs(on) { return '<div class="tabs">' + [['mision', 'Misión'], ['cron', 'Crónicas'], ['tablon', 'Tablón'], ['armario', 'Armario'], ['tienda', 'Tienda']].map(function (t) { return '<button data-a="tab" data-v="' + t[0] + '"' + (t[0] === on ? ' class="on"' : '') + '>' + t[1] + '</button>'; }).join('') + bt('close', '', 'Volver', 'red') + '</div>'; }
+function tabs(on) { return '<div class="tabs">' + [['mision', 'Misión'], ['cron', 'Crónicas'], ['tablon', 'Tablón'], ['rank', 'Ranking'], ['armario', 'Armario'], ['tienda', 'Tienda']].map(function (t) { return '<button data-a="tab" data-v="' + t[0] + '"' + (t[0] === on ? ' class="on"' : '') + '>' + t[1] + '</button>'; }).join('') + bt('close', '', 'Volver', 'red') + '</div>'; }
 var PANS = {
   mision: function () {
     var st = C.STORY[S.story.i], h = '<span class="k">' + esc(S.title || 'Sin título') + ' · ⚡ ' + C.fmt(C.poder(S)) + ' · ◆ ' + S.gemas + '</span><h2>' + esc(S.name) + '</h2>';
     h += '<div class="vin"><b>' + esc($('qA').textContent) + '</b><br>' + esc($('qT').textContent) + '<br>' + esc($('qH').textContent) + '</div>';
     if (st.o && st.o.k === 'none') h += '<p>Tu historia principal terminó. Ahora Ánima te escribe Crónicas nuevas con lo que haces.</p>';
-    return h + '<p>Maestra Ren (Dojo) vende el equipo y los estilos; Don Tobías (Forja) forja los brazaletes. Las secundarias, los clanes y la casa por dentro están en el juego 2D: todo lo que ganas aquí vale allá.</p>';
+    return h + PANS.secundarias() + '<p>Maestra Ren (Dojo): equipo y estilos. Don Tobías (Forja): brazaletes. Capitana Sol (Plaza): clanes. Abuela Rosa (Huertos): la granja. Tu casa está en Villa Serena. Todo lo que ganas aquí vale en el 2D.</p>';
   },
   cron: function () {
     var c = S.cron, tp = C.TEMPI[c.temp] || C.tempOf(Date.now()), u = c.cur, m = c.mem, h = '<span class="k">TEMPORADA ' + tp.ic + ' ' + esc(tp.n.toUpperCase()) + ' · ' + c.sel + ' SELLOS</span><h2>Crónicas</h2>';
@@ -378,7 +385,7 @@ var PANS = {
       '<button class="opt b" data-a="choose" data-v="corona">Quedártelo<small>Brazalete de Origen ×4.5 para ti. Te conviertes en el nuevo Anfitrión.</small></button>';
   }
 };
-var MENU = { mision: 1, cron: 1, armario: 1, tablon: 1, tienda: 1 };
+var MENU = { mision: 1, cron: 1, armario: 1, tablon: 1, tienda: 1, rank: 1 };
 function openPan(n, a) { PAN = { n: n, a: a }; $('pan').hidden = false; renderPan(); }
 function renderPan() { if (!PAN) return; $('pc').innerHTML = (MENU[PAN.n] ? tabs(PAN.n) : '') + PANS[PAN.n](PAN.a); }
 function closePan() { PAN = null; $('pan').hidden = true; questBox(); }
@@ -584,6 +591,7 @@ function luz(i) { var b = $('pc').querySelector('[data-a=ck][data-v="' + i + '"]
 PANS.cocina = function () {
   var msg = { next: CK.seq.length ? '¡Ronda ' + CK.seq.length + '! Lista la siguiente receta.' : 'Mira la receta y repítela en orden. Cada ronda da oro y +8 ⚡.', show: 'Mirando la receta de ' + CK.seq.length + '…', input: '¡Tu turno! ' + CK.k + '/' + CK.seq.length, fail: '¡Se quemó! La receta era de ' + CK.seq.length + '.' }[CK.ph];
   var h = '<span class="k">CIUDAD FORJA · EL HORNO · ' + CK.n + ' RONDAS · +● ' + C.fmt(CK.gain) + '</span><h2>Cocina</h2><p>' + msg + '</p><div class="ckg">';
+  if (S.tyc.pan > 0) h = h.replace('</p><div class="ckg">', ' <b>Energía ' + Math.floor(S.en) + '/' + C.enMax(S) + '</b></p>' + bt('eat', '', 'Comer pan · ' + C.fmt(C.foodCost(S)) + ' ●', 'gold', cuesta(C.foodCost(S))) + '<div class="ckg">');
   CKC.forEach(function (c, i) { h += '<button class="ck" data-a="ck" data-v="' + i + '"' + (CK.ph === 'input' ? '' : ' disabled') + ' aria-label="Ingrediente ' + (i + 1) + '">' + c + '</button>'; });
   return h + '</div>' + (CK.ph === 'next' || CK.ph === 'fail' ? bt('ckGo', '', CK.ph === 'fail' ? 'Otra vez' : 'Siguiente receta', 'red') + ' ' : '') + bt('ckFin', '', 'Listo', 'blk');
 };
@@ -651,6 +659,72 @@ ACTS.up = function (v) { res3(C.forgeUp(S, +v), '¡Brazalete mejorado!'); };
 ACTS.newb = function (v) { res3(C.forgeNew(S, v), '¡Nuevo brazalete de ' + C.EL[v].n + '!'); };
 ACTS.shop = function (v) { var p = v.split(':'); res3(C.shopBuy(S, p[0], p[1]), '¡Comprado!'); };
 ACTS.claim = function (v) { if (C.dailyClaim(S, +v)) { toast('+3 ◆ y oro'); save(); } renderPan(); };
+
+/* ---------------- secundarias, clan, granja, casa, mascota y ranking en 3D (sideFor…sideFinish, clanJoin, farmBuy, furnBuy, setLook, setPet, board) ---------------- */
+function secundaria(key, pan) {
+  var luego = function () { if (pan) openPan(pan); };
+  if (VISITA) return false;
+  var sq = C.sideFor(S, key); if (!sq) return false;
+  if (sq.st && sq.q.o.k === 'giveCh' && C.giveChispas(S, sq.q.id)) toast('Entregaste ' + sq.q.o.n + ' chispas ✧');
+  if (sq.st && C.sideReady(S, sq.q.id)) { var q0 = sq.q; dialog(q0.e, function () { C.sideFinish(S, q0.id); toast('¡SECUNDARIA COMPLETA! ' + q0.t + (rewardText(q0.r) ? ' · ' + rewardText(q0.r) : '') + (q0.title ? ' · título: ' + q0.title : '')); save(); questBox(); luego(); }); return true; }
+  if (!sq.st) { var q1 = sq.q; dialog(q1.d, function () { C.sideAccept(S, q1.id); toast('Nueva misión secundaria: ' + q1.t); save(); luego(); }); return true; }
+  return false; /* en curso: el NPC dice su frase y abre lo suyo; el progreso está en Menú → Misión */
+}
+function avisoSecundarias() { for (var sid in S.side) { var sx = S.side[sid]; if (sx.s === 1 && !sx.nt && C.sideReady(S, sid)) { sx.nt = 1; toast('Secundaria lista: vuelve con ' + C.NPC[C.SIDEI[sid].who].n + ' ✓'); } } }
+function gatoVisible() { var x = S.side.gato; return !!(x && x.s === 1 && x.n < 1); }
+var NPCPAN = { ren: 'gear', tobias: 'forge', sol: 'clan', rosa: 'granja', heraldo: 'tour' };
+PANS.secundarias = function () {
+  var h = '<p class="k">SECUNDARIAS</p>', any = 0;
+  C.SIDE.forEach(function (q) { var x = S.side[q.id]; if (!x && S.story.i < C.STI[q.req]) return; any = 1; h += fila(x && x.s === 2 ? '✅' : x ? '📜' : '❔', esc(q.t) + ' · ' + esc(C.NPC[q.who].n), x && x.s === 2 ? 'Completada' : x ? esc(q.h) + ' · ' + Math.min(x.n, q.o.n) + '/' + q.o.n + (C.sideReady(S, q.id) ? ' · ¡vuelve con ' + esc(C.NPC[q.who].n) + '!' : '') : 'Habla con ' + esc(C.NPC[q.who].n)); });
+  return any ? h : h + '<p>Se abren a medida que avanza la historia.</p>';
+};
+PANS.rank = function () {
+  var b = C.board(S), me = 0; b.forEach(function (x, i) { if (x.me) me = i; });
+  var h = '<span class="k">RANKING MUNDIAL · TU PUESTO #' + (me + 1) + ' DE ' + b.length + '</span><h2>Top de Ánima</h2>';
+  b.forEach(function (x, i) { if (i < 20 || Math.abs(i - me) < 3) h += '<div class="it' + (x.me ? ' yo' : '') + '"><span class="ic3">#' + (i + 1) + '</span><span class="tx"><b>' + C.EL[x.el].ic + ' ' + esc(x.n) + '</b></span><span>' + C.fmt(x.p) + ' ⚡</span></div>'; });
+  return h;
+};
+PANS.clan = function () {
+  var now = Date.now(), c = C.CLANI[S.clan.id], h = '<span class="k">CLANES DE ÁNIMA · CAPITANA SOL · SEMANA ' + C.weekKey(now) + '</span>';
+  if (!c) { h += '<h2>Elige tu clan</h2><p>Meta semanal cooperativa: todos los clanes reciben premio. Puedes cambiar cada 24 h, sin costo.</p>'; C.CLANS.forEach(function (k) { h += fila(k.ic, esc(k.n), esc(k.d), bt('clanJoin', k.id, 'Unirme', 'red', VISITA)); }); return h + bt('close', '', 'Volver', 'blk'); }
+  var st = C.clanStand(S, now), p = S.clan.pts, nxt = p < 50 ? 50 : p < 200 ? 200 : p < 500 ? 500 : 0;
+  h += '<h2>' + c.ic + ' ' + esc(c.n) + '</h2><p>' + esc(c.d) + '</p>';
+  C.CLANS.forEach(function (k, i) { h += fila(k.ic, esc(k.n) + (k.id === c.id ? ' (tu clan)' : ''), C.fmt(st[i]) + ' pts'); });
+  h += '<div class="vin">TU APORTE ESTA SEMANA: ' + Math.floor(p) + ' PTS' + (nxt ? ' · PRÓXIMO PREMIO PERSONAL A ' + nxt : ' · ¡PREMIO PERSONAL MÁXIMO!') + '</div><p>Al cerrar la semana (lunes UTC): 1.º +30 ◆ · 2.º +20 ◆ · 3.º +15 ◆, más +5/+10/+15 ◆ por tu aporte.</p><div class="tabs">';
+  C.CLANS.forEach(function (k) { if (k.id !== c.id) h += bt('clanJoin', k.id, 'Cambiar a ' + k.ic, 'blk', VISITA); });
+  return h + '</div>' + bt('close', '', 'Volver', 'blk');
+};
+PANS.granja = function () {
+  var f = S.farm, h = '<span class="k">HUERTOS DEL VALLE · ABUELA ROSA · ● ' + C.fmt(S.oro) + '</span><h2>Granja</h2><p>Parcelas ' + f.p.length + '/16 · cosecha cada ' + C.farmG(S).toFixed(1) + ' s · ' + C.fmt(C.farmVal(S)) + ' ● cada una · ayudantes ' + f.auto + '</p>';
+  [['plot', '🌱', 'Nueva parcela', 'Más parcelas = más cosechas.'], ['lv', '🧪', 'Abono mágico · NV ' + f.lv, 'Cosechas 15% más rápidas y +10% de valor.'], ['auto', '👩‍🌾', 'Contratar ayudante', 'Cosecha 4 parcelas por ti, también sin conexión.']].forEach(function (x) { var c = C.farmCost(S, x[0]); h += fila(x[1], x[2], x[3], c ? bt('farm', x[0], C.fmt(c) + ' ●', 'gold', cuesta(c)) : '<span class="tag">Máximo</span>'); });
+  return h + bt('close', '', 'Volver', 'blk');
+};
+PANS.casa = function () {
+  var cf = C.comfort(S), h = '<span class="k">VILLA SERENA · ● ' + C.fmt(S.oro) + '</span><h2>Mi casa</h2><p>Confort ' + cf + ': tu energía se recupera +' + cf * 2 + '% más rápido.</p><p class="k">MUEBLES</p>';
+  C.FURN.forEach(function (f) { h += fila(f.ic, esc(f.n), 'Confort +' + f.cf, S.house.f[f.id] ? '<span class="tag">En casa</span>' : bt('furn', f.id, C.fmt(f.c) + ' ●', 'gold', cuesta(f.c))); });
+  h += '<p class="k">TU ASPECTO</p>';
+  [['skin', 'Piel'], ['shirt', 'Ropa'], ['hair', 'Cabello']].forEach(function (k) { h += '<p>' + k[1] + '</p><div class="tabs">' + C.LOOK[k[0]].map(function (col, i) { return '<button class="sw3' + (S.look[k[0]] === i ? ' on' : '') + '" style="background:' + col + '" data-a="look" data-v="' + k[0] + ':' + i + '" aria-label="' + k[1] + ' ' + (i + 1) + '"></button>'; }).join('') + '</div>'; });
+  h += '<p class="k">MASCOTAS · SE GANAN AYUDANDO, NUNCA SE COMPRAN</p>';
+  C.PETS.forEach(function (q) { var own = C.petOwned(S, q.id), on = S.pet === q.id; h += fila(q.ic, esc(q.n), own ? 'Te acompaña por todo Ánima.' : '🔒 ' + esc(q.how), own ? (on ? bt('pet', '', 'Dejar en casa', 'blk') : bt('pet', q.id, 'Llevar', 'tea')) : ''); });
+  return h + bt('close', '', 'Volver', 'blk');
+};
+ACTS.clanJoin = function (v) { var r = C.clanJoin(S, v, Date.now()); if (r === true) { toast('¡Bienvenida, bienvenido al ' + C.CLANI[v].n + '! ' + C.CLANI[v].ic); save(); } else if (r === 'espera') toast('Solo puedes cambiar de clan una vez cada 24 h', true); renderPan(); };
+ACTS.farm = function (v) { if (C.farmBuy(S, v)) { toast(v === 'plot' ? '¡Nueva parcela! 🌱' : v === 'lv' ? '¡Abono mejorado! 🧪' : '¡Nuevo ayudante! 👩‍🌾'); save(); } renderPan(); };
+ACTS.furn = function (v) { if (C.furnBuy(S, v)) { toast(C.FURNI[v].ic + ' ' + C.FURNI[v].n + ' ya está en tu casa'); save(); } renderPan(); };
+ACTS.look = function (v) { var q = v.split(':'); if (C.setLook(S, q[0], +q[1])) save(); renderPan(); };
+ACTS.pet = function (v) { if (C.setPet(S, v)) save(); renderPan(); };
+ACTS.eat = function () { if (C.eat(S)) { toast('+40 de energía 🥖'); save(); } renderPan(); };
+var PET = { x: 0, z: 0, w: 0 }, PETC = { gato: '#e0a050', zorro: '#e0602f', luci: '#fff1a8' };
+function mascota(dt) {
+  if (!S.pet || !C.petOwned(S, S.pet)) return;
+  var tx = PL.x - Math.sin(PL.a) * 1.4 + Math.cos(PL.a) * 0.9, tz = PL.z - Math.cos(PL.a) * 1.4 - Math.sin(PL.a) * 0.9, dx = tx - PET.x, dz = tz - PET.z, d = Math.hypot(dx, dz);
+  if (d > 12) { PET.x = tx; PET.z = tz; } else if (d > 0.2) { PET.x += dx * Math.min(1, dt * 4); PET.z += dz * Math.min(1, dt * 4); PET.w += dt * 10; }
+  var c = hexRGB(PETC[S.pet] || '#fff'), a = Math.atan2(dx, dz), hop = Math.abs(Math.sin(PET.w)) * 0.12;
+  if (S.pet === 'luci') { part('caja', PET.x, 1.6 + Math.sin(time * 3) * 0.3, PET.z, 0.22, 0.22, 0.22, time * 2, c, 1); return; }
+  part('caja', PET.x, 0.15 + hop, PET.z, 0.42, 0.34, 0.62, a, c); part('caja', PET.x + Math.sin(a) * 0.38, 0.38 + hop, PET.z + Math.cos(a) * 0.38, 0.36, 0.32, 0.3, a, c);
+  part('cono', PET.x + Math.sin(a) * 0.38 + Math.cos(a) * 0.1, 0.7 + hop, PET.z + Math.cos(a) * 0.38 - Math.sin(a) * 0.1, 0.08, 0.16, 0.08, a, c);
+  part('cono', PET.x + Math.sin(a) * 0.38 - Math.cos(a) * 0.1, 0.7 + hop, PET.z + Math.cos(a) * 0.38 + Math.sin(a) * 0.1, 0.08, 0.16, 0.08, a, c);
+}
 
 /* ---------------- simulación ---------------- */
 /* Ánima: las zonas se abren con la historia (igual que zoneOpen() del 2D) */
@@ -758,7 +832,8 @@ function draw() {
   var eb = C.eqB(S);
   if (!PL.dead || Math.floor(time * 10) % 2) person(PL.x, PL.z, PL.a, look3(), hexRGB(C.EL[eb.el].c), PL.walk, PL.hitT, 1);
   part('cil', PL.x, 0.06, PL.z, 0.75, 0.02, 0.75, 0, TIERC[eb.t] || TIERC[0], 1);
-  if (!PL.dead) cosmeticos(DT);
+  if (!PL.dead) { cosmeticos(DT); mascota(DT); }
+  if (gatoVisible()) { var G = ESTI.gato; part('caja', G.x, 0.15, G.z, 0.4, 0.32, 0.55, time, hexRGB('#3a3a46')); part('caja', G.x + Math.sin(time) * 0.3, 0.4, G.z + Math.cos(time) * 0.3, 0.32, 0.3, 0.28, time, hexRGB('#3a3a46')); }
   if (near && !ARENA[near.k]) part('cono', near.x, 3.4 + Math.sin(time * 4) * 0.2, near.z, 0.35, -0.6, 0.35, time, hexRGB('#f0b429'), 1);
 }
 var VPm = null, QUAL = 1, NIEBLA = 0, DT = 0.016;
@@ -779,7 +854,7 @@ function frame(t) {
   requestAnimationFrame(frame);
 }
 var running = false;
-function start() { $('cover').hidden = true; running = true; questBox(); storyCheck(); if (VISITA) toast('Modo visita: no se guarda'); }
+function start() { $('cover').hidden = true; running = true; if (!VISITA) med(S); questBox(); storyCheck(); if (VISITA) toast('Modo visita: no se guarda'); }
 function boot() {
   if (!gl) { $('cvTxt').textContent = 'Este dispositivo no tiene WebGL: juega la versión 2D, que funciona en todos.'; $('cvGo').hidden = true; return; }
   try { initGL(); } catch (e) { $('cvTxt').textContent = 'No se pudo iniciar el 3D en este dispositivo. Juega la versión 2D.'; $('cvGo').hidden = true; return; }

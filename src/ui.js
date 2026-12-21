@@ -387,6 +387,7 @@ var PANELS = {
       h += '<h2 class="mega">Ajustes</h2><p class="m">' + esc(ED.name) + ' · v' + ED.ver + (ED.ver !== ED.core ? ' · reglas ' + ED.core : '') + '</p><div class="list">' + item('🔊', 'Sonido', 'Efectos sintetizados', bt('cfg', 'snd', on('snd'))) + item('🎵', 'Música', 'Melodías por zona', bt('cfg', 'mus', on('mus'))) + item('📱', 'Calidad alta', 'Desactívala en celulares modestos', bt('cfg', 'q', on('q'))) + item('📳', 'Vibración', 'En golpes y daño', bt('cfg', 'vib', on('vib'))) + item('🔠', 'Texto grande', 'Diálogos, misiones y avisos más grandes', bt('cfg', 'big', on('big'))) + item('🕊️', 'Modo calma', 'Sin destellos ni sacudidas de pantalla (fotosensibilidad)', bt('cfg', 'calm', on('calm'))) + '</div>';
       if (ANIMA) { h += '<div class="spaced gold" style="margin:14px 0 6px">Dificultad</div><div class="list">' + DIFS.map(function (d, i) { return item(['🌱', '⚔', '🔥'][i], d.n, d.d, S.cfg.dif === i ? '<span class="tag ok">Activa</span>' : bt('dif', i, 'Elegir', undefined, '', 'pap')); }).join('') + '</div><div class="spaced gold" style="margin:14px 0 6px">Tu sesión</div>' + sessHTML(); }
       h += '<div class="spaced gold" style="margin:14px 0 6px">Tu partida</div><div class="row">' + (ANIMA ? bt('fromOrig', '', '⇄ Traer de la Original', undefined, '', 'blk') : '') + bt('exp', '', '⬇ Exportar partida', undefined, '', 'tea') + bt('imp', '', '⬆ Importar', undefined, '', 'pap') + bt('reset', '', 'Borrar partida', undefined, '', 'red') + '</div><p class="m">Se guarda sola en este dispositivo. Exporta un archivo para respaldarla o pasarla a otro teléfono.</p><p class="pag">Versión ' + C.VERSION + '</p>';
+      var mm = med(S); h += '<div class="spaced gold" style="margin:14px 0 6px">Medición de la beta</div><p class="m">Se guarda solo en este equipo, sin tu nombre ni ningún dato tuyo, y nunca sale de aquí. Si estás probando el juego, copia el código y envíaselo al autor si quieres.</p>' + (mm ? '<div class="film">' + esc(C.medCode(mm, ED.id)) + '</div>' : '') + '<div class="row">' + bt('medCopy', '', '📋 Copiar código', undefined, '', 'pap') + '</div>';
       return h;
     }
     return h + '<h2 class="mega">Cómo jugar</h2><div class="film">MOVER: joystick (izquierda) o WASD · GOLPE: ⚔ o J/espacio · PODER: K · ESQUIVA: » o L/shift · INTERACTUAR: botón amarillo o E · MENÚ: M</div>' +
@@ -435,6 +436,7 @@ var ACTS = {
   party: function (v) { var bi = +v, on = S.party.indexOf(bi) < 0; if (C.setParty(S, bi, on)) { toast(on ? S.bots[bi].n + ' se une a tu grupo 🤝' : S.bots[bi].n + ' salió del grupo', 'ok'); if (mode === 'world') { ents = ents.filter(function (e) { return e.k !== 'ally'; }); spawnParty(); } save(); } renderPanel(); },
   cfg: function (v) { S.cfg[v] = S.cfg[v] ? 0 : 1; applyA11y(); if (v === 'q') { MAPS = {}; resize(); document.body.classList.toggle('low', !S.cfg.q); if (mode === 'world') { var z = MAP.id; MAP = null; loadZone(z); } } save(); renderPanel(); },
   exp: function () { exportSave(); },
+  medCopy: function () { var m = med(S), t = m ? C.medCode(m, ED.id) : ''; var ok = function () { toast('Código copiado. Envíalo solo si quieres.'); }, no = function () { toast('Mantén pulsado el código de arriba para copiarlo'); }; if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, no); else no(); },
   imp: function () { $('fileIn').click(); },
   reset: function () { if (confirm('¿Borrar tu partida? Exporta antes si quieres conservarla.') && confirm('¿Seguro? No se puede deshacer.')) { try { localStorage.removeItem(SKEY); } catch (e) { } location.reload(); } }
 };
@@ -449,7 +451,9 @@ function showResults(res, cb) { res.cb = cb; sfx(res.rank <= 10 ? 'win' : 'ko');
 function cinematic(t, s, cb) { openPanel('cine', { t: t, s: s, cb: cb }); }
 
 /* ---------- guardado ---------- */
-function save() { if (!S) return; S.last = Date.now(); if (P && mode === 'world') S.hp = P.hp; try { localStorage.setItem(SKEY, C.serialize(S)); } catch (e) { } }
+var MKEY = 'bdp.med' + (ED.save || '');
+function med(s) { try { var m = null; try { m = JSON.parse(localStorage.getItem(MKEY)); } catch (e) { } m = C.medNote(m, s, Date.now(), '2d'); localStorage.setItem(MKEY, JSON.stringify(m)); return m; } catch (e) { return null; } }
+function save() { if (!S) return; med(S); S.last = Date.now(); if (P && mode === 'world') S.hp = P.hp; try { localStorage.setItem(SKEY, C.serialize(S)); } catch (e) { } }
 function exportSave() {
   save(); var d = new Date(), name = 'brazaletes-' + S.name.replace(/\W+/g, '') + '-' + d.getFullYear() + (d.getMonth() + 1) + d.getDate() + '.json';
   var blob = new Blob([C.serialize(S)], { type: 'application/json' }), a = document.createElement('a');
@@ -735,7 +739,7 @@ function startGame(st, isNew) {
   if (isNew) dialog([['nar', 'En Ánima cada persona nace con un brazalete. No responde a lo que deseas: responde a lo que haces.'], ['nar', 'Cada temporada, el Anfitrión organiza el Torneo Mundial. Cien entran. Uno gana. Los demás pierden poder según su puesto.'], ['nar', 'Hoy empieza tu historia, ' + S.name + '. ' + C.ORIG[S.origin].d]], function () { storyCheck(); });
   else setTimeout(storyCheck, 600);
 }
-function boot2() { var raw = null; try { raw = localStorage.getItem(SKEY); } catch (e) { } var st = raw ? C.deserialize(raw) : null; showCover(st); }
+function boot2() { var raw = null; try { raw = localStorage.getItem(SKEY); } catch (e) { } var st = raw ? C.deserialize(raw) : null; med(st); showCover(st); }
 
 /* ---------- bucle principal ---------- */
 var RSCALE = 1, TSCALE = 1, hudT = 0, scT = 0, saveT = 0, fpsE = 60, slowT = 0;

@@ -2,10 +2,37 @@
 
 Formato: una entrada por sesión, la más reciente arriba. Máximo ~10 líneas: qué cambió, qué se probó, qué falta.
 
+<<<<<<< HEAD
+## 2026-12-21 (f) · Unión con la 0.13.1 de Claude A (Claude B)
+- Las dos IA hicimos a la vez parte del 3D. Uní `main` (0.13.1) a mi rama y quité de `vida3d.js` lo que la 0.13.0 ya hace: secundarias, Bigotes, ranking, clanes, casa y mascota. Quedan míos: jefes, anillos 2 y 3, Códice, logros y eventos, amigos y grupo, chat, viñetas y pausa. La página 1 del Códice se movió para no quedar sobre Bigotes.
+- Probado: `build` y `check` OK; prueba corta en Chromium sin errores (Gólem, Bigotes, grupo).
+
 ## 2026-12-21 (e) · El 3D a la par del 2D (Claude B)
 - Pedido del autor: el juego web terminado antes de Roblox. Nuevo `src/3d/vida3d.js`, pegado por `build.js` en el cierre de `juego3d.js` (sin cambiarlo).
 - Tierras Rotas con Lobos y Bandidos; jefes con su forma de pelear (el Gólem golpea el suelo, el Rey Eco llama a sus hijos, el Alfa embiste en línea), con barra de vida. Secundarias al hablar con los NPC (marca sobre la cabeza), Bigotes, Códice de 7 páginas, clanes, logros, ranking, eventos, casa (muebles, aspecto, mascotas que te siguen, cama), chat seguro con gestos, viñetas de acto y pausa saludable (Ánima).
 - Probado: `build` y `check` OK; carga en Chromium sin errores; el Gólem cuenta para la misión b2 y Bigotes se encuentra. Después: otros jugadores en la Plaza, amigos y grupo de 2 aliados (probado sin errores). Ya no falta nada del 2D en 3D.
+=======
+## 2026-12-21 · v0.13.1 + Ánima 1.5.1 · F4 web: medición local (Claude A)
+- **Embudo de 6 pasos (igual que Roblox), D1 y D7:**
+  - se guarda solo en el equipo, sin datos personales;
+  - el código para copiar está en Ajustes.
+- **Probado:** check, sim y Roblox; bot3d 69 y 70; bot 2D de Ánima con la medición.
+- **Falta:** EN/PT.
+
+## 2026-12-21 · v0.13.0 + Ánima 1.5.0 · el 3D hace todo lo del 2D (Claude A)
+- **Ya en 3D:**
+  - las secundarias (diálogo de oferta y de cierre, aviso cuando están listas, el gato de Pip);
+  - el ranking;
+  - clanes con Sol y granja con Rosa;
+  - la casa (muebles, aspecto y mascota);
+  - comer pan;
+  - el `perf` del entrenamiento.
+- **Regla única:** `tourneySim` en core y Luau.
+- **Probado:**
+  - check, sim y Roblox 5669/5669;
+  - bot3d 68 (Original) y 69 (Ánima);
+  - bot 2D en las dos ediciones.
+>>>>>>> origin/main
 
 ## 2026-12-21 (d) · Revisión del servidor de Roblox (Claude B)
 - Los relojes del mundo y del combate ya no se detienen por un error de un jugador (pcall por vuelta); el torneo se limpia si falla a mitad. Se quitaron del cliente los atajos `train`, `tapOro` y las secundarias directas: solo por el minijuego, la Mesa y los personajes. Probado: Luau 5573/5573, gemas y análisis OK.

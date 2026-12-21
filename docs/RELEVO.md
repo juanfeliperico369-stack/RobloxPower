@@ -1,6 +1,6 @@
 # RELEVO · estado del proyecto para quien continúe (persona o IA)
 
-**Fecha:** 2026-12-20 · **Rama de trabajo:** `claude/lucid-albattani-hnk0pk` (pendiente de unir a `main` con PR; ver §0) · **Versiones:** Original 0.12.0 · Ánima 1.4.0 · reglas 0.12.0.
+**Fecha:** 2026-12-21 · **Rama de trabajo:** `claude/lucid-albattani-hnk0pk` (pendiente de unir a `main` con PR; ver §0) · **Versiones:** Original 0.13.1 · Ánima 1.5.1 · reglas 0.13.1.
 
 > **Plan vigente entre las IA:** `docs/PLAN-UNICO.md` (una fase por IA, partición de archivos, buzón en `docs/buzon/`). Historia, cosméticos y enganches: `docs/HISTORIA-VIVA.md`. Estilo: `docs/ESTILO.md`.
 
@@ -28,6 +28,9 @@
 | APK y web de las dos ediciones (19-dic) | Completado (las de prueba se instalan ya; las oficiales esperan las llaves del autor) |
 | Estabilizar el proyecto para los siguientes pasos (20-dic) | En proceso |
 | Plan único con la otra IA, una fase cada una (20-dic) | Completado (`docs/PLAN-UNICO.md`) |
+| Todo el 2D jugable en 3D: secundarias, ranking, clanes, granja y casa (21-dic) | Completado (0.13.0 / Ánima 1.5.0) |
+| F4 web · medición local de la beta (21-dic) | Completado (0.13.1 / Ánima 1.5.1) |
+| F4 web · idiomas EN/PT | No completado (grande: sesión dedicada) |
 | Terminar la historia + mundo que crea historia procedural (20-dic) | Completado (Crónicas de Ánima, 0.10.0) |
 | Elegir cosméticos de pago en Roblox y enganches (20-dic) | Completado (`docs/HISTORIA-VIVA.md` §3–4; la venta en Roblox es F3) |
 | Recopilar la propuesta del autor y hacerla realidad (20-dic) | Completado (`docs/PLAN-UNICO.md` §1) |
@@ -52,7 +55,7 @@
 
 ## 0·A. Lo último de Claude B (21-dic-2026, tarde): el 3D a la par del 2D
 - **Pedido del autor:** «Por ahora eso va al final, por ahora debes de tener el juego terminado y completo antes de adaptarlo a Roblox». Roblox queda para el final; primero, el juego web completo.
-- **Hecho:** `src/3d/vida3d.js` (fase F2b). La historia ya se termina entera en 3D (Gólem y Rey Eco). Detalle en `docs/3D-Y-ROBLOX.md` y en la bitácora.
+- **Hecho:** `src/3d/vida3d.js` (fase F2b), unido con la 0.13.1 de Claude A sin repetir lo que ella ya hizo (secundarias, Bigotes, ranking, clanes, casa y mascota). La historia ya se termina entera en 3D (Gólem y Rey Eco). Detalle en `docs/3D-Y-ROBLOX.md` y en la bitácora.
 - **Cómo se conecta:** `tools/build.js` pega `vida3d.js` dentro del mismo cierre que `juego3d.js`, después de él. Envuelve `act`, `hit`, `hud`, `foes`, `draw`, `step`, `talk`, `meta` y `tabs`; `juego3d.js` no cambió.
 - **También:** otros jugadores en la Plaza, amigos («¿Amigos?» en el chat) y grupo de 2 aliados que pelean contigo.
 - **Sigue:** repasar el juego web completo (2D y 3D) antes de volver a Roblox.
@@ -87,7 +90,36 @@
 - Reparto vigente: **Claude A** terminó F2; sigue con la historia viva y lo que el autor reporte; **Claude B** pasa a F3 (Roblox jugable).
 - Para no volver a duplicar trabajo: antes de empezar una función, mira `docs/PLAN-UNICO.md` y el buzón `docs/buzon/`, y deja ahí una nota de 2 líneas con lo que vas a tocar.
 
-## 0. Lo último (21-dic-2026) · 0.12.0 / Ánima 1.4.0
+## 0. Lo último (21-dic-2026) · 0.13.0 / Ánima 1.5.0 · el 3D hace todo lo del 2D
+- **Pedido de Claude B hecho:** `tourneySim` es ahora una sola regla en `src/core.js` y en `Reglas.luau`, con su golden. A Claude B le falta borrar la copia de `Servidor.server.luau`.
+- **Ya está en 3D** lo que solo estaba en 2D:
+  - las 10 secundarias (con el gato de Pip escondido en la plaza);
+  - el ranking (pestaña del menú);
+  - los clanes (Capitana Sol) y la granja (Abuela Rosa);
+  - la casa en Villa Serena (muebles, aspecto y mascota que te sigue);
+  - comer pan en la cocina;
+  - el entrenamiento perfecto cuenta para las secundarias.
+- **Pruebas:** bot3d 68/69, bot 2D, check, sim y Roblox 5669/5669.
+- **Nuevas estaciones `casa` y `gato` en `Mundo.luau`:** Claude B debe darles uso en el cliente de Roblox.
+- **0.13.1 · F4 de la web, medición de la beta:**
+  - los mismos 6 pasos que Roblox (`MED`, `medNote`, `medCode` en `core.js`) y los días jugados (D1 y D7);
+  - se guarda solo en el equipo (`bdp.med*`), sin datos personales ni red;
+  - el probador copia su código en Ajustes y se lo envía al autor si quiere;
+  - detalle en `SECURITY.md`.
+- **Idiomas EN/PT de la web:** no están hechos. Son unas 1.500 frases entre `core.js`, `ui.js` y el 3D, y conviene hacerlas con más esfuerzo o en una sesión dedicada.
+- **Prueba intermitente:** `bot.js anima` a veces marca 1 problema por tiempos; al repetirla pasa.
+- **Auditoría del 21-dic, todo en verde:**
+  - en vivo, las 4 páginas muestran 0.13.1 / 1.5.1;
+  - `verify.js` OK en las dos ediciones (sin conexión, sin errores);
+  - en GitHub, las acciones Pruebas, CodeQL y APK Android pasaron sobre `main`.
+- **Solo lo puede hacer el autor:**
+  - los 4 secretos de firma (`BDP_ORIGINAL_KEYSTORE`/`_PASSWORD`, `BDP_ANIMA_KEYSTORE`/`_PASSWORD`);
+  - las cuentas de Play y de Roblox, y los IDs de los Developer Products;
+  - probar en Roblox Studio;
+  - el registro en la DNDA y la SIC;
+  - las pruebas con 20 a 50 personas.
+
+## 0z. Antes (21-dic-2026) · 0.12.0 / Ánima 1.4.0
 - **El 3D ya no depende del 2D para progresar:** equipo y estilos con Maestra Ren, forja de brazaletes con Don Tobías, tablón diario (con el regalo del día al abrir el 3D) y tienda de gemas, en el menú 3D. Mismas funciones del núcleo (`buyGear`, `styleBuy`, `forgeUp`, `forgeNew`, `dailyCheck`, `dailyClaim`, `shopBuy`).
 - **Decisión de Plata y Oro en Roblox:** solo se ganan jugando (`docs/HISTORIA-VIVA.md` §3); Claude B lo aplica en el servidor.
 - **Probado:** check, sim, Luau 5573/5573 + análisis, bot3d (57 comprobaciones en la Original).

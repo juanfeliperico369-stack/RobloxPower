@@ -170,17 +170,7 @@ function fight(s, ring, R, sk) {
   const taken = e.dmg / (F.cd + F.wind) * (0.75 - sk * .5) * ttk * C.afin(fe, me);
   return { type, eP, ttk, taken: taken * (1 - cs.def), max: cs.maxHp };
 }
-function tourney(s, R, sk, lg) {
-  const L = C.league(lg), P = C.poder(s), field = C.makeField(s, R, L.id), order = C.nightOrder(field, P * L.pw, R);
-  if (R() > 0.3 + sk * .6) { const t = 3 + R() * (L.night - 3); return C.aliveAt(t, L.night) + 1; }          // cae en la Noche
-  if (R() > 0.45 + sk * .5) { const t = R() * C.TOUR.cercoT; return C.aliveAt2(t) + 1; }                      // cae en el Cerco
-  let pool = order.slice(order.length - 15).map(i => field[i].p); pool.sort((a, b) => b - a);
-  for (let round = 1; round < 5; round++) {                                                                   // octavos → final
-    const opp = pool[Math.floor(R() * pool.length)] * (1 + round * .08), me = P * (0.7 + sk * .6);
-    if (R() > C.duelP(me, opp)) return C.rankLoss(round, R());
-  }
-  return 1;
-}
+const tourney = C.tourneySim; // la misma regla que usa el torneo rápido de Roblox
 const stats = { lg: {}, ach: 0, side: 0, friends: 0, p120: [], p600: [], act2: [], act3: [], fin: [], story: [], tours: 0, deaths: 0, minRank: 100, ending: 0, maxP: 0 };
 const t0 = Date.now();
 for (let g = 0; g < N; g++) {

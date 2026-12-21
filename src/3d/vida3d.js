@@ -1,13 +1,13 @@
 /* Brazaletes del Poder · 3D · vida3d.js (Claude B, 21-dic-2026)
    El resto del juego 2D, ahora en 3D: las Tierras Rotas con sus tres anillos (Ecos, Lobos y Bandidos),
-   los jefes (Gólem de Obsidiana, Rey Eco y Alfa de Ceniza), las misiones secundarias y Bigotes, el Códice
-   del Origen, los clanes, los logros, el ranking, los eventos de la semana, la casa (muebles, armario y
-   mascotas), el chat seguro con gestos, otros jugadores en la Plaza, los amigos y el grupo, las viñetas de cada acto y la pausa saludable (Ánima).
+   los jefes (Gólem de Obsidiana, Rey Eco y Alfa de Ceniza), el Códice del Origen, los logros, los eventos
+   de la semana, el chat seguro con gestos, otros jugadores en la Plaza, los amigos y el grupo, las viñetas de cada acto y la pausa saludable (Ánima).
    tools/build.js lo pega DENTRO del mismo cierre que juego3d.js, después de él: usa sus variables y envuelve
-   sus funciones (act, hit, hud, foes, draw, step, talk, meta, tabs) sin cambiar ese archivo. Todas las reglas
+   sus funciones (act, hit, hud, foes, draw, step, meta, tabs). Las secundarias, Bigotes, el ranking, los clanes,
+   la granja, la casa y la mascota ya están en juego3d.js (Claude A, 0.13.0) sin cambiar ese archivo. Todas las reglas
    vienen de core.js, igual que en el 2D: la partida es la misma en las dos vistas. */
 (function () {
-  var act0 = act, hit0 = hit, hud0 = hud, foes0 = foes, draw0 = draw, step0 = step, talk0 = talk, meta0 = meta;
+  var act0 = act, hit0 = hit, hud0 = hud, foes0 = foes, draw0 = draw, step0 = step, meta0 = meta;
   var TZ = W.ZONAS.filter(function (z) { return z.id === 'tierras'; })[0];
   var SOL = W.PIEZAS.filter(function (p) { return p.sol; });
   function libre(x, z) {
@@ -74,21 +74,17 @@
   /* el golpe empuja menos a los jefes */
   hit = function () { var pos = FOE.filter(function (f) { return f.boss; }).map(function (f) { return [f, f.x, f.z]; }); hit0(); pos.forEach(function (p) { var f = p[0]; f.x = p[1] + (f.x - p[1]) * 0.25; f.z = p[2] + (f.z - p[2]) * 0.25; }); };
 
-  /* ---------- Bigotes y el Códice: lugares que solo aparecen cuando toca ---------- */
-  var FRAGP = { f1: [-10, -10], f2: [-42, -8], f3: [44, -6], f4: [-13, 38], f5: [13, 38], f6: [0, 29], f7: [-8, -46] };
-  var GATO = { id: 'gato', k: 'buscar', x: 11.5, z: -9.5, r: 1.8 }, EXTRA = [];
+  /* ---------- el Códice: páginas que brillan por el mundo hasta que las lees ---------- */
+  var FRAGP = { f1: [6, -11], f2: [-42, -8], f3: [44, -6], f4: [-13, 38], f5: [13, 38], f6: [0, 29], f7: [-8, -46] };
+  var EXTRA = [];
   function lugares() {
     EXTRA.forEach(function (e) { var i = W.ESTACIONES.indexOf(e); if (i >= 0) W.ESTACIONES.splice(i, 1); }); EXTRA = [];
-    var g = S.side.gato; if (!VISITA && g && g.s === 1 && g.n < 1) EXTRA.push(GATO);
     C.FRAG.forEach(function (f) { var p = FRAGP[f.id]; if (p && !S.frag[f.id] && !VISITA) EXTRA.push({ id: 'frag:' + f.id, k: 'frag', frag: f.id, x: p[0], z: p[1], r: 1.7 }); });
     EXTRA.forEach(function (e) { W.ESTACIONES.push(e); });
   }
-  var miauT = 0;
   act = function () {
     if (!near || busy()) { act0(); return; }
-    if (near.k === 'buscar') { C.ev(S, 'find', { id: 'gato' }); PL.hitT = 0.2; toast('¡Encontraste a Bigotes! Llévalo con Pip 🐱'); save(); lugares(); return; }
     if (near.k === 'frag') { var f = C.FRAGI[near.frag], r = C.fragTake(S, near.frag); if (r) { save(); lugares(); openPan('page', { f: f, all: r === 'all' }); } return; }
-    if (near.id === 'casa') { openPan('casa'); return; }
     act0();
   };
   /* el botón de acción del 2D también llama a la versión nueva */
@@ -96,18 +92,9 @@
   $('bHit').removeEventListener('click', hit0); $('bHit').addEventListener('click', function () { hit(); });
   hud = function () {
     hud0(); var a = $('bAct');
-    if (near && near.k === 'buscar') a.textContent = '¿UN MAULLIDO?'; else if (near && near.k === 'frag') a.textContent = 'LEER FRAGMENTO'; else if (near && near.id === 'casa') a.textContent = 'ENTRAR A CASA';
+    if (near && near.k === 'frag') a.textContent = 'LEER FRAGMENTO';
   };
 
-  /* ---------- hablar: primero la historia; después las misiones secundarias de cada NPC (igual que el 2D) ---------- */
-  talk = function (key) {
-    if (talk0(key)) return true; if (VISITA) return false;
-    var sq = C.sideFor(S, key); if (!sq) return false;
-    if (sq.st && sq.q.o.k === 'giveCh' && C.giveChispas(S, sq.q.id)) toast('Entregaste ' + sq.q.o.n + ' chispas ✧');
-    if (sq.st && C.sideReady(S, sq.q.id)) { var q0 = sq.q; dialog(q0.e, function () { C.sideFinish(S, q0.id); toast('¡SECUNDARIA COMPLETA! ' + q0.t + ' · ' + rewardText(q0.r) + (q0.title ? ' · título: ' + q0.title : '')); save(); lugares(); }); return true; }
-    if (sq.st) { dialog([[key, sq.q.h + ' (' + C.fmt(Math.min(sq.st.n, sq.q.o.n)) + '/' + C.fmt(sq.q.o.n) + ')']]); return true; }
-    var q1 = sq.q; dialog(q1.d, function () { C.sideAccept(S, q1.id); toast('Nueva misión secundaria: ' + q1.t); save(); lugares(); questBox(); }); return true;
-  };
   /* la flecha dorada también lleva al jefe que pide la historia */
   meta = function () {
     var o = C.stepObj(S);
@@ -140,8 +127,7 @@
     if ((calT -= dt) <= 0) { calT = 10; calendario(); }
     if (actoVisto !== S.story.i && actoCheck()) actoVisto = S.story.i;
     if (ED.id === 'anima' && !VISITA && !document.hidden) { sesT += dt; if (sesT >= pausaEn && !busy() && !TR) { pausaEn = sesT + 45 * 60; openPan('pausa', { min: Math.round(sesT / 60) }); } }
-    var g = EXTRA.indexOf(GATO) >= 0 && Math.hypot(PL.x - GATO.x, PL.z - GATO.z) < 9; if (g && (miauT -= dt) <= 0) { miauT = 4; float('miau…', GATO.x, 1.6, GATO.z); }
-    if (MASCOTA.on) mascota(dt); vidaSocial(dt);
+    vidaSocial(dt);
     jefeBarra();
     if (GESTO.t > 0) GESTO.t -= dt;
   };
@@ -155,23 +141,10 @@
     else if (barra) { tb(''); barra = false; }
   }
 
-  /* ---------- la mascota te sigue; los gestos y el chat seguro ---------- */
-  var MASCOTA = { on: false, x: 0, z: 0, walk: 0 }, GESTO = { t: 0, k: '' };
-  function petSync() { MASCOTA.on = !!(S.pet && C.petOwned(S, S.pet)); MASCOTA.x = PL.x + 1; MASCOTA.z = PL.z + 1; }
-  function mascota(dt) {
-    var tx = PL.x - Math.sin(PL.a) * 1.3 + Math.cos(PL.a) * 0.7, tz = PL.z - Math.cos(PL.a) * 1.3 - Math.sin(PL.a) * 0.7, dx = tx - MASCOTA.x, dz = tz - MASCOTA.z, l = Math.hypot(dx, dz);
-    if (l > 20) { MASCOTA.x = tx; MASCOTA.z = tz; } else if (l > 0.4) { var sp = Math.min(l * 4, 9); MASCOTA.x += dx / l * sp * dt; MASCOTA.z += dz / l * sp * dt; MASCOTA.walk += dt * 12; MASCOTA.a = Math.atan2(dx, dz); }
-  }
-  function dibujaMascota() {
-    var x = MASCOTA.x, z = MASCOTA.z, a = MASCOTA.a || 0, b = Math.abs(Math.sin(MASCOTA.walk)) * 0.12, fx = Math.sin(a), fz = Math.cos(a);
-    if (S.pet === 'luci') { var y = 1.6 + Math.sin(time * 4) * 0.25; part('caja', x, y, z, 0.22, 0.22, 0.22, time * 3, hexRGB('#f0b429'), 1); part('caja', x, y + 0.05, z, 0.5, 0.05, 0.12, time * 9, hexRGB('#f2e8d5'), 1); return; }
-    var c = hexRGB(S.pet === 'zorro' ? '#e8742c' : '#8d8676');
-    part('caja', x, 0.18 + b, z, 0.36, 0.3, 0.6, a, c); part('caja', x + fx * 0.36, 0.38 + b, z + fz * 0.36, 0.32, 0.3, 0.3, a, c);
-    part('cono', x + fx * 0.36 + Math.cos(a) * 0.1, 0.68 + b, z + fz * 0.36 - Math.sin(a) * 0.1, 0.1, 0.16, 0.1, a, c); part('cono', x + fx * 0.36 - Math.cos(a) * 0.1, 0.68 + b, z + fz * 0.36 + Math.sin(a) * 0.1, 0.1, 0.16, 0.1, a, c);
-    part('caja', x - fx * 0.38, 0.36 + b, z - fz * 0.38, 0.08, 0.36, 0.08, a, S.pet === 'zorro' ? hexRGB('#f2e8d5') : c);
-  }
+  /* ---------- los gestos ---------- */
+  var GESTO = { t: 0, k: '' };
 
-  /* ---------- dibujo: los enemigos nuevos con su forma, Bigotes y los fragmentos ---------- */
+  /* ---------- dibujo: los enemigos nuevos con su forma y los fragmentos ---------- */
   function lobo(f, s, k) {
     var a = f.a, fx = Math.sin(a), fz = Math.cos(a), c = hexRGB(f.t === 'alfa' ? '#4a3a36' : '#6e6a66'), b = Math.sin(time * 9 + f.x) * 0.05, baja = f.wd > 0 ? -0.15 : 0;
     part('caja', f.x, (0.35 + b) * s, f.z, 0.5 * s * k, 0.45 * s * k, 1.1 * s * k, a, c);
@@ -205,45 +178,18 @@
     var todo = FOE; FOE = todo.filter(function (f) { return !MIOS[f.t]; }); draw0(); FOE = todo;
     todo.forEach(function (f) { if (MIOS[f.t]) enemigo(f); });
     EXTRA.forEach(function (e) {
-      if (e.k === 'buscar') { var c = hexRGB('#3a3a44'), y = Math.abs(Math.sin(time * 2)) * 0.05; part('caja', e.x, 0.1 + y, e.z, 0.4, 0.3, 0.55, 0.6, c); part('caja', e.x + 0.18, 0.38 + y, e.z + 0.28, 0.3, 0.28, 0.28, 0.6, c); part('caja', e.x - 0.12, 0.3, e.z - 0.3, 0.07, 0.4, 0.07, 0.6, c); part('caja', e.x + 0.24, 0.45 + y, e.z + 0.43, 0.2, 0.05, 0.03, 0.6, hexRGB('#2dffb3'), 1); }
-      else part('caja', e.x, 1.1 + Math.sin(time * 2.5 + e.x) * 0.15, e.z, 0.5, 0.65, 0.06, time * 1.2, hexRGB('#f2e8d5'), 1);
+      part('caja', e.x, 1.1 + Math.sin(time * 2.5 + e.x) * 0.15, e.z, 0.5, 0.65, 0.06, time * 1.2, hexRGB('#f2e8d5'), 1);
     });
-    if (MASCOTA.on && !TR) dibujaMascota(); dibujaGente();
+    dibujaGente();
     if (!VISITA && !TR) NPCPOS.forEach(function (e) { var sq = C.sideFor(S, e.npc); if (sq && (!sq.st || C.sideReady(S, sq.q.id))) part('caja', e.x, 3.3 + Math.sin(time * 4) * 0.15, e.z, 0.18, 0.55, 0.18, time, hexRGB(sq.st ? '#2dffb3' : '#f0b429'), 1); });
     if (GESTO.t > 0 && GESTO.k === 'baile') PL.a += DT * 9;
   };
 
-  /* ---------- paneles nuevos: Clan, Logros, Códice, Ranking, Chat, la casa, las viñetas y la pausa ---------- */
+  /* ---------- paneles nuevos: Logros, Códice, Amigos, Chat, las viñetas y la pausa (Clan y Ranking son de juego3d.js) ---------- */
   MENU.clan = MENU.logros = MENU.codice = MENU.rank = MENU.chat = 1;
   tabs = function (on) {
     return '<div class="tabs">' + [['mision', 'Misión'], ['cron', 'Crónicas'], ['tablon', 'Tablón'], ['clan', 'Clan'], ['logros', 'Logros'], ['codice', 'Códice'], ['rank', 'Ranking'], ['armario', 'Armario'], ['tienda', 'Tienda'], ['amigos', 'Amigos'], ['chat', 'Chat']]
       .map(function (t) { return '<button data-a="tab" data-v="' + t[0] + '"' + (t[0] === on ? ' class="on"' : '') + '>' + t[1] + '</button>'; }).join('') + bt('close', '', 'Volver', 'red') + '</div>';
-  };
-  var mision0 = PANS.mision;
-  PANS.mision = function () {
-    var h = mision0().replace(/<p>Maestra Ren[^<]*<\/p>$/, '<p>Maestra Ren (Dojo) vende el equipo y los estilos; Don Tobías (Forja) forja los brazaletes. Tu casa está en la Villa Serena.</p>');
-    var act = [], hechas = 0; C.SIDE.forEach(function (q) { var st = S.side[q.id]; if (st && st.s === 2) hechas++; else if (st && st.s === 1) act.push(q); });
-    h += '<span class="k">SECUNDARIAS · ' + hechas + ' / ' + C.SIDE.length + ' HECHAS</span>';
-    if (!act.length) h += '<p>Habla con la gente de Ánima: muchos necesitan una mano (el «!» dorado sobre su cabeza).</p>';
-    act.forEach(function (q) { var st = S.side[q.id]; h += fila('📌', esc(q.t) + ' · ' + esc(C.NPC[q.who].n), esc(q.h) + ' · ' + C.fmt(Math.min(st.n, q.o.n)) + '/' + C.fmt(q.o.n), C.sideReady(S, q.id) ? '<span class="tag">¡Lista! Vuelve con ' + esc(C.NPC[q.who].n) + '</span>' : ''); });
-    return h;
-  };
-  PANS.rank = function () {
-    var b = C.board(S), me = 0; b.forEach(function (x, i) { if (x.me) me = i; });
-    var h = '<span class="k">RANKING MUNDIAL · TU PUESTO #' + (me + 1) + ' DE ' + b.length + '</span><h2>Top de Ánima</h2>';
-    b.forEach(function (x, i) { if (i < 20 || Math.abs(i - me) < 3) h += fila('#' + (i + 1), (x.me ? '<b style="color:var(--acc)">' : '') + C.EL[x.el].ic + ' ' + esc(x.n) + (x.me ? ' (tú)</b>' : ''), C.fmt(x.p) + ' ⚡'); });
-    return h;
-  };
-  PANS.clan = function () {
-    var now = Date.now(), c = C.CLANI[S.clan.id], h = '<span class="k">CLANES DE ÁNIMA · SEMANA ' + C.weekKey(now) + '</span>';
-    if (!c) { h += '<h2>Elige tu clan</h2><p>Meta semanal cooperativa: todos los clanes reciben premio. Puedes cambiar de clan cada 24 h, sin costo.</p>'; C.CLANS.forEach(function (k) { h += fila(k.ic, '<span style="color:' + k.c + ';text-shadow:1px 1px 0 #0b0b0f">' + esc(k.n) + '</span>', esc(k.d), bt('clanJoin', k.id, 'Unirme', 'red', VISITA)); }); return h; }
-    var st = C.clanStand(S, now), mx = Math.max.apply(null, st) || 1, p = S.clan.pts, nxt = p < 50 ? 50 : p < 200 ? 200 : p < 500 ? 500 : 0;
-    h += '<h2 style="color:' + c.c + ';text-shadow:2px 2px 0 #0b0b0f">' + c.ic + ' ' + esc(c.n) + '</h2><p>' + esc(c.d) + '</p>';
-    C.CLANS.forEach(function (k, i) { h += '<p class="k" style="color:' + k.c + '">' + k.ic + ' ' + esc(k.n) + ' · ' + C.fmt(st[i]) + ' pts' + (k.id === c.id ? ' (tu clan)' : '') + '</p><div style="height:12px;border:2px solid #0b0b0f;background:#f2e8d5"><i style="display:block;height:100%;width:' + (st[i] / mx * 100) + '%;background:' + k.c + '"></i></div>'; });
-    h += '<div class="vin">TU APORTE ESTA SEMANA: ' + Math.floor(p) + ' PTS' + (nxt ? ' · PRÓXIMO PREMIO PERSONAL A ' + nxt : ' · ¡PREMIO PERSONAL MÁXIMO!') + '<br>Enemigo 1 · edificio 1 · perfecto 0.5 · saco 0.2 · fragmento 10 · torneo hasta 20</div>';
-    h += '<p>Al terminar la semana (lunes UTC): 1.º +30 ◆ · 2.º +20 ◆ · 3.º +15 ◆, más +5/+10/+15 ◆ por tu aporte (50/200/500).' + (S.clan.last && S.clan.last.w ? ' Semana pasada: puesto ' + S.clan.last.place + ', +' + S.clan.last.gems + ' ◆.' : '') + '</p><div class="tabs">';
-    C.CLANS.forEach(function (k) { if (k.id !== c.id) h += bt('clanJoin', k.id, 'Cambiar a ' + k.ic, 'blk', VISITA); });
-    return h + '</div>';
   };
   PANS.logros = function () {
     var n = 0; C.ACH.forEach(function (a) { if (S.ach[a.id]) n++; });
@@ -266,28 +212,12 @@
     return '<span class="k">CÓDICE DEL ORIGEN · FRAGMENTO ' + n + ' / ' + C.FRAG.length + '</span><h2>' + esc(f.t) + '</h2>' + f.p.map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('') +
       '<p><b>+10 Legado · +5 ◆' + (a.all ? ' · ¡Códice completo! +200 Legado y título «Guardián del Origen»' : '') + '</b></p>' + bt('close', '', 'Guardar en el Códice', 'red');
   };
-  PANS.casa = function () {
-    var cf = C.comfort(S), h = '<span class="k">VILLA SERENA · ● ' + C.fmt(S.oro) + '</span><h2>Mi casa</h2><p>Confort ' + cf + ': tu energía se recupera ' + cf * 2 + '% más rápido.</p><p class="k">MUEBLES</p>';
-    C.FURN.forEach(function (f) { h += fila(f.ic, esc(f.n), 'Confort +' + f.cf, S.house.f[f.id] ? '<span class="tag">En casa</span>' : bt('furn', f.id, C.fmt(f.c) + ' ●', 'gold', cuesta(f.c))); });
-    h += '<p class="k">TU ASPECTO</p>';
-    [['skin', 'Piel'], ['shirt', 'Ropa'], ['hair', 'Cabello']].forEach(function (k) {
-      h += '<p>' + k[1] + '</p><div class="tabs">' + C.LOOK[k[0]].map(function (col, i) { return '<button data-a="look" data-v="' + k[0] + ':' + i + '" aria-label="' + k[1] + ' ' + (i + 1) + '" style="min-width:44px;background:' + col + (S.look[k[0]] === i ? ';outline:3px solid var(--acc)' : '') + '"' + (VISITA ? ' disabled' : '') + '></button>'; }).join('') + '</div>';
-    });
-    h += '<p class="k">MASCOTAS · SE GANAN AYUDANDO, NUNCA SE COMPRAN</p>';
-    C.PETS.forEach(function (q) { var own = C.petOwned(S, q.id), on = S.pet === q.id; h += fila(q.ic, esc(q.n), own ? 'Te acompaña por todo Ánima.' : '🔒 ' + esc(q.how), own ? (on ? bt('pet', '', 'Dejar en casa', 'blk') : bt('pet', q.id, 'Llevar', 'tea')) : ''); });
-    return h + bt('rest', '', '🛏️ Descansar (energía llena)', 'tea', VISITA || !S.house.f.cama) + ' ' + bt('close', '', 'Volver', 'blk');
-  };
   PANS.acto = function (a) {
     var A = ACTOS[a.n]; return '<span class="k">' + esc(A.k) + ' · ÁNIMA · VIÑETAS</span><h2>' + esc(A.t) + '</h2>' + A.f.map(function (v) { return '<div class="vin"><b style="font-size:28px">' + v[0] + '</b> ' + esc(v[1]) + '</div>'; }).join('') + bt('close', '', 'Seguir la historia', 'red');
   };
   PANS.pausa = function (a) {
     return '<span class="k">PAUSA SALUDABLE · ' + a.min + ' MIN</span><h2>¿Un respiro?</h2><p>Llevas <b>' + a.min + ' minutos</b> jugando. Buen momento para estirarte, tomar agua y descansar la vista mirando algo lejano unos segundos.</p>' + bt('close', '', 'Seguir jugando', 'tea') + ' ' + bt('pausaSalir', '', 'Guardar y salir', 'red');
   };
-  ACTS.clanJoin = function (v) { var r = C.clanJoin(S, v, Date.now()); if (r === true) { toast('¡Bienvenida, bienvenido al ' + C.CLANI[v].n + '! ' + C.CLANI[v].ic); save(); } else if (r === 'espera') toast('Puedes cambiar de clan una vez cada 24 h', true); renderPan(); };
-  ACTS.furn = function (v) { if (C.furnBuy(S, v)) { toast(C.FURNI[v].ic + ' ' + C.FURNI[v].n + ' ya está en tu casa'); save(); } renderPan(); };
-  ACTS.look = function (v) { var q = v.split(':'); if (C.setLook(S, q[0], +q[1])) save(); renderPan(); };
-  ACTS.pet = function (v) { if (C.setPet(S, v)) { petSync(); save(); } renderPan(); };
-  ACTS.rest = function () { if (!S.house.f.cama) return; S.en = C.enMax(S); toast('Dormiste un rato: energía llena'); save(); renderPan(); };
   ACTS.emote = function (v) { closePan(); GESTO.k = v; GESTO.t = v === 'baile' ? 2.5 : 1.5; if (v === 'saludo') PL.hitT = 0.6; float(v === 'saludo' ? '👋' : v === 'baile' ? '💃' : '🪑', PL.x, 2.8, PL.z); };
   ACTS.pausaSalir = function () { save(); closePan(); running = false; $('cover').hidden = false; $('cvTxt').textContent = 'Partida guardada. Descansa: aquí te esperamos.'; };
 
@@ -346,6 +276,6 @@
   ACTS.say = function (v) { closePan(); var t = C.CHAT[+v]; if (t) charla(t); };
 
   /* ---------- arranque ---------- */
-  if (S) { lugares(); petSync(); gente(); aliados(); }
+  if (S) { lugares(); gente(); aliados(); }
   if (QA && window.__bdp3d) { window.__bdp3d.jefes = function () { return VIVO; }; window.__bdp3d.extra = function () { return EXTRA; }; window.__bdp3d.lugares = lugares; window.__bdp3d.act = function () { act(); }; window.__bdp3d.hit = function () { hit(); }; window.__bdp3d.talk = function (k) { return talk(k); }; }
 })();

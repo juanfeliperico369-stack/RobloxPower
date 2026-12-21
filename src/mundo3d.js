@@ -42,7 +42,7 @@ cil('plaza', 0, 0, 0, 3.4, 0.7, PAL.piedra, 1); cil('plaza', 0, 0.7, 0, 2.9, 0.0
 caja('plaza', 5, 0, -11.5, 3.6, 2.6, 0.3, PAL.madera, 1); caja('plaza', 5, 1, -11.3, 3, 1.4, 0.1, PAL.papel, 0);
 est('pip', 'plaza', 4.5, 8.5, 2, 'info', 'Pip: «¡Hola! Si te pierdes, sigue el rombo amarillo: siempre apunta a tu misión.»', { npc: 'pip' });
 est('nima', 'plaza', -4.5, 8.5, 2, 'info', 'Oráculo Nima: «El poder no define tu valor. Lo que haces con él, sí.»', { npc: 'nima' });
-est('sol', 'plaza', -9.5, 0.5, 2, 'info', 'Capitana Sol: «Los clanes se eligen en el 2D. Aquí se entrena para ellos.»', { npc: 'sol' });
+est('sol', 'plaza', -9.5, 0.5, 2, 'info', 'Capitana Sol: «Elige tu clan; la meta de la semana es de todos.»', { npc: 'sol' });
 est('fuente', 'plaza', 0, 3.6, 2.6, 'pesca', 'Fuente del Ágora: aquí se pesca. Lanza en lo verde para sacar peces más raros.');
 /* ---------- Dojo de la Cumbre: pagoda, saco, postes de kata, cascada ---------- */
 caja('dojo', -44, 0, -6, 9, 0.6, 7, PAL.madera, 1); caja('dojo', -44, 0.6, -6, 8, 3.4, 6, PAL.rojo, 1); cono('dojo', -44, 4, -6, 7, 2.6, PAL.tinta, 0); caja('dojo', -44, 6.6, -6, 0.4, 0.8, 0.4, PAL.mostaza, 0);
@@ -80,7 +80,8 @@ est('anillo', 'tierras', 0, 42, 9, 'pelea', 'Tierras Rotas: los Ecos atacan. Pel
 /* ---------- Villa Serena: casa ---------- */
 caja('villa', -33, 0, -34, 7, 3.4, 5.5, PAL.papel, 1); cono('villa', -33, 3.4, -34, 5.4, 2.4, PAL.rojo, 0); caja('villa', -33, 0, -31.2, 1.4, 2.2, 0.2, PAL.madera, 0);
 cil('villa', -27, 0, -36, 0.3, 1.6, PAL.madera, 1); cil('villa', -27, 1.4, -36, 1.4, 2, PAL.hoja, 0);
-est('casa', 'villa', -33, -30, 2.4, 'info', 'Villa Serena: tu casa. Los muebles y las mascotas se manejan en la versión completa.');
+est('casa', 'villa', -33, -30, 2.4, 'casa', 'Villa Serena: tu casa. Muebles, tu aspecto y tu mascota.');
+est('gato', 'plaza', -10.4, -10.4, 1.6, 'gato', 'Un maullido detrás de los arbustos…');
 /* ---------- Huertos del Valle: parcelas que crecen con tu granja real (S.farm) ---------- */
 var PARCELAS = [];
 for (i = 0; i < 6; i++) { var px = 29.5 + (i % 3) * 4.5, pz = -35 + Math.floor(i / 3) * 5; PARCELAS.push({ i: i, x: px, z: pz }); caja('huertos', px, 0, pz, 3.4, 0.25, 3.6, '#5a3a22', 0); }

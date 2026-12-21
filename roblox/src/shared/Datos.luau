@@ -2,7 +2,7 @@
 -- ARCHIVO GENERADO por tools/gen-roblox.js desde src/core.js — NO EDITAR A MANO.
 -- Índices: BLD[i].i y STI son base 0 (igual que en la versión HTML) para que las partidas sean compatibles.
 return {
-	VERSION = "0.12.0",
+	VERSION = "0.13.1",
 	SAVE_KEY = "bdp.save.v1",
 	M = "@m",
 	EL = {

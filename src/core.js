@@ -2,7 +2,7 @@
    Lo usan el juego (navegador) y tools/sim.js (Node). Todas las fórmulas viven aquí. */
 (function (root) {
 'use strict';
-var VERSION = '0.12.0';
+var VERSION = '0.13.1';
 var SAVE_KEY = 'bdp.save.v1';
 
 /* ---------- utilidades ---------- */
@@ -499,6 +499,15 @@ function aliveAt(t, T) { return 99 - Math.round((99 - (TOUR.cut - 1)) * Math.pow
 function aliveAt2(t) { return (TOUR.cut - 1) - Math.round((TOUR.cut - TOUR.cut2) * clamp(t / TOUR.cercoT, 0, 1)); } /* fase 2 «El Cerco»: de 31 a 15 rivales */
 function duelP(a, b) { var x = Math.pow(a, 1.6), y = Math.pow(b, 1.6); return x / (x + y); }
 function rankLoss(round, frac) { var R = [[17, 32], [9, 16], [5, 8], [3, 4], [2, 2]][clamp(round, 0, 4)]; return R[1] - Math.floor(clamp(frac, 0, 0.999) * (R[1] - R[0] + 1)); }
+/* torneo resuelto sin jugarlo (simulador de equilibrio y torneo rápido de Roblox): sk = destreza 0..1. Devuelve el puesto */
+function tourneySim(s, R, sk, lg) {
+  var L = league(lg), P = poder(s), field = makeField(s, R, L.id), order = nightOrder(field, P * L.pw, R);
+  if (R() > 0.3 + sk * 0.6) return aliveAt(3 + R() * (L.night - 3), L.night) + 1;
+  if (R() > 0.45 + sk * 0.5) return aliveAt2(R() * TOUR.cercoT) + 1;
+  var pool = order.slice(order.length - 15).map(function (i) { return field[i].p; }); pool.sort(function (a, b) { return b - a; });
+  for (var round = 1; round < 5; round++) { var opp = pool[Math.floor(R() * pool.length)] * (1 + round * 0.08), me = P * (0.7 + sk * 0.6); if (R() > duelP(me, opp)) return rankLoss(round, R()); }
+  return 1;
+}
 function setPend(s, rk) { s.pend = { r: clamp(Math.round(rk), 1, 100), t: Date.now() }; }
 function applyTour(s, rk, lg) {
   var L = league(lg);
@@ -1074,9 +1083,26 @@ function offline(s, now) {
   return { secs: el, oro: o, capped: el > capS, farm: fh };
 }
 
+
+/* Medición de la beta (F4): solo en el equipo del jugador, sin nombre ni identificador.
+   Seis pasos del embudo (los mismos de Roblox) y los días en que se jugó, contados desde el primero. */
+var MED = ['entro', 'personaje', 'mision1', 'pelea1', 'torneo1', 'cronica1'];
+function medDia(now) { return Math.floor(now / 864e5); }
+function medNote(m, s, now, via) {
+  if (!m || m.v !== 1 || !Array.isArray(m.d) || typeof m.p !== 'object') m = { v: 1, t0: medDia(now), d: [], p: {}, via: {} };
+  var di = Math.max(0, medDia(now) - m.t0), hit = { entro: 1, personaje: !!s, mision1: s && s.story.i >= 1, pelea1: s && s.cnt.kills > 0, torneo1: s && s.cnt.tours > 0, cronica1: s && s.cnt.cron > 0 };
+  if (m.d.indexOf(di) < 0 && m.d.length < 90) m.d.push(di);
+  MED.forEach(function (k) { if (hit[k] && m.p[k] === undefined) m.p[k] = di; });
+  if (via === '2d' || via === '3d') m.via[via] = 1;
+  return m;
+}
+function medCode(m, ed) {
+  var d = m.d || [], vol = function (a, b) { return d.some(function (x) { return x >= a && x <= b; }) ? 1 : 0; };
+  return 'BDP-' + (ed || 'x') + '-' + VERSION + ' · pasos ' + MED.map(function (k) { return m.p[k] === undefined ? '-' : m.p[k]; }).join('.') + ' · D1 ' + vol(1, 1) + ' · D7 ' + vol(7, 13) + ' · días ' + d.length + ' · ' + Object.keys(m.via || {}).sort().join('+');
+}
 var API = {
   VERSION: VERSION, SAVE_KEY: SAVE_KEY, EL: EL, ELK5: ELK5, TIERS: TIERS, RANKS: RANKS, ORIG: ORIG, NPC: NPC, ZONES: ZONES, FOES: FOES, RINGS: RINGS,
-  BLD: BLD, BLDI: BLDI, ACT: ACT, GEAR: GEAR, SHOP: SHOP, TOUR: TOUR, LOOK: LOOK, CHAT: CHAT, BOTCHAT: BOTCHAT, REPLY: REPLY, STORY: STORY, STI: STI, FORGE: FORGE, NEWB: NEWB,
+  BLD: BLD, BLDI: BLDI, ACT: ACT, GEAR: GEAR, SHOP: SHOP, TOUR: TOUR, tourneySim: tourneySim, LOOK: LOOK, CHAT: CHAT, BOTCHAT: BOTCHAT, REPLY: REPLY, STORY: STORY, STI: STI, FORGE: FORGE, NEWB: NEWB,
   mulberry: mulberry, gauss: gauss, clamp: clamp, pick: pick, fmt: fmt, today: today, botName: botName, cleanName: cleanName,
   newState: newState, migrate: migrate, validate: validate, serialize: serialize, deserialize: deserialize,
   base: base, eqB: eqB, mBr: mBr, mLeg: mLeg, poder: poder, rankOf: rankOf, enMax: enMax, fighter: fighter, combat: combat, statsOfPower: statsOfPower, foeStats: foeStats, ringPower: ringPower, killReward: killReward,
@@ -1099,7 +1125,8 @@ var API = {
   FISH: FISH, FISHI: FISHI, fishRoll: fishRoll, fishValue: fishValue, fishCatch: fishCatch, cookRound: cookRound,
   farmG: farmG, farmVal: farmVal, farmCost: farmCost, farmBuy: farmBuy, farmTick: farmTick, farmHarvest: farmHarvest, farmWater: farmWater, chestLoot: chestLoot, bankBag: bankBag,
   LEAGUES: LEAGUES, LEAGUEI: LEAGUEI, league: league, leagueOpen: leagueOpen, aliveAt2: aliveAt2, mastLv: mastLv,
-  FURN: FURN, FURNI: FURNI, comfort: comfort, furnBuy: furnBuy, setLook: setLook, PETS: PETS, PETI: PETI, petOwned: petOwned, setPet: setPet, STYLES: STYLES, styleBuy: styleBuy, styleSet: styleSet
+  FURN: FURN, FURNI: FURNI, comfort: comfort, furnBuy: furnBuy, setLook: setLook, PETS: PETS, PETI: PETI, petOwned: petOwned, setPet: setPet, STYLES: STYLES, styleBuy: styleBuy, styleSet: styleSet,
+  MED: MED, medNote: medNote, medCode: medCode
 };
 root.BDP = API;
 if (typeof module !== 'undefined' && module.exports) module.exports = API;

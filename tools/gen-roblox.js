@@ -184,6 +184,7 @@ cases.sc.push(scenario('discipulo', 11, 'fuego', 300), scenario('mercader', 22, 
   for (const [rk, lg] of [[1, 'plata'], [5, 'oro'], [1, 'bronce'], [1, 'leyenda'], [40, 'zzz']]) op('applyTour', [rk, lg], C.applyTour(s, rk, lg));
   op('setLook', ['hair', 2], C.setLook(s, 'hair', 2)); op('setPet', ['gato'], C.setPet(s, 'gato'));
   { const fld = C.makeField(s, C.mulberry(321), 'oro'); op('makeFieldLg', [321, 'oro'], fld.slice(0, 3)); }
+  for (let k = 0; k < 24; k++) { const a = [700 + k, (k % 6) / 5, ['bronce', 'plata', 'oro', 'leyenda'][k % 4]]; op('tourneySim', a, C.tourneySim(s, C.mulberry(a[0]), a[1], a[2])); }
   C.FISH.forEach((fi, k) => op('fishCatch', [fi.id], C.fishCatch(s, fi.id))); for (let r2 = 1; r2 <= 4; r2++) op('cookRound', [r2], C.cookRound(s, r2));
   for (const [st, en] of [['d1', 'compartir'], ['d1', 'corona'], ['d5', 'corona'], ['d8', '']]) { s.story.i = C.STI[st]; s.ending = en; op('setStory', [C.STI[st], en], C.stepDialog(s, 'd')); }
   s.story.i = 0; s.ending = ''; op('setStory', [0, ''], C.stepDialog(s, 'd'));

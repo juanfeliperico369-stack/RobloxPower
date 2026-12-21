@@ -183,11 +183,11 @@ async function run(b, i, port) {
       __bdp.S.story.i = 10; __bdp.S.story.seen = 'b1'; __bdp.storyCheck(true); await new Promise(r => setTimeout(r, 200)); o.acto = !!document.querySelector('#ov .vins');
       __bdp.act('actoOk'); await new Promise(r => setTimeout(r, 200));
       __bdp.close(); while (__bdp.dlg) __bdp.dlgNext(); __bdp.sess.nextBreak = 0; await new Promise(r => setTimeout(r, 400)); o.pausa = /PAUSA SALUDABLE/.test(document.getElementById('ov').textContent);
-      __bdp.act('pausaOk'); __bdp.panel('menu', 'cfg'); o.cfg = /Dificultad/.test(document.getElementById('ov').textContent) && /Ánima/.test(document.getElementById('ov').textContent); __bdp.close();
+      __bdp.act('pausaOk'); __bdp.panel('menu', 'cfg'); o.cfg = /Dificultad/.test(document.getElementById('ov').textContent) && /Ánima/.test(document.getElementById('ov').textContent); o.med = /BDP-anima-.* · pasos 0\.0/.test(document.getElementById('ov').textContent); __bdp.close();
       return o;
     });
-    const okA = r.ed && r.dif === 0 && r.lock && r.unlock && r.acto && r.pausa && r.cfg && !aerr.length;
-    console.log((okA ? '✔' : '✖') + ' Ánima: identidad, dificultad, zonas guiadas, viñetas, pausa saludable ' + JSON.stringify(r)); if (!okA) problems.push('ánima: ' + JSON.stringify(r) + ' ' + aerr.join(' | '));
+    const okA = r.ed && r.dif === 0 && r.lock && r.unlock && r.acto && r.pausa && r.cfg && r.med && !aerr.length;
+    console.log((okA ? '✔' : '✖') + ' Ánima: identidad, dificultad, zonas guiadas, viñetas, pausa saludable, medición local ' + JSON.stringify(r)); if (!okA) problems.push('ánima: ' + JSON.stringify(r) + ' ' + aerr.join(' | '));
     await ac.close();
   }
   // celular modesto: CPU 4× más lenta, calidad baja
