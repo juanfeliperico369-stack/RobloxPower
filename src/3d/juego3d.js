@@ -116,6 +116,7 @@ function load() {
   var st = stats(); PL.max = st.maxHp; PL.hp = S.hp > 0 ? Math.min(S.hp, PL.max) : PL.max;
   var ini = W.INICIO[S.zone] || W.INICIO.plaza; PL.x = ini[0]; PL.z = ini[1];
   if (!VISITA && S.pend) { var rp = C.applyTour(S, S.pend.r); setTimeout(function () { toast('Abandonaste el torneo: puesto #' + rp.rank + ' (−' + rp.pct + '% de poder)', true); }, 600); localStorage.setItem(SKEY, C.serialize(S)); }
+  if (!VISITA && C.dailyCheck(S, Date.now())) setTimeout(function () { toast('¡Regalo diario! +5 ◆ · Nuevas misiones en el tablón'); }, 900);
   if (!VISITA) { var off = C.offline(S, Date.now()); if (off && off.oro > 0) toast('Mientras no jugabas tu negocio ganó ● ' + C.fmt(off.oro)); }
   $('cvTxt').innerHTML = VISITA ? 'No hay partida en este dispositivo: juegas en <b>modo visita</b> (no se guarda). Crea tu personaje en el juego 2D y vuelve: aquí estará tu mismo personaje.'
     : 'Hola, <b>' + esc(S.name) + '</b>. Es tu misma partida (⚡ ' + C.fmt(C.poder(S)) + '): lo que ganes aquí también vale en el 2D.';
@@ -171,6 +172,7 @@ function act() {
   }
   if (near.k === 'oro') { var o = C.tapOro(S); float('+● ' + C.fmt(o), 38, 2.4, 1.6); PL.hitT = 0.2; return; }
   if (near.npc && talk(near.npc)) return;
+  if (near.npc === 'ren' || near.npc === 'tobias') { openPan(near.npc === 'ren' ? 'gear' : 'forge'); return; }
   if (near.k === 'torneo') { openPan('tour'); return; }
   if (near.k === 'cocina') { cocinaGo(); return; }
   if (near.k === 'yunque') { var oy = C.tapOro(S); C.ev(S, 'anvil', {}); float('+● ' + C.fmt(oy), near.x, 2.4, near.z, 'g'); PL.hitT = 0.2; return; }
@@ -328,13 +330,13 @@ function talk(key) {
 /* paneles: la misión, las Crónicas y el Armario */
 var CAT = { capa: 'Capas', aura: 'Auras', rastro: 'Rastros' }, MEMN = { b: 'bondad', v: 'valor', i: 'ingenio' };
 function bt(a, v, txt, cls, dis) { return '<button class="btn ' + (cls || 'blk') + '" data-a="' + a + '" data-v="' + esc(v) + '"' + (dis ? ' disabled' : '') + '>' + txt + '</button>'; }
-function tabs(on) { return '<div class="tabs">' + [['mision', 'Misión'], ['cron', 'Crónicas'], ['armario', 'Armario']].map(function (t) { return '<button data-a="tab" data-v="' + t[0] + '"' + (t[0] === on ? ' class="on"' : '') + '>' + t[1] + '</button>'; }).join('') + bt('close', '', 'Volver', 'red') + '</div>'; }
+function tabs(on) { return '<div class="tabs">' + [['mision', 'Misión'], ['cron', 'Crónicas'], ['tablon', 'Tablón'], ['armario', 'Armario'], ['tienda', 'Tienda']].map(function (t) { return '<button data-a="tab" data-v="' + t[0] + '"' + (t[0] === on ? ' class="on"' : '') + '>' + t[1] + '</button>'; }).join('') + bt('close', '', 'Volver', 'red') + '</div>'; }
 var PANS = {
   mision: function () {
     var st = C.STORY[S.story.i], h = '<span class="k">' + esc(S.title || 'Sin título') + ' · ⚡ ' + C.fmt(C.poder(S)) + ' · ◆ ' + S.gemas + '</span><h2>' + esc(S.name) + '</h2>';
     h += '<div class="vin"><b>' + esc($('qA').textContent) + '</b><br>' + esc($('qT').textContent) + '<br>' + esc($('qH').textContent) + '</div>';
     if (st.o && st.o.k === 'none') h += '<p>Tu historia principal terminó. Ahora Ánima te escribe Crónicas nuevas con lo que haces.</p>';
-    return h + '<p>Las secundarias, el tablón, los clanes y la tienda están en el juego 2D. Todo lo que ganas aquí vale allá.</p>';
+    return h + '<p>Maestra Ren (Dojo) vende el equipo y los estilos; Don Tobías (Forja) forja los brazaletes. Las secundarias, los clanes y la casa por dentro están en el juego 2D: todo lo que ganas aquí vale allá.</p>';
   },
   cron: function () {
     var c = S.cron, tp = C.TEMPI[c.temp] || C.tempOf(Date.now()), u = c.cur, m = c.mem, h = '<span class="k">TEMPORADA ' + tp.ic + ' ' + esc(tp.n.toUpperCase()) + ' · ' + c.sel + ' SELLOS</span><h2>Crónicas</h2>';
@@ -376,7 +378,7 @@ var PANS = {
       '<button class="opt b" data-a="choose" data-v="corona">Quedártelo<small>Brazalete de Origen ×4.5 para ti. Te conviertes en el nuevo Anfitrión.</small></button>';
   }
 };
-var MENU = { mision: 1, cron: 1, armario: 1 };
+var MENU = { mision: 1, cron: 1, armario: 1, tablon: 1, tienda: 1 };
 function openPan(n, a) { PAN = { n: n, a: a }; $('pan').hidden = false; renderPan(); }
 function renderPan() { if (!PAN) return; $('pc').innerHTML = (MENU[PAN.n] ? tabs(PAN.n) : '') + PANS[PAN.n](PAN.a); }
 function closePan() { PAN = null; $('pan').hidden = true; questBox(); }
@@ -604,6 +606,52 @@ function meta() {
   else if (o.k === 'visit') { var Z = W.ZONAS.filter(function (q) { return q.id === o.z; })[0]; return Z ? { x: Z.x, z: Z.z } : null; }
   return ESTI[id] ? { x: ESTI[id].x, z: ESTI[id].z } : null;
 }
+/* ---------------- equipo y estilos (Ren), forja (Tobías), tablón y tienda: los paneles del 2D, en 3D ---------------- */
+function cuesta(c, cur) { return VISITA || S[cur || 'oro'] < c; }
+function fila(ic, nm, ds, btn) { return '<div class="it"><span class="ic3">' + ic + '</span><span class="tx"><b>' + nm + '</b>' + ds + '</span>' + (btn || '') + '</div>'; }
+PANS.gear = function () {
+  var h = '<span class="k">DOJO · MAESTRA REN · ● ' + C.fmt(S.oro) + '</span><h2>Equipo</h2><p>Multiplica todo lo que entrenas.</p>';
+  ['fue', 'tec', 'esp'].forEach(function (k) { var lv = S.gear[k], c = C.gearCost(lv); h += fila({ fue: '🥊', tec: '🥋', esp: '🧘' }[k], esc(C.GEAR[k]) + ' · NV ' + lv, 'Entrenamiento ×' + C.gearMul(lv).toFixed(1) + (lv < 20 ? ' → ×' + C.gearMul(lv + 1).toFixed(1) : ' (máximo)'), lv < 20 ? bt('gear', k, C.fmt(c) + ' ●', 'gold', cuesta(c)) : ''); });
+  h += '<p class="k">ARTES MARCIALES · ESTILOS DE COMBATE</p>';
+  Object.keys(C.STYLES).forEach(function (k) { var t = C.STYLES[k]; h += fila(t.ic, esc(t.n), esc(t.d), S.style === k ? '<span class="tag">Activo</span>' : S.styles[k] ? bt('style', k, 'Usar', 'tea') : bt('styleBuy', k, C.fmt(t.c) + ' ●', 'red', cuesta(t.c))); });
+  return h + bt('close', '', 'Volver', 'blk');
+};
+PANS.forge = function () {
+  var h = '<span class="k">FORJA DE DON TOBÍAS · ✧ ' + S.chispas + ' · ● ' + C.fmt(S.oro) + '</span><h2>Brazaletes</h2><p>Multiplican tu Poder y nunca se pierden en el torneo.</p>';
+  S.brz.forEach(function (b) {
+    var E = C.EL[b.el], Tr = C.TIERS[b.t], nx = C.FORGE[b.t + 1], on = b.id === S.eq;
+    h += fila(E.ic, '<span style="color:' + Tr.c + ';text-shadow:1px 1px 0 #0b0b0f">' + esc(E.n) + ' · ' + esc(Tr.n) + ' ×' + Tr.m + '</span>', esc(E.sk) + ' · maestría ' + C.mastLv(b.m) + '/10',
+      (on ? '<span class="tag">Equipado</span>' : bt('equip', b.id, 'Equipar', 'tea')) + (b.t < 3 ? ' ' + bt('up', b.id, '↑ ' + C.fmt(nx.o) + '● ' + nx.ch + '✧', 'red', cuesta(nx.o) || S.chispas < nx.ch) : ''));
+  });
+  h += '<p class="k">FORJAR NUEVO ELEMENTO · ' + C.NEWB.o + ' ● + ' + C.NEWB.ch + ' ✧</p><div class="tabs">';
+  Object.keys(C.EL).forEach(function (k) { if (C.brzOf(S, k)) return; var lk = C.elLocked(S, k); h += bt('newb', k, C.EL[k].ic + ' ' + esc(C.EL[k].n) + (lk ? ' 🔒' : ''), 'blk', lk || cuesta(C.NEWB.o) || S.chispas < C.NEWB.ch); });
+  return h + '</div>' + bt('close', '', 'Volver', 'blk');
+};
+PANS.tablon = function () {
+  var ev = C.EVENTI[S.evt], h = '<span class="k">TABLÓN DE LA PLAZA · SE RENUEVA CADA DÍA</span><h2>Misiones diarias</h2>' + (ev ? '<div class="vin">EVENTO DE LA SEMANA: ' + ev.ic + ' ' + esc(ev.n) + ' · ' + esc(ev.d) + '</div>' : '');
+  S.daily.q.forEach(function (q, i) { h += fila(q.done ? '✅' : '📜', esc(q.t), C.fmt(Math.min(q.p, q.n)) + ' / ' + C.fmt(q.n) + ' · +3 ◆ y oro', q.done ? '<span class="tag">Hecha</span>' : bt('claim', i, 'Cobrar', 'red', VISITA || q.p < q.n)); });
+  return h + '<p>Volver cada día regala +5 ◆. Sin castigos si no vienes.</p>';
+};
+PANS.tienda = function () {
+  var h = '<span class="k">TIENDA · ◆ ' + S.gemas + '</span><h2>Gemas</h2><p>Aquí las gemas se ganan jugando: misiones, torneo, Crónicas y tablón. Sin cajas aleatorias ni relojes de presión.</p>';
+  C.SHOP.forEach(function (it) {
+    if (it.id === 'plata' || it.id === 'oro') {
+      var t = it.id === 'plata' ? 1 : 2, row = ''; C.ELK5.concat(['sombra', 'luz']).forEach(function (k) { var b = C.brzOf(S, k); if (b && b.t >= t) return; row += bt('shop', it.id + ':' + k, C.EL[k].ic, 'blk', C.elLocked(S, k) || cuesta(it.g, 'gemas')) + ' '; });
+      h += fila(it.id === 'plata' ? '🥈' : '🥇', esc(it.n) + ' · ' + it.g + ' ◆', esc(it.d) + '<br>' + row);
+    } else h += fila(it.id === 'aura' ? '🖋️' : it.id === 'capa' ? '🦇' : '🧰', esc(it.n), esc(it.d), S.cos[it.id] ? '<span class="tag">Tuyo</span>' : bt('shop', it.id, it.g + ' ◆', 'gold', cuesta(it.g, 'gemas')));
+  });
+  return h;
+};
+function res3(r, okTxt) { toast(r === 'ok' ? okTxt : r === 'falta' ? 'Te faltan recursos' : r === 'tienes' ? 'Ya lo tienes' : r === 'bloqueado' ? 'Se desbloquea con la historia' : 'No disponible', r !== 'ok'); if (r === 'ok') save(); renderPan(); }
+ACTS.gear = function (v) { if (C.buyGear(S, v)) save(); renderPan(); };
+ACTS.style = function (v) { C.styleSet(S, v); save(); renderPan(); };
+ACTS.styleBuy = function (v) { if (C.styleBuy(S, v)) { toast('¡Aprendiste el ' + C.STYLES[v].n + '!'); save(); } renderPan(); };
+ACTS.equip = function (v) { C.equip(S, +v); save(); renderPan(); };
+ACTS.up = function (v) { res3(C.forgeUp(S, +v), '¡Brazalete mejorado!'); };
+ACTS.newb = function (v) { res3(C.forgeNew(S, v), '¡Nuevo brazalete de ' + C.EL[v].n + '!'); };
+ACTS.shop = function (v) { var p = v.split(':'); res3(C.shopBuy(S, p[0], p[1]), '¡Comprado!'); };
+ACTS.claim = function (v) { if (C.dailyClaim(S, +v)) { toast('+3 ◆ y oro'); save(); } renderPan(); };
+
 /* ---------------- simulación ---------------- */
 /* Ánima: las zonas se abren con la historia (igual que zoneOpen() del 2D) */
 var ZREQ = { tierras: 3, huertos: 5, coliseo: 7, bosque: 7, villa: 8 }, lockT = 0;

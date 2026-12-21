@@ -13,6 +13,7 @@ Están en `.claude/skills/` (las lee Claude Code) y en `.agents/skills/` (las le
 | `motor-city-revision-ia` | Revisar cambios de otras IA y evaluar skills nuevas antes de adoptarlas |
 | `motor-city-skills-externas` | Cuándo usar cada skill de terceros |
 | `coordinacion-multi-ia` | Trabajar varias IA al tiempo sin pisarse (buzón, ramas, zonas) |
+| `nucleo-unico-3d-roblox` | **Propia de este juego (21-dic):** un solo núcleo de reglas para 2D, 3D WebGL propio y Roblox, el mundo como datos, paridad JS = Luau y bots del 3D. Copiada a los otros repositorios del autor |
 
 ## 2. Las externas (cada IA las instala; no se suben)
 | Skill | Licencia | Cómo instalarla | Para qué |

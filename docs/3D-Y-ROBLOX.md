@@ -14,7 +14,7 @@
 | **Sin conexión** | El service worker de cada edición guarda también `3d/`. En la APK ya iba dentro. |
 | **Pruebas** | `bot3d`: 51 comprobaciones en la Original y 52 en Ánima (torneo completo, crónica completa, pesca real con el teclado y sin conexión). |
 
-Lo que sigue solo en 2D: la forja de brazaletes, el tablón, las secundarias, los clanes, la tienda y la casa por dentro. El menú 3D lo dice y el botón «2D» lleva allá con la misma partida.
+Desde la 0.12 (Ánima 1.4) también están en 3D: el equipo y los estilos (Maestra Ren), la forja de brazaletes (Don Tobías), el tablón diario con su regalo y la tienda de gemas. Lo que sigue solo en 2D: las secundarias, los clanes, el ranking y la casa por dentro. El menú 3D lo dice y el botón «2D» lleva allá con la misma partida.
 
 ## 1. Lo que se hizo en la v0.9 (Original 0.9.0 · Ánima 1.1.0)
 | Pieza | Archivo | Qué es |
@@ -55,7 +55,7 @@ Falta en Studio:
 - **avatar R15** (lo exige el bono de DevEx de 2026).
 
 ## 4. Riesgos y límites honestos
-- Desde la 0.11 el 3D cubre las 8 zonas, la historia, las Crónicas, el Torneo, la pesca y la cocina (§0). La forja de brazaletes, el tablón, las secundarias, los clanes y la tienda siguen en el 2D.
+- Desde la 0.11 el 3D cubre las 8 zonas, la historia, las Crónicas, el Torneo, la pesca y la cocina (§0). Desde la 0.12 también la forja, el equipo, el tablón y la tienda. Las secundarias, los clanes, el ranking y la casa por dentro siguen en el 2D.
 - Desde la 0.11 el 3D también funciona **sin conexión** en la web.
 - En Ánima, el 3D aplica el mismo bloqueo de zonas por historia que el 2D (`zonaAbierta`, comprobado por el bot).
 - ConstruirMundo **no se ha probado dentro de Roblox Studio**: en este entorno no hay Studio. Pasa `luau-analyze` y usa solo APIs documentadas. Al conectar con Rojo debe imprimir `🌍 Mundo 3D construido: 219 piezas, 10 estaciones`.

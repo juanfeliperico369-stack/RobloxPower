@@ -1,6 +1,6 @@
 # RELEVO · estado del proyecto para quien continúe (persona o IA)
 
-**Fecha:** 2026-12-20 · **Rama de trabajo:** `claude/lucid-albattani-hnk0pk` (pendiente de unir a `main` con PR; ver §0) · **Versiones:** Original 0.11.0 · Ánima 1.3.0 · reglas 0.11.0.
+**Fecha:** 2026-12-20 · **Rama de trabajo:** `claude/lucid-albattani-hnk0pk` (pendiente de unir a `main` con PR; ver §0) · **Versiones:** Original 0.12.0 · Ánima 1.4.0 · reglas 0.12.0.
 
 > **Plan vigente entre las IA:** `docs/PLAN-UNICO.md` (una fase por IA, partición de archivos, buzón en `docs/buzon/`). Historia, cosméticos y enganches: `docs/HISTORIA-VIVA.md`. Estilo: `docs/ESTILO.md`.
 
@@ -33,7 +33,7 @@
 | Recopilar la propuesta del autor y hacerla realidad (20-dic) | Completado (`docs/PLAN-UNICO.md` §1) |
 | Proponer y aplicar un estilo artístico y técnico (20-dic) | Completado (`docs/ESTILO.md`; Roblox lo aplica en F3) |
 | Decidir si en Roblox los brazaletes Plata/Oro se venden o solo se ganan | Completado (20-dic: solo se ganan; `docs/HISTORIA-VIVA.md` §3. Lo aplica Claude B en el servidor de Roblox) |
-| Compartir skills y plugins con los otros repositorios + instrucciones por IA | En proceso (el kit de la otra IA ya está aquí: `docs/SKILLS-IA.md`) |
+| Compartir skills y plugins con los otros repositorios + instrucciones por IA | Completado (21-dic: la skill propia `nucleo-unico-3d-roblox` está en motorcity, Run-City, MetroZero, BicicletasUno, RunRunZero, doczero y unonexus, rama `claude/lucid-albattani-hnk0pk`; instrucciones por IA en `docs/SKILLS-IA.md`) |
 | Unir la rama a `main` y publicar en `gh-pages` | Completado (20-dic: `main` en `8635b6c`; web 0.11.0 y Ánima 1.3.0 en línea, 2D y 3D) |
 
 ### Fases (flexibles)
@@ -55,12 +55,17 @@
 - Reparto vigente: **Claude A** terminó F2; sigue con la historia viva y lo que el autor reporte; **Claude B** pasa a F3 (Roblox jugable).
 - Para no volver a duplicar trabajo: antes de empezar una función, mira `docs/PLAN-UNICO.md` y el buzón `docs/buzon/`, y deja ahí una nota de 2 líneas con lo que vas a tocar.
 
-## 0. Lo último (20-dic-2026, noche) · F2 terminada
+## 0. Lo último (21-dic-2026) · 0.12.0 / Ánima 1.4.0
+- **El 3D ya no depende del 2D para progresar:** equipo y estilos con Maestra Ren, forja de brazaletes con Don Tobías, tablón diario (con el regalo del día al abrir el 3D) y tienda de gemas, en el menú 3D. Mismas funciones del núcleo (`buyGear`, `styleBuy`, `forgeUp`, `forgeNew`, `dailyCheck`, `dailyClaim`, `shopBuy`).
+- **Decisión de Plata y Oro en Roblox:** solo se ganan jugando (`docs/HISTORIA-VIVA.md` §3); Claude B lo aplica en el servidor.
+- **Probado:** check, sim, Luau 5573/5573 + análisis, bot3d (57 comprobaciones en la Original).
+
+## 0a. Antes (20-dic-2026, noche) · F2 terminada
 - **0.11.0 / Ánima 1.3.0 · El 3D completo:** Huertos y Bosque; historia con diálogos y rombo de misión; Crónicas y Armario visibles; Torneo Mundial entero (la Noche, el Cerco, duelos y Vant); pesca, cocina y yunque; 3D sin conexión. Todo con las funciones de `core.js`. Detalle: `docs/3D-Y-ROBLOX.md` §0.
 - **Probado:** check, sim, Luau 5573/5573 + análisis, bot 2D de las dos ediciones y `bot3d` (51 en la Original y 52 en Ánima; ≈44 fps con CPU 4× sin GPU).
 - **Lo siguiente de Claude A:** F1 (unir a `main` con el visto bueno del autor) y, si el autor quiere, la forja, el tablón y la tienda dentro del menú 3D. **De Claude B:** F3 sigue igual. El mundo tiene 6 NPC, 4 estaciones y 2 zonas más: `Mundo.luau` ya los trae.
 
-## 0a. Antes (20-dic-2026)
+## 0b. Antes (20-dic-2026)
 - **0.10.0 / Ánima 1.2.0 · Historia viva:**
   - Crónicas de Ánima: historia procedural, rival que recuerda y Anales;
   - temporadas narrativas con sellos;
@@ -69,7 +74,7 @@
   - Reglas portadas a Luau: 5573/5573.
 - **Lo siguiente de Claude A:** F2 (Crónicas, Torneo, Bosque y Huertos en 3D). **De Claude B:** F3 (`docs/PLAN-UNICO.md` §2.1).
 
-## 0b. Antes (19-dic-2026)
+## 0c. Antes (19-dic-2026)
 - **Nuevo:**
   - **la vista 3D (beta):** `src/3d/` → `dist/3d/`, `dist/anima/3d/`. Motor WebGL propio, mismo `core.js`, misma partida;
   - **el mundo 3D único:** `src/mundo3d.js`, que se traduce a Roblox (`Mundo.luau` + `ConstruirMundo.server.luau`).

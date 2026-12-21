@@ -121,6 +121,18 @@ const until = async (p, f, ms) => { const t0 = Date.now(); while (Date.now() - t
   await p.click('#pc [data-a=ckFin]');
   await E(() => __bdp3d.tp(34.8, -5.6)); await sleep(150); const y0 = await E(() => __bdp3d.S.cnt.oroTot); await p.click('#bAct');
   check(await E(y0 => __bdp3d.near && __bdp3d.near.k === 'yunque' && __bdp3d.S.cnt.oroTot > y0, y0), 'el yunque da oro');
+  // Equipo (Ren), forja (Tobías), tablón y tienda en 3D
+  await E(() => { __bdp3d.S.oro += 1e6; __bdp3d.S.chispas += 50; __bdp3d.tp(-42, 0.2); }); await sleep(150);
+  await p.click('#bAct'); check(await E(() => __bdp3d.pan === 'gear'), 'Ren abre el equipo');
+  const g0 = await E(() => __bdp3d.S.gear.fue); await p.click('#pc [data-a=gear][data-v=fue]'); check(await E(g0 => __bdp3d.S.gear.fue === g0 + 1, g0), 'compra equipo (buyGear)');
+  await p.click('#pc [data-a=close]'); await E(() => __bdp3d.tp(33, -1.2)); await sleep(150);
+  await p.click('#bAct'); check(await E(() => __bdp3d.pan === 'forge'), 'Tobías abre la forja');
+  const t0b = await E(() => __bdp3d.S.brz[0].t); await p.click('#pc [data-a=up]'); check(await E(t0b => __bdp3d.S.brz[0].t === t0b + 1, t0b), 'mejora un brazalete (forgeUp)');
+  await p.click('#pc [data-a=close]'); await p.click('#bMenu'); await p.click('#pc [data-v=tablon]');
+  check(await E(() => __bdp3d.pan === 'tablon' && document.querySelectorAll('#pc [data-a=claim], #pc .tag').length === 3), 'el tablón muestra las 3 misiones del día');
+  await p.click('#pc [data-v=tienda]'); const gm = await E(() => { __bdp3d.S.gemas = 100; __bdp3d.openPan('tienda'); return __bdp3d.S.gemas; });
+  await p.click('#pc [data-a=shop][data-v=caja]'); check(await E(gm => __bdp3d.S.gemas < gm, gm), 'compra en la tienda (shopBuy)');
+  await E(() => __bdp3d.closePan());
   // Torneo en 3D: la Noche, el Cerco y los duelos, con applyTour real
   await E(() => { const S = __bdp3d.S; S.stats.fue += 3000; S.stats.tec += 3000; S.stats.esp += 3000; __bdp3d.tp(0, -33.5); });
   await sleep(150); await p.click('#bAct'); check(await E(() => __bdp3d.pan === 'tour'), 'el Heraldo abre el Torneo');
