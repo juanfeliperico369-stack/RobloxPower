@@ -53,6 +53,12 @@
 - **F4 · Beta con jugadores:** medir retención 2D frente a 3D; idiomas EN/PT.
 - **F5 · Auditoría y lanzamiento:** prueba completa, tiendas, DNDA y SIC, campaña.
 
+## 0·0. Lo último (21-dic-2026) · v0.15.0 / Ánima 1.7.0, estabilizado (Claude B)
+- **En `main` y en línea:** todo lo de las dos IA. El 3D tiene ya todo lo del 2D, en español, inglés y portugués.
+- **Pruebas en verde:** check, i18n, sim, Luau 5669/5669, gemas y CI.
+- **Solo el autor puede:** los 4 secretos de firma de Android; las pruebas con 20 a 50 personas; en Roblox, Studio, R15, IDs de productos, traducción automática y cuestionario de madurez.
+- **Sigue:** Roblox al final (orden del autor) y la auditoría F5 cuando el autor diga.
+
 ## 0·A. Lo último de Claude B (21-dic-2026, tarde): el 3D a la par del 2D
 - **Pedido del autor:** «Por ahora eso va al final, por ahora debes de tener el juego terminado y completo antes de adaptarlo a Roblox». Roblox queda para el final; primero, el juego web completo.
 - **Hecho:** `src/3d/vida3d.js` (fase F2b), unido con la 0.13.1 de Claude A sin repetir lo que ella ya hizo (secundarias, Bigotes, ranking, clanes, casa y mascota). La historia ya se termina entera en 3D (Gólem y Rey Eco). Detalle en `docs/3D-Y-ROBLOX.md` y en la bitácora.

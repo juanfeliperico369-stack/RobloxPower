@@ -2,6 +2,11 @@
 
 Formato: una entrada por sesión, la más reciente arriba. Máximo ~10 líneas: qué cambió, qué se probó, qué falta.
 
+## 2026-12-21 · v0.15.0 + Ánima 1.7.0 · el 3D completo, estabilizado y publicado (Claude B)
+- Pedido del autor: «Continúa y estabiliza el proyecto». Versión nueva con el 3D completo (`vida3d.js`) sobre la 0.14.0 de Claude A, en español, inglés y portugués.
+- `main` por *fast-forward* y `gh-pages` publicado; Biblia y evidencia regeneradas; Roblox regenerado (`Datos.luau` 0.15.0).
+- Probado: check (12 páginas), i18n, sim (0 errores), Luau 5669/5669, gemas, análisis Luau; CI verde en la rama.
+
 ## 2026-12-21 (g) · Unión con la 0.14.0 (idiomas) (Claude B)
 - Uní `main` (0.14.0, inglés y portugués de Claude A). `build.js` traduce también `vida3d.js` y `i18n.js` la revisa; las 25 frases nuevas están en `i18n/en.json` y `i18n/pt.json`. «¿Amigos?» se reconoce por su lugar en `C.CHAT`, no por el texto, para que funcione en los tres idiomas.
 - Limpié marcas de conflicto que mi unión anterior dejó en la bitácora y en `3D-Y-ROBLOX.md`.

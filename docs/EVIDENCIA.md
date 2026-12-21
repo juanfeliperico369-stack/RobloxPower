@@ -1,49 +1,57 @@
 # Evidencia de autoría · Brazaletes del Poder
 
-Generado: 2026-12-20T22:55:36.791Z · reglas 0.11.0 · Ánima 1.3.0
+Generado: 2026-12-21T23:41:33.523Z · reglas 0.15.0 · Ánima 1.7.0
 
 Cada línea es la huella SHA-256 de un archivo. Cualquier cambio en el archivo cambia la huella: sirve para demostrar qué versión existía en esta fecha.
 
 ## Archivos del proyecto
 ```
-1fd5cd1c06c644ddeabaa56df9e5bd90bd8713584441321e99446f68df92faf9  src/3d/juego3d.js
-75d88ce480f100f478611b0a09661fc7cfd45e0a01b6754a5447008a70dbf2ab  src/3d/shell.html
-ab058762703f808a1199096622f2d457d62ceb82e081187502bd59956dc4838f  src/core.js
+085b093ace998aedf371e817633ae82dda5ee6b8470782718938a095359a663e  src/3d/juego3d.js
+30df2f59775b012cd13e7e70f81bc6028c60c5a7e5e46472c7a74b2917b1c62e  src/3d/shell.html
+2131aea414d43f5c238e2c119ca3e90fa1e086a53a2a4e36e7f1ce914546d684  src/3d/vida3d.js
+17f0b1311a8203ec517fdb46c2f2c0eba350ae9004d2d082655e3ed96d876108  src/core.js
 3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62  src/fonts/cuerpo.woff2
 1b04064ccb99b501826aab4a38f9fdf69f8b13b95010ace9b8fd44edb80514f4  src/fonts/titulos.woff
 427c2eb6a8170031b6112f479aa4eb2af15b896ecb522f33e02d8a20bc859dd6  src/game.js
-0841e92732bee38e762701007d48b052098ab4db480c884a1b6d62e3bfe52b8e  src/mundo3d.js
+0de3097b3f1fa0d7658c70fa9958759cf98af46d1e265b0039d7848e3b964f02  src/mundo3d.js
 afba994eb370e521f3eb05069defb61d97674cd83efc43d07a1b44033dadbd29  src/shell.html
-ffa9cc64231c16a09a7984315e630091a8dc20e0d9f98294a59f1d9b52539c1b  src/style.css
-a1199cf90a07954664ea756c4342f442400045a11c1084c6cfb8b7af9cc80910  src/ui.js
+e9c3e31d122a5243d01c5e1e4d752d7f9bbc7c483419691b2796f2f0ac2c16b2  src/style.css
+f4223062630e2e20855b28c3306753c155e710e90e50d7c2dc7a0b6ca24cd032  src/ui.js
 11f6bfe0dd4e9487beccb428a5c349b042a78a1cc67c13647bd4a876b2bf851e  tools/assets-anima.js
 22dfe8df3b31dec9a3584278e4de6bf75de9e91f3c6de65fa632a74021c38118  tools/assets.js
-68cb7590a6820f452aa00796295508efc1232761627faa0baa2b99dc4716e851  tools/biblia.js
-b4edad88ed8b35eaef8f9835db775e3e946bf545247ca74720a03d68c529270d  tools/bot.js
-7afd196aefc3626f39e1eae3f7db233849e83bba3b5700935574b1766746f5cc  tools/bot3d.js
-d5c17b47a5face04b41c37025febdf3346c593b9fa9a190d8a04c0603d4fdc5b  tools/build.js
-3edb536dbd036d0002143ceb82adad4844dbf1866559029868f950ebc1864db8  tools/check.js
-46ad13c6c807a8e793f40b5e39c6d7a57af576c518c4ce37eb010728da7255a4  tools/editions.js
+126367013af97732889ef56a2bdb60c83c2dd27d357c706ca3c1c2f4c6355122  tools/biblia.js
+b37ef8dc514411b563482017880f3c801616ee7018443bc9a2797dfcd5db6c59  tools/bot-idiomas.js
+7c08fdbc07d40dc287eeaafbfe5b594185aa001fb1bd62d611e031b86314c9f2  tools/bot.js
+f835b62a308396d9e116dc925d9a112f7360741313df464049c71fb0f59fced3  tools/bot3d.js
+02545ac57088bf53d41af72964f0184cf87aaafeddeb1e373bd297ec9f779ff1  tools/build.js
+262bbca1fb80d41c5af7e4a211dd0bd65d839c6a1507809957db0f52d6c315f8  tools/check.js
+185fda00090a24335eafbc5f43c9644ab30d91636e92c279f41bf2c873938218  tools/editions.js
 e57c7bdd9d6ed5f62492265a90b1579fd0cce4faf8c0a6086b0ac31e93b4736a  tools/evidencia.js
 598b376d495bdc001deb08e97d318b63fb47f6136597ad06a0fed67b732448eb  tools/firmar.sh
-f83f74da0402be9893bbc7cad9c1d8845c8029f44e1e5d7899b68b5e606c5567  tools/gen-roblox.js
-a7d98b748d5f822942a2e556c6d0d13a910565c7669118ae254d25a3449a557d  tools/luacheck.js
+26c35faee9de4cb95517c3ed12edc8ccf64b7a65c3c2e68f3ed159787c68f042  tools/gen-roblox.js
+84701b44496f73c51f9ac6b9df96ac8f6e9861b8ea16d2fd8dcabdb1bc5d6870  tools/i18n.js
+ae8be7192e7abaf323ee9ac17f6b47144434ef73ac6f78b4f0d88f6b56530aae  tools/luacheck.js
 afc9fc6b56f26c5eff289f67fd48bfd52714749ae82e16c8f76832dff5c5d10b  tools/mercado.js
-03eac7a8db1119713440360d6d4de4610cc29462a8508dbb4c66b8bf3e6b977f  tools/roblox-test.sh
-8e6701ae2f4d1380e7073d44454014fe47df4c6334f89ecc027cda8a94cddb0e  tools/sim.js
-9ff62ebc8beea2c698e26458e9caf967b91436b07951e2c9700825cbdcde28ce  tools/verify.js
-36f27958ffd89b22eb4c05c431c4ceb87f19ffcb1cf42f51796ea9f4b0ecb610  roblox/.luaurc
-e9825d3ddf0f009d4417660890ed762f392fabc6fe2564c9e37ac720abfe9615  roblox/README.md
+cea0cf6118e0be16005f8209ccf0f0fa594a7b9f2c1c03c98a2d621093ddd952  tools/roblox-test.sh
+d61a7948beb5f37cd729cf60682cc237e3941299705cd0963236710f8863ae13  tools/sim.js
+34df40096242833f95dd90e888d5edf0cb0ceef1bb025c9ca2f8bfa25a4f5a0d  tools/verify.js
+59a74d7e6db4d3fe72b39f2130cce94465d34361dc8855f4ede3dfac0596559c  roblox/.luaurc
+415a9c7b1646d083d45eb4651dcfaa40554ef72622b26735341af5bb9db40f80  roblox/README.md
 161db77e7ee59a4a6b1752878454d6af3f3c15f3fdb0436f0a7fcb9d0d09459c  roblox/default.project.json
-33c697ecfb179603cf67985a1155a11a39da167e0417f29e8a3ad38ef05460a5  roblox/src/client/Cliente.client.luau
-b8ecfe56b8dd4a2666d89e2caf8de9ea51e481d6db1591facf44afced02c143a  roblox/src/server/ConstruirMundo.server.luau
-b4bccd8492a270c61bbc4f8dcc26bfbb48fffaf2d164025653166f8c14704342  roblox/src/server/Golden.luau
+000cf6eebcb188946abf719e5a1187f8a3adbe42e01ba874775484f240df3b22  roblox/src/client/Cliente.client.luau
+f44f445407f8769398b9529d2aba1f9648c7baebef3c9217c9f30af86398f574  roblox/src/server/Combate.luau
+79c58a134528bc4bedc47d87f005a7b1c0efdeffc487ec62f0257872309fc8b4  roblox/src/server/ConstruirMundo.server.luau
+5dba180946061ed901613c898eabb97d17808a6488c9d0f33c693ab88da57dac  roblox/src/server/Gemas.luau
+06db5f1089eab4809e2304ad7047aee0ab73a543d83b519be59cce5d05306746  roblox/src/server/Golden.luau
+3db1e80febeccee381e8ca96c4ec5f518baf55d762ff3b2c9be2bb443790436d  roblox/src/server/Medicion.luau
 7e0f472198c6e13ed6fd186e0aeb7dc990b9f8304d6af317650ae463007bb9c6  roblox/src/server/Pruebas.server.luau
-08f1bb47e4f60bbc93f0006bdd4191d3dc4b20bf64cce5b281383fd35d602c56  roblox/src/server/PruebasNucleo.luau
-2a2289d2ef6adfcc7708a44c7e99fc5b9bdfa07e12b0fd42bf124018d8377cfd  roblox/src/server/Servidor.server.luau
-149b264d325422d4f020034faf63f190a3609884d2a8d7c0c8bc7e6355496b17  roblox/src/shared/Datos.luau
-b382b43fa2ee72c980d0f8aa33d736b46f87cf1882cba76478baac8abb80016a  roblox/src/shared/Mundo.luau
-987ee4909162d42c68c4a484c374f9dd5e659b1e2aef1dfead08a2e8c9daf5ca  roblox/src/shared/Reglas.luau
+0aeed574a48d171677335a824d7c9f57191397fbeb5b03194ef3a666d89f9e9c  roblox/src/server/PruebasNucleo.luau
+ce42596544be7220c62def9fe3abde295339b5f10a63c76f8399886346cf3dbe  roblox/src/server/Servidor.server.luau
+1f28ed102987227d6c97262af0f271fb20786b53b47e3fbab895636ae6a12947  roblox/src/server/Torneo.luau
+097e08bb6ac9fd501c86c90148fff794545bd1f577c23db60731c948cdf908e1  roblox/src/shared/Datos.luau
+7f484b3abe428bc698503a6420777fcd8a88d7a7a3d3ea5e70a2a0363416e8c4  roblox/src/shared/Mundo.luau
+6470e0b08c24a687ac8cc31cef8df182aec1923dc902e5ddf719439f3f829a07  roblox/src/shared/Reglas.luau
+550447dd5d0493a7f6dc9f75ba0aa7289691bb088a505dde0f220bd1f1bcf02d  roblox/tests/gemas.luau
 82d152972c3d7c672842ec0fec7800a4d5a3af9b1501cacb7805b8b545c8a3cc  roblox/tests/run.luau
 1ff4ba61b003829e1f39cf5901786b761b6168992fed8907325aa9563a6b572a  pwa/android/res/mipmap-hdpi/ic_launcher.png
 80df6aa4c28a308c3f1c750d7be2fd9cf35fec4d301a745018362661d0efbdc9  pwa/android/res/mipmap-hdpi/ic_launcher_foreground.png
@@ -88,14 +96,14 @@ ae5610824a5c79eeb155ea0cd76d9c129279ae962a07a2f47697aedf99205de7  pwa-anima/favi
 17f65a4d75f89190f4eff0a07cb4f1aaa05f5bbd5e09669699ac080d5fda4395  pwa-anima/icon-192.png
 14091bf26b5d4d653304a842e41476a9be1f0b3fda8518f5e22081bc21ef2fc3  pwa-anima/icon-512.png
 e9b15127bee2591f83d9150a621543b2abb13ee428ed5e351e1b8007b5ebf47a  pwa-anima/icon-maskable-512.png
-ff16ff807df9752c1bb07bec8f51a26b04c511278a05a7380505687eeffa9f99  dist/index.html
-d8ab89babe47647faa89531855021119002d7267bd20471390798c11def9ef7d  dist/anima/index.html
-6e4185555e6e988c302c614d50984ca582aacd08ad4e8f1c1f1748eeaa3250b6  dist/3d/index.html
-8781386e4e2cccee105ec38192d0cd72c79fc20f6f8166918b19c95b1f824526  dist/anima/3d/index.html
-0bc249ce278d5b06c2d8a3995ad5d036a24ce25d802d05a8453b695453ee12a0  docs/BIBLIA.md
-885947224f4fc00479f675a2af50e195471561ae4ea9946f7a6333f9f97ad8a4  docs/BIBLIA.pdf
+79b0d4bf26aa2c558a1aace9b5b7a48b197ffe0b6a31f6f8eccb35f1922a1ad5  dist/index.html
+c0b718d6af78ce80db6aad19aa396fa19ebd5a8135eecfd15f5b559114cf4204  dist/anima/index.html
+cde095dcc253be834e9e5274a96621e1f77173b1dbb91ef439da43db1ef2ac74  dist/3d/index.html
+63feb76d6afafc782f60a388029de0ffa808aedc6bdeb273d9adf54f885867b4  dist/anima/3d/index.html
+e0eaf71e7674d01498d3e524008134ac3b6746c530a9d0565b9dfb9d950e2f43  docs/BIBLIA.md
+8e85591b81c415b54ef5b392923726b9cff6e3dd7c80458871ea1c14d3fe5bad  docs/BIBLIA.pdf
 1bd40f99a137f666432e59aa5c32a0eeeca17255c39036b6edbdd73b9e5f5ceb  LICENSE
-749ca887bad3c07b73aab492d27cfd1687e1b3d6ea0ab59e53be2c7c4fbf6da2  README.md
+bd823b4cf8040052a9e8b6ab72e4e3db9ffd1a7afe7a89b10cd7f5ae3f3e99ab  README.md
 ```
 
 ## Historial (commits)
@@ -133,7 +141,36 @@ fdd84aa 2026-12-20T22:21:45+00:00 v0.10.0 + Ánima 1.2.0: historia viva (Crónic
 d644d3c 2026-12-20T22:24:32+00:00 F2.1: Bosque de la Niebla y Huertos del Valle en el mundo 3D (y en Roblox)
 df647e3 2026-12-20T22:30:49+00:00 F2.2: historia, Crónicas y Armario en la vista 3D
 27d9b84 2026-12-20T22:38:29+00:00 F2.3: Torneo Mundial en la vista 3D
+e675a7f 2026-12-20T22:54:29+00:00 F2.4-6: pesca, cocina y yunque en 3D, 3D sin conexión, v0.11.0 + Ánima 1.3.0
 4ca2a5e 2026-12-20T22:54:54+00:00 Unión de las dos ramas del 20-dic y F1: Crónicas de Ánima, Torneo y armario en 3D (Claude A) + pesca 3D, 3D sin conexión, CSP por página, CI en ramas y Huertos/pesca en Roblox (Claude B); Luau 5573/5573
+8635b6c 2026-12-20T22:55:36+00:00 Unión de la v0.11.0 + Ánima 1.3.0 (F2 terminada por Claude A) sobre la F1; paridad Luau 5573/5573
+fa8f503 2026-12-20T23:00:50+00:00 Relevo: unión a main y publicación en gh-pages, completadas (20-dic)
+c80bc56 2026-12-20T23:16:51+00:00 Decisión: en Roblox los brazaletes Plata y Oro solo se ganan jugando (sin pago para ganar); aviso a Claude B
+66bea65 2026-12-20T23:24:01+00:00 F3 · Roblox jugable: combate en el servidor, bloqueo de sesión, historia completa, Crónicas, torneo, cofres del Bosque, armario con Robux e interfaz propia; Luau 5573/5573
+d55f136 2026-12-20T23:53:59+00:00 F3 · Plata y Oro solo con gemas ganadas (Gemas.luau + prueba), creación de personaje, minijuego del Dojo medido por el servidor y chat con frases seguras
+47a425f 2026-12-20T23:53:59+00:00 Merge remote-tracking branch 'origin/main' into claude/sleepy-ritchie-zihp05
+888e771 2026-12-20T23:54:14+00:00 Docs F3: Plata/Oro hecho, creación, Dojo y frases; buzón para Claude A
+2b9f621 2026-12-21T01:20:19+00:00 0.12.0 + Ánima 1.4.0: equipo, forja, tablón y tienda en el 3D; skill compartida nucleo-unico-3d-roblox
+40e83e8 2026-12-21T01:23:00+00:00 F3 · Torneo jugable en Roblox: la Noche, el Cerco, los duelos con ventaja y Vant (Torneo.luau); rivales personales en Combate.luau; tablero y panel de ventaja en el cliente
+568ba3b 2026-12-21T03:42:44+00:00 Merge remote-tracking branch 'origin/main' into claude/lucid-albattani-hnk0pk
+2b740ab 2026-12-21T05:02:53+00:00 tourneySim: una sola regla de torneo simulado para sim.js y Roblox, con 24 casos de oro (Luau 5669/5669)
+ed2d301 2026-12-21T05:05:36+00:00 Roblox: MENÚ completo (equipo, negocio, tienda, tablón, vida), secundarias con Bigotes y el Alfa, medición F4 con AnalyticsService; índice de FORGE corregido
+3e0cfc0 2026-12-21T05:06:19+00:00 Roblox: logros, evento de la semana, semana de clan y regalo diario cada 10 s, como la web
+7cd4351 2026-12-21T05:06:42+00:00 Roblox: Anales de las crónicas, logros en el tablón y aviso de cambio de acto
+3e0cc75 2026-12-21T05:07:27+00:00 Roblox: personajes visibles, mascota, huerto por jugador; docs
+6dd37f1 2026-12-21T05:08:19+00:00 Roblox: relojes a prueba de errores, torneo con limpieza ante fallos, sin atajos de entrenamiento, oro ni secundarias desde el cliente
+9f9c66c 2026-12-21T05:10:36+00:00 Relevo: estado de Claude B y lo que solo puede hacer el autor
+b6ecb6b 2026-12-21T05:20:51+00:00 3D a la par del 2D: jefes, anillos 2 y 3, secundarias, Bigotes, Códice, clanes, logros, ranking, eventos, casa, mascotas, chat, viñetas y pausa (src/3d/vida3d.js)
+bd2a80c 2026-12-21T05:21:56+00:00 3D: otros jugadores en la Plaza, amigos y grupo de aliados; ya no falta nada del 2D en 3D
+bc81a37 2026-12-21T05:35:36+00:00 0.13.0 / Ánima 1.5.0: el 3D hace todo lo del 2D (secundarias, ranking, clanes, granja, casa y mascota)
+6104037 2026-12-21T05:36:02+00:00 Une main (Roblox F3/F4 de Claude B) con 0.13.0
+90e211a 2026-12-21T05:54:28+00:00 0.13.1 / Ánima 1.5.1: F4 web, medición local de la beta sin datos personales
+5e7a8d4 2026-12-21T06:02:39+00:00 Relevo: auditoría del 21-dic y lo que solo puede hacer el autor
+a5b0f14 2026-12-21T06:22:55+00:00 Une main (0.13.1) con el 3D de Claude B: vida3d.js sin repetir lo de la 0.13.0 (jefes, anillos 2 y 3, Códice, logros, amigos y grupo, chat, viñetas y pausa)
+9705afd 2026-12-21T06:51:04+00:00 0.14.0 / Ánima 1.6.0: inglés y portugués (2D y 3D) traducidos en el armado, con prueba de idiomas en la CI
+4fd7fbe 2026-12-21T06:57:46+00:00 verify.js: .nojekyll solo en la raíz (las carpetas de idioma no lo llevan)
+5bbf894 2026-12-21T06:57:56+00:00 Buzón: aviso de idiomas a Claude B
+87f10e1 2026-12-21T18:49:21+00:00 Une main (0.14.0, idiomas) con el 3D de Claude B: vida3d.js traducido en inglés y portugués; limpia marcas de conflicto en la documentación
 ```
 
-Huella de este listado (sin esta línea): 72ef8ff6ba965834113f2caf3c4395dda64e9797dc8c8aaf1524b2a84c8e51ce
+Huella de este listado (sin esta línea): 48e31aee93b0ab78877af5ebaadfbd87fdc0f722afa866ea6cef057b962380ae
