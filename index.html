@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1fBwUKKvTNUe/h8WTqy0NH1oK5FMtFkoM+sLfzmO6jI=' 'sha256-fhB8ToXwhOZ3U0gGLQd8iqm2+NMpnwCqahf+7kU3zGk='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; media-src 'self' data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-v1wbQDZe7d10WbulgIB0WfILQBeZk3mv5IZqsHPZ6dE=' 'sha256-D7PaSin6MOVA3bACOBHeiS2AVSOM+wco1njIE0iYbIM='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; media-src 'self' data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#0b0b0f"><meta name="color-scheme" content="dark">
@@ -243,7 +243,7 @@ body.ed-anima .t1{text-shadow:5px 5px 0 var(--red),10px 10px 0 #000}
    Lo usan el juego (navegador) y tools/sim.js (Node). Todas las fórmulas viven aquí. */
 (function (root) {
 'use strict';
-var VERSION = '0.12.0';
+var VERSION = '0.13.0';
 var SAVE_KEY = 'bdp.save.v1';
 
 /* ---------- utilidades ---------- */
@@ -740,6 +740,15 @@ function aliveAt(t, T) { return 99 - Math.round((99 - (TOUR.cut - 1)) * Math.pow
 function aliveAt2(t) { return (TOUR.cut - 1) - Math.round((TOUR.cut - TOUR.cut2) * clamp(t / TOUR.cercoT, 0, 1)); } /* fase 2 «El Cerco»: de 31 a 15 rivales */
 function duelP(a, b) { var x = Math.pow(a, 1.6), y = Math.pow(b, 1.6); return x / (x + y); }
 function rankLoss(round, frac) { var R = [[17, 32], [9, 16], [5, 8], [3, 4], [2, 2]][clamp(round, 0, 4)]; return R[1] - Math.floor(clamp(frac, 0, 0.999) * (R[1] - R[0] + 1)); }
+/* torneo resuelto sin jugarlo (simulador de equilibrio y torneo rápido de Roblox): sk = destreza 0..1. Devuelve el puesto */
+function tourneySim(s, R, sk, lg) {
+  var L = league(lg), P = poder(s), field = makeField(s, R, L.id), order = nightOrder(field, P * L.pw, R);
+  if (R() > 0.3 + sk * 0.6) return aliveAt(3 + R() * (L.night - 3), L.night) + 1;
+  if (R() > 0.45 + sk * 0.5) return aliveAt2(R() * TOUR.cercoT) + 1;
+  var pool = order.slice(order.length - 15).map(function (i) { return field[i].p; }); pool.sort(function (a, b) { return b - a; });
+  for (var round = 1; round < 5; round++) { var opp = pool[Math.floor(R() * pool.length)] * (1 + round * 0.08), me = P * (0.7 + sk * 0.6); if (R() > duelP(me, opp)) return rankLoss(round, R()); }
+  return 1;
+}
 function setPend(s, rk) { s.pend = { r: clamp(Math.round(rk), 1, 100), t: Date.now() }; }
 function applyTour(s, rk, lg) {
   var L = league(lg);
@@ -1317,7 +1326,7 @@ function offline(s, now) {
 
 var API = {
   VERSION: VERSION, SAVE_KEY: SAVE_KEY, EL: EL, ELK5: ELK5, TIERS: TIERS, RANKS: RANKS, ORIG: ORIG, NPC: NPC, ZONES: ZONES, FOES: FOES, RINGS: RINGS,
-  BLD: BLD, BLDI: BLDI, ACT: ACT, GEAR: GEAR, SHOP: SHOP, TOUR: TOUR, LOOK: LOOK, CHAT: CHAT, BOTCHAT: BOTCHAT, REPLY: REPLY, STORY: STORY, STI: STI, FORGE: FORGE, NEWB: NEWB,
+  BLD: BLD, BLDI: BLDI, ACT: ACT, GEAR: GEAR, SHOP: SHOP, TOUR: TOUR, tourneySim: tourneySim, LOOK: LOOK, CHAT: CHAT, BOTCHAT: BOTCHAT, REPLY: REPLY, STORY: STORY, STI: STI, FORGE: FORGE, NEWB: NEWB,
   mulberry: mulberry, gauss: gauss, clamp: clamp, pick: pick, fmt: fmt, today: today, botName: botName, cleanName: cleanName,
   newState: newState, migrate: migrate, validate: validate, serialize: serialize, deserialize: deserialize,
   base: base, eqB: eqB, mBr: mBr, mLeg: mLeg, poder: poder, rankOf: rankOf, enMax: enMax, fighter: fighter, combat: combat, statsOfPower: statsOfPower, foeStats: foeStats, ringPower: ringPower, killReward: killReward,
@@ -1349,7 +1358,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = API;
 </script>
 <script>
 (function(){'use strict';
-var ED = {"id":"original","ver":"0.12.0","core":"0.12.0","name":"Brazaletes del Poder","short":"Brazaletes","save":"","site":"https://juanfeliperico369-stack.github.io/RobloxPower/"};
+var ED = {"id":"original","ver":"0.13.0","core":"0.13.0","name":"Brazaletes del Poder","short":"Brazaletes","save":"","site":"https://juanfeliperico369-stack.github.io/RobloxPower/"};
 /* BRAZALETES DEL PODER · motor: mapas, entidades, render cómic, combate, torneo.
    Se concatena con ui.js dentro de un mismo IIFE (ver tools/build.js). */
 var C = window.BDP, S = null, $ = function (id) { return document.getElementById(id); };
