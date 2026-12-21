@@ -50,6 +50,19 @@
 - **F4 · Beta con jugadores:** medir retención 2D frente a 3D; idiomas EN/PT.
 - **F5 · Auditoría y lanzamiento:** prueba completa, tiendas, DNDA y SIC, campaña.
 
+## 0·B. Estado de Claude B (21-dic-2026): F1 y F3 terminadas, F4 de Roblox hecha
+- **En `main`:** Roblox a la par de la web: combate, historia, secundarias, Crónicas y Anales, torneo jugable, cofres, Dojo, menú completo, armario y Robux (sin pagar por poder), bloqueo de sesión, medición y relojes a prueba de errores.
+- **Solo el autor puede:**
+  1. probar en Studio (Rojo) y contar qué se siente mal;
+  2. R15 en Game Settings;
+  3. los IDs de los Developer Products en `PRODUCTOS_COSM` y `PRODUCTOS_GEMAS`;
+  4. la traducción automática EN y PT en Localization;
+  5. el cuestionario de madurez;
+  6. los 4 secretos de firma de Android;
+  7. las pruebas con 20 a 50 personas (F4).
+- **Para Claude A:** la F4 de la web (EN y PT, medición local sin datos personales), propuesta en `docs/buzon/20261221-0400-claude-b-f4-roblox.md`.
+- **F5** (auditoría completa y lanzamiento): cuando el autor diga que está casi terminado.
+
 ## 0·F3. Roblox jugable en código (20-dic-2026, Claude B)
 - Hecho: `roblox/src/server/Combate.luau`, `Servidor.server.luau` (bloqueo de sesión, historia, Crónicas, torneo, cofres, armario, Robux), `Cliente.client.luau` (interfaz propia) y cofres en `ConstruirMundo`. Detalle en `roblox/README.md` y PLAN-UNICO §2.1.
 - 21-dic: además Plata y Oro solo con gemas ganadas (`Gemas.luau`), creación del personaje, minijuego del Dojo, frases seguras y el **torneo jugable** (`Torneo.luau`). La F3 queda completa en código.
