@@ -201,6 +201,8 @@ local function revisar(p)
 		Reglas.advance(s)
 		Aviso:FireClient(p, "¡MISIÓN COMPLETA! " .. st.t, "oro")
 		Medicion.paso(p, 3); Medicion.evento(p, "Mision", s.story.i)
+		local sig = D.STORY[s.story.i + 1]
+		if sig.act and st.act and sig.act ~= st.act then Aviso:FireClient(p, ("ACTO %d · %s"):format(sig.act, sig.t), "oro") end
 	end
 	local u = s.cron.cur
 	if not u then
@@ -434,6 +436,10 @@ local CONSULTAS = {
 		for i, c in ipairs(D.CLANS) do table.insert(m.clanes, { id = c.id, n = c.n, ic = c.ic, d = c.d, pts = tabla[i], mio = s.clan.id == c.id }) end
 		m.casa = {}
 		for _, f in ipairs(D.FURN) do table.insert(m.casa, { id = f.id, n = f.n, ic = f.ic, c = f.c, tiene = s.house.f[f.id] == 1 }) end
+		m.anales = {}
+		for i, e in ipairs(s.cron.an) do if i <= 12 then table.insert(m.anales, { t = e.t, txt = Reglas.cronAnal(s, e) }) end end
+		m.logros = {}
+		for _, a in ipairs(D.ACH) do table.insert(m.logros, { t = a.t, d = a.d, g = a.g, tiene = s.ach[a.id] ~= nil }) end
 		m.ranking = {}
 		for i, b in ipairs(Reglas.board(s)) do if i <= 10 or b.me == 1 then table.insert(m.ranking, { pos = i, n = b.n, p = b.p, yo = b.me == 1 }) end end
 		return m

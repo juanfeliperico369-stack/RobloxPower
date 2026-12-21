@@ -297,6 +297,13 @@ abrirMenu = function(tab)
 		for _, q in ipairs(m.secundarias) do
 			linea(q.t .. (q.estado == 2 and " ✓" or ""), q.estado == 2 and ("Cumplida · " .. q.quien) or ("%s (%d/%d) · vuelve con %s"):format(q.h, q.n, q.de, q.quien), 52)
 		end
+		titulo("Anales de Ánima (tus crónicas)")
+		if #m.anales == 0 then texto(fila(22), "Aún no has cerrado ninguna crónica.", UDim2.fromScale(1, 1), UDim2.new(), 12, C.piedra2) end
+		for _, a in ipairs(m.anales) do texto(fila(40), ("%d. %s"):format(a.t, a.txt), UDim2.fromScale(1, 1), UDim2.new(), 12) end
+		titulo("Logros")
+		for _, a in ipairs(m.logros) do
+			texto(fila(36), ("%s %s · +%d ◆\n%s"):format(a.tiene and "🏅" or "▫️", a.t, a.g, a.d or ""), UDim2.fromScale(1, 1), UDim2.new(), 12, a.tiene and C.tinta or C.piedra2)
+		end
 		titulo("Ranking de Ánima")
 		for _, r in ipairs(m.ranking) do
 			texto(fila(20), ("%d. %s · ⚡ %s"):format(r.pos, r.n, fmt(r.p)), UDim2.fromScale(1, 1), UDim2.new(), 13, r.yo and C.rojo or C.tinta, r.yo and FUENTE or FUENTE2)
