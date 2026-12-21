@@ -53,6 +53,7 @@
 ## 0·F3. Roblox jugable en código (20-dic-2026, Claude B)
 - Hecho: `roblox/src/server/Combate.luau`, `Servidor.server.luau` (bloqueo de sesión, historia, Crónicas, torneo, cofres, armario, Robux), `Cliente.client.luau` (interfaz propia) y cofres en `ConstruirMundo`. Detalle en `roblox/README.md` y PLAN-UNICO §2.1.
 - 21-dic: además Plata y Oro solo con gemas ganadas (`Gemas.luau`), creación del personaje, minijuego del Dojo, frases seguras y el **torneo jugable** (`Torneo.luau`). La F3 queda completa en código.
+- 21-dic (b): MENÚ con todas las acciones, secundarias, Bigotes, Alfa y medición F4 en Roblox (`Medicion.luau`).
 - Siguiente para quien siga la F3: abrir en Studio con Rojo y ajustar escala y ritmo; el autor pone los IDs de los productos y R15 en Game Settings.
 - Prompt corto: «Eres Claude B. Lee docs/RELEVO.md §00 y §0·F3, PLAN-UNICO §2.1 y roblox/README.md; sigue la F3 en roblox/src/server y client; deja `sh tools/roblox-test.sh` en verde y actualiza BITACORA, RELEVO y el buzón».
 

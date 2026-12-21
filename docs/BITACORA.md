@@ -2,6 +2,10 @@
 
 Formato: una entrada por sesión, la más reciente arriba. Máximo ~10 líneas: qué cambió, qué se probó, qué falta.
 
+## 2026-12-21 (b) · Roblox completo y F4 en Roblox (Claude B)
+- MENÚ con 5 pestañas que usan todas las acciones que el servidor ya validaba; consulta `menu` de solo lectura. Secundarias al hablar con los personajes, Bigotes en la Plaza y el Alfa de Ceniza. `Medicion.luau` (AnalyticsService). Arreglado: el índice de `FORGE` en Luau ya empieza en el nivel 1 (en JS el primero es null).
+- Probado: Luau 5573/5573, gemas OK, análisis OK. Falta: Studio (autor).
+
 ## 2026-12-21 · F3, tercera parte: el torneo jugable en Roblox (Claude B)
 - `Torneo.luau`: la Noche, el Cerco y los duelos como en la vista 3D web, y Vant en el palco. `Combate.luau` acepta rivales personales (cuenta regresiva, elemento, ventajas y afinidades). El cliente muestra el tablero y el panel de ventaja. Se retiró el torneo simulado.
 - Probado: Luau 5573/5573, gemas OK, análisis OK. Falta: probar todo en Studio.

@@ -21,7 +21,8 @@ local Reglas = require(RS:WaitForChild("Shared"):WaitForChild("Reglas"))
 local Mundo = require(RS:WaitForChild("Shared"):WaitForChild("Mundo"))
 local Combate = require(script.Parent:WaitForChild("Combate"))
 local Gemas = require(script.Parent:WaitForChild("Gemas"))
-local Torneo = require(script.Parent:WaitForChild("Torneo")) -- la Noche, el Cerco y los duelos, jugables -- Plata y Oro solo con gemas ganadas (decisión del 20-dic)
+local Torneo = require(script.Parent:WaitForChild("Torneo"))
+local Medicion = require(script.Parent:WaitForChild("Medicion")) -- F4: embudo y eventos con AnalyticsService -- la Noche, el Cerco y los duelos, jugables -- Plata y Oro solo con gemas ganadas (decisión del 20-dic)
 local D, K = Reglas.D, Mundo.escalaRoblox
 
 local store = DataStoreService:GetDataStore("BrazaletesDelPoder_v1")
@@ -199,6 +200,7 @@ local function revisar(p)
 		hablar(p, Reglas.stepDialog(s, "e"), st.t)
 		Reglas.advance(s)
 		Aviso:FireClient(p, "¡MISIÓN COMPLETA! " .. st.t, "oro")
+		Medicion.paso(p, 3); Medicion.evento(p, "Mision", s.story.i)
 	end
 	local u = s.cron.cur
 	if not u then
@@ -225,6 +227,7 @@ Players.PlayerAdded:Connect(function(p)
 	if s.pend then Reglas.applyTour(s, s.pend.r) end -- abandonó un torneo: se aplica el puesto que ya tenía
 	estados[p] = s; nuevo[p] = esNueva or nil; ritmo[p] = {}; respiro[p] = os.clock() + CRW; bolsa[p] = { o = 0, ch = 0, gem = 0, n = 0 }; cofreT[p] = {}
 	Combate.entrar(p)
+	Medicion.paso(p, 1); if not esNueva then Medicion.paso(p, 2) end
 	p.CharacterAdded:Connect(function() Combate.entrar(p); task.wait(0.5); vestir(p) end)
 	if p.Character then vestir(p) end
 	revisar(p)
@@ -233,7 +236,7 @@ Players.PlayerRemoving:Connect(function(p)
 	if estados[p] and guardar(p) then candadoAsync(p, true) end
 	Combate.salir(p)
 	nuevo[p] = nil; dojo[p] = nil
-	Torneo.salir(p)
+	Torneo.salir(p); Medicion.salir(p)
 	estados[p] = nil; ritmo[p] = nil; respiro[p] = nil; bolsa[p] = nil; zonaDe[p] = nil; torneoT[p] = nil; cofreT[p] = nil
 end)
 game:BindToClose(function()
@@ -293,14 +296,13 @@ task.spawn(function()
 end)
 Combate.alGanar = function(p, tipo, r)
 	if r then Aviso:FireClient(p, ("%s vencido · +● %s%s"):format(D.FOES[tipo].n, Reglas.fmt(r.o), r.ch > 0 and (" +✧" .. Reglas.fmt(r.ch)) or ""), "ok") end
-	if tipo == "vant" then Aviso:FireClient(p, "¡VENCISTE A VANT!", "oro") end
+	if r then Medicion.paso(p, 4) end
 	revisar(p)
 end
 Combate.alMorir = function(p, e)
 	local b = bolsa[p]
 	if b and b.n > 0 then bolsa[p] = { o = 0, ch = 0, gem = 0, n = 0 }; Aviso:FireClient(p, "Caíste en el Bosque: perdiste la bolsa de cofres.", "mal")
 	else Aviso:FireClient(p, "Caíste. Vuelves a la Plaza; tu progreso está intacto.", "mal") end
-	if e.tipo == "vant" then Aviso:FireClient(p, "Vant te venció. Gana otro torneo para volver a enfrentarlo.", "mal") end
 	avisar(p)
 end
 Golpe.OnServerEvent:Connect(function(p, tipo)
@@ -367,6 +369,49 @@ local CONSULTAS = {
 		end
 		return l
 	end,
+	menu = function(_, s)
+		local now = Reglas.nowMs()
+		local m = { oro = s.oro, gemas = s.gemas, chispas = s.chispas, ganadas = Gemas.ganadas(s), eq = s.eq }
+		m.gear = {}
+		for _, st in ipairs({ "fue", "tec", "esp" }) do
+			table.insert(m.gear, { st = st, n = D.GEAR[st], lv = s.gear[st], c = s.gear[st] >= 20 and 0 or Reglas.gearCost(s.gear[st]) })
+		end
+		m.elix = Reglas.elixCost(s.elix); m.comida = Reglas.foodCost(s); m.pan = s.tyc.pan or 0
+		m.brz = {}
+		for _, b in ipairs(s.brz) do
+			local f = D.FORGE[b.t + 1] -- (FORGE de JS empieza con null: aquí el índice ya coincide)
+			table.insert(m.brz, { id = b.id, el = b.el, n = D.EL[b.el].n, t = b.t, tier = D.TIERS[b.t + 1].n, eq = b.id == s.eq, o = f and f.o or 0, ch = f and f.ch or 0 })
+		end
+		m.nuevo = { o = D.NEWB.o, ch = D.NEWB.ch, els = {} }
+		for id, e in D.EL do if not Reglas.brzOf(s, id) and not Reglas.elLocked(s, id) then table.insert(m.nuevo.els, { id = id, n = e.n }) end end
+		m.bld = {}
+		for _, b in ipairs(D.BLD) do
+			table.insert(m.bld, { id = b.id, n = b.n, ic = b.ic, k = s.tyc[b.id] or 0, c = Reglas.bCost(b.id, s.tyc[b.id] or 0), ab = Reglas.bUnlocked(s, b.id), prod = Reglas.bProd(s, b.id) })
+		end
+		m.caja = { lv = s.caja, h = Reglas.cajaH(s), c = s.caja >= 8 and 0 or Reglas.cajaCost(s.caja) }
+		m.tienda = {}
+		for _, x in ipairs(D.SHOP) do table.insert(m.tienda, { id = x.id, n = x.n, g = x.g, d = x.d, solo = Gemas.SOLO_JUGANDO[x.id] or false }) end
+		m.diarias = {}
+		for i, q in ipairs(s.daily.q) do table.insert(m.diarias, { i = i - 1, t = q.t, p = math.min(q.p, q.n), n = q.n, hecha = q.done == 1 }) end
+		m.secundarias = {}
+		for _, q in ipairs(D.SIDE) do
+			local st = s.side[q.id]
+			if st then table.insert(m.secundarias, { t = q.t, h = q.h, quien = nombreDe(q.who), n = math.min(st.n, q.o.n), de = q.o.n, estado = st.s }) end
+		end
+		m.granja = { parcelas = #s.farm.p, lv = s.farm.lv, auto = s.farm.auto, plot = Reglas.farmCost(s, "plot"), mejora = Reglas.farmCost(s, "lv"), robot = Reglas.farmCost(s, "auto") }
+		m.estilos = {}
+		for id, t in D.STYLES do table.insert(m.estilos, { id = id, n = t.n, ic = t.ic, c = t.c, d = t.d, tiene = s.styles[id] == 1, puesto = s.style == id }) end
+		m.mascotas = {}
+		for _, x in ipairs(D.PETS) do table.insert(m.mascotas, { id = x.id, n = x.n, ic = x.ic, how = x.how, tiene = Reglas.petOwned(s, x.id), puesta = s.pet == x.id }) end
+		m.clanes = {}
+		local tabla = Reglas.clanStand(s, now)
+		for i, c in ipairs(D.CLANS) do table.insert(m.clanes, { id = c.id, n = c.n, ic = c.ic, d = c.d, pts = tabla[i], mio = s.clan.id == c.id }) end
+		m.casa = {}
+		for _, f in ipairs(D.FURN) do table.insert(m.casa, { id = f.id, n = f.n, ic = f.ic, c = f.c, tiene = s.house.f[f.id] == 1 }) end
+		m.ranking = {}
+		for i, b in ipairs(Reglas.board(s)) do if i <= 10 or b.me == 1 then table.insert(m.ranking, { pos = i, n = b.n, p = b.p, yo = b.me == 1 }) end end
+		return m
+	end,
 	ligas = function(p, s)
 		local l = {}
 		for _, L in D.LEAGUES do table.insert(l, { id = L.id, n = L.n, req = L.req, abierta = Reglas.leagueOpen(s, L.id) }) end
@@ -379,7 +424,12 @@ Torneo.api = {
 	evento = TorneoEv,
 	aviso = function(p, t, tono) Aviso:FireClient(p, t, tono) end,
 	hablar = function(p, l, titulo) hablar(p, l, titulo) end,
-	alTerminar = function(p) torneoT[p] = os.clock() + 30; revisar(p) end, -- 30 s de descanso entre torneos
+	alTerminar = function(p)
+		torneoT[p] = os.clock() + 30
+		local s = estados[p]
+		Medicion.paso(p, 5); Medicion.evento(p, "Torneo", s and s.tours[1] and s.tours[1].r or 100)
+		revisar(p)
+	end, -- 30 s de descanso entre torneos
 }
 
 ---------------------------------------------------------------- minijuego del Dojo (el servidor mide el tiempo)
@@ -407,6 +457,7 @@ local ESPECIALES = {
 		local z = Mundo.ZONAS[1]
 		for _, q in Mundo.ZONAS do if q.id == D.ORIG[origen].z then z = q end end
 		if h then h.CFrame = CFrame.new(z.x * K, 4, z.z * K) end -- empieza en la zona de su origen
+		Medicion.paso(p, 2)
 		Aviso:FireClient(p, ("Eres %s de %s. ¡Bienvenido a Ánima!"):format(D.ORIG[origen].n, D.EL[el].n), "oro")
 		return true
 	end,
@@ -434,6 +485,7 @@ local ESPECIALES = {
 		local r = Reglas.cronFinish(s, entero(o))
 		if not r then return false end
 		respiro[p] = os.clock() + CRW
+		Medicion.paso(p, 6); Medicion.evento(p, "Cronica", s.cron.n)
 		hablar(p, { { "nar", Reglas.cronAnal(s, r.e) } }, "Crónica cerrada")
 		for _, id in r.got do Aviso:FireClient(p, "Cosmético de temporada: " .. COSMI[id].n, "oro") end
 		return true
@@ -475,9 +527,37 @@ end
 local PPS = game:GetService("ProximityPromptService")
 local pesca = {} -- próxima pesca permitida por jugador (os.clock)
 Players.PlayerRemoving:Connect(function(p) pesca[p] = nil end)
+-- misiones secundarias: hablar con quien la da la acepta; al volver con el encargo hecho, se cobra
+local function secundaria(p, s, npc)
+	local x = Reglas.sideFor(s, npc)
+	if not x then return false end
+	local q = x.q
+	if not x.st then
+		Reglas.sideAccept(s, q.id)
+		hablar(p, q.d, "Secundaria · " .. q.t)
+		Aviso:FireClient(p, "Nueva secundaria: " .. q.h, "info")
+		return true
+	end
+	if q.o.k == "giveCh" and x.st.n < q.o.n then
+		if Reglas.giveChispas(s, q.id) then Aviso:FireClient(p, ("Diste %d chispas a %s"):format(q.o.n, nombreDe(npc)), "ok")
+		else Aviso:FireClient(p, ("%s necesita %d chispas."):format(nombreDe(npc), q.o.n), "info") return true end
+	end
+	if Reglas.sideReady(s, q.id) then
+		Reglas.sideFinish(s, q.id)
+		hablar(p, q.e, "Secundaria cumplida · " .. q.t)
+		local r, t = q.r or {}, {}
+		if r.oro then table.insert(t, "+● " .. Reglas.fmt(r.oro)) end
+		if r.gemas then table.insert(t, "+◆" .. r.gemas) end
+		if r.chispas then table.insert(t, "+✧" .. r.chispas) end
+		Aviso:FireClient(p, "¡Secundaria cumplida! " .. table.concat(t, " "), "oro")
+		return true
+	end
+	Aviso:FireClient(p, ("%s: %s (%d/%d)"):format(q.t, q.h, math.min(x.st.n, q.o.n), q.o.n), "info")
+	return true
+end
 local function hablarConNpc(p, s, npc)
 	local o = Reglas.stepObj(s)
-	if not o or Reglas.who(s, o.who) ~= npc then return false end
+	if not o or Reglas.who(s, o.who) ~= npc then return secundaria(p, s, npc) end
 	if o.k == "talk" then
 		hablar(p, Reglas.stepDialog(s, "d") or { { npc, "…" } })
 		Reglas.ev(s, "talk", { who = npc })
@@ -492,7 +572,7 @@ local function hablarConNpc(p, s, npc)
 		end
 		return true
 	end
-	return false
+	return secundaria(p, s, npc)
 end
 PPS.PromptTriggered:Connect(function(prompt, p)
 	local s = estados[p]; if not s then return end
@@ -529,6 +609,12 @@ PPS.PromptTriggered:Connect(function(prompt, p)
 			local t = os.clock(); if (pesca[p] or 0) > t then return false end
 			pesca[p] = t + 4
 			return Reglas.fishCatch(s, Reglas.fishRoll(function() return rng:NextNumber() end, 0.5))
+		elseif tipo == "buscar" then -- «El gato de Pip»: Bigotes escondido en la Plaza
+			local id = prompt:GetAttribute("Busca")
+			local st = s.side[id]
+			if st and st.s == 1 then Reglas.ev(s, "find", { id = id }); Aviso:FireClient(p, "¡Encontraste a Bigotes! Llévale la noticia a Pip.", "oro") return true end
+			Aviso:FireClient(p, "Miau.", "info")
+			return false
 		elseif tipo == "cofre" then -- cofres del Bosque: van a la bolsa; se cobran al salir vivo del Bosque
 			local i = prompt:GetAttribute("Cofre"); local c = COFRE[i]
 			local t = os.clock(); if not c or (cofreT[p][i] or 0) > t then Aviso:FireClient(p, "Este cofre está vacío. Vuelve en un minuto.", "info") return false end
@@ -566,6 +652,7 @@ MarketplaceService.ProcessReceipt = function(info)
 	s.compras[info.PurchaseId] = 1
 	if not guardar(p) then deshacer(); s.compras[info.PurchaseId] = nil; return Enum.ProductPurchaseDecision.NotProcessedYet end
 	vestir(p); avisar(p)
+	if gemas and gemas > 0 then Medicion.gemasCompradas(p, gemas, s.gemas, "gemas_" .. gemas) else Medicion.evento(p, "Cosmetico_" .. cid) end
 	Aviso:FireClient(p, "¡Gracias por tu compra! Ya está en tu armario.", "oro")
 	return Enum.ProductPurchaseDecision.PurchaseGranted
 end

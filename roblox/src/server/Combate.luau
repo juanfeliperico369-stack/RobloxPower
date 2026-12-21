@@ -2,7 +2,7 @@
 --[[
 	COMBATE EN EL SERVIDOR · Brazaletes del Poder (F3)
 	El servidor es la autoridad: el cliente solo dice «golpe» o «aura»; aquí se decide a quién se le pega, cuánto y quién gana.
-	- Enemigos compartidos por todos en las Tierras Rotas (Ecos, Lobos, Bandidos) y los jefes (Gólem cada 60 s, Rey Eco cada 90 s).
+	- Enemigos compartidos por todos en las Tierras Rotas (Ecos, Lobos, Bandidos) y los jefes (Gólem cada 60 s, Rey Eco y Alfa de Ceniza cada 90 s).
 	  Lobos en el Bosque de la Niebla: el riesgo de los cofres.
 	- La vida de un enemigo es una FRACCIÓN (1 = llena). Cada golpe resta daño / vida que ese enemigo tendría contra QUIEN golpea
 	  (Reglas.foeStats con Reglas.ringPower del atacante): así un novato y un veterano pelean juntos y cada uno siente su escala.
@@ -30,20 +30,21 @@ local ASPECTO = {
 	bandido = { tam = 1.6, c = "8a1219", forma = Enum.PartType.Block },
 	golem = { tam = 3.6, c = "2b2b33", forma = Enum.PartType.Block },
 	reyeco = { tam = 2.6, c = "a42cff", forma = Enum.PartType.Ball },
+	alfa = { tam = 2.2, c = "6b4a3a", forma = Enum.PartType.Block },
 	vant = { tam = 1.9, c = "0b0b0f", forma = Enum.PartType.Block },
 	duelo = { tam = 1.7, c = "e0262f", forma = Enum.PartType.Block },
 }
-local ANILLO = { eco = 0, lobo = 1, bandido = 2, golem = 2, reyeco = 2, vant = 2, duelo = 2 }
-local EXTRA = { golem = 1.1, reyeco = 1.05 } -- los jefes pegan un poco más que su anillo (como en la web)
+local ANILLO = { eco = 0, lobo = 1, bandido = 2, golem = 2, reyeco = 2, alfa = 2, vant = 2, duelo = 2 }
+local EXTRA = { golem = 1.1, reyeco = 1.05, alfa = 1.05 } -- los jefes pegan un poco más que su anillo (como en la web)
 local CUPO = { tierras = { eco = 6, lobo = 4, bandido = 3 }, bosque = { lobo = 2 } }
-local JEFE = { golem = 60, reyeco = 90 } -- segundos hasta que vuelve a aparecer
+local JEFE = { golem = 60, reyeco = 90, alfa = 90 } -- segundos hasta que vuelve a aparecer
 local ALCANCE, AURA, AGRO, GOLPE_ENEMIGO = 2.8 * K, 5 * K, 11 * K, 2.2 * K
 local carpeta = Instance.new("Folder"); carpeta.Name = "Enemigos"; carpeta.Parent = workspace
 
 local enemigos = {} -- [Part] = enemigo
 local vida = {} -- [Player] = fracción
 local cd = {} -- [Player] = { golpe = t, aura = t, combo = n, comboT = t }
-local jefeT = { golem = 0, reyeco = 0 }
+local jefeT = { golem = 0, reyeco = 0, alfa = 45 }
 Combate.buf = {} -- [Player] = { atk, hp } ventajas del torneo (Torneo.luau)
 Combate.alMorir = nil -- function(p, enemigo) que pone el servidor (historia, cofres)
 Combate.alGanar = nil -- function(p, tipo, recompensa)

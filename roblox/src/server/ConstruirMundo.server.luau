@@ -91,6 +91,16 @@ for _, c in M.COFRES or {} do
 	pp.Parent = cofre
 end
 
+-- Bigotes, el gato de Pip (secundaria «El gato de Pip»): escondido detrás de unos barriles de la Plaza
+do
+	local gato = parte("Bigotes", Vector3.new(0.5 * K, 0.4 * K, 0.8 * K), CFrame.new(11.5 * K, 0.2 * K, -9.5 * K), "#f0b429", true, grupo("plaza"))
+	parte("BigotesCola", Vector3.new(0.12 * K, 0.5 * K, 0.12 * K), CFrame.new(11.5 * K, 0.55 * K, -9.1 * K), "#f0b429", false, grupo("plaza"))
+	local pp = Instance.new("ProximityPrompt"); pp.ActionText = "Acariciar"; pp.ObjectText = "Gato"
+	pp.MaxActivationDistance = 2.5 * K; pp.RequiresLineOfSight = false; pp.HoldDuration = 0.4
+	pp:SetAttribute("Estacion", "gato"); pp:SetAttribute("Tipo", "buscar"); pp:SetAttribute("Busca", "gato")
+	pp.Parent = gato
+end
+
 -- punto de aparición en la Plaza
 local sp = Instance.new("SpawnLocation"); sp.Anchored = true; sp.Size = Vector3.new(6, 0.4, 6); sp.Transparency = 1; sp.CanCollide = false
 sp.CFrame = CFrame.new(M.INICIO.plaza[1] * K, 0.4, M.INICIO.plaza[2] * K); sp.Neutral = true; sp.Parent = raiz

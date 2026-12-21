@@ -199,7 +199,7 @@ local function abrirDecision(titulo, intro, opciones, accion)
 end
 
 -- botones de la esquina
-local menu = Instance.new("Frame"); menu.Size = UDim2.fromOffset(130, 160); menu.Position = UDim2.new(1, -142, 0, 214)
+local menu = Instance.new("Frame"); menu.Size = UDim2.fromOffset(130, 220); menu.Position = UDim2.new(1, -142, 0, 214)
 menu.BackgroundTransparency = 1; menu.Parent = gui
 boton(menu, "ARMARIO", UDim2.fromOffset(122, 44), UDim2.fromOffset(0, 0), C.mostaza, abrirArmario)
 boton(menu, "TORNEO", UDim2.fromOffset(122, 44), UDim2.fromOffset(0, 54), C.rojo, abrirTorneo)
@@ -216,6 +216,124 @@ local function abrirChat()
 	end
 end
 boton(menu, "FRASES", UDim2.fromOffset(122, 44), UDim2.fromOffset(0, 108), C.verde, abrirChat)
+
+---------------------------------------------------------------- MENÚ: equipo, negocio, tienda, tablón y vida (el servidor valida todo)
+local fmt = function(n) n = math.floor(n or 0); local t = tostring(n); local r = t:reverse():gsub("(%d%d%d)", "%1."):reverse(); return (r:gsub("^%.", "")) end
+local NOMBRE_ST = { fue = "Fuerza", tec = "Técnica", esp = "Espíritu" }
+local MOTIVO = { falta = "Te falta oro, chispas o gemas.", tienes = "Ya lo tienes.", max = "Ya está al máximo.", bloqueado = "Aún no está desbloqueado.", solo_jugando = "Plata y Oro se ganan jugando." }
+local abrirMenu
+local function pedir(tab, ...)
+	local r = Accion:InvokeServer(...)
+	if r == false or r == nil or r == 0 or MOTIVO[r] then avisar(MOTIVO[r] or "No alcanza todavía.", "info") end
+	abrirMenu(tab)
+end
+local function linea(titulo, sub, alto)
+	local f = fila(alto or 52)
+	texto(f, titulo, UDim2.new(1, -140, 0, 20), UDim2.fromOffset(0, 2), 15, C.tinta, FUENTE)
+	if sub then texto(f, sub, UDim2.new(1, -140, 0, (alto or 52) - 24), UDim2.fromOffset(0, 24), 12, C.piedra2) end
+	return f
+end
+local function accion(f, t, color, alClic) boton(f, t, UDim2.fromOffset(124, 44), UDim2.new(1, -130, 0, 2), color or C.mostaza, alClic) end
+local function titulo(t) texto(fila(24), t, UDim2.fromScale(1, 1), UDim2.new(), 15, C.rojo, FUENTE) end
+
+local PESTANAS = { { "equipo", "EQUIPO" }, { "negocio", "NEGOCIO" }, { "tienda", "TIENDA" }, { "tablon", "TABLÓN" }, { "vida", "VIDA" } }
+abrirMenu = function(tab)
+	tab = tab or "equipo"
+	local m = Accion:InvokeServer("menu")
+	if type(m) ~= "table" then return end
+	limpiar("MENÚ")
+	local barraT = fila(48)
+	for i, t in ipairs(PESTANAS) do
+		boton(barraT, t[2], UDim2.new(0.2, -6, 0, 44), UDim2.new((i - 1) * 0.2, 0, 0, 0), t[1] == tab and C.rojo or C.papel2, function() abrirMenu(t[1]) end)
+	end
+	texto(fila(20), ("● %s   ◆ %s (%s ganadas)   ✧ %s"):format(fmt(m.oro), fmt(m.gemas), fmt(m.ganadas), fmt(m.chispas)), UDim2.fromScale(1, 1), UDim2.new(), 14, C.tinta, FUENTE)
+	if tab == "equipo" then
+		titulo("Entrenamiento")
+		for _, g in ipairs(m.gear) do
+			local f = linea(g.n .. " · nivel " .. g.lv, NOMBRE_ST[g.st] .. ": entrenas un 15 % más por nivel.")
+			if g.c > 0 then accion(f, "● " .. fmt(g.c), C.mostaza, function() pedir(tab, "buyGear", g.st) end) end
+		end
+		for _, st in ipairs({ "fue", "tec", "esp" }) do
+			local f = linea("Elixir de " .. NOMBRE_ST[st], "Sube al instante tu " .. NOMBRE_ST[st] .. ". Cada elixir cuesta más.", 52)
+			accion(f, "● " .. fmt(m.elix), C.neon, function() pedir(tab, "buyElix", st) end)
+		end
+		local f2 = linea("Comer en la Panadería", "+40 de energía. Necesitas al menos un Puesto de Pan.")
+		if m.pan > 0 then accion(f2, "● " .. fmt(m.comida), C.verde, function() pedir(tab, "eat") end) end
+		titulo("Brazaletes")
+		for _, b in ipairs(m.brz) do
+			local f3 = linea(("%s de %s%s"):format(b.tier, b.n, b.eq and " · PUESTO" or ""), b.o > 0 and ("Forjar al siguiente: ● %s y ✧ %d"):format(fmt(b.o), b.ch) or "Al máximo", 52)
+			if not b.eq then accion(f3, "Ponerse", C.verde, function() pedir(tab, "equip", b.id) end)
+			elseif b.o > 0 then accion(f3, "Forjar", C.rojo, function() pedir(tab, "forgeUp", b.id) end) end
+		end
+		for _, e in ipairs(m.nuevo.els) do
+			local f4 = linea("Nuevo brazalete de " .. e.n, ("● %s y ✧ %d"):format(fmt(m.nuevo.o), m.nuevo.ch), 52)
+			accion(f4, "Forjar", C.mostaza, function() pedir(tab, "forgeNew", e.id) end)
+		end
+	elseif tab == "negocio" then
+		titulo("Tus negocios (producen oro aunque no juegues)")
+		for _, b in ipairs(m.bld) do
+			local f = linea(("%s %s × %d"):format(b.ic, b.n, b.k), b.ab and ("Produce %s/s"):format(fmt(b.prod)) or "Se abre al comprar el anterior")
+			if b.ab then accion(f, "● " .. fmt(b.c), C.mostaza, function() pedir(tab, "buyB", b.id) end) end
+		end
+		local f = linea(("Caja fuerte · guarda %d h"):format(m.caja.h), "Más horas de ganancias mientras no juegas.")
+		if m.caja.c > 0 then accion(f, "● " .. fmt(m.caja.c), C.neon, function() pedir(tab, "buyCaja") end) end
+	elseif tab == "tienda" then
+		titulo("Tienda de gemas")
+		for _, x in ipairs(m.tienda) do
+			local f = linea(x.n, x.d .. (x.solo and " En Roblox, solo con gemas ganadas." or ""), 64)
+			local el = nil
+			for _, b in ipairs(m.brz) do if b.eq then el = b.el end end
+			accion(f, "◆ " .. x.g, C.neon, function() pedir(tab, "shopBuy", x.id, el) end)
+		end
+		texto(fila(40), "Los cosméticos de pago están en el ARMARIO. Nada de pago da poder en Roblox.", UDim2.fromScale(1, 1), UDim2.new(), 12, C.piedra2)
+	elseif tab == "tablon" then
+		titulo("Misiones del día")
+		for _, q in ipairs(m.diarias) do
+			local f = linea(q.t, ("%d/%d%s"):format(q.p, q.n, q.hecha and " · cobrada" or ""))
+			if not q.hecha and q.p >= q.n then accion(f, "Cobrar", C.verde, function() pedir(tab, "dailyClaim", q.i) end) end
+		end
+		titulo("Secundarias")
+		if #m.secundarias == 0 then texto(fila(22), "Habla con la gente de Ánima: siempre alguien necesita ayuda.", UDim2.fromScale(1, 1), UDim2.new(), 12, C.piedra2) end
+		for _, q in ipairs(m.secundarias) do
+			linea(q.t .. (q.estado == 2 and " ✓" or ""), q.estado == 2 and ("Cumplida · " .. q.quien) or ("%s (%d/%d) · vuelve con %s"):format(q.h, q.n, q.de, q.quien), 52)
+		end
+		titulo("Ranking de Ánima")
+		for _, r in ipairs(m.ranking) do
+			texto(fila(20), ("%d. %s · ⚡ %s"):format(r.pos, r.n, fmt(r.p)), UDim2.fromScale(1, 1), UDim2.new(), 13, r.yo and C.rojo or C.tinta, r.yo and FUENTE or FUENTE2)
+		end
+	elseif tab == "vida" then
+		titulo("Huertos")
+		local g = m.granja
+		local f = linea(("Parcelas: %d"):format(g.parcelas), "Más parcelas, más cosecha.")
+		if g.plot > 0 then accion(f, "● " .. fmt(g.plot), C.verde, function() pedir(tab, "farmBuy", "plot") end) end
+		f = linea(("Abono · nivel %d"):format(g.lv), "Cada nivel: +10 % por cosecha.")
+		if g.mejora > 0 then accion(f, "● " .. fmt(g.mejora), C.verde, function() pedir(tab, "farmBuy", "lv") end) end
+		f = linea(("Regadores · %d"):format(g.auto), "Riegan solos mientras juegas.")
+		if g.robot > 0 then accion(f, "● " .. fmt(g.robot), C.verde, function() pedir(tab, "farmBuy", "auto") end) end
+		titulo("Estilos de pelea")
+		for _, t in ipairs(m.estilos) do
+			local f2 = linea(t.ic .. " " .. t.n .. (t.puesto and " · PUESTO" or ""), t.d, 64)
+			if not t.tiene then accion(f2, "● " .. fmt(t.c), C.mostaza, function() pedir(tab, "styleBuy", t.id) end)
+			elseif not t.puesto then accion(f2, "Usar", C.verde, function() pedir(tab, "styleSet", t.id) end) end
+		end
+		titulo("Mascotas")
+		for _, x in ipairs(m.mascotas) do
+			local f3 = linea(x.ic .. " " .. x.n .. (x.puesta and " · CONTIGO" or ""), x.tiene and "Es tuya." or x.how)
+			if x.tiene then accion(f3, x.puesta and "Dejar" or "Llevar", C.verde, function() pedir(tab, "setPet", x.puesta and "" or x.id) end) end
+		end
+		titulo("Clanes (puntos de la semana)")
+		for _, c in ipairs(m.clanes) do
+			local f4 = linea(("%s %s · %s pts%s"):format(c.ic, c.n, fmt(c.pts), c.mio and " · TU CLAN" or ""), c.d, 64)
+			if not c.mio then accion(f4, "Unirme", C.papel2, function() pedir(tab, "clanJoin", c.id) end) end
+		end
+		titulo("Tu casa")
+		for _, x in ipairs(m.casa) do
+			local f5 = linea(x.ic .. " " .. x.n, x.tiene and "En tu casa." or nil, 46)
+			if not x.tiene then accion(f5, "● " .. fmt(x.c), C.mostaza, function() pedir(tab, "furnBuy", x.id) end) end
+		end
+	end
+end
+boton(menu, "MENÚ", UDim2.fromOffset(122, 44), UDim2.fromOffset(0, 162), C.papel, function() abrirMenu("equipo") end)
 
 ---------------------------------------------------------------- torneo jugable: tablero y ventaja antes de cada duelo
 local tablero = caja(gui, UDim2.fromOffset(460, 58), UDim2.new(0.5, -230, 0, 12), C.tinta); tablero.Visible = false
