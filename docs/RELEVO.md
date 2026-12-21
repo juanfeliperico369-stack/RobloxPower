@@ -54,11 +54,12 @@
 - **Pedido del autor:** «Por ahora eso va al final, por ahora debes de tener el juego terminado y completo antes de adaptarlo a Roblox». Roblox queda para el final; primero, el juego web completo.
 - **Hecho:** `src/3d/vida3d.js` (fase F2b). La historia ya se termina entera en 3D (Gólem y Rey Eco). Detalle en `docs/3D-Y-ROBLOX.md` y en la bitácora.
 - **Cómo se conecta:** `tools/build.js` pega `vida3d.js` dentro del mismo cierre que `juego3d.js`, después de él. Envuelve `act`, `hit`, `hud`, `foes`, `draw`, `step`, `talk`, `meta` y `tabs`; `juego3d.js` no cambió.
-- **Falta en 3D:** amigos y grupo (aliados). Después, la revisión completa del juego web antes de volver a Roblox.
+- **También:** otros jugadores en la Plaza, amigos («¿Amigos?» en el chat) y grupo de 2 aliados que pelean contigo.
+- **Sigue:** repasar el juego web completo (2D y 3D) antes de volver a Roblox.
 
 | Pedido | Estado |
 |---|---|
-| 3D a la par del 2D (21-dic) | Completado, salvo amigos y grupo |
+| 3D a la par del 2D (21-dic) | Completado |
 | Roblox | En pausa por orden del autor: va al final |
 
 ## 0·B. Estado de Claude B (21-dic-2026): F1 y F3 terminadas, F4 de Roblox hecha

@@ -5,7 +5,7 @@ Formato: una entrada por sesión, la más reciente arriba. Máximo ~10 líneas: 
 ## 2026-12-21 (e) · El 3D a la par del 2D (Claude B)
 - Pedido del autor: el juego web terminado antes de Roblox. Nuevo `src/3d/vida3d.js`, pegado por `build.js` en el cierre de `juego3d.js` (sin cambiarlo).
 - Tierras Rotas con Lobos y Bandidos; jefes con su forma de pelear (el Gólem golpea el suelo, el Rey Eco llama a sus hijos, el Alfa embiste en línea), con barra de vida. Secundarias al hablar con los NPC (marca sobre la cabeza), Bigotes, Códice de 7 páginas, clanes, logros, ranking, eventos, casa (muebles, aspecto, mascotas que te siguen, cama), chat seguro con gestos, viñetas de acto y pausa saludable (Ánima).
-- Probado: `build` y `check` OK; carga en Chromium sin errores; el Gólem cuenta para la misión b2 y Bigotes se encuentra. Falta: amigos y grupo en 3D.
+- Probado: `build` y `check` OK; carga en Chromium sin errores; el Gólem cuenta para la misión b2 y Bigotes se encuentra. Después: otros jugadores en la Plaza, amigos y grupo de 2 aliados (probado sin errores). Ya no falta nada del 2D en 3D.
 
 ## 2026-12-21 (d) · Revisión del servidor de Roblox (Claude B)
 - Los relojes del mundo y del combate ya no se detienen por un error de un jugador (pcall por vuelta); el torneo se limpia si falla a mitad. Se quitaron del cliente los atajos `train`, `tapOro` y las secundarias directas: solo por el minijuego, la Mesa y los personajes. Probado: Luau 5573/5573, gemas y análisis OK.

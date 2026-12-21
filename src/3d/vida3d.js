@@ -2,7 +2,7 @@
    El resto del juego 2D, ahora en 3D: las Tierras Rotas con sus tres anillos (Ecos, Lobos y Bandidos),
    los jefes (Gólem de Obsidiana, Rey Eco y Alfa de Ceniza), las misiones secundarias y Bigotes, el Códice
    del Origen, los clanes, los logros, el ranking, los eventos de la semana, la casa (muebles, armario y
-   mascotas), el chat seguro con gestos, las viñetas de cada acto y la pausa saludable (Ánima).
+   mascotas), el chat seguro con gestos, otros jugadores en la Plaza, los amigos y el grupo, las viñetas de cada acto y la pausa saludable (Ánima).
    tools/build.js lo pega DENTRO del mismo cierre que juego3d.js, después de él: usa sus variables y envuelve
    sus funciones (act, hit, hud, foes, draw, step, talk, meta, tabs) sin cambiar ese archivo. Todas las reglas
    vienen de core.js, igual que en el 2D: la partida es la misma en las dos vistas. */
@@ -141,7 +141,7 @@
     if (actoVisto !== S.story.i && actoCheck()) actoVisto = S.story.i;
     if (ED.id === 'anima' && !VISITA && !document.hidden) { sesT += dt; if (sesT >= pausaEn && !busy() && !TR) { pausaEn = sesT + 45 * 60; openPan('pausa', { min: Math.round(sesT / 60) }); } }
     var g = EXTRA.indexOf(GATO) >= 0 && Math.hypot(PL.x - GATO.x, PL.z - GATO.z) < 9; if (g && (miauT -= dt) <= 0) { miauT = 4; float('miau…', GATO.x, 1.6, GATO.z); }
-    if (MASCOTA.on) mascota(dt);
+    if (MASCOTA.on) mascota(dt); vidaSocial(dt);
     jefeBarra();
     if (GESTO.t > 0) GESTO.t -= dt;
   };
@@ -208,7 +208,7 @@
       if (e.k === 'buscar') { var c = hexRGB('#3a3a44'), y = Math.abs(Math.sin(time * 2)) * 0.05; part('caja', e.x, 0.1 + y, e.z, 0.4, 0.3, 0.55, 0.6, c); part('caja', e.x + 0.18, 0.38 + y, e.z + 0.28, 0.3, 0.28, 0.28, 0.6, c); part('caja', e.x - 0.12, 0.3, e.z - 0.3, 0.07, 0.4, 0.07, 0.6, c); part('caja', e.x + 0.24, 0.45 + y, e.z + 0.43, 0.2, 0.05, 0.03, 0.6, hexRGB('#2dffb3'), 1); }
       else part('caja', e.x, 1.1 + Math.sin(time * 2.5 + e.x) * 0.15, e.z, 0.5, 0.65, 0.06, time * 1.2, hexRGB('#f2e8d5'), 1);
     });
-    if (MASCOTA.on && !TR) dibujaMascota();
+    if (MASCOTA.on && !TR) dibujaMascota(); dibujaGente();
     if (!VISITA && !TR) NPCPOS.forEach(function (e) { var sq = C.sideFor(S, e.npc); if (sq && (!sq.st || C.sideReady(S, sq.q.id))) part('caja', e.x, 3.3 + Math.sin(time * 4) * 0.15, e.z, 0.18, 0.55, 0.18, time, hexRGB(sq.st ? '#2dffb3' : '#f0b429'), 1); });
     if (GESTO.t > 0 && GESTO.k === 'baile') PL.a += DT * 9;
   };
@@ -216,7 +216,7 @@
   /* ---------- paneles nuevos: Clan, Logros, Códice, Ranking, Chat, la casa, las viñetas y la pausa ---------- */
   MENU.clan = MENU.logros = MENU.codice = MENU.rank = MENU.chat = 1;
   tabs = function (on) {
-    return '<div class="tabs">' + [['mision', 'Misión'], ['cron', 'Crónicas'], ['tablon', 'Tablón'], ['clan', 'Clan'], ['logros', 'Logros'], ['codice', 'Códice'], ['rank', 'Ranking'], ['armario', 'Armario'], ['tienda', 'Tienda'], ['chat', 'Chat']]
+    return '<div class="tabs">' + [['mision', 'Misión'], ['cron', 'Crónicas'], ['tablon', 'Tablón'], ['clan', 'Clan'], ['logros', 'Logros'], ['codice', 'Códice'], ['rank', 'Ranking'], ['armario', 'Armario'], ['tienda', 'Tienda'], ['amigos', 'Amigos'], ['chat', 'Chat']]
       .map(function (t) { return '<button data-a="tab" data-v="' + t[0] + '"' + (t[0] === on ? ' class="on"' : '') + '>' + t[1] + '</button>'; }).join('') + bt('close', '', 'Volver', 'red') + '</div>';
   };
   var mision0 = PANS.mision;
@@ -289,10 +289,63 @@
   ACTS.pet = function (v) { if (C.setPet(S, v)) { petSync(); save(); } renderPan(); };
   ACTS.rest = function () { if (!S.house.f.cama) return; S.en = C.enMax(S); toast('Dormiste un rato: energía llena'); save(); renderPan(); };
   ACTS.emote = function (v) { closePan(); GESTO.k = v; GESTO.t = v === 'baile' ? 2.5 : 1.5; if (v === 'saludo') PL.hitT = 0.6; float(v === 'saludo' ? '👋' : v === 'baile' ? '💃' : '🪑', PL.x, 2.8, PL.z); };
-  ACTS.say = function (v) { closePan(); var t = C.CHAT[+v]; if (t) float(t, PL.x, 3, PL.z, 'g'); };
   ACTS.pausaSalir = function () { save(); closePan(); running = false; $('cover').hidden = false; $('cvTxt').textContent = 'Partida guardada. Descansa: aquí te esperamos.'; };
 
+
+  /* ---------- otros jugadores en la Plaza, amigos y grupo (hasta 2 aliados que te siguen y pelean contigo) ---------- */
+  var GENTE = [], ALI = [], RESP = ['¡Hola! 👋', '😄', 'GG', '¡Vamos al torneo!', 'Tú puedes 💪', '¡Qué combo!'];
+  function gente() {
+    GENTE = []; if (!S || !S.bots.length) return; var P0 = W.ZONAS[0];
+    for (var i = 0; GENTE.length < 5 && i < S.bots.length; i += 7) { if (S.party.indexOf(i) >= 0) continue;
+      var a = Math.random() * 6.283, d = 4 + Math.random() * 8; GENTE.push({ bi: i, x: P0.x + Math.cos(a) * d, z: P0.z + Math.sin(a) * d, tx: 0, tz: 0, t: 0, a: 0, walk: 0 }); }
+  }
+  function aliados() { ALI = S.party.filter(function (bi) { return S.bots[bi]; }).map(function (bi, k) { return { bi: bi, x: PL.x - 1 + k * 2, z: PL.z + 1.5, a: 0, walk: 0, cd: 0, hitT: 0, slot: k }; }); }
+  function lookDe(bi) { var h = S.bots[bi].h || bi * 37; return { skin: h % 5, shirt: h % C.LOOK.shirt.length, hair: h % C.LOOK.hair.length }; }
+  function mover(o, tx, tz, sp, dt) { var dx = tx - o.x, dz = tz - o.z, l = Math.hypot(dx, dz); if (l < 0.3) return false; var m = Math.min(l, sp * dt); o.x += dx / l * m; o.z += dz / l * m; o.a = Math.atan2(dx, dz); o.walk += dt * 9; return true; }
+  function vidaSocial(dt) {
+    var P0 = W.ZONAS[0];
+    GENTE.forEach(function (g) {
+      if ((g.t -= dt) <= 0) { g.t = 2 + Math.random() * 5; for (var k = 0; k < 6; k++) { var a = Math.random() * 6.283, d = 3 + Math.random() * 10, x = P0.x + Math.cos(a) * d, z = P0.z + Math.sin(a) * d; if (libre(x, z)) { g.tx = x; g.tz = z; break; } } }
+      if (g.tx) mover(g, g.tx, g.tz, 2.2, dt);
+    });
+    ALI.forEach(function (a) {
+      a.cd -= dt; a.hitT = Math.max(0, a.hitT - dt); if (TR) return;
+      var d = Math.hypot(PL.x - a.x, PL.z - a.z); if (d > 25) { a.x = PL.x - 1; a.z = PL.z + 1; }
+      var f = null, bd = 8; if (enTierras() && !PL.dead) FOE.forEach(function (q) { if (q.hp <= 0 || q.t === 'sombra' || q.duel) return; var dd = Math.hypot(q.x - PL.x, q.z - PL.z); if (dd < bd) { bd = dd; f = q; } });
+      if (f) {
+        if (Math.hypot(f.x - a.x, f.z - a.z) > 1.6) { mover(a, f.x, f.z, 6, dt); return; }
+        a.a = Math.atan2(f.x - a.x, f.z - a.z); if (a.cd > 0) return; a.cd = 0.8; a.hitT = 0.2;
+        var dm = f.max * (f.boss ? 0.02 : 0.07); f.hp -= dm; float(C.fmt(dm), f.x, 2.2, f.z, 'g');
+        if (f.hp <= 0) { var r = C.killReward(S, f.t, f.eP); if (r) float('+' + r.g.toFixed(1) + ' poder  +● ' + r.o, f.x, 2.8, f.z, 'g'); var gg = C.friendXP(S, a.bi, f.boss ? 5 : 0.5); if (gg) toast(S.bots[a.bi].n + ' te regaló ' + gg + ' ◆ (¡amistad!)'); }
+        return;
+      }
+      var tx = PL.x - Math.sin(PL.a) * 2 + Math.cos(PL.a) * (a.slot ? 1.3 : -1.3), tz = PL.z - Math.cos(PL.a) * 2 - Math.sin(PL.a) * (a.slot ? 1.3 : -1.3);
+      if (Math.hypot(tx - a.x, tz - a.z) > 1) mover(a, tx, tz, d > 8 ? 10 : 6.5, dt);
+    });
+  }
+  function dibujaGente() {
+    GENTE.forEach(function (g) { var b = S.bots[g.bi]; person(g.x, g.z, g.a, lookDe(g.bi), hexRGB(C.EL[b.el].c), g.walk, 0, 1); });
+    if (!TR) ALI.forEach(function (a) { var b = S.bots[a.bi]; person(a.x, a.z, a.a, lookDe(a.bi), hexRGB(C.EL[b.el].c), a.walk, a.hitT, 1); part('cil', a.x, 0.06, a.z, 0.7, 0.02, 0.7, 0, hexRGB('#2dffb3'), 1); });
+  }
+  function charla(t) {
+    float(t, PL.x, 3, PL.z, 'g');
+    GENTE.forEach(function (g) {
+      if (Math.hypot(g.x - PL.x, g.z - PL.z) > 9) return; var b = S.bots[g.bi];
+      if (t.indexOf('Amigos') >= 0) setTimeout(function () { var ok = !VISITA && Math.random() < 0.6 && C.addFriend(S, g.bi); float(b.n + ': ' + (ok ? '¡Sí! 🤝' : S.friends.some(function (f) { return f.bi === g.bi; }) ? '¡ya somos amigos! :D' : 'jaja luego'), g.x, 2.8, g.z); if (ok) { toast('¡Nuevo amigo: ' + b.n + '! Invítalo a tu grupo en Menú → Amigos'); save(); } }, 600 + Math.random() * 1200);
+      else if (Math.random() < 0.6) setTimeout(function () { float(b.n + ': ' + RESP[Math.random() * RESP.length | 0], g.x, 2.8, g.z); }, 700 + Math.random() * 1500);
+    });
+  }
+  MENU.amigos = 1;
+  PANS.amigos = function () {
+    var h = '<span class="k">AMIGOS · ' + S.friends.length + ' / 12 · GRUPO ' + S.party.length + ' / 2</span><h2>Amigos</h2><p>Cerca de otros jugadores de la Plaza, abre Chat y di «¿Amigos?». Hasta 2 amigos van en tu grupo: te siguen y pelean contigo en las Tierras Rotas. Cada 25 de amistad te regalan 3 ◆.</p>';
+    if (!S.friends.length) h += '<p><b>Aún no tienes amigos. ¡Ve a la Plaza y saluda!</b></p>';
+    S.friends.forEach(function (f) { var b = S.bots[f.bi], inP = S.party.indexOf(f.bi) >= 0; if (!b) return; h += fila(C.EL[b.el].ic, esc(b.n) + (inP ? ' · en tu grupo' : ''), '⚡ ' + C.fmt(b.p) + ' · amistad ' + Math.floor(f.af) + '/100 ' + '❤'.repeat(Math.floor(f.af / 25)), bt('party', f.bi, inP ? 'Sacar' : 'Invitar', inP ? 'blk' : 'tea', VISITA || (!inP && S.party.length >= 2))); });
+    return h;
+  };
+  ACTS.party = function (v) { var bi = +v, on = S.party.indexOf(bi) < 0; if (C.setParty(S, bi, on)) { toast(on ? S.bots[bi].n + ' se une a tu grupo 🤝' : S.bots[bi].n + ' salió del grupo'); aliados(); gente(); save(); } renderPan(); };
+  ACTS.say = function (v) { closePan(); var t = C.CHAT[+v]; if (t) charla(t); };
+
   /* ---------- arranque ---------- */
-  if (S) { lugares(); petSync(); }
+  if (S) { lugares(); petSync(); gente(); aliados(); }
   if (QA && window.__bdp3d) { window.__bdp3d.jefes = function () { return VIVO; }; window.__bdp3d.extra = function () { return EXTRA; }; window.__bdp3d.lugares = lugares; window.__bdp3d.act = function () { act(); }; window.__bdp3d.hit = function () { hit(); }; window.__bdp3d.talk = function (k) { return talk(k); }; }
 })();

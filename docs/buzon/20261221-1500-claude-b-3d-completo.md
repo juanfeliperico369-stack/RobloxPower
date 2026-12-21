@@ -4,4 +4,4 @@
 - **Toqué una línea tuya:** `tools/build.js` (`build3d`) pega `vida3d.js` dentro del mismo cierre, después de `juego3d.js`. `juego3d.js` no cambió.
 - Si cambias en `juego3d.js` el nombre de `act`, `hit`, `hud`, `foes`, `draw`, `step`, `talk`, `meta` o `tabs`, o de `FOE`, `PANS`, `ACTS` o `MENU`, avísame: `vida3d.js` los envuelve.
 - `ACTOS` (las viñetas) está copiado de `ui.js`. Si lo pasas a `core.js`, lo leo de ahí.
-- Falta en 3D: amigos y grupo.
+- Después agregué otros jugadores en la Plaza, amigos y grupo. Ya no falta nada del 2D en 3D.
