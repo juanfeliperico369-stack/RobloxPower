@@ -310,6 +310,7 @@ task.spawn(function()
 		if toca then calT = 0 end
 		for p, s in pairs(estados) do
 			if toca and not nuevo[p] then local ok, err = pcall(calendario, p, s); if not ok then warn("Calendario: " .. tostring(err)) end end
+			local ok, err = pcall(function() -- un error con un jugador no detiene el reloj de los demás
 			Reglas.tick(s, dt)
 			local h = p.Character and p.Character:FindFirstChild("HumanoidRootPart")
 			if h and Combate.vida(p) > 0 then
@@ -321,6 +322,8 @@ task.spawn(function()
 				end
 			end
 			revisar(p)
+			end)
+			if not ok then warn("Reloj del mundo (" .. p.Name .. "): " .. tostring(err)) end
 		end
 	end
 end)
@@ -328,7 +331,8 @@ end)
 task.spawn(function()
 	while true do
 		local dt = task.wait(0.1)
-		Combate.paso(dt, estados)
+		local ok, err = pcall(Combate.paso, dt, estados)
+		if not ok then warn("Reloj del combate: " .. tostring(err)) end
 	end
 end)
 Combate.alGanar = function(p, tipo, r)
@@ -359,10 +363,9 @@ local function limitar(p, accion, porSeg)
 end
 local function entero(v) v = tonumber(v); if not v or v ~= v or v < 0 or v > 1e6 then return -1 end return math.floor(v) end
 local function argOk(v) local t = type(v); return t == "nil" or t == "number" or (t == "string" and #v <= 64) end
-local CALIDAD = { [0] = true, [0.6] = true, [1] = true, [1.25] = true } -- únicas calidades válidas de los minijuegos
 local ACCIONES = {
-	train = function(s, act, q) if not D.ACT[act] or not CALIDAD[q] then return nil end return Reglas.train(s, act, q) end,
-	tapOro = function(s) return Reglas.tapOro(s) end,
+	-- train y tapOro NO van aquí: el entrenamiento pasa por el minijuego del Dojo (calidad medida por el servidor) y el oro,
+	-- por la Mesa de la Forja (ProximityPrompt, con distancia comprobada por Roblox).
 	buyB = function(s, id) return Reglas.buyB(s, tostring(id)) end,
 	buyGear = function(s, st) return Reglas.buyGear(s, tostring(st)) end,
 	buyElix = function(s, st) return Reglas.buyElix(s, tostring(st)) end,
@@ -373,9 +376,7 @@ local ACCIONES = {
 	equip = function(s, id) return Reglas.equip(s, tonumber(id) or -1) end,
 	shopBuy = function(s, id, el) return Reglas.shopBuy(s, tostring(id), tostring(el)) end,
 	dailyClaim = function(s, i) return Reglas.dailyClaim(s, tonumber(i) or -1) end,
-	sideAccept = function(s, id) return Reglas.sideAccept(s, tostring(id)) end,
-	sideFinish = function(s, id) return Reglas.sideFinish(s, tostring(id)) end,
-	giveChispas = function(s, id) return Reglas.giveChispas(s, tostring(id)) end,
+	-- las secundarias se aceptan, entregan y cobran hablando con su personaje (sideFor comprueba el capítulo)
 	-- v0.6–0.8: granja, casa, estilos, apariencia, mascota y clan (las reglas ya validan ids y costos)
 	farmBuy = function(s, k) return Reglas.farmBuy(s, tostring(k)) end,
 	farmHarvest = function(s, i) return Reglas.farmHarvest(s, entero(i)) end,
@@ -393,7 +394,7 @@ local ACCIONES = {
 	-- NO expuestas al cliente: killReward, applyTour, chestLoot, bankBag, fishCatch, cookRound, ev(...), cronStep.
 	-- Dan recursos: el servidor las llama solo cuando SU simulación confirma el combate, el cofre, la pesca o el torneo.
 }
-local LIMITE = { train = 8, tapOro = 10, dojoGolpe = 5 }
+local LIMITE = { dojoGolpe = 5 }
 local VISTE = { cosmBuy = true, visSet = true, equip = true, elegir = true, setPet = true }
 
 -- consultas de solo lectura para los paneles

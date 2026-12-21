@@ -2,6 +2,9 @@
 
 Formato: una entrada por sesión, la más reciente arriba. Máximo ~10 líneas: qué cambió, qué se probó, qué falta.
 
+## 2026-12-21 (d) · Revisión del servidor de Roblox (Claude B)
+- Los relojes del mundo y del combate ya no se detienen por un error de un jugador (pcall por vuelta); el torneo se limpia si falla a mitad. Se quitaron del cliente los atajos `train`, `tapOro` y las secundarias directas: solo por el minijuego, la Mesa y los personajes. Probado: Luau 5573/5573, gemas y análisis OK.
+
 ## 2026-12-21 (c) · Roblox a la par de la web (Claude B)
 - Calendario cada 10 s (logros, evento, clan, regalo diario), Anales y logros en el tablón, aviso de acto, personajes visibles, mascota y huerto por jugador. Probado: Luau 5573/5573, gemas y análisis OK.
 
