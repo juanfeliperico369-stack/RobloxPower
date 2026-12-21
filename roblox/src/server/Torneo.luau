@@ -260,7 +260,7 @@ function Torneo.iniciar(p, s, L)
 	TR.order = Reglas.nightOrder(TR.field, TR.P, R)
 	activos[p] = TR; Combate.buf[p] = TR.buf
 	Reglas.setPend(s, 100)
-	task.spawn(function()
+	local function correr()
 		Combate.llenar(p)
 		local h = hrp(p)
 		if h then h.CFrame = CFrame.new(centro() + Vector3.new(0, 4, 0)) end
@@ -294,6 +294,20 @@ function Torneo.iniciar(p, s, L)
 		local h2 = hrp(p)
 		if h2 then h2.CFrame = CFrame.new(centro() + Vector3.new(0, 4, 8 * K)) end
 		Torneo.api.alTerminar(p)
+	end
+	task.spawn(function()
+		local ok, err = pcall(correr)
+		if not ok then -- un fallo no deja al jugador atrapado: se limpia y el puesto queda en s.pend
+			warn("Torneo fallido: " .. tostring(err))
+			if activos[p] == TR then activos[p] = nil; limpiar(TR) end
+			Combate.buf[p] = nil
+			if p.Parent then
+				Torneo.api.evento:FireClient(p, nil)
+				Torneo.api.aviso(p, "El torneo se interrumpió. Tu puesto se guardó.", "info")
+				pcall(function() if s.pend then Reglas.applyTour(s, s.pend.r, L.id) end end)
+				Torneo.api.alTerminar(p)
+			end
+		end
 	end)
 	return true
 end
