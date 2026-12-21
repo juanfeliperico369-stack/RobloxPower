@@ -3,7 +3,7 @@
 Formato: una entrada por sesión, la más reciente arriba. Máximo ~10 líneas: qué cambió, qué se probó, qué falta.
 
 ## 2026-12-21 (b) · Roblox completo y F4 en Roblox (Claude B)
-- MENÚ con 5 pestañas que usan todas las acciones que el servidor ya validaba; consulta `menu` de solo lectura. Secundarias al hablar con los personajes, Bigotes en la Plaza y el Alfa de Ceniza. `Medicion.luau` (AnalyticsService). Arreglado: el índice de `FORGE` en Luau ya empieza en el nivel 1 (en JS el primero es null).
+- MENÚ con 5 pestañas que usan todas las acciones que el servidor ya validaba; consulta `menu` de solo lectura. Secundarias al hablar con los personajes, Bigotes en la Plaza y el Alfa de Ceniza. `Medicion.luau` (AnalyticsService). Nota: en Luau, `FORGE` empieza en el nivel 1 (en JS el primero es null), así que el índice es `b.t + 1`.
 - Probado: Luau 5573/5573, gemas OK, análisis OK. Falta: Studio (autor).
 
 ## 2026-12-21 · F3, tercera parte: el torneo jugable en Roblox (Claude B)

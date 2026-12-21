@@ -223,7 +223,7 @@ Players.PlayerAdded:Connect(function(p)
 	if not s then p:Kick("No pudimos cargar tu partida. Intenta en unos minutos (tu progreso está a salvo).") return end
 	local now = Reglas.nowMs()
 	Reglas.offline(s, now)
-	Reglas.dailyCheck(s, now)
+	if Reglas.dailyCheck(s, now) then task.delay(5, function() if p.Parent then Aviso:FireClient(p, "¡Regalo diario! +5 ◆ · Nuevas misiones en el tablón (MENÚ)", "oro") end end) end
 	if s.pend then Reglas.applyTour(s, s.pend.r) end -- abandonó un torneo: se aplica el puesto que ya tenía
 	estados[p] = s; nuevo[p] = esNueva or nil; ritmo[p] = {}; respiro[p] = os.clock() + CRW; bolsa[p] = { o = 0, ch = 0, gem = 0, n = 0 }; cofreT[p] = {}
 	Combate.entrar(p)
@@ -268,11 +268,37 @@ local function cobrarBolsa(p, s)
 	end
 end
 
+-- cada 10 s, como el juego web: logros, evento de la semana, semana de clan y regalo diario
+local EVENTI, ACHI = {}, {}
+for _, e in D.EVENTS do EVENTI[e.id] = e end
+for _, a in D.ACH do ACHI[a.id] = a end
+local function calendario(p, s)
+	local now = Reglas.nowMs()
+	if Reglas.dailyCheck(s, now) then Aviso:FireClient(p, "¡Regalo diario! +5 ◆ · Nuevas misiones en el tablón (MENÚ)", "oro") end
+	local antes = s.evt
+	local id = Reglas.eventSync(s, now)
+	local e = EVENTI[id]
+	if e and antes ~= id then Aviso:FireClient(p, ("Evento de la semana: %s %s · %s"):format(e.ic, e.n, e.d), "oro") end
+	local r = Reglas.clanWeek(s, now)
+	if r then Aviso:FireClient(p, ("¡Semana de clan! Tu clan quedó %d.º · aportaste %s pts · +%d ◆"):format(r.place, Reglas.fmt(r.pts), r.gems), "oro") end
+	local got = Reglas.achCheck(s)
+	for _, aid in got do
+		local a = ACHI[aid]
+		if a then Aviso:FireClient(p, ("🏅 ¡Logro! %s (+%d ◆)"):format(a.t, a.g), "oro") end
+	end
+	if #got > 0 then vestir(p) end -- un logro puede dar un trofeo (p. ej., el Aura de Campeón)
+end
+local calT = 0
+
 -- reloj del mundo: producción del tycoon, energía, jugadores-bot, zonas e historia
 task.spawn(function()
 	while true do
 		local dt = task.wait(1)
+		calT += dt
+		local toca = calT >= 10
+		if toca then calT = 0 end
 		for p, s in pairs(estados) do
+			if toca and not nuevo[p] then local ok, err = pcall(calendario, p, s); if not ok then warn("Calendario: " .. tostring(err)) end end
 			Reglas.tick(s, dt)
 			local h = p.Character and p.Character:FindFirstChild("HumanoidRootPart")
 			if h and Combate.vida(p) > 0 then
