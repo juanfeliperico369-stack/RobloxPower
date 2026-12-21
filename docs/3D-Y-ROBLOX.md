@@ -14,11 +14,7 @@
 | **Sin conexión** | El service worker de cada edición guarda también `3d/`. En la APK ya iba dentro. |
 | **Pruebas** | `bot3d`: 51 comprobaciones en la Original y 52 en Ánima (torneo completo, crónica completa, pesca real con el teclado y sin conexión). |
 
-<<<<<<< HEAD
 Desde la 0.12 (Ánima 1.4) también están en 3D: el equipo y los estilos (Maestra Ren), la forja de brazaletes (Don Tobías), el tablón diario con su regalo y la tienda de gemas. Las secundarias, Bigotes, el ranking, los clanes, la granja, la casa y la mascota llegaron al 3D en la 0.13.0 (Claude A). Desde el 21-dic (`src/3d/vida3d.js`, Claude B) el 3D tiene además todo lo que faltaba: las Tierras Rotas con sus tres anillos (Ecos, Lobos y Bandidos), los jefes (Gólem de Obsidiana, Rey Eco y Alfa de Ceniza, cada uno con su forma de pelear), el Códice del Origen (7 páginas por el mundo), los logros, los eventos de la semana, el chat seguro con gestos, las viñetas de cada acto y la pausa saludable (Ánima). La historia ya se puede terminar entera en 3D. También hay otros jugadores paseando por la Plaza: se hacen amigos con «¿Amigos?» en el chat y hasta 2 van en tu grupo, te siguen y pelean contigo en las Tierras Rotas. Ya no queda nada del 2D que falte en 3D.
-=======
-Desde la 0.12 (Ánima 1.4) también están en 3D: el equipo y los estilos (Maestra Ren), la forja de brazaletes (Don Tobías), el tablón diario con su regalo y la tienda de gemas. Desde la 0.13 (Ánima 1.5) el 3D hace todo lo del 2D: las secundarias, el ranking, los clanes (Capitana Sol), la granja (Abuela Rosa), la casa en Villa Serena (muebles, aspecto y una mascota que te sigue) y comer pan. El botón «2D» sigue abriendo la misma partida.
->>>>>>> origin/main
 
 ## 1. Lo que se hizo en la v0.9 (Original 0.9.0 · Ánima 1.1.0)
 | Pieza | Archivo | Qué es |

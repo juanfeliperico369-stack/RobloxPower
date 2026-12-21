@@ -2,7 +2,7 @@
 // Uso: node tools/bot3d.js [original|anima]   (SHOTS=carpeta para guardar capturas)
 'use strict';
 const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path');
-const EDN = process.argv[2] || 'original', BASEP = EDN === 'anima' ? '/anima/' : '/', DIST = path.join(__dirname, '../dist'), SHOTS = process.env.SHOTS || '';
+const EDN = process.argv[2] || 'original', LANG = process.argv[3] || '', BASEP = (EDN === 'anima' ? '/anima/' : '/') + (LANG ? LANG + '/' : ''), DIST = path.join(__dirname, '../dist'), SHOTS = process.env.SHOTS || '';
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
 const srv = http.createServer((q, r) => {
   let f = path.join(DIST, decodeURIComponent(q.url.split('?')[0])); if (!f.startsWith(DIST)) { r.writeHead(403); r.end(); return; } if (f.endsWith('/')) f += 'index.html';

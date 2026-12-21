@@ -183,3 +183,5 @@ body.ed-anima .t1{text-shadow:5px 5px 0 var(--red),10px 10px 0 #000}
 .vic{flex:1;display:flex;align-items:center;justify-content:center;font-size:44px;background:var(--dots)}
 .vcap{background:var(--mus);color:var(--ink);font-weight:700;font-size:12px;padding:6px;border-top:3px solid var(--ink)}
 @media (max-width:420px){.vins{grid-template-columns:1fr}.vin{min-height:96px;flex-direction:row}.vic{font-size:34px;min-width:70px}.vcap{border-top:0;border-left:3px solid var(--ink);display:flex;align-items:center}}
+
+.langs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0;font-weight:700}.langs a{color:inherit;min-height:44px;display:inline-flex;align-items:center;padding:0 6px;text-decoration:underline}.langs b{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}

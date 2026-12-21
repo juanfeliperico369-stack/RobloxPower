@@ -1,0 +1,253 @@
+301¦Play!¦Jogar!
+302¦Import save¦Importar partida
+303¦Try it in 3D (beta)¦Jogar em 3D (beta)
+304¦Install app¦Instalar app
+305¦Ánima adventure magazine¦Revista de aventuras de Ánima
+306¦Ages¦Para
+307¦ ¦anos
+308¦Starting a new game will erase the current one on this device (you can export it first from Settings). Continue?¦Começar um novo jogo vai apagar o atual neste dispositivo (você pode exportá-lo antes em Ajustes). Continuar?
+311¦Create your character¦Crie seu personagem
+312¦Page 2¦Pág. 2
+313¦Your name¦Seu nome
+315¦Where does your story begin?¦Onde começa sua história?
+317¦You start in:¦Você começa em:
+318¦Your first bracelet¦Seu primeiro bracelete
+322¦Begin the story!¦Começar a história!
+323¦Back¦Voltar
+324¦Write a name (no rude words)¦Escreva um nome (sem palavrões)
+325¦Event of the week:¦Evento da semana:
+326¦ACHIEVEMENT!¦CONQUISTA!
+327¦🏅 Achievement:¦🏅 Conquista:
+328¦CLAN WEEK!¦SEMANA DE CLÃ!
+329¦Your clan placed¦Seu clã ficou em
+330¦. You contributed¦º. Você contribuiu com
+331¦pts → +¦pts → +
+333¦You abandoned the tournament: place #¦Você abandonou o torneio: posição #
+334¦% power)¦% de poder)
+335¦While you were away your business earned¦Enquanto você estava fora seu negócio ganhou
+336¦(safe full)¦(cofre cheio)
+337¦Daily gift! +5 ◆ · New quests on the board¦Presente diário! +5 ◆ · Novas missões no mural
+338¦Move with the joystick (left side of the screen) or with WASD.¦Mova-se com o joystick (lado esquerdo da tela) ou com WASD.
+339¦Follow the yellow arrow and the «!»: they take you to your quest.¦Siga a seta amarela e o «!»: eles te levam até sua missão.
+340¦In Ánima everyone is born with a bracelet. It doesn't answer to what you wish: it answers to what you do.¦Em Ánima cada pessoa nasce com um bracelete. Ele não responde ao que você deseja: responde ao que você faz.
+341¦Every season, the Host organizes the World Tournament. A hundred enter. One wins. The rest lose power according to their place.¦A cada temporada, o Anfitrião organiza o Torneio Mundial. Cem entram. Um vence. Os outros perdem poder conforme a posição.
+342¦Today your story begins,¦Hoje começa sua história,
+343¦Quality adjusted for your device (you can change it in Settings)¦Qualidade ajustada para seu dispositivo (você pode mudar em Ajustes)
+344¦ACT II¦ATO II
+345¦Fragments¦Fragmentos
+346¦After your first tournament, something changed at the Coliseum.¦Depois do seu primeiro torneio, algo mudou no Coliseu.
+347¦Dax found a stone that beats like a heart.¦Dax encontrou uma pedra que bate como um coração.
+348¦The Obsidian Golem holds the rest of the secret.¦O Golem de Obsidiana guarda o resto do segredo.
+349¦ACT III¦ATO III
+350¦The price of power¦O preço do poder
+351¦Nima sees shadows where others only see lights.¦Nima vê sombras onde os outros só veem luzes.
+352¦The Host collects more than trophies.¦O Anfitrião coleciona mais do que troféus.
+353¦To save Ánima you'll have to reach the top.¦Para salvar Ánima você terá que chegar ao topo.
+354¦ACT IV¦ATO IV
+355¦The final is over, but the stolen lights are still lost.¦A final terminou, mas as luzes roubadas continuam perdidas.
+356¦Vant waits alone in the empty Coliseum.¦Vant espera sozinho no Coliseu vazio.
+357¦Forgiving isn't forgetting: it's deciding who you are.¦Perdoar não é esquecer: é decidir quem você é.
+358¦Ánima set free¦Ánima livre
+359¦The Origin Festival brings the whole town together.¦O Festival da Origem une todo o povo.
+360¦Your bracelet no longer measures what you have, but what you do.¦Seu bracelete já não mede o que você tem, mas o que você faz.
+361¦The story goes on. So do you.¦A história continua. Você também.
+362¦This session:¦Esta sessão:
+363¦power · ● +¦poder · ● +
+364¦gold · ⚔¦ouro · ⚔
+365¦enemies¦inimigos
+366¦Test¦Teste
+367¦Pip: «Hi! If you get lost, follow the yellow rhombus: it always points to your quest.»¦Pip: «Oi! Se você se perder, siga o losango amarelo: ele sempre aponta para sua missão.»
+368¦Oracle Nima: «Power doesn't define your worth. What you do with it does.»¦Oráculo Nima: «O poder não define seu valor. O que você faz com ele, sim.»
+369¦Captain Sol: «Choose your clan; the week's goal belongs to everyone.»¦Capitã Sol: «Escolha seu clã; a meta da semana é de todos.»
+370¦Agora Fountain: fishing spot. Cast in the green to catch rarer fish.¦Fonte da Ágora: aqui se pesca. Lance no verde para pegar peixes mais raros.
+371¦Sandbag: hit on time to gain Strength.¦Saco de areia: bata no tempo certo para ganhar Força.
+372¦Kata posts: precision to gain Technique.¦Postes de kata: precisão para ganhar Técnica.
+373¦Serene Waterfall: breathe calmly to gain Spirit and recover energy.¦Cascata Serena: respire com calma para ganhar Espírito e recuperar energia.
+374¦Master Ren: «Strength without rhythm is wasted. Train to the beat.»¦Mestra Ren: «Força sem ritmo se perde. Treine no compasso.»
+375¦Tycoon table: tap to earn gold; buy buildings that produce even when you don't play.¦Mesa do tycoon: toque para ganhar ouro; compre edifícios que produzem mesmo quando você não joga.
+376¦The Forge oven: repeat the recipes and earn gold and energy.¦O forno da Forja: repita as receitas e ganhe ouro e energia.
+377¦The anvil: every hit gives gold.¦A bigorna: cada golpe dá ouro.
+378¦Old Tobías: «Every building works for you. Gold keeps coming while you sleep.»¦Seu Tobías: «Cada edifício trabalha para você. O ouro chega também enquanto você dorme.»
+379¦Vant: «A hundred enter. One wins. Everyone learns what they're worth.»¦Vant: «Cem entram. Um vence. Todos aprendem quanto valem.»
+380¦The Herald: the World Tournament. The Night, the Closing Ring and the duels: a hundred enter, one wins.¦O Arauto: o Torneio Mundial. A Noite, o Cerco e os duelos: cem entram, um vence.
+381¦Kira: «If they knock you down, you get up. That's how you learn here.»¦Kira: «Se te derrubarem, levante-se. É assim que se aprende aqui.»
+382¦Dax: «A month ago I was in the Top 10. Today I'm learning again.»¦Dax: «Há um mês eu estava no Top 10. Hoje aprendo de novo.»
+383¦Broken Lands: the Echoes attack. Fight to gain power, gold and sparks.¦Terras Partidas: os Ecos atacam. Lute para ganhar poder, ouro e faíscas.
+384¦Serene Village: your home. Furniture, your look and your pet.¦Vila Serena: sua casa. Móveis, seu visual e seu mascote.
+385¦A meow behind the bushes…¦Um miado atrás dos arbustos…
+386¦Valley Orchards: tap to water and harvest what's ripe. Spirit makes things grow faster.¦Hortas do Vale: toque para regar e colha o que está maduro. O Espírito faz crescer mais rápido.
+387¦Grandma Rosa: «The soil is in no hurry. Water, wait and share the harvest.»¦Vovó Rosa: «A terra não tem pressa. Regue, espere e compartilhe a colheita.»
+388¦Mist Forest: chests are only yours if you get out alive. If a Shadow touches you, you drop your bag.¦Floresta da Névoa: os baús só são seus se você sair com vida. Se uma Sombra te tocar, você deixa cair a bolsa.
+389¦Mist chest¦Baú da névoa
+390¦Ranger Elio: «Fear warns, but it doesn't command. Get out alive and the bag is yours.»¦Guarda Elio: «O medo avisa, mas não manda. Saia com vida e a bolsa será sua.»
+391¦Visitor¦Visitante
+392¦While you weren't playing your business earned ●¦Enquanto você não jogava seu negócio ganhou ●
+393¦There's no save on this device: you're playing in¦Não há partida neste dispositivo: você joga no
+394¦visitor mode¦modo visita
+395¦(nothing is saved). Create your character in the 2D game and come back: your same character will be here.¦(não salva). Crie seu personagem no jogo 2D e volte: aqui estará o mesmo personagem.
+396¦Hi,¦Oi,
+397¦. It's your same save (⚡¦. É a mesma partida (⚡
+398¦): what you earn here counts in 2D too.¦): o que você ganhar aqui também vale no 2D.
+401¦Go to the full game →¦Ir para o jogo completo →
+402¦Path¦Caminho
+403¦· bag ●¦· bolsa ●
+404¦EMPTY ·¦VAZIO ·
+405¦WATER¦REGAR
+406¦TRAIN¦TREINAR
+407¦EARN GOLD¦GANHAR OURO
+408¦TALK¦FALAR
+409¦TOURNAMENT¦TORNEIO
+410¦ENTER HOME¦ENTRAR EM CASA
+411¦SEARCH¦PROCURAR
+412¦COOK¦COZINHAR
+413¦HIT ANVIL¦BATER NA BIGORNA
+414¦CAST¦LANÇAR
+415¦WAIT…¦ESPERE…
+416¦FISH¦PESCAR
+417¦ACTION¦AÇÃO
+418¦BUY¦COMPRAR
+419¦BUY PLOT · ●¦COMPRAR PARCELA · ●
+420¦No energy: meditate at the Serene Waterfall¦Sem energia: medite na Cascata Serena
+421¦TECHNIQUE¦TÉCNICA
+422¦SPIRIT¦ESPÍRITO
+423¦This chest refills in¦Este baú volta a encher em
+424¦(in the bag)¦(na bolsa)
+425¦Get out of the Forest alive to keep the bag¦Saia da Floresta com vida para ficar com a bolsa
+426¦harvest¦colheita
+427¦You found Whiskers! Take the news to Pip¦Você encontrou o Bigode! Leve a notícia ao Pip
+428¦…just leaves¦…só folhas
+429¦New plot! You now have¦Parcela nova! Agora você tem
+430¦built! It now produces ●¦construído! Agora produz ●
+431¦COMBO¦COMBO
+432¦fades away…¦se desvanece…
+433¦power  +●¦poder  +●
+434¦You got out alive! +●¦Você saiu com vida! +●
+435¦: you dropped your bag (●¦: você deixou cair a bolsa (●
+436¦FAILED!¦FALHOU!
+437¦A Shadow scared you¦Uma Sombra te assustou
+438¦You fell in the Forest¦Você caiu na Floresta
+439¦You fell. You go back to the Square without losing anything.¦Você caiu. Volta para a Praça sem perder nada.
+441¦📜 NEW CHRONICLE ·¦📜 NOVA CRÔNICA ·
+442¦gold to¦de ouro a
+444¦Quest¦Missão
+445¦Board¦Mural
+446¦Untitled¦Sem título
+447¦Your main story is over. Now Ánima writes new Chronicles for you from what you do.¦Sua história principal terminou. Agora Ánima te escreve Crônicas novas com o que você faz.
+448¦Master Ren (Dojo): gear and styles. Old Tobías (Forge): bracelets. Captain Sol (Square): clans. Grandma Rosa (Orchards): the farm. Your home is in Serene Village. Everything you earn here counts in 2D.¦Mestra Ren (Dojo): equipamento e estilos. Seu Tobías (Forja): braceletes. Capitã Sol (Praça): clãs. Vovó Rosa (Hortas): a fazenda. Sua casa fica na Vila Serena. Tudo o que você ganha aqui vale no 2D.
+449¦They open when the Herald invites you to the World Tournament (Act I). They're stories born from what you do, and they never end.¦Abrem quando o Arauto te convida para o Torneio Mundial (Ato I). São histórias que nascem do que você faz e nunca acabam.
+450¦Ánima knows you for:¦Ánima te conhece por:
+451¦Your rival:¦Seu rival:
+452¦YOUR ANNALS¦SEUS ANAIS
+453¦COSMETICS · NEVER GIVE POWER · ◆¦COSMÉTICOS · NUNCA DÃO PODER · ◆
+454¦seals¦selos
+455¦· YOU DECIDE¦· VOCÊ DECIDE
+457¦ANNALS OF ÁNIMA · No.¦ANAIS DE ÁNIMA · Nº
+458¦🎁 Season reward!¦🎁 Prêmio de temporada!
+459¦· wear it from the Wardrobe.¦· use no Armário.
+460¦THE END ·¦FIM ·
+461¦seconds. Your light freezes the Shadows: face them and pick up flames so it doesn't go out.¦segundos. Sua luz congela as Sombras: encare-as e pegue chamas para que ela não se apague.
+462¦s · LEFT¦s · RESTAM
+463¦YOU SURVIVED! Top 32¦VOCÊ SOBREVIVEU! Top 32
+464¦s · YOU¦s · VOCÊ
+465¦% · RIVAL¦% · RIVAL
+466¦YOU PASSED THE RING! Top 16¦VOCÊ PASSOU O CERCO! Top 16
+467¦Vant fights with the stolen power of thousands. Don't stand still.¦Vant luta com o poder roubado de milhares. Não fique parado.
+468¦ECLIPSE COLISEUM · 100 PLAYERS¦COLISEU DO ECLIPSE · 100 JOGADORES
+469¦PHASE 1 · THE NIGHT: survive the Shadows with your light (100 → 32).¦FASE 1 · A NOITE: sobreviva às Sombras com sua luz (100 → 32).
+470¦PHASE 3 · DUELS: up to the final, with an advantage before each one.¦FASE 3 · DUELOS: até a final, com uma vantagem antes de cada um.
+471¦RULE: you lose a % of your power equal to your place. Champion = 0%.¦REGRA: você perde o % do seu poder igual à sua posição. Campeão = 0%.
+472¦25% of what you lose comes back as Legacy. Your bracelets, gear, home and businesses are never lost.¦25% do que você perder volta como Legado. Seus braceletes, equipamento, casa e negócios nunca se perdem.
+473¦YOUR POWER ⚡¦SEU PODER ⚡
+474¦· your best: #¦· sua melhor: #
+475¦Sign up¦Inscrever-me
+476¦· STRATEGIC PAUSE¦· PAUSA ESTRATÉGICA
+477¦You deal¦Você causa
+478¦normal damage¦dano normal
+479¦· they deal you¦· te causa
+480¦SWITCH BRACELET¦TROQUE DE BRACELETE
+481¦PICK AN ADVANTAGE (IT STACKS)¦ESCOLHA UMA VANTAGEM (ACUMULA)
+482¦🎯 Focus¦🎯 Concentração
+483¦🛡️ Guard¦🛡️ Guarda
+484¦Place #¦Posição #
+485¦Power:¦Poder:
+486¦· Reward: +¦· Prêmio: +
+487¦CAST IN THE GREEN: RARER FISH¦LANCE NO VERDE: PEIXE MAIS RARO
+488¦WAIT FOR THE BITE…¦ESPERE A FISGADA…
+489¦A BITE!¦FISGOU!
+490¦PULL NOW!¦PUXE JÁ!
+491¦It got away… tap as soon as it bites¦Escapou… toque assim que fisgar
+492¦KEEP THE FISH IN THE GREEN ·¦MANTENHA O PEIXE NO VERDE ·
+494¦! Next recipe ready.¦! Próxima receita pronta.
+495¦Look at the recipe and repeat it in order. Each round gives gold and +8 ⚡.¦Veja a receita e repita em ordem. Cada rodada dá ouro e +8 ⚡.
+496¦Watching the recipe for¦Olhando a receita de
+497¦It burned! The recipe was for¦Queimou! A receita era de
+498¦FORGE CITY · THE OVEN ·¦CIDADE FORJA · O FORNO ·
+499¦ROUNDS · +●¦RODADAS · +●
+500¦Cooking¦Cozinha
+501¦Energy¦Energia
+503¦Done¦Pronto
+504¦DOJO · MASTER REN · ●¦DOJO · MESTRA REN · ●
+505¦Training ×¦Treino ×
+506¦MARTIAL ARTS · FIGHTING STYLES¦ARTES MARCIAIS · ESTILOS DE LUTA
+507¦OLD TOBÍAS'S FORGE · ✧¦FORJA DO SEU TOBÍAS · ✧
+508¦They multiply your Power and are never lost in the tournament.¦Multiplicam seu Poder e nunca se perdem no torneio.
+510¦· mastery¦· maestria
+511¦FORGE NEW ELEMENT ·¦FORJAR NOVO ELEMENTO ·
+512¦SQUARE BOARD · RENEWS EVERY DAY¦MURAL DA PRAÇA · RENOVA TODO DIA
+513¦· +3 ◆ and gold¦· +3 ◆ e ouro
+514¦Coming back each day gives +5 ◆. No penalty if you don't.¦Voltar todo dia dá +5 ◆. Sem castigo se não vier.
+515¦SHOP · ◆¦LOJA · ◆
+516¦Here gems are earned by playing: quests, tournament, Chronicles and the board. No loot boxes or pressure timers.¦Aqui as gemas se ganham jogando: missões, torneio, Crônicas e mural. Sem caixas aleatórias nem relógios de pressão.
+517¦SIDE QUESTS¦SECUNDÁRIAS
+518¦They open as the story moves forward.¦Abrem conforme a história avança.
+519¦WORLD RANKING · YOUR PLACE #¦RANKING MUNDIAL · SUA POSIÇÃO #
+520¦OF¦DE
+522¦CLANS OF ÁNIMA · CAPTAIN SOL · WEEK¦CLÃS DE ÁNIMA · CAPITÃ SOL · SEMANA
+523¦Cooperative weekly goal: every clan gets a reward. You can switch every 24 h, free.¦Meta semanal cooperativa: todos os clãs recebem prêmio. Você pode trocar a cada 24 h, sem custo.
+524¦When the week closes (Monday UTC): 1st +30 ◆ · 2nd +20 ◆ · 3rd +15 ◆, plus +5/+10/+15 ◆ for your contribution.¦Ao fechar a semana (segunda UTC): 1º +30 ◆ · 2º +20 ◆ · 3º +15 ◆, mais +5/+10/+15 ◆ pela sua contribuição.
+525¦VALLEY ORCHARDS · GRANDMA ROSA · ●¦HORTAS DO VALE · VOVÓ ROSA · ●
+526¦/16 · harvest every¦/16 · colheita a cada
+527¦● each · helpers¦● cada · ajudantes
+528¦More plots = more harvests.¦Mais parcelas = mais colheitas.
+529¦SERENE VILLAGE · ●¦VILA SERENA · ●
+530¦: your energy recovers +¦: sua energia se recupera +
+531¦FURNITURE¦MÓVEIS
+532¦YOUR LOOK¦SEU VISUAL
+534¦PETS · EARNED BY HELPING, NEVER BOUGHT¦MASCOTES · GANHOS AJUDANDO, NUNCA COMPRADOS
+535¦+40 energy 🥖¦+40 de energia 🥖
+536¦Visitor mode: nothing is saved¦Modo visita: não salva
+537¦This device doesn't have WebGL: play the 2D version, which works everywhere.¦Este dispositivo não tem WebGL: jogue a versão 2D, que funciona em todos.
+538¦3D couldn't start on this device. Play the 2D version.¦Não foi possível iniciar o 3D neste dispositivo. Jogue a versão 2D.
+539¦{{NAME}} needs JavaScript enabled.¦{{NAME}} precisa de JavaScript ativado.
+540¦ZONE¦ZONA
+541¦Square¦Praça
+542¦LIFE¦VIDA
+543¦AURA¦AURA
+544¦ENERGY¦ENERGIA
+545¦QUEST¦MISSÃO
+546¦MOVE¦MOVER
+547¦Hit¦Golpe
+548¦Dodge¦Esquiva
+549¦Exit¦Sair
+550¦{{NAME}} · 3D beta¦{{NAME}} · 3D beta
+551¦The 3D view needs JavaScript and WebGL.¦A visão 3D precisa de JavaScript e WebGL.
+553¦HIT¦GOLPE
+554¦HIT IN THE GREEN!¦BATA NO VERDE!
+555¦Loading…¦Carregando…
+556¦Move:¦Mover:
+557¦joystick or WASD ·¦joystick ou WASD ·
+558¦Camera:¦Câmera:
+559¦drag, wheel or ＋/－ ·¦arraste, roda ou ＋/－ ·
+560¦Hit:¦Golpe:
+561¦J or space ·¦J ou espaço ·
+562¦Action:¦Ação:
+563¦Menu:¦Menu:
+564¦PLAY IN 3D¦JOGAR EM 3D
+565¦BACK TO 2D¦VOLTAR AO 2D
+566¦{{NAME}} in 3D (beta): the same game, the same rules and your same save, now in a 3D world with comic-style ink.¦{{NAME}} em 3D (beta): o mesmo jogo, as mesmas regras e sua mesma partida, agora num mundo 3D com traço de quadrinhos.
+567¦3D world¦Mundo 3D
+568¦Menu: quest, chronicles and wardrobe¦Menu: missão, crônicas e armário
+569¦Back to the 2D game¦Voltar ao jogo 2D
+570¦Zoom in¦Aproximar a câmera
+571¦Zoom out¦Afastar a câmera
+572¦Your quest¦Sua missão

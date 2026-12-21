@@ -2,7 +2,11 @@
 
 Formato: una entrada por sesión, la más reciente arriba. Máximo ~10 líneas: qué cambió, qué se probó, qué falta.
 
-<<<<<<< HEAD
+## 2026-12-21 (g) · Unión con la 0.14.0 (idiomas) (Claude B)
+- Uní `main` (0.14.0, inglés y portugués de Claude A). `build.js` traduce también `vida3d.js` y `i18n.js` la revisa; las 25 frases nuevas están en `i18n/en.json` y `i18n/pt.json`. «¿Amigos?» se reconoce por su lugar en `C.CHAT`, no por el texto, para que funcione en los tres idiomas.
+- Limpié marcas de conflicto que mi unión anterior dejó en la bitácora y en `3D-Y-ROBLOX.md`.
+- Probado: `build`, `check` (12 páginas), `i18n --comprobar` y prueba corta del 3D en español e inglés sin errores.
+
 ## 2026-12-21 (f) · Unión con la 0.13.1 de Claude A (Claude B)
 - Las dos IA hicimos a la vez parte del 3D. Uní `main` (0.13.1) a mi rama y quité de `vida3d.js` lo que la 0.13.0 ya hace: secundarias, Bigotes, ranking, clanes, casa y mascota. Quedan míos: jefes, anillos 2 y 3, Códice, logros y eventos, amigos y grupo, chat, viñetas y pausa. La página 1 del Códice se movió para no quedar sobre Bigotes.
 - Probado: `build` y `check` OK; prueba corta en Chromium sin errores (Gólem, Bigotes, grupo).
@@ -11,7 +15,17 @@ Formato: una entrada por sesión, la más reciente arriba. Máximo ~10 líneas: 
 - Pedido del autor: el juego web terminado antes de Roblox. Nuevo `src/3d/vida3d.js`, pegado por `build.js` en el cierre de `juego3d.js` (sin cambiarlo).
 - Tierras Rotas con Lobos y Bandidos; jefes con su forma de pelear (el Gólem golpea el suelo, el Rey Eco llama a sus hijos, el Alfa embiste en línea), con barra de vida. Secundarias al hablar con los NPC (marca sobre la cabeza), Bigotes, Códice de 7 páginas, clanes, logros, ranking, eventos, casa (muebles, aspecto, mascotas que te siguen, cama), chat seguro con gestos, viñetas de acto y pausa saludable (Ánima).
 - Probado: `build` y `check` OK; carga en Chromium sin errores; el Gólem cuenta para la misión b2 y Bigotes se encuentra. Después: otros jugadores en la Plaza, amigos y grupo de 2 aliados (probado sin errores). Ya no falta nada del 2D en 3D.
-=======
+## 2026-12-21 · v0.14.0 + Ánima 1.6.0 · inglés y portugués (Claude A)
+- **Rutas:** `/en/` y `/pt/` en las dos ediciones, 2D y 3D; selector en la portada y en Ajustes; la misma partida.
+- **Cómo se traduce:** en el armado (`tools/i18n.js` + `i18n/*.json`, unas 1.550 frases por idioma); las reglas y Roblox no cambian.
+- **CI:** `i18n.js --comprobar`.
+- **Probado:**
+  - check, con 12 páginas;
+  - sim y Roblox 5669/5669;
+  - bot-idiomas OK;
+  - bot3d en/pt (69 y 70);
+  - bot 2D en inglés y en español.
+
 ## 2026-12-21 · v0.13.1 + Ánima 1.5.1 · F4 web: medición local (Claude A)
 - **Embudo de 6 pasos (igual que Roblox), D1 y D7:**
   - se guarda solo en el equipo, sin datos personales;
@@ -32,7 +46,6 @@ Formato: una entrada por sesión, la más reciente arriba. Máximo ~10 líneas: 
   - check, sim y Roblox 5669/5669;
   - bot3d 68 (Original) y 69 (Ánima);
   - bot 2D en las dos ediciones.
->>>>>>> origin/main
 
 ## 2026-12-21 (d) · Revisión del servidor de Roblox (Claude B)
 - Los relojes del mundo y del combate ya no se detienen por un error de un jugador (pcall por vuelta); el torneo se limpia si falla a mitad. Se quitaron del cliente los atajos `train`, `tapOro` y las secundarias directas: solo por el minijuego, la Mesa y los personajes. Probado: Luau 5573/5573, gemas y análisis OK.

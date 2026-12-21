@@ -1,0 +1,240 @@
+720¦a nameless rival¦um rival sem nome
+722¦They told me about¦Me contaram sobre
+723¦. That's why I came looking for you.¦. Por isso te procurei.
+725¦· steps¦· passos
+726¦· days¦· dias
+729¦TALK ·¦FALAR ·
+731¦ORIGIN FRAGMENT¦FRAGMENTO DA ORIGEM
+732¦FISH AT THE FOUNTAIN¦PESCAR NA FONTE
+733¦🎣 FISH HERE¦🎣 PESQUE AQUI
+734¦BOARD¦MURAL
+735¦BOARD · DAILY QUESTS¦MURAL · MISSÕES DIÁRIAS
+737¦WORLD RANKING¦RANKING MUNDIAL
+738¦SHOP¦LOJA
+739¦GEM SHOP¦LOJA DE GEMAS
+740¦A MEOW?¦UM MIADO?
+741¦You found Whiskers! Take him to Pip 🐱¦Você encontrou o Bigode! Leve-o até o Pip 🐱
+742¦MEDITATE · SPIRIT¦MEDITAR · ESPÍRITO
+743¦BAG · STRENGTH¦SACO · FORÇA
+744¦KATAS · TECHNIQUE¦KATAS · TÉCNICA
+746¦TYCOON TABLE¦MESA DO TYCOON
+747¦ANVIL · EARN GOLD¦BIGORNA · GANHE OURO
+748¦ALCHEMY¦ALQUIMIA
+749¦ALCHEMY · ELIXIRS¦ALQUIMIA · ELIXIRES
+750¦FORGE¦FORJA
+751¦BREAD¦PÃO
+752¦BAKERY · EAT¦PADARIA · COMER
+753¦RING 2 · POWER 100+¦ANEL 2 · PODER 100+
+754¦RING 3 · POWER 400+¦ANEL 3 · PODER 400+
+755¦ECLIPSE COLISEUM¦COLISEU DO ECLIPSE
+756¦STATUE OF VANT¦ESTÁTUA DE VANT
+757¦A statue of Vant, the Host. The plaque reads: “Power is the only thing that matters”. Someone scratched underneath: “lies”.¦Uma estátua de Vant, o Anfitrião. A placa diz: “O poder é a única coisa que vale”. Alguém riscou embaixo: “mentira”.
+760¦LV¦NV
+761¦FOR SALE¦À VENDA
+763¦meow!¦miau!
+764¦POW!¦PAM!
+765¦WHAM!¦ZÁS!
+766¦POW!¦POW!
+767¦KRAK!¦KRAK!
+768¦BAM!¦BAM!
+769¦BOING!¦TOING!
+770¦BLOCK!¦BLOQUEIO!
+771¦EFFECTIVE!¦EFICAZ!
+772¦RESISTS¦RESISTE
+773¦DEFEATED!¦DERROTADO!
+774¦POWER¦PODER
+775¦You found 1 gem! ◆¦Você encontrou 1 gema! ◆
+776¦beat¦venceu
+777¦in PvP¦no PvP
+778¦DOWN!¦CAIU!
+779¦+guaranteed sparks¦+faíscas garantidas
+780¦DODGE!¦ESQUIVA!
+781¦RED zones warn of an attack. Tap » DODGE: you're invulnerable for an instant.¦As zonas VERMELHAS avisam um ataque. Toque » ESQUIVA: você fica invulnerável por um instante.
+782¦NOT ENOUGH AURA¦AURA INSUFICIENTE
+783¦+30% LIFE¦+30% VIDA
+784¦The mist kept your bag (¦A névoa ficou com sua bolsa (
+785¦chests). Next time, get out sooner.¦baús). Da próxima vez, saia antes.
+786¦The mist cast you out. Breathe and try again.¦A névoa te expulsou. Respire e tente de novo.
+787¦You were defeated. You lost¦Você foi derrotado. Perdeu
+788¦gold. Get up!¦de ouro. Levante-se!
+789¦An enemy! Tap ⚔ HIT. Three hits in a row make a COMBO.¦Um inimigo! Toque ⚔ GOLPE. Três golpes seguidos fazem um COMBO.
+790¦YOU CAN'T BEAT ME!¦VOCÊ NÃO PODE ME VENCER!
+791¦CHILDREN OF THE ECHO!¦FILHOS DO ECO!
+792¦ECLIPSE!¦ECLIPSE!
+793¦TAKE THAT!¦TOMA!
+794¦Come on¦Vamos
+795¦Yes! 🤝¦Sim! 🤝
+796¦we're friends now! :D¦agora somos amigos! :D
+797¦haha later¦kkk depois
+798¦New friend:¦Novo amigo:
+799¦! Invite them to your group in Menu → Friends¦! Convide para o seu grupo em Menu → Amigos
+800¦REST¦DESCANSAR
+801¦You rested in your bed: full energy 😴¦Você descansou na sua cama: energia completa 😴
+802¦MY HOME¦MINHA CASA
+803¦MY HOME · FURNITURE AND WARDROBE¦MINHA CASA · MÓVEIS E ARMÁRIO
+804¦HOME OF¦CASA DE
+805¦gave you¦te deu
+806¦◆ (friendship!)¦◆ (amizade!)
+808¦Helper¦Ajudante
+809¦In the Square you can make friends (tap 💬 and say «Friends?») and join a clan with Captain Sol.¦Na Praça você pode fazer amigos (toque 💬 e diga «Amigos?») e entrar num clã com a Capitã Sol.
+810¦Your business earns gold even when you don't play. Buy buildings at the TYCOON TABLE.¦Seu negócio ganha ouro mesmo quando você não joga. Compre edifícios na MESA DO TYCOON.
+811¦Three rings: farther from the portal = more danger and more reward. To the south is the Mist Forest (horror zone).¦Três anéis: mais longe do portal = mais perigo e mais prêmio. Ao sul fica a Floresta da Névoa (zona de terror).
+812¦This is your home. Buy furniture (it gives comfort: your energy recovers faster), change your clothes and host your friends.¦Esta é sua casa. Compre móveis (dão conforto: sua energia se recupera mais rápido), troque de roupa e receba seus amigos.
+813¦HORROR ZONE: your lantern runs down. The shadows freeze in your light. Chests are only yours if you EXIT through the portal.¦ZONA DE TERROR: sua lanterna se gasta. As sombras congelam com sua luz. Os baús só são seus se você SAIR pelo portal.
+814¦Tap a plot to WATER (+15%) or HARVEST. Upgrade the farm and hire helpers at the table.¦Toque uma parcela para REGAR (+15%) ou COLHER. Melhore a fazenda e contrate ajudantes na mesa.
+815¦The World Tournament: you lose your placing's % of power. Talk to the Herald when you have 120 Power.¦O Torneio Mundial: você perde o % de poder da sua colocação. Fale com o Arauto quando tiver 120 de Poder.
+816¦Train with rhythm on the bag, precision in the katas and calm at the waterfall.¦Treine com ritmo no saco, precisão nos katas e calma na cascata.
+817¦Relaxed¦Relaxado
+818¦You take less damage and hit harder. Ideal for enjoying the story.¦Você recebe menos dano e bate mais forte. Ideal para curtir a história.
+820¦The experience designed for everyone.¦A experiência pensada para todos.
+821¦Challenge¦Desafio
+822¦Enemies hit harder and last longer. For experts.¦Os inimigos batem mais e resistem. Para experts.
+823¦opens with the quest «¦abre com a missão «
+826¦You need¦Você precisa de
+827¦Power for the¦de Poder para a
+828¦THE ECLIPSE NIGHT¦A NOITE DO ECLIPSE
+829¦· Phase 1 of 3 · Survive¦· Fase 1 de 3 · Sobreviva
+830¦seconds. The shadows freeze in your light.¦segundos. As sombras congelam com sua luz.
+831¦+LIGHT¦+LUZ
+832¦…don't look back…¦…não olhe para trás…
+833¦…who were you before?…¦…quem você era antes?…
+834¦…the light is running out…¦…a luz está acabando…
+835¦…stay with us…¦…fique conosco…
+836¦…we're cold…¦…estamos com frio…
+837¦FOREST · LIGHT¦FLORESTA · LUZ
+838¦· BAG¦· BOLSA
+839¦chests) · exit through the portal¦baús) · saia pelo portal
+840¦What you get from chests goes into your BAG. It's only yours if you exit through the portal. If the shadows catch you, you lose it.¦O que sai dos baús vai para sua BOLSA. Só é seu se você sair pelo portal. Se as sombras te pegarem, você perde.
+841¦YOU MADE IT OUT ALIVE!¦VOCÊ SAIU COM VIDA!
+842¦chests · +¦baús · +
+843¦OPEN CHEST¦ABRIR BAÚ
+844¦Hire HELPERS at the Farm table: they harvest on their own even when you're not playing.¦Contrate AJUDANTES na mesa da Fazenda: eles colhem sozinhos mesmo quando você não joga.
+845¦No energy to water: meditate or eat bread¦Sem energia para regar: medite ou coma pão
+846¦PLOT FOR SALE¦PARCELA À VENDA
+847¦HARVEST¦COLHER
+848¦WATER ·¦REGAR ·
+849¦FARM¦FAZENDA
+850¦FARM TABLE¦MESA DA FAZENDA
+851¦BARN¦CELEIRO
+852¦fell into the darkness¦caiu na escuridão
+853¦AAAH!¦AAAH!
+854¦…your power… will be mine…¦…seu poder… será meu…
+855¦…no one is worth anything without power…¦…ninguém vale nada sem poder…
+856¦NIGHT ·¦NOITE ·
+857¦· LEFT¦· RESTAM
+858¦· LIGHT¦· LUZ
+859¦YOU SURVIVED!¦VOCÊ SOBREVIVEU!
+860¦Top 32 · Phase 2: The Closing Ring¦Top 32 · Fase 2: O Cerco
+861¦THE CLOSING RING¦O CERCO
+862¦Phase 2 of 3 · The mist closes in for 60 s. Stay inside the circle, dodge the Echoes and use the flames to heal. 16 advance.¦Fase 2 de 3 · A névoa se fecha durante 60 s. Fique dentro do círculo, desvie dos Ecos e use as chamas para se curar. Passam 16.
+863¦+15% LIFE¦+15% VIDA
+864¦BACK TO THE CIRCLE!¦VOLTE PARA O CÍRCULO!
+865¦was left outside the ring¦ficou fora do cerco
+866¦RING ·¦CERCO ·
+867¦· 16 ADVANCE¦· PASSAM 16
+868¦YOU PASSED THE RING!¦VOCÊ PASSOU O CERCO!
+869¦Top 16 · Phase 3: the duels¦Top 16 · Fase 3: os duelos
+870¦ROUND OF 32¦DEZESSEIS-AVOS
+871¦ROUND OF 16¦OITAVAS
+872¦QUARTERFINALS¦QUARTAS DE FINAL
+873¦SEMIFINAL¦SEMIFINAL
+874¦GRAND FINAL¦GRANDE FINAL
+875¦FIGHT!¦LUTE!
+877¦· POWER¦· PODER
+878¦· YOU¦· VOCÊ
+879¦% · THEM¦% · ELE
+880¦VICTORY!¦VITÓRIA!
+881¦Congratulations, champion. Come up to my box… and let's see what your power is worth against that of thousands.¦Parabéns, campeão. Suba ao meu camarote… e vejamos quanto vale seu poder contra o de milhares.
+882¦THE HOST'S BOX¦O CAMAROTE DO ANFITRIÃO
+883¦Vant fights with the stolen power of thousands. Dodge his eclipses.¦Vant luta com o poder roubado de milhares. Desvie dos eclipses dele.
+885¦Vant beat you. Win another tournament to face him again.¦Vant te venceu. Vença outro torneio para enfrentá-lo de novo.
+886¦PIP SAYS:¦PIP DIZ:
+887¦TOURNAMENT · PHASE 1¦TORNEIO · FASE 1
+888¦The Night¦A Noite
+889¦TOURNAMENT · PHASE 2¦TORNEIO · FASE 2
+890¦The Closing Ring¦O Cerco
+891¦TOURNAMENT · DUEL¦TORNEIO · DUELO
+892¦Vant's Box¦Camarote de Vant
+894¦New rank reached¦Novo nível alcançado
+895¦Your AURA is ready: tap the purple POWER button (¦Sua AURA está pronta: toque o botão roxo de PODER (
+896¦CHRONICLE No.¦CRÔNICA Nº
+897¦· CHAPTER¦· CAPÍTULO
+898¦ACT¦ATO
+902¦EPILOGUE¦EPÍLOGO
+903¦· QUEST¦· MISSÃO
+904¦▸ TAP¦▸ TOQUE
+905¦Technique beats brute force. Strike with rhythm: not too slow, not wildly.¦A técnica vence a força bruta. Bata com ritmo: nem muito devagar, nem de qualquer jeito.
+906¦If you get tired, meditate. Your energy comes back with every breath.¦Se cansar, medite. Sua energia volta a cada respiração.
+907¦Upgrading the Dojo's gear multiplies all your training.¦Melhorar o equipamento do Dojo multiplica todo o seu treino.
+908¦A better bracelet is never lost, not even in the tournament. It's the one thing you always keep.¦Um bracelete melhor nunca se perde, nem no torneio. É a única coisa que você sempre leva.
+909¦Spirit is tangible magic: the higher it is, the more your business produces.¦O Espírito é magia tangível: quanto mais alto, mais seu negócio produz.
+910¦Sparks come from the Broken Lands. No sparks, no forging.¦As faíscas vêm das Terras Partidas. Sem faíscas não há forja.
+911¦Ring 1: Echoes and wolves. Ring 2: bandits. Ring 3: rivals and the Golem. Choose by your power.¦Anel 1: Ecos e lobos. Anel 2: bandidos. Anel 3: rivais e o Golem. Escolha conforme seu poder.
+912¦If you see a red circle on the ground, get out of it. Use the dodge: it makes you invulnerable for an instant.¦Se vir um círculo vermelho no chão, saia dali. Use a esquiva: ela te deixa invulnerável por um instante.
+913¦Rivals are players. They fight well and dodge. Respect them.¦Os rivais são jogadores. Lutam bem e desviam. Respeite-os.
+914¦Hi, {n}! Did you know the board has new quests every day?¦Oi, {n}! Sabia que o mural tem missões novas todo dia?
+915¦The ranking shows every player in Ánima. Someday you'll be at the top!¦O ranking mostra todos os jogadores de Ánima. Um dia você vai estar no topo!
+916¦If you lose in the tournament, part of your power comes back as Legacy. Nothing is ever lost completely.¦Se perder no torneio, parte do seu poder volta como Legado. Nada se perde por completo.
+917¦The World Tournament awaits! A hundred enter, one wins.¦O Torneio Mundial te espera! Cem entram, um vence.
+918¦I'm training from scratch. It's strange… but it feels honest.¦Estou treinando do zero. É estranho… mas parece honesto.
+919¦If you do badly in the tournament, don't give up. I almost did.¦Se for mal no torneio, não desista. Eu quase desisti.
+920¦A person's worth doesn't fit in a number, {n}.¦O valor de uma pessoa não cabe num número, {n}.
+921¦Helping others makes you strong too. It just doesn't show up in the ranking.¦Ajudar os outros também te deixa forte. Só não aparece no ranking.
+922¦The mist lies: it makes it seem like you're alone. You're not.¦A névoa mente: faz parecer que você está só. Você não está.
+923¦If your light drops below 30%, look for flames or get out. Going home is winning too.¦Se a luz cair abaixo de 30%, procure chamas ou saia. Voltar para casa também é vencer.
+924¦Hello, dear! Have you watered yet? The soil is in no hurry, but it doesn't forget either.¦Oi, meu bem! Já regou? A terra não tem pressa, mas também não esquece.
+925¦My helpers harvest even while you sleep. Hire one at the Farm table.¦Meus ajudantes colhem até enquanto você dorme. Contrate um na mesa da Fazenda.
+926¦Hi, {n}! I'm Captain Sol. In Ánima, no one gets far alone.¦Oi, {n}! Sou a Capitã Sol. Em Ánima, ninguém vai longe sozinho.
+927¦Every week the clans add up their effort. Everyone gets a reward: first place, a little more.¦Toda semana os clãs somam esforço. Todos recebem prêmio: o primeiro lugar, um pouco mais.
+928¦A clan isn't for showing off. It's for not giving up when you're tired.¦Um clã não é para se exibir. É para não desistir quando você está cansado.
+929¦You gave¦Você deu
+930¦gold to Dax 💛¦de ouro ao Dax 💛
+931¦I need¦Preciso de
+932¦gold to rebuild my workshop… If you ever can, I'd be grateful.¦de ouro para reconstruir minha oficina… Se um dia puder, eu agradeceria.
+933¦You handed over¦Você entregou
+934¦sparks ✧¦faíscas ✧
+935¦SIDE QUEST COMPLETE!¦MISSÃO SECUNDÁRIA COMPLETA!
+936¦· title:¦· título:
+937¦New side quest:¦Nova missão secundária:
+938¦gold¦ouro
+939¦gems¦gemas
+940¦sparks¦faíscas
+941¦Reward:¦Recompensa:
+942¦Quest complete¦Missão completa
+943¦Side quest ready: go back to¦Missão secundária pronta: volte a
+944¦QUEST COMPLETE!¦MISSÃO COMPLETA!
+945¦NEW CHRONICLE¦NOVA CRÔNICA
+946¦The Chronicles of Ánima are born from what you do: who knows you, your friends and your rival. See them in Menu → Chronicles.¦As Crônicas de Ánima nascem do que você faz: quem te conhece, seus amigos e seu rival. Veja em Menu → Crônicas.
+947¦CHAPTER COMPLETE!¦CAPÍTULO COMPLETO!
+948¦You broke the Origin Bracelet. Its light returned to every person in Ánima.¦Você quebrou o Bracelete da Origem. Sua luz voltou a cada pessoa de Ánima.
+949¦The tournament goes on… but now lost power returns to the people.¦O torneio continua… mas agora o poder perdido volta para as pessoas.
+950¦…Thank you. For the first time in years I don't feel empty.¦…Obrigado. Pela primeira vez em anos não me sinto vazio.
+951¦THE END · HEART OF ÁNIMA. The world goes on. So do you.¦FIM · CORAÇÃO DE ÁNIMA. O mundo continua. Você também.
+952¦You kept the Origin Bracelet. Your power is immense.¦Você ficou com o Bracelete da Origem. Seu poder é imenso.
+953¦Now you understand. It's very lonely up here.¦Agora você entende. Aqui em cima é muito solitário.
+954¦THE END · THE NEW HOST. Your story goes on: greatness is also measured by what you share.¦FIM · O NOVO ANFITRIÃO. Sua história continua: a grandeza também se mede pelo que você compartilha.
+955¦SEASON¦TEMPORADA
+956¦SEALS¦SELOS
+957¦Chronicles¦Crônicas
+958¦The Chronicles of Ánima open when the Herald invites you to the World Tournament (Act I). They're stories born from what you do, and they never end.¦As Crônicas de Ánima se abrem quando o Arauto te convida para o Torneio Mundial (Ato I). São histórias que nascem do que você faz e nunca acabam.
+959¦Each season lasts 4 weeks and comes back: nothing is lost forever.¦Cada temporada dura 4 semanas e volta: nada se perde para sempre.
+960¦seals ·¦selos ·
+961¦· chapter¦· capítulo
+962¦asked for your help.¦pediu sua ajuda.
+963¦Soon someone will come to you with a new story.¦Logo alguém vai te procurar com uma história nova.
+964¦Ánima knows you for¦Ánima te conhece por
+965¦💛 kindness¦💛 bondade
+966¦· 🔥 courage¦· 🔥 coragem
+967¦· 🧠 wit¦· 🧠 engenho
+968¦Your rival¦Seu rival
+969¦(remembers you)¦(lembra de você)
+970¦none… for now¦nenhum… por enquanto
+971¦Your Annals¦Seus Anais
+972¦Your story will be written here: the one no one wrote before you.¦Aqui ficará escrita sua história: a que ninguém escreveu antes de você.
+973¦Wardrobe¦Armário
+974¦Cosmetics: they change how you look, never your power. Everything is earned by playing.¦Cosméticos: mudam como você aparece, nunca seu poder. Tudo se ganha jogando.
+975¦Capes¦Capas
+976¦Auras¦Auras
+977¦Trails¦Rastros
+978¦Remove¦Tirar
+979¦◆ in this shop¦◆ nesta loja

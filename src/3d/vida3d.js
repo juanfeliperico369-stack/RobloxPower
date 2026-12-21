@@ -261,7 +261,7 @@
     float(t, PL.x, 3, PL.z, 'g');
     GENTE.forEach(function (g) {
       if (Math.hypot(g.x - PL.x, g.z - PL.z) > 9) return; var b = S.bots[g.bi];
-      if (t.indexOf('Amigos') >= 0) setTimeout(function () { var ok = !VISITA && Math.random() < 0.6 && C.addFriend(S, g.bi); float(b.n + ': ' + (ok ? '¡Sí! 🤝' : S.friends.some(function (f) { return f.bi === g.bi; }) ? '¡ya somos amigos! :D' : 'jaja luego'), g.x, 2.8, g.z); if (ok) { toast('¡Nuevo amigo: ' + b.n + '! Invítalo a tu grupo en Menú → Amigos'); save(); } }, 600 + Math.random() * 1200);
+      if (t === C.CHAT[8]) setTimeout(function () { var ok = !VISITA && Math.random() < 0.6 && C.addFriend(S, g.bi); float(b.n + ': ' + (ok ? '¡Sí! 🤝' : S.friends.some(function (f) { return f.bi === g.bi; }) ? '¡ya somos amigos! :D' : 'jaja luego'), g.x, 2.8, g.z); if (ok) { toast('¡Nuevo amigo: ' + b.n + '! Invítalo a tu grupo en Menú → Amigos'); save(); } }, 600 + Math.random() * 1200);
       else if (Math.random() < 0.6) setTimeout(function () { float(b.n + ': ' + RESP[Math.random() * RESP.length | 0], g.x, 2.8, g.z); }, 700 + Math.random() * 1500);
     });
   }

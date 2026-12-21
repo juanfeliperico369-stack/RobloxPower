@@ -1,0 +1,250 @@
+470¦Collector¦Colecionador
+471¦Own 4 bracelets¦Tenha 4 braceletes
+472¦Reach 1,500 Power¦Alcance 1.500 de Poder
+473¦Living legend¦Lenda viva
+474¦Reach 1 M Power¦Alcance 1 M de Poder
+475¦Team spirit¦Espírito de equipe
+476¦Contribute 200 points to your clan in one week¦Contribua com 200 pontos para seu clã em uma semana
+477¦Journey's end¦Fim da jornada
+478¦Choose an ending¦Escolha um final
+479¦Patience of water¦Paciência de água
+480¦Catch all 8 species¦Pesque as 8 espécies
+481¦Baker's hands¦Mãos de padeiro
+482¦Complete 50 cooking rounds¦Complete 50 rodadas de cozinha
+483¦Hands of earth¦Mãos de terra
+484¦Harvest 200 times¦Colha 200 vezes
+485¦Fear warns¦O medo avisa
+486¦Get 25 chests out of the Mist Forest¦Tire 25 baús da Floresta da Névoa
+487¦Home, sweet home¦Lar, doce lar
+488¦Buy 5 pieces of furniture for your home¦Compre 5 móveis para sua casa
+489¦One with the bracelet¦Um com o bracelete
+490¦Reach mastery 5 with a bracelet¦Chegue à maestria 5 com um bracelete
+491¦Among the best¦Entre os melhores
+492¦Compete in the Gold League¦Compita na Liga de Ouro
+493¦Martial artist¦Artista marcial
+494¦Learn all 3 fighting styles¦Aprenda os 3 estilos de luta
+495¦First chronicle¦Primeira crônica
+496¦Finish an Ánima Chronicle¦Termine uma Crônica de Ánima
+497¦Chronicler¦Cronista
+498¦Finish 10 Ánima Chronicles¦Termine 10 Crônicas de Ánima
+499¦From rival to friend¦De rival a amigo
+500¦Shake your rival's hand in a chronicle¦Aperte a mão do seu rival em uma crônica
+501¦Lantern Fish¦Peixe Lanterna
+502¦Ink Carp¦Carpa de Tinta
+503¦Rainbow Trout¦Truta Arco-íris
+504¦Bracelet Fish¦Peixe Bracelete
+505¦Lightning Eel¦Enguia Raio
+506¦Eclipse Koi¦Koi do Eclipse
+507¦Ghost Fish¦Peixe Fantasma
+508¦Baby Leviathan¦Leviatã Bebê
+509¦Happy plant¦Planta feliz
+510¦Fluffy bed¦Cama fofinha
+511¦Warm lamp¦Luminária aconchegante
+512¦Tea table¦Mesa de chá
+513¦Comic rug¦Tapete de quadrinhos
+514¦Trophy shelf¦Estante de troféus
+515¦Sofa for friends¦Sofá para amigos
+516¦Aquarium¦Aquário
+517¦Whiskers Jr.¦Bigode Jr.
+518¦Complete «Pip's cat»¦Complete «O gato do Pip»
+519¦Valley Fox Cub¦Raposinha do Vale
+520¦Complete «The first harvest»¦Complete «A primeira colheita»
+521¦Firefly¦Vaga-lume
+522¦Complete «What the mist keeps»¦Complete «O que a névoa guarda»
+523¦Tiger Style¦Estilo Tigre
+524¦Heavy hits: the third combo hit does ×2.2 (normally ×1.7).¦Golpes pesados: o terceiro golpe do combo faz ×2.2 (normal ×1.7).
+525¦Crane Style¦Estilo Garça
+526¦Swift hits: 12% less wait between hits and +5% critical.¦Golpes velozes: 12% menos espera entre golpes e +5% de crítico.
+527¦Dragon Style¦Estilo Dragão
+528¦The aura flows: +50% aura per hit and special power +10%.¦A aura flui: +50% de aura por golpe e poder especial +10%.
+529¦Guardian of the Origin¦Guardião da Origem
+530¦Land 5 perfect katas¦Faça 5 katas perfeitos
+531¦Hit the anvil 30 times¦Bata na bigorna 30 vezes
+532¦Hit the bag 80 times¦Bata no saco 80 vezes
+533¦Land 15 katas¦Faça 15 katas
+534¦Complete 5 breaths¦Complete 5 respirações
+535¦Defeat 15 enemies¦Derrote 15 inimigos
+536¦Earn gold¦Ganhe ouro
+537¦Catch 4 fish¦Pesque 4 peixes
+538¦Harvest 10 times¦Colha 10 vezes
+539¦Get 2 chests out of the Forest¦Tire 2 baús da Floresta
+540¦Complete 6 cooking rounds¦Complete 6 rodadas de cozinha
+541¦Visit the Coliseum¦Visite o Coliseu
+542¦Upgrade 3 buildings¦Melhore 3 edifícios
+543¦The Tide of Echoes¦A Maré de Ecos
+544¦Echoes gather in the Broken Lands. Danger chronicles come more often.¦Os Ecos se juntam nas Terras Partidas. As crônicas de perigo chegam com mais frequência.
+545¦Foam Trail¦Rastro de Espuma
+546¦Tide Aura¦Aura de Maré
+547¦Tide Cape¦Capa de Maré
+548¦Forge Embers¦Brasas da Forja
+549¦Odd orders pour into the Forge. Commission chronicles come more often.¦Chovem pedidos estranhos na Forja. As crônicas de encomendas chegam com mais frequência.
+550¦Spark Trail¦Rastro de Faíscas
+551¦Ember Aura¦Aura de Brasa
+552¦Smith's Cape¦Capa de Ferreiro
+553¦The Long Mist¦A Névoa Longa
+554¦The mist rolls down from the forest and someone always gets lost.¦A névoa desce da floresta e alguém sempre se perde.
+555¦Haze Trail¦Rastro de Bruma
+556¦Lantern Aura¦Aura de Lanterna
+557¦Mist Cape¦Capa de Névoa
+558¦Harvest of Lights¦Colheita de Luzes
+559¦Festival time in the valley. Everyone wants a hand.¦Tempo de festa no vale. Todos querem uma mão.
+560¦Petal Trail¦Rastro de Pétalas
+561¦Wheat Aura¦Aura de Trigo
+562¦Harvest Cape¦Capa da Colheita
+563¦The Coliseum's Echo¦O Eco do Coliseu
+564¦Rivals come looking for you again. Duel chronicles come more often.¦Os rivais voltam a te procurar. As crônicas de duelo chegam com mais frequência.
+565¦Shadow Trail¦Rastro de Sombra
+566¦Eclipse Aura¦Aura de Eclipse
+567¦Challenger's Cape¦Capa do Desafiante
+568¦Summit Winds¦Ventos do Cume
+569¦The wind brings rumors of the Codex. Mystery chronicles come more often.¦O vento traz rumores do Códice. As crônicas de mistério chegam com mais frequência.
+570¦Leaf Trail¦Rastro de Folhas
+571¦Wind Aura¦Aura de Vento
+572¦Chronicler's Cape¦Capa do Cronista
+573¦an ink bell¦um sino de tinta
+574¦a lantern that never goes out¦uma lanterna que não se apaga
+575¦a crane feather¦uma pena de garça
+576¦a hand-drawn map¦um mapa desenhado à mão
+577¦a seed of light¦uma semente de luz
+578¦a bracelet with no element¦um bracelete sem elemento
+579¦a bone flute¦uma flauta de osso
+580¦a singing stone¦uma pedra que canta
+581¦a Festival drum¦um tambor do Festival
+582¦a red kite¦uma pipa vermelha
+583¦Tico, the apprentice¦Tico, o aprendiz
+584¦Mara, from the bakery¦Mara, da padaria
+585¦little Ilo¦o pequeno Ilo
+586¦Nube, the mail carrier¦Nube, a carteira
+587¦I know you're one of those people who help. Here that's worth more than power.¦Sei que você é das pessoas que ajudam. Aqui isso vale mais que o poder.
+588¦They say you don't back down. Today we'll need that.¦Dizem que você não recua. Hoje vamos precisar disso.
+589¦You always find another way. Use it.¦Você sempre encontra outro jeito. Use-o.
+590¦The tide of Echoes¦A maré de Ecos
+591¦{yo}, something's wrong in {lugar}: the Echoes are gathering as if someone were calling them.¦{yo}, algo está errado em {lugar}: os Ecos se juntam como se alguém os chamasse.
+592¦Go calm the nearest ones. I want to see if they come back.¦Vá e acalme os mais próximos. Quero ver se voltam.
+593¦Last night I saw {cosa} shining among the Echoes of {lugar}. That's not normal.¦Ontem à noite vi {cosa} brilhar entre os Ecos de {lugar}. Não é normal.
+594¦Clear the area and take a close look. Carefully.¦Limpe a área e olhe de perto. Com cuidado.
+595¦They're coming back. And there are more each time. We have to be ready.¦Eles voltam. E cada vez são mais. Temos que estar prontos.
+596¦Get ready in {lugar}: what's coming can't be won in a rush.¦Prepare-se em {lugar}: o que vem aí não se ganha na correria.
+597¦{amigo} says you can fight without fear if you prepare well.¦{amigo} diz que dá para lutar sem medo se a gente se prepara bem.
+598¦Go to {lugar}. I'll keep watch in the meantime.¦Vá para {lugar}. Eu vigio enquanto isso.
+599¦There it is: the heart of the tide, in {lugar}.¦Ali está: o coração da maré, em {lugar}.
+600¦If you calm it, the Echoes will rest. If not… they'll come back stronger.¦Se você o acalmar, os Ecos vão descansar. Se não… vão voltar mais fortes.
+601¦Everything points to {lugar}. It's now or never.¦Tudo aponta para {lugar}. É agora ou nunca.
+602¦You're not alone: look around you.¦Você não está só: olhe ao seu redor.
+603¦Free the Echoes calmly¦Libertar os Ecos com calma
+604¦{yo} calmed the tide of Echoes in {lugar}, with {quien} keeping watch. The Echoes finally rested.¦{yo} acalmou a maré de Ecos de {lugar}, com {quien} vigiando. Os Ecos enfim descansaram.
+605¦Break the tide in one blow¦Quebrar a maré de um golpe
+606¦{yo} broke the tide of Echoes in {lugar} with a single blow. {quien} still tells the story around the campfire.¦{yo} quebrou a maré de Ecos de {lugar} com um só golpe. {quien} ainda conta isso nas fogueiras.
+607¦Someone hasn't come back¦Alguém não voltou
+608¦Have you seen {amigo}? They left for {lugar} and haven't come back.¦Você viu {amigo}? Saiu para {lugar} e não voltou.
+609¦Ask around and help whoever you meet. People talk more when you lend them a hand.¦Pergunte por aí e ajude quem encontrar. As pessoas falam mais quando você dá uma mão.
+610¦{amigo} lost {cosa}. They say it doesn't matter, but they haven't smiled in two days.¦{amigo} perdeu {cosa}. Diz que não importa, mas está há dois dias sem sorrir.
+611¦Start with {lugar}. Someone must have seen it.¦Comece por {lugar}. Alguém deve ter visto.
+612¦Footprints were found near {lugar}. Small ones, like someone in a hurry.¦Acharam pegadas perto de {lugar}. Pequenas, como de alguém com pressa.
+613¦Follow the trail. Quietly.¦Siga o rastro. Sem fazer barulho.
+614¦A clue: {cosa} glows at night. That's why the Echoes are after it.¦Uma pista: {cosa} brilha à noite. Por isso os Ecos procuram.
+615¦Go to {lugar}. If it's there, you'll see it.¦Vá para {lugar}. Se estiver lá, você vai ver.
+616¦I know where they are! {amigo} is in {lugar} and can't find the way out.¦Já sei onde está! {amigo} está em {lugar} e não acha a saída.
+617¦Go get {amigo}. I'll make something warm for when you get back.¦Vá buscar {amigo}. Eu preparo algo quente para quando voltarem.
+618¦{amigo} sent a signal from {lugar}. They're fine, but scared.¦{amigo} mandou um sinal de {lugar}. Está bem, mas com medo.
+619¦A friendly voice is worth more than any bracelet. Go.¦Uma voz amiga vale mais que qualquer bracelete. Vá.
+620¦Walk {amigo} home¦Acompanhar {amigo} até em casa
+621¦{yo} found {amigo} in {lugar} and walked beside them all the way home. {quien} cried with joy.¦{yo} encontrou {amigo} em {lugar} e caminhou ao seu lado até em casa. {quien} chorou de alegria.
+622¦Teach {amigo} the way back¦Ensinar a {amigo} o caminho de volta
+623¦{yo} found {amigo} in {lugar} and taught them to read the stars so they'd never get lost again.¦{yo} encontrou {amigo} em {lugar} e ensinou a ler as estrelas para nunca mais se perder.
+624¦An impossible commission¦Uma encomenda impossível
+625¦I got a strange order: {cosa} for the Festival. No one in Ánima has ever made one.¦Chegou um pedido estranho: {cosa} para o Festival. Ninguém em Ánima jamais fez isso.
+626¦Let's start with the basics in {lugar}. Hands learn before heads do.¦Vamos começar pelo básico em {lugar}. As mãos aprendem antes da cabeça.
+627¦{amigo} wants {cosa} and I don't have the strength I used to.¦{amigo} quer {cosa} e eu já não tenho a força de antes.
+628¦Come to {lugar} and let's work together.¦Venha para {lugar} e vamos trabalhar juntos.
+629¦We're missing a material you can only get in {lugar}.¦Falta um material que só se consegue em {lugar}.
+630¦Bring it and don't tell anyone what it's for: it's a surprise.¦Traga e não conte para ninguém para que é: é surpresa.
+631¦The commission needs something of value. And value is earned in {lugar}.¦A encomenda precisa de algo de valor. E o valor se ganha em {lugar}.
+632¦Take it easy. I'll keep at my own work.¦Vá com calma. Eu continuo com o meu.
+633¦Last step: finish it in {lugar}. You strike the final blows.¦Último passo: terminar em {lugar}. Você dá os golpes finais.
+634¦A job well done carries the name of whoever made it.¦Um trabalho bem feito leva o nome de quem o fez.
+635¦Almost there. We'll finish it in {lugar}, patiently.¦Quase pronto. Terminamos em {lugar}, com paciência.
+636¦What's made with love shows from afar.¦O que se faz com carinho se nota de longe.
+637¦Sign the work with your name¦Assinar a obra com seu nome
+638¦{yo} finished {cosa} in {lugar} and signed the work with their name. Today it's on display in the Square.¦{yo} terminou {cosa} em {lugar} e assinou a obra com seu nome. Hoje ela é exibida na Praça.
+639¦{yo} finished {cosa} in {lugar} and left the signature to {quien}. No one knew who made it… except {quien}.¦{yo} terminou {cosa} em {lugar} e deixou a assinatura para {quien}. Ninguém soube quem fez… exceto {quien}.
+640¦A party for everyone¦Uma festa para todos
+641¦The {lugar} party is coming! And as always, everything is missing.¦Vem aí a festa de {lugar}! E como sempre, falta tudo.
+642¦Will you help me? We start right here.¦Me ajuda? Começamos aqui mesmo.
+643¦It's {amigo}'s birthday and they want a simple party in {lugar}. Simple… they say.¦{amigo} faz aniversário e quer uma festa simples em {lugar}. Simples… diz.
+644¦Let's get to work.¦Mãos à obra.
+645¦The most important thing is missing: food for everyone.¦Falta o mais importante: comida para todos.
+646¦You can get it in {lugar}. Run!¦Em {lugar} se consegue. Corre!
+647¦The music's ready. We still need {cosa} for the main table.¦A música já está pronta. Falta {cosa} para a mesa principal.
+648¦Look for it in {lugar}.¦Procure em {lugar}.
+649¦Almost there. Only the last thing in {lugar} is left.¦Quase lá. Só falta o último em {lugar}.
+650¦And then… let's dance!¦E depois… dançar!
+651¦The guests are already on their way to {lugar}.¦Os convidados já estão a caminho de {lugar}.
+652¦One more push and it'll be the best party of the year.¦Mais um empurrão e será a melhor festa do ano.
+653¦Invite all of Ánima¦Convidar toda Ánima
+654¦{yo} helped {quien} with the {lugar} party. All of Ánima came, even those who never go anywhere.¦{yo} ajudou {quien} com a festa de {lugar}. Veio toda Ánima, até quem nunca vai a lugar nenhum.
+655¦Organize a talent show¦Organizar um concurso de talentos
+656¦{yo} organized a talent show at the {lugar} party. {amigo} won with a dance no one will forget.¦{yo} organizou um concurso de talentos na festa de {lugar}. {amigo} venceu com uma dança que ninguém vai esquecer.
+657¦The rival who remembers¦O rival que lembra
+658¦Someone is asking about you: {rival}. They say they saw you at the tournament and weren't impressed.¦Alguém pergunta por você: {rival}. Diz que te viu no torneio e não ficou impressionado.
+659¦If you want them to change their mind, start in {lugar}.¦Se quiser que mude de opinião, comece em {lugar}.
+660¦{rival} left a message on the Coliseum wall: «{yo}, I'm waiting for you».¦{rival} deixou uma mensagem no muro do Coliseu: «{yo}, estou te esperando».
+661¦You don't have to accept. But if you do, get ready in {lugar}.¦Você não precisa aceitar. Mas se aceitar, prepare-se em {lugar}.
+662¦{rival} trains day and night in {lugar}.¦{rival} treina dia e noite em {lugar}.
+663¦Do the same and we'll see who arrives in better shape.¦Faça o mesmo e veremos quem chega melhor.
+664¦I hear {rival} fights with {el}, like you.¦Me disseram que {rival} luta com {el}, como você.
+665¦Learn to fight against your reflection. The place for that is {lugar}.¦Aprenda a lutar contra seu reflexo. O lugar para isso é {lugar}.
+666¦The day has come. {rival} is waiting for you in {lugar}.¦Chegou o dia. {rival} te espera em {lugar}.
+667¦Win or lose, finish with your head held high.¦Ganhando ou perdendo, termine de cabeça erguida.
+668¦All of {lugar} knows that {rival} and you are going to face off.¦Todo {lugar} sabe que {rival} e você vão se enfrentar.
+669¦Breathe. Fear warns, but it doesn't command.¦Respire. O medo avisa, mas não manda.
+670¦{yo} and {rival} faced off in {lugar}. In the end they shook hands: today they train together.¦{yo} e {rival} se enfrentaram em {lugar}. No fim, apertaram as mãos: hoje treinam juntos.
+671¦Promise a rematch¦Prometer revanche
+672¦{yo} and {rival} faced off in {lugar} and promised each other a rematch. This story isn't over.¦{yo} e {rival} se enfrentaram em {lugar} e prometeram revanche. Esta história não terminou.
+673¦A rumor in the night¦Um boato na noite
+674¦There's a page of the Codex no one has read. It talks about {cosa}.¦Há uma página do Códice que ninguém leu. Fala de {cosa}.
+675¦They say the trail starts in {lugar}.¦Dizem que a pista começa em {lugar}.
+676¦I heard a rumor: in {lugar} you can hear someone singing at night. No one lives there.¦Ouvi um boato: em {lugar} se ouve alguém cantar à noite. Ninguém mora lá.
+677¦Will you help me find out?¦Me ajuda a descobrir?
+678¦The clue says: «where the water doesn't move and the wind doesn't speak».¦A pista diz: «onde a água não se move e o vento não fala».
+679¦I think it's {lugar}. Go take a look.¦Acho que é {lugar}. Vá ver.
+680¦Another clue: {cosa} appears in an old drawing… of {lugar}.¦Outra pista: {cosa} aparece num desenho antigo… de {lugar}.
+681¦Look carefully. The small things matter.¦Olhe bem. O pequeno importa.
+682¦Now I get it: the secret is in {lugar}.¦Agora entendi: o segredo está em {lugar}.
+683¦Whatever you find there, you decide what to do with it.¦O que você encontrar lá, decida você o que fazer.
+684¦Every clue leads to {lugar}.¦Todas as pistas levam a {lugar}.
+685¦Some secrets weigh you down and some bring relief. You'll see which this one is.¦Há segredos que pesam e segredos que aliviam. Você vai ver qual é este.
+686¦Tell it in the Square¦Contar na Praça
+687¦{yo} discovered the secret of {cosa} in {lugar} and told it in the Square. The children have sung it ever since.¦{yo} descobriu o segredo de {cosa} em {lugar} e contou na Praça. Desde então as crianças cantam.
+688¦Keep the secret¦Guardar o segredo
+689¦{yo} discovered the secret of {cosa} in {lugar} and kept it. {quien} says it was the wisest choice.¦{yo} descobriu o segredo de {cosa} em {lugar} e guardou. {quien} diz que foi o mais sábio.
+690¦Red Ink Cape¦Capa de Tinta Vermelha
+691¦Ink Trail¦Rastro de Tinta
+692¦Champion's Aura¦Aura de Campeão
+693¦Old Paper Cape¦Capa de Papel Velho
+694¦Echoes¦Ecos
+695¦Ash Wolves¦Lobos de Cinzas
+696¦Bandits¦Bandidos
+697¦Defeat¦Derrote
+698¦(Broken Lands)¦(Terras Partidas)
+699¦Hit the bag¦Bata no saco
+700¦times (Dojo)¦vezes (Dojo)
+701¦Land¦Faça
+702¦katas (Dojo)¦katas (Dojo)
+703¦Complete¦Complete
+704¦breaths (Dojo)¦respirações (Dojo)
+705¦perfect katas (Dojo)¦katas perfeitos (Dojo)
+706¦Hit the anvil¦Bata na bigorna
+707¦times (Forge)¦vezes (Forja)
+708¦Upgrade¦Melhore
+709¦buildings (Forge)¦edifícios (Forja)
+710¦cooking rounds (Bakery)¦rodadas de cozinha (Padaria)
+711¦Catch¦Pesque
+712¦fish (Square fountain)¦peixes (fonte da Praça)
+713¦Harvest¦Colha
+714¦times (Valley Orchards)¦vezes (Hortas do Vale)
+715¦Get¦Tire
+716¦chests out of the Mist Forest¦baús da Floresta da Névoa
+717¦Finish in the top¦Fique entre os
+718¦of a tournament (Coliseum)¦melhores de um torneio (Coliseu)
+719¦Visit¦Visite

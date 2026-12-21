@@ -1,0 +1,235 @@
+980¦Achievement «¦Conquista «
+981¦Season¦Temporada
+982¦chronicle seals¦selos de crônica
+984¦Place¦Posição
+985¦Wear¦Usar
+986¦No loot boxes or countdown offers. Season rewards come back every 24 weeks.¦Sem caixas aleatórias nem ofertas com relógio. Os prêmios de temporada voltam a cada 24 semanas.
+988¦Strong vs¦Forte contra
+989¦weak vs¦fraco contra
+994¦FORGE CITY · YOUR BUSINESS¦CIDADE FORJA · SEU NEGÓCIO
+996¦Your Spirit becomes tangible magic: production ×¦Seu Espírito vira magia tangível: produção ×
+997¦Gold:¦Ouro:
+998¦· Production:¦· Produção:
+999¦· ×2 milestones at levels 25, 50 and 100.¦· Marcos ×2 nos níveis 25, 50 e 100.
+1000¦· LV¦· NV
+1001¦Produces¦Produz
+1002¦/s · next level +¦/s · próximo nível +
+1003¦🔒 Buy the previous building first¦🔒 Compre primeiro o edifício anterior
+1004¦Safe ·¦Cofre ·
+1005¦Earnings saved while you're away (at 50%).¦Ganhos guardados enquanto você não joga (a 50%).
+1006¦DOJO · MASTER REN¦DOJO · MESTRA REN
+1007¦Gear¦Equipamento
+1008¦Multiplies everything you train.¦Multiplica tudo o que você treina.
+1009¦Training for¦Treino de
+1010¦(max)¦(máximo)
+1011¦Martial arts · fighting styles¦Artes marciais · estilos de luta
+1013¦Active¦Ativo
+1014¦Use¦Usar
+1015¦Elixirs¦Elixires
+1016¦Gold → power. Each elixir costs 10% more.¦Ouro → poder. Cada elixir custa 10% a mais.
+1017¦Next elixir:¦Próximo elixir:
+1018¦· gives¦· dá
+1019¦to the stat you choose.¦ao atributo que você escolher.
+1020¦+ STRENGTH¦+ FORÇA
+1021¦+ TECHNIQUE¦+ TÉCNICA
+1022¦+ SPIRIT¦+ ESPÍRITO
+1023¦BAKERY¦PADARIA
+1024¦Eat¦Comer
+1025¦Restores 40 energy for training.¦Recupera 40 de energia para treinar.
+1026¦Energy:¦Energia:
+1027¦Eat bread ·¦Comer pão ·
+1028¦👩‍🍳 Cook (mini-game)¦👩‍🍳 Cozinhar (minijogo)
+1029¦First buy a Bread Stall at the Tycoon table.¦Primeiro compre uma Banca de Pão na mesa do Tycoon.
+1030¦OLD TOBÍAS'S FORGE¦FORJA DO SEU TOBÍAS
+1031¦Bracelets¦Braceletes
+1032¦Bracelets multiply your Power and are NEVER lost in the tournament.¦Os braceletes multiplicam seu Poder e NUNCA se perdem no torneio.
+1033¦Sparks:¦Faíscas:
+1034¦· Gold:¦· Ouro:
+1035¦· special power +¦· poder especial +
+1036¦% (grows as you defeat enemies with it)¦% (sobe ao derrotar inimigos com ele)
+1037¦Equipped¦Equipado
+1038¦Equip¦Equipar
+1039¦Forge new element ·¦Forjar novo elemento ·
+1040¦SHOP · SIMULATION¦LOJA · SIMULAÇÃO
+1041¦Gems¦Gemas
+1042¦On Roblox these would be Robux. Here gems are earned by playing: quests, tournament and the daily board.¦No Roblox seriam Robux. Aqui as gemas se ganham jogando: missões, torneio e mural diário.
+1043¦Yours¦Seu
+1044¦Promise: no paid loot boxes, no pressure timers. Everything you can buy can be earned by playing.¦Promessa: sem caixas aleatórias pagas, sem temporizadores de pressão. Tudo o que se compra pode ser ganho jogando.
+1045¦SQUARE BOARD¦MURAL DA PRAÇA
+1046¦Daily quests¦Missões diárias
+1047¦They renew every day. Each quest: +3 ◆ and gold.¦Renovam todo dia. Cada missão: +3 ◆ e ouro.
+1048¦EVENT OF THE WEEK:¦EVENTO DA SEMANA:
+1049¦It repeats every 4 weeks: you won't miss anything.¦Repete a cada 4 semanas: você não perde nada.
+1050¦Done¦Feita
+1051¦Claim¦Receber
+1052¦Coming back each day gives you +5 ◆. No penalty if you don't.¦Voltar todo dia te dá +5 ◆. Sem castigo se não vier.
+1053¦Top of Ánima¦Top de Ánima
+1054¦Your place: #¦Sua posição: #
+1055¦of 100¦de 100
+1056¦100 PLAYERS¦100 JOGADORES
+1057¦PHASE 1 · THE NIGHT: survive the shadows with your light (100 → 32).¦FASE 1 · A NOITE: sobreviva às sombras com sua luz (100 → 32).
+1058¦PHASE 2 · THE CLOSING RING: the mist closes in; stay inside (32 → 16).¦FASE 2 · O CERCO: a névoa se fecha; fique dentro (32 → 16).
+1059¦PHASE 3 · DUELS: round of 16 → final. Before each duel you pick a strategy and a bracelet.¦FASE 3 · DUELOS: oitavas → final. Antes de cada duelo você escolhe estratégia e bracelete.
+1060¦RULE: you lose a % of your power equal to your place. 50th = −50%. 2nd = −2%. Champion = 0%.¦REGRA: você perde o % do seu poder igual à sua posição. Posição 50 = −50%. Posição 2 = −2%. Campeão = 0%.
+1061¦The¦O
+1062¦of what you lose comes back to you as¦do que você perder volta como
+1063¦Legacy¦Legado
+1064¦. Your bracelets, gear, home and businesses are¦. Seus braceletes, equipamento, casa e negócios
+1065¦lost.¦se perdem.
+1066¦First tournament: Pip's charm caps the loss at 25%.¦Primeiro torneio: o amuleto do Pip limita a perda a 25%.
+1067¦Your power:¦Seu poder:
+1068¦· Choose a league (higher = stronger rivals, longer Night and bigger rewards):¦· Escolha a liga (mais alta = rivais mais fortes, Noite mais longa e mais prêmio):
+1070¦Requires¦Requer
+1071¦⚡ · rewards ×¦⚡ · prêmios ×
+1072¦· rivals ×¦· rivais ×
+1073¦· Night¦· Noite
+1074¦· your best place: #¦· sua melhor posição: #
+1075¦">Sign up¦">Inscrever-me
+1076¦Not now¦Agora não
+1077¦TOURNAMENT ·¦TORNEIO ·
+1078¦STRATEGIC PAUSE¦PAUSA ESTRATÉGICA
+1079¦· Power¦· Poder
+1080¦· You:¦· Você:
+1081¦YOUR¦SEU
+1082¦VS THEIR¦VS O DELE
+1083¦YOU DEAL ×1.25 ✔¦VOCÊ CAUSA ×1.25 ✔
+1084¦YOU DEAL ×0.8 ✖¦VOCÊ CAUSA ×0.8 ✖
+1085¦NORMAL DAMAGE¦DANO NORMAL
+1086¦THEY DEAL YOU ×1.25 ✖¦ELE TE CAUSA ×1.25 ✖
+1087¦THEY DEAL YOU ×0.8 ✔¦ELE TE CAUSA ×0.8 ✔
+1088¦THEM: NORMAL¦ELE: NORMAL
+1089¦Switch bracelets based on their element:¦Troque de bracelete conforme o elemento dele:
+1091¦Pick an advantage. They stack for the whole tournament.¦Escolha uma vantagem. Elas se acumulam durante todo o torneio.
+1092¦Focus¦Concentração
+1093¦Damage +12% (you have ×¦Dano +12% (você tem ×
+1094¦Choose¦Escolher
+1095¦Guard¦Guarda
+1096¦Max life +15% (you have ×¦Vida máxima +15% (você tem ×
+1097¦Breathing¦Respiração
+1098¦Aura +30% and you start with 60 (you have ×¦Aura +30% e você começa com 60 (você tem ×
+1099¦· RESULT¦· RESULTADO
+1101¦Your place¦Sua posição
+1102¦Champion! You lose nothing.¦Campeão! Você não perde nada.
+1103¦% of your power¦% do seu poder
+1104¦(Pip's charm)¦(amuleto do Pip)
+1105¦Power before¦Poder antes
+1106¦Power now¦Poder agora
+1107¦Legacy earned¦Legado ganho
+1108¦permanent)¦permanente)
+1109¦Reward¦Prêmio
+1110¦You won without taking anything from anyone… or did you? Look who's applauding in the box.¦Você venceu sem tirar nada de ninguém… ou não? Veja quem aplaude no camarote.
+1111¦So close. Power comes back; experience stays.¦Tão perto. O poder volta; a experiência fica.
+1112¦You survived the Night. That's already a lot.¦Você sobreviveu à Noite. Isso já é muito.
+1113¦Falling is part of the path. What you lost you can win back; what you learned is never lost.¦Cair faz parte do caminho. O que você perdeu pode recuperar; o que aprendeu não se perde.
+1114¦Continue¦Continuar
+1115¦SPECIAL EDITION¦EDIÇÃO ESPECIAL
+1116¦Start!¦Começar!
+1117¦ÁNIMA · PANELS¦ÁNIMA · QUADRINHOS
+1118¦Follow the story¦Seguir a história
+1119¦HEALTHY BREAK¦PAUSA SAUDÁVEL
+1121¦A breather?¦Um respiro?
+1122¦You've been playing for¦Você já está há
+1123¦minutes¦minutos
+1124¦now. A good moment to stretch, drink some water and rest your eyes by looking at something far away for a few seconds.¦jogando. Bom momento para se alongar, beber água e descansar a vista olhando algo distante por alguns segundos.
+1125¦Keep playing¦Continuar jogando
+1126¦Save and quit¦Salvar e sair
+1127¦YOU DECIDE¦VOCÊ DECIDE
+1130¦Ánima will remember your¦Ánima vai lembrar sua
+1131¦ANNALS OF ÁNIMA¦ANAIS DE ÁNIMA
+1132¦It is written¦Fica escrito
+1133¦+8 ◆ · +3 sparks · gold · 1 season seal¦+8 ◆ · +3 faíscas · ouro · 1 selo de temporada
+1134¦Season reward!¦Prêmio de temporada!
+1135¦Wear it in Menu → Wardrobe¦Use em Menu → Armário
+1136¦Continue¦Seguir
+1137¦ACT III · THE DECISION¦ATO III · A DECISÃO
+1139¦The Origin Bracelet¦O Bracelete da Origem
+1140¦You hold the power of thousands in your hands. Nima watches you in silence.¦Você tem nas mãos o poder de milhares. Nima te olha em silêncio.
+1141¦Break it and return the power¦Quebrá-lo e devolver o poder
+1142¦All of Ánima grows stronger. You earn a great Legacy.¦Toda Ánima se fortalece. Você ganha um grande Legado.
+1143¦Keep it¦Ficar com ele
+1144¦Origin Bracelet ×4.5 for you. You become the new Host.¦Bracelete da Origem ×4.5 para você. Você se torna o novo Anfitrião.
+1145¦CLANS OF ÁNIMA¦CLÃS DE ÁNIMA
+1146¦WEEK¦SEMANA
+1147¦Choose your clan¦Escolha seu clã
+1148¦Cooperative weekly goal: every clan gets a reward. You can switch clans every 24 h, free.¦Meta semanal cooperativa: todos os clãs recebem prêmio. Você pode trocar de clã a cada 24 h, sem custo.
+1149¦Join¦Entrar
+1151¦(your clan)¦(seu clã)
+1153¦YOUR CONTRIBUTION THIS WEEK:¦SUA CONTRIBUIÇÃO ESTA SEMANA:
+1155¦· NEXT PERSONAL REWARD AT¦· PRÓXIMO PRÊMIO PESSOAL EM
+1156¦· MAX PERSONAL REWARD!¦· PRÊMIO PESSOAL MÁXIMO!
+1157¦Points: enemy 1 · building 1 · perfect kata/breath 0.5 · bag hit 0.2 · fragment 10 · tournament up to 20¦Pontos: inimigo 1 · edifício 1 · kata/respiração perfeita 0.5 · golpe no saco 0.2 · fragmento 10 · torneio até 20
+1158¦At the end of the week (Monday UTC): 1st +30 ◆ · 2nd +20 ◆ · 3rd +15 ◆, plus +5/+10/+15 ◆ for your contribution (50/200/500).¦Ao fim da semana (segunda UTC): 1º +30 ◆ · 2º +20 ◆ · 3º +15 ◆, mais +5/+10/+15 ◆ pela sua contribuição (50/200/500).
+1159¦Last week: place¦Semana passada: posição
+1160¦Top members¦Membros destaque
+1161¦Switch to¦Trocar para
+1162¦SERENE VILLAGE¦VILA SERENA
+1163¦My home¦Minha casa
+1164¦Comfort¦Conforto
+1165¦→ your energy recovers +¦→ sua energia se recupera +
+1166¦% faster.¦% mais rápido.
+1167¦Furniture¦Móveis
+1168¦Comfort +¦Conforto +
+1169¦At home¦Em casa
+1170¦Skin¦Pele
+1171¦Clothes¦Roupa
+1172¦Hair¦Cabelo
+1176¦Pets · earned by helping, never bought¦Mascotes · ganhos ajudando, nunca comprados
+1177¦Goes with you all over Ánima.¦Te acompanha por toda Ánima.
+1178¦Leave at home¦Deixar em casa
+1179¦Take along¦Levar
+1180¦Your friends visit you at home. You can rest in bed to recover all your energy.¦Seus amigos te visitam em casa. Você pode descansar na cama para recuperar toda a energia.
+1181¦VALLEY ORCHARDS¦HORTAS DO VALE
+1182¦Farm¦Fazenda
+1183¦Your Spirit is tangible magic: it grows faster and is worth more.¦Seu Espírito é magia tangível: cresce mais rápido e vale mais.
+1184¦Plots¦Parcelas
+1185¦Harvest every¦Colheita a cada
+1186¦Value per harvest¦Valor por colheita
+1187¦Helpers¦Ajudantes
+1188¦(harvest on their own¦(colhem sozinhos
+1189¦plots at 60%)¦parcelas a 60%)
+1190¦Ready now¦Prontas agora
+1191¦New plot¦Nova parcela
+1192¦More plots = more harvests (+5% value each).¦Mais parcelas = mais colheitas (+5% de valor cada).
+1193¦Magic fertilizer · LV¦Adubo mágico · NV
+1194¦Harvests 15% faster and +10% value.¦Colheitas 15% mais rápidas e +10% de valor.
+1195¦Hire helper¦Contratar ajudante
+1196¦Harvests 4 plots for you, even offline.¦Colhe 4 parcelas por você, também sem conexão.
+1197¦Max¦Máximo
+1198¦Watering costs 1 energy and advances a plot by 15%. Harvesting by hand pays 100%.¦Regar custa 1 de energia e adianta 15% uma parcela. Colher à mão paga 100%.
+1199¦CODEX OF THE ORIGIN¦CÓDICE DA ORIGEM
+1200¦FRAGMENT¦FRAGMENTO
+1201¦+10 Legacy · +5 ◆¦+10 Legado · +5 ◆
+1202¦· Codex complete! +200 Legacy and the title “Guardian of the Origin”¦· Códice completo! +200 Legado e o título “Guardião da Origem”
+1203¦Store in the Codex¦Guardar no Códice
+1204¦Quick chat¦Chat rápido
+1205¦Roleplay gestures:¦Gestos de roleplay:
+1206¦👋 Wave¦👋 Acenar
+1207¦💃 Dance¦💃 Dançar
+1208¦🪑 Sit¦🪑 Sentar
+1209¦Safe phrases to greet people and make friends.¦Frases seguras para cumprimentar e fazer amigos.
+1210¦Profile¦Perfil
+1211¦Quests¦Missões
+1212¦Friends¦Amigos
+1213¦Clan¦Clã
+1214¦Achievements¦Conquistas
+1215¦Codex¦Códice
+1217¦Shop¦Loja
+1218¦Settings¦Ajustes
+1219¦Guide¦Guia
+1222¦next:¦próximo:
+1223¦max rank¦nível máximo
+1224¦= BASE¦= BASE
+1225¦× BRACELET¦× BRACELETE
+1226¦× LEGACY¦× LEGADO
+1227¦Strength¦Força
+1228¦Technique¦Técnica
+1229¦Spirit¦Espírito
+1230¦Life¦Vida
+1231¦Damage¦Dano
+1232¦· critical¦· crítico
+1233¦Enemies¦Inimigos
+1234¦Tournaments¦Torneios
+1235¦· won¦· vencidos
+1236¦· best¦· melhor
+1237¦Time¦Tempo
+1239¦History¦Histórico

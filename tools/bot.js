@@ -1,7 +1,7 @@
 // Bot de QA: juega el HTML real en Chromium (Playwright), recorre todo y caza errores. Uso: node tools/bot.js [partidas=3] [original|anima]
 'use strict';
 const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path');
-const RUNS = +process.argv[2] || 3, EDN = process.argv[3] || 'original', BASEP = EDN === 'anima' ? '/anima/' : '/', DIST = path.join(__dirname, '../dist'), SHOTS = process.env.SHOTS || '';
+const RUNS = +process.argv[2] || 3, EDN = process.argv[3] || 'original', LANG = process.argv[4] || '', BASEP = (EDN === 'anima' ? '/anima/' : '/') + (LANG ? LANG + '/' : ''), DIST = path.join(__dirname, '../dist'), SHOTS = process.env.SHOTS || '';
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.json': 'application/json' };
 const srv = http.createServer((q, r) => {
   let f = path.join(DIST, decodeURIComponent(q.url.split('?')[0])); if (f.endsWith(path.sep) || f.endsWith('/')) f += 'index.html';
@@ -182,8 +182,8 @@ async function run(b, i, port) {
       __bdp.S.story.i = 7; o.unlock = __bdp.zoneOpen('coliseo');
       __bdp.S.story.i = 10; __bdp.S.story.seen = 'b1'; __bdp.storyCheck(true); await new Promise(r => setTimeout(r, 200)); o.acto = !!document.querySelector('#ov .vins');
       __bdp.act('actoOk'); await new Promise(r => setTimeout(r, 200));
-      __bdp.close(); while (__bdp.dlg) __bdp.dlgNext(); __bdp.sess.nextBreak = 0; await new Promise(r => setTimeout(r, 400)); o.pausa = /PAUSA SALUDABLE/.test(document.getElementById('ov').textContent);
-      __bdp.act('pausaOk'); __bdp.panel('menu', 'cfg'); o.cfg = /Dificultad/.test(document.getElementById('ov').textContent) && /Ánima/.test(document.getElementById('ov').textContent); o.med = /BDP-anima-.* · pasos 0\.0/.test(document.getElementById('ov').textContent); __bdp.close();
+      __bdp.close(); while (__bdp.dlg) __bdp.dlgNext(); __bdp.sess.nextBreak = 0; await new Promise(r => setTimeout(r, 400)); o.pausa = /PAUSA SALUDABLE|HEALTHY BREAK|PAUSA SAUDÁVEL/.test(document.getElementById('ov').textContent);
+      __bdp.act('pausaOk'); __bdp.panel('menu', 'cfg'); o.cfg = /Dificultad|Difficulty|Dificuldade/.test(document.getElementById('ov').textContent) && /Ánima/.test(document.getElementById('ov').textContent); o.med = /BDP-anima-.* · (pasos|steps|passos) 0\.0/.test(document.getElementById('ov').textContent); __bdp.close();
       return o;
     });
     const okA = r.ed && r.dif === 0 && r.lock && r.unlock && r.acto && r.pausa && r.cfg && r.med && !aerr.length;

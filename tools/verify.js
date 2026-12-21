@@ -24,7 +24,7 @@ async function verify(URL) {
   const meta = await p.evaluate(() => ({ og: document.querySelector('meta[property="og:image"]').content, ogu: document.querySelector('meta[property="og:url"]').content, cap: !!document.querySelector('meta[name="apple-mobile-web-app-capable"]'), tit: !!document.querySelector('meta[name="apple-mobile-web-app-title"]'), vp: document.querySelector('meta[name="viewport"]').content, ati: document.querySelector('link[rel="apple-touch-icon"]').getAttribute('href') }));
   out.push(['Open Graph absoluto (' + meta.og + ')', /^https:\/\//.test(meta.og) && /^https:\/\//.test(meta.ogu)]);
   out.push(['Metas iPhone + viewport-fit=cover', meta.cap && meta.tit && /viewport-fit=cover/.test(meta.vp) && !/^data:/.test(meta.ati)]);
-  for (const f of ['manifest.webmanifest', 'sw.js', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png', 'favicon.png', 'compartir.png'].concat(/anima\/$/.test(URL) ? [] : ['.nojekyll'])) {
+  for (const f of ['manifest.webmanifest', 'sw.js', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png', 'favicon.png', 'compartir.png'].concat(/\/(anima|en|pt)\/$/.test(URL) ? [] : ['.nojekyll'])) {
     const s = await p.evaluate(async u => (await fetch(u, { cache: 'no-store' })).status, URL + f); out.push(['Archivo ' + f + ' (' + s + ')', s === 200]);
   }
   await ctx.setOffline(true); await p.goto(URL + '?qa=1', { waitUntil: 'load' }).catch(() => { }); await sleep(800);

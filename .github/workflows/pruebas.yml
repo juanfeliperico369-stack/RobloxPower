@@ -22,5 +22,6 @@ jobs:
           node tools/build.js
           git diff --exit-code -- dist || { echo "dist no coincide con src; ejecuta node tools/build.js"; exit 1; }
       - run: node tools/check.js
+      - run: node tools/i18n.js --comprobar
       - run: node tools/sim.js
       - run: sh tools/roblox-test.sh
