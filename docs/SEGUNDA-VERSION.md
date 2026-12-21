@@ -5,7 +5,7 @@
 | | Original (idea del autor) | Ánima (segunda versión) |
 |---|---|---|
 | Nombre | Brazaletes del Poder | Brazalete del Poder: Ánima |
-| Versión | 0.12.0 | 1.4.0 (reglas 0.12.0) |
+| Versión | 0.13.0 | 1.5.0 (reglas 0.13.0) |
 | Web | https://juanfeliperico369-stack.github.io/RobloxPower/ | https://juanfeliperico369-stack.github.io/RobloxPower/anima/ |
 | Android | `com.juanfeliperico.brazaletes` | `com.juanfeliperico.brazalete.anima` |
 | Firma | llave `bdp-original` (SHA-256 90:0B:49…22:4E) | llave `bdp-anima` (SHA-256 DD:E2:35…84:60) |

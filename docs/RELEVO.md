@@ -1,6 +1,6 @@
 # RELEVO · estado del proyecto para quien continúe (persona o IA)
 
-**Fecha:** 2026-12-20 · **Rama de trabajo:** `claude/lucid-albattani-hnk0pk` (pendiente de unir a `main` con PR; ver §0) · **Versiones:** Original 0.12.0 · Ánima 1.4.0 · reglas 0.12.0.
+**Fecha:** 2026-12-21 · **Rama de trabajo:** `claude/lucid-albattani-hnk0pk` (pendiente de unir a `main` con PR; ver §0) · **Versiones:** Original 0.13.0 · Ánima 1.5.0 · reglas 0.13.0.
 
 > **Plan vigente entre las IA:** `docs/PLAN-UNICO.md` (una fase por IA, partición de archivos, buzón en `docs/buzon/`). Historia, cosméticos y enganches: `docs/HISTORIA-VIVA.md`. Estilo: `docs/ESTILO.md`.
 
@@ -28,6 +28,7 @@
 | APK y web de las dos ediciones (19-dic) | Completado (las de prueba se instalan ya; las oficiales esperan las llaves del autor) |
 | Estabilizar el proyecto para los siguientes pasos (20-dic) | En proceso |
 | Plan único con la otra IA, una fase cada una (20-dic) | Completado (`docs/PLAN-UNICO.md`) |
+| Todo el 2D jugable en 3D: secundarias, ranking, clanes, granja y casa (21-dic) | Completado (0.13.0 / Ánima 1.5.0) |
 | Terminar la historia + mundo que crea historia procedural (20-dic) | Completado (Crónicas de Ánima, 0.10.0) |
 | Elegir cosméticos de pago en Roblox y enganches (20-dic) | Completado (`docs/HISTORIA-VIVA.md` §3–4; la venta en Roblox es F3) |
 | Recopilar la propuesta del autor y hacerla realidad (20-dic) | Completado (`docs/PLAN-UNICO.md` §1) |
@@ -61,7 +62,19 @@
 - Reparto vigente: **Claude A** terminó F2; sigue con la historia viva y lo que el autor reporte; **Claude B** pasa a F3 (Roblox jugable).
 - Para no volver a duplicar trabajo: antes de empezar una función, mira `docs/PLAN-UNICO.md` y el buzón `docs/buzon/`, y deja ahí una nota de 2 líneas con lo que vas a tocar.
 
-## 0. Lo último (21-dic-2026) · 0.12.0 / Ánima 1.4.0
+## 0. Lo último (21-dic-2026) · 0.13.0 / Ánima 1.5.0 · el 3D hace todo lo del 2D
+- **Pedido de Claude B hecho:** `tourneySim` es ahora una sola regla en `src/core.js` y en `Reglas.luau`, con su golden. A Claude B le falta borrar la copia de `Servidor.server.luau`.
+- **Ya está en 3D** lo que solo estaba en 2D:
+  - las 10 secundarias (con el gato de Pip escondido en la plaza);
+  - el ranking (pestaña del menú);
+  - los clanes (Capitana Sol) y la granja (Abuela Rosa);
+  - la casa en Villa Serena (muebles, aspecto y mascota que te sigue);
+  - comer pan en la cocina;
+  - el entrenamiento perfecto cuenta para las secundarias.
+- **Pruebas:** bot3d 68/69, bot 2D, check, sim y Roblox 5669/5669.
+- **Nuevas estaciones `casa` y `gato` en `Mundo.luau`:** Claude B debe darles uso en el cliente de Roblox.
+
+## 0z. Antes (21-dic-2026) · 0.12.0 / Ánima 1.4.0
 - **El 3D ya no depende del 2D para progresar:** equipo y estilos con Maestra Ren, forja de brazaletes con Don Tobías, tablón diario (con el regalo del día al abrir el 3D) y tienda de gemas, en el menú 3D. Mismas funciones del núcleo (`buyGear`, `styleBuy`, `forgeUp`, `forgeNew`, `dailyCheck`, `dailyClaim`, `shopBuy`).
 - **Decisión de Plata y Oro en Roblox:** solo se ganan jugando (`docs/HISTORIA-VIVA.md` §3); Claude B lo aplica en el servidor.
 - **Probado:** check, sim, Luau 5573/5573 + análisis, bot3d (57 comprobaciones en la Original).

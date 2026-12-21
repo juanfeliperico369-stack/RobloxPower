@@ -2,6 +2,20 @@
 
 Formato: una entrada por sesión, la más reciente arriba. Máximo ~10 líneas: qué cambió, qué se probó, qué falta.
 
+## 2026-12-21 · v0.13.0 + Ánima 1.5.0 · el 3D hace todo lo del 2D (Claude A)
+- **Ya en 3D:**
+  - las secundarias (diálogo de oferta y de cierre, aviso cuando están listas, el gato de Pip);
+  - el ranking;
+  - clanes con Sol y granja con Rosa;
+  - la casa (muebles, aspecto y mascota);
+  - comer pan;
+  - el `perf` del entrenamiento.
+- **Regla única:** `tourneySim` en core y Luau.
+- **Probado:**
+  - check, sim y Roblox 5669/5669;
+  - bot3d 68 (Original) y 69 (Ánima);
+  - bot 2D en las dos ediciones.
+
 ## 2026-12-21 · F3, tercera parte: el torneo jugable en Roblox (Claude B)
 - `Torneo.luau`: la Noche, el Cerco y los duelos como en la vista 3D web, y Vant en el palco. `Combate.luau` acepta rivales personales (cuenta regresiva, elemento, ventajas y afinidades). El cliente muestra el tablero y el panel de ventaja. Se retiró el torneo simulado.
 - Probado: Luau 5573/5573, gemas OK, análisis OK. Falta: probar todo en Studio.

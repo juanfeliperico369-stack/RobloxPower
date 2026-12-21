@@ -2403,7 +2403,7 @@ return {
 			z = 0.5,
 			r = 2,
 			k = "info",
-			txt = "Capitana Sol: «Los clanes se eligen en el 2D. Aquí se entrena para ellos.»",
+			txt = "Capitana Sol: «Elige tu clan; la meta de la semana es de todos.»",
 			npc = "sol"
 		}, {
 			id = "fuente",
@@ -2532,8 +2532,16 @@ return {
 			x = -33,
 			z = -30,
 			r = 2.4,
-			k = "info",
-			txt = "Villa Serena: tu casa. Los muebles y las mascotas se manejan en la versión completa."
+			k = "casa",
+			txt = "Villa Serena: tu casa. Muebles, tu aspecto y tu mascota."
+		}, {
+			id = "gato",
+			zona = "plaza",
+			x = -10.4,
+			z = -10.4,
+			r = 1.6,
+			k = "gato",
+			txt = "Un maullido detrás de los arbustos…"
 		}, {
 			id = "huerto",
 			zona = "huertos",

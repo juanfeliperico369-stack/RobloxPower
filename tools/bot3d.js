@@ -123,19 +123,33 @@ const until = async (p, f, ms) => { const t0 = Date.now(); while (Date.now() - t
   check(await E(y0 => __bdp3d.near && __bdp3d.near.k === 'yunque' && __bdp3d.S.cnt.oroTot > y0, y0), 'el yunque da oro');
   // Equipo (Ren), forja (Tobías), tablón y tienda en 3D
   await E(() => { __bdp3d.S.oro += 1e6; __bdp3d.S.chispas += 50; __bdp3d.tp(-42, 0.2); }); await sleep(150);
-  await p.click('#bAct'); check(await E(() => __bdp3d.pan === 'gear'), 'Ren abre el equipo');
+  await p.click('#bAct'); await flush(); check(await E(() => __bdp3d.pan === 'gear'), 'Ren abre el equipo');
   const g0 = await E(() => __bdp3d.S.gear.fue); await p.click('#pc [data-a=gear][data-v=fue]'); check(await E(g0 => __bdp3d.S.gear.fue === g0 + 1, g0), 'compra equipo (buyGear)');
   await p.click('#pc [data-a=close]'); await E(() => __bdp3d.tp(33, -1.2)); await sleep(150);
-  await p.click('#bAct'); check(await E(() => __bdp3d.pan === 'forge'), 'Tobías abre la forja');
+  await p.click('#bAct'); await flush(); check(await E(() => __bdp3d.pan === 'forge'), 'Tobías abre la forja');
   const t0b = await E(() => __bdp3d.S.brz[0].t); await p.click('#pc [data-a=up]'); check(await E(t0b => __bdp3d.S.brz[0].t === t0b + 1, t0b), 'mejora un brazalete (forgeUp)');
   await p.click('#pc [data-a=close]'); await p.click('#bMenu'); await p.click('#pc [data-v=tablon]');
   check(await E(() => __bdp3d.pan === 'tablon' && document.querySelectorAll('#pc [data-a=claim], #pc .tag').length === 3), 'el tablón muestra las 3 misiones del día');
   await p.click('#pc [data-v=tienda]'); const gm = await E(() => { __bdp3d.S.gemas = 100; __bdp3d.openPan('tienda'); return __bdp3d.S.gemas; });
   await p.click('#pc [data-a=shop][data-v=caja]'); check(await E(gm => __bdp3d.S.gemas < gm, gm), 'compra en la tienda (shopBuy)');
+  await p.click('#pc [data-v=rank]'); check(await E(() => __bdp3d.pan === 'rank' && !!document.querySelector('#pc .it.yo')), 'el ranking muestra tu puesto');
+  await E(() => __bdp3d.closePan());
+  // Vida en 3D: secundaria del gato, clan, granja y casa con mascota
+  await E(() => { const S = __bdp3d.S; if (!S.side.gato) S.side.gato = { s: 1, n: 0 }; __bdp3d.tp(-9.2, -10.4); }); await sleep(150); await p.click('#bAct');
+  check(await E(() => __bdp3d.S.side.gato.n >= 1), 'encuentra al gato de Pip (secundaria)');
+  await E(() => __bdp3d.tp(5.8, 8.5)); await sleep(150); await p.click('#bAct'); await flush(); check(await E(() => __bdp3d.S.side.gato.s === 2), 'Pip cierra la secundaria');
+  await E(() => { __bdp3d.closePan(); __bdp3d.tp(-8.2, 0.5); }); await sleep(150); await p.click('#bAct'); await flush();
+  check(await E(() => __bdp3d.pan === 'clan'), 'Capitana Sol abre los clanes'); await p.click('#pc [data-a=clanJoin]'); check(await E(() => !!__bdp3d.S.clan.id), 'se une a un clan (clanJoin)');
+  await E(() => { __bdp3d.closePan(); __bdp3d.tp(42.3, -24.5); }); await sleep(150); await p.click('#bAct'); await flush();
+  const fp = await E(() => __bdp3d.S.farm.p.length); check(await E(() => __bdp3d.pan === 'granja'), 'la Abuela Rosa abre la granja'); await p.click('#pc [data-a=farm][data-v=plot]'); check(await E(n => __bdp3d.S.farm.p.length === n + 1, fp), 'compra una parcela (farmBuy)');
+  await E(() => { __bdp3d.closePan(); __bdp3d.tp(-33, -28.2); }); await sleep(150); await p.click('#bAct');
+  check(await E(() => __bdp3d.pan === 'casa'), 'entra a la casa'); const cf = await E(() => __bdp3d.C.comfort(__bdp3d.S)); await p.click('#pc [data-a=furn]'); check(await E(c => __bdp3d.C.comfort(__bdp3d.S) > c, cf), 'compra un mueble (furnBuy)');
+  await p.click('#pc [data-a=look][data-v="skin:2"]'); check(await E(() => __bdp3d.S.look.skin === 2), 'cambia su aspecto (setLook)');
+  await E(() => { __bdp3d.S.side.gato.s = 2; __bdp3d.openPan('casa'); }); const pb = await p.$('#pc [data-a=pet][data-v=gato]'); if (pb) { await pb.click(); check(await E(() => __bdp3d.S.pet === 'gato'), 'lleva la mascota ganada (setPet)'); }
   await E(() => __bdp3d.closePan());
   // Torneo en 3D: la Noche, el Cerco y los duelos, con applyTour real
   await E(() => { const S = __bdp3d.S; S.stats.fue += 3000; S.stats.tec += 3000; S.stats.esp += 3000; __bdp3d.tp(0, -33.5); });
-  await sleep(150); await p.click('#bAct'); check(await E(() => __bdp3d.pan === 'tour'), 'el Heraldo abre el Torneo');
+  await sleep(150); await p.click('#bAct'); await flush(); check(await E(() => __bdp3d.pan === 'tour'), 'el Heraldo abre el Torneo');
   const t0 = await E(() => __bdp3d.S.cnt.tours);
   await p.click('#pc [data-a=tourGo]'); await p.click('#pc [data-a=cineOk]');
   check(await until(p, () => __bdp3d.tr && __bdp3d.tr.sh.length > 0, 9000), 'la Noche: aparecen Sombras y cae la oscuridad');
