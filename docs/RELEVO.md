@@ -1,6 +1,6 @@
 # RELEVO · estado del proyecto para quien continúe (persona o IA)
 
-**Fecha:** 2026-12-21 · **Rama de trabajo:** `claude/lucid-albattani-hnk0pk` (pendiente de unir a `main` con PR; ver §0) · **Versiones:** Original 0.13.1 · Ánima 1.5.1 · reglas 0.13.1.
+**Fecha:** 2026-12-21 · **Rama de trabajo:** `claude/lucid-albattani-hnk0pk` (pendiente de unir a `main` con PR; ver §0) · **Versiones:** Original 0.14.0 · Ánima 1.6.0 · reglas 0.14.0.
 
 > **Plan vigente entre las IA:** `docs/PLAN-UNICO.md` (una fase por IA, partición de archivos, buzón en `docs/buzon/`). Historia, cosméticos y enganches: `docs/HISTORIA-VIVA.md`. Estilo: `docs/ESTILO.md`.
 
@@ -30,7 +30,7 @@
 | Plan único con la otra IA, una fase cada una (20-dic) | Completado (`docs/PLAN-UNICO.md`) |
 | Todo el 2D jugable en 3D: secundarias, ranking, clanes, granja y casa (21-dic) | Completado (0.13.0 / Ánima 1.5.0) |
 | F4 web · medición local de la beta (21-dic) | Completado (0.13.1 / Ánima 1.5.1) |
-| F4 web · idiomas EN/PT | No completado (grande: sesión dedicada) |
+| F4 web · idiomas EN/PT | Completado (0.14.0 / Ánima 1.6.0) |
 | Terminar la historia + mundo que crea historia procedural (20-dic) | Completado (Crónicas de Ánima, 0.10.0) |
 | Elegir cosméticos de pago en Roblox y enganches (20-dic) | Completado (`docs/HISTORIA-VIVA.md` §3–4; la venta en Roblox es F3) |
 | Recopilar la propuesta del autor y hacerla realidad (20-dic) | Completado (`docs/PLAN-UNICO.md` §1) |
@@ -94,7 +94,17 @@
   - se guarda solo en el equipo (`bdp.med*`), sin datos personales ni red;
   - el probador copia su código en Ajustes y se lo envía al autor si quiere;
   - detalle en `SECURITY.md`.
-- **Idiomas EN/PT de la web:** no están hechos. Son unas 1.500 frases entre `core.js`, `ui.js` y el 3D, y conviene hacerlas con más esfuerzo o en una sesión dedicada.
+- **0.14.0 / Ánima 1.6.0 · idiomas EN/PT de la web:**
+  - **Rutas:** `/en/`, `/pt/`, `/anima/en/` y `/anima/pt/`, cada una con su 3D. La partida es la misma en los tres idiomas.
+  - **Cómo funciona:**
+    - se traduce en el armado (`tools/i18n.js`) con los diccionarios `i18n/en.json` e `i18n/pt.json`, de unas 1.550 frases cada uno;
+    - el código fuente, las reglas y Roblox siguen en español, así que la paridad no cambia;
+    - `i18n/igual.json` lista lo que se deja igual a propósito (nombres propios, la marca y código).
+  - **Regla para todas las IA:** si cambias un texto de `src/`, tradúcelo en los dos diccionarios. La CI corre `node tools/i18n.js --comprobar` y falla si falta alguno.
+  - **Pruebas:**
+    - `node tools/bot-idiomas.js` recorre portada, creación, paneles y 3D sin restos de español;
+    - `bot.js` y `bot3d.js` aceptan el idioma como último argumento (`node tools/bot3d.js anima pt`).
+  - **No se traduce:** la marca «Brazaletes del Poder» ni las APK, que siguen en español.
 - **Prueba intermitente:** `bot.js anima` a veces marca 1 problema por tiempos; al repetirla pasa.
 - **Auditoría del 21-dic, todo en verde:**
   - en vivo, las 4 páginas muestran 0.13.1 / 1.5.1;
@@ -168,7 +178,8 @@ Lee en este orden: este archivo → `docs/GUIA.md` (manual técnico) → `docs/B
 npm install
 node tools/build.js && node tools/check.js && node tools/sim.js
 node tools/bot.js 3 original && node tools/bot.js 3 anima
-node tools/bot3d.js original && node tools/bot3d.js anima   # vista 3D
+node tools/bot3d.js original && node tools/bot3d.js anima   # vista 3D (añade en|pt para otro idioma)
+node tools/i18n.js --comprobar && node tools/bot-idiomas.js   # idiomas
 sh tools/roblox-test.sh            # paridad Luau (descarga Luau 0.745 la primera vez)
 node tools/biblia.js && node tools/evidencia.js   # documentos generados
 ```

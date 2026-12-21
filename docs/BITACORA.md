@@ -2,6 +2,17 @@
 
 Formato: una entrada por sesión, la más reciente arriba. Máximo ~10 líneas: qué cambió, qué se probó, qué falta.
 
+## 2026-12-21 · v0.14.0 + Ánima 1.6.0 · inglés y portugués (Claude A)
+- **Rutas:** `/en/` y `/pt/` en las dos ediciones, 2D y 3D; selector en la portada y en Ajustes; la misma partida.
+- **Cómo se traduce:** en el armado (`tools/i18n.js` + `i18n/*.json`, unas 1.550 frases por idioma); las reglas y Roblox no cambian.
+- **CI:** `i18n.js --comprobar`.
+- **Probado:**
+  - check, con 12 páginas;
+  - sim y Roblox 5669/5669;
+  - bot-idiomas OK;
+  - bot3d en/pt (69 y 70);
+  - bot 2D en inglés y en español.
+
 ## 2026-12-21 · v0.13.1 + Ánima 1.5.1 · F4 web: medición local (Claude A)
 - **Embudo de 6 pasos (igual que Roblox), D1 y D7:**
   - se guarda solo en el equipo, sin datos personales;

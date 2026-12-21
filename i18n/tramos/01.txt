@@ -1,0 +1,157 @@
+2¦Fire¦Fogo
+3¦Blazing Fist¦Punho Ígneo
+4¦Fire projectile. Damage ×2.4¦Projétil de fogo. Dano ×2.4
+5¦Water¦Água
+6¦Living Tide¦Maré Viva
+7¦Heals 30% and pushes everyone¦Cura 30% e empurra todos
+8¦Lightning¦Raio
+9¦Flash¦Lampejo
+10¦Piercing charge. Damage ×1.8¦Investida que atravessa. Dano ×1.8
+11¦Earth¦Terra
+12¦Rampart¦Muralha
+13¦Shield −60% damage 4 s + quake ×1.3¦Escudo −60% de dano 4 s + tremor ×1.3
+14¦Wind¦Vento
+15¦Cyclone¦Ciclone
+16¦Area whirlwind ×1.6 that pulls¦Redemoinho em área ×1.6 que atrai
+17¦Shadow¦Sombra
+18¦Eclipse¦Eclipse
+19¦Strike ×2.2 that steals 50% as life¦Golpe ×2.2 que rouba 50% como vida
+20¦Light¦Luz
+21¦Aurora¦Aurora
+22¦Area burst ×2.2 and heals 15%¦Explosão ×2.2 em área e cura 15%
+23¦Bronze¦Bronze
+24¦Silver¦Prata
+25¦Gold¦Ouro
+26¦Mythic¦Mítico
+27¦Origin¦Origem
+28¦Rookie¦Novato
+29¦Apprentice¦Aprendiz
+30¦Fighter¦Lutador
+31¦Warrior¦Guerreiro
+32¦Elite¦Elite
+33¦Master¦Mestre
+34¦Champion¦Campeão
+35¦Legend¦Lenda
+36¦Disciple¦Discípulo
+37¦You grew up in the Summit Dojo. Your strength is born of discipline.¦Você cresceu no Dojo do Cume. Sua força nasce da disciplina.
+38¦Merchant¦Mercador
+39¦You grew up among anvils and coins. You know magic takes work too.¦Você cresceu entre bigornas e moedas. Sabe que a magia também se trabalha.
+40¦Survivor¦Sobrevivente
+41¦You grew up in the Broken Lands. Nobody gave you anything.¦Você cresceu nas Terras Partidas. Ninguém te deu nada.
+42¦Master Ren¦Mestra Ren
+43¦Old Tobías¦Seu Tobías
+46¦The Herald¦O Arauto
+47¦Vant, the Host¦Vant, o Anfitrião
+49¦Oracle Nima¦Oráculo Nima
+50¦Captain Sol¦Capitã Sol
+51¦Ranger Elio¦Guarda Elio
+52¦Grandma Rosa¦Vovó Rosa
+53¦Narration¦Narração
+54¦Agora Square¦Praça Ágora
+55¦Social · Peace¦Social · Paz
+56¦Summit Dojo¦Dojo do Cume
+57¦Training¦Treino
+58¦Forge City¦Cidade Forja
+59¦Tycoon · Peace¦Tycoon · Paz
+60¦Broken Lands¦Terras Partidas
+61¦Farming · Danger¦Farm · Perigo
+62¦Eclipse Coliseum¦Coliseu do Eclipse
+63¦World Tournament¦Torneio Mundial
+64¦Mist Forest¦Floresta da Névoa
+65¦Horror · Survival¦Terror · Sobrevivência
+66¦Valley Orchards¦Hortas do Vale
+67¦Tycoon · Farm¦Tycoon · Fazenda
+68¦Serene Village¦Vila Serena
+69¦Roleplay · Home¦Roleplay · Lar
+70¦Echo¦Eco
+71¦Ash Wolf¦Lobo de Cinzas
+72¦Bandit¦Bandido
+73¦Obsidian Golem¦Golem de Obsidiana
+74¦Echo King¦Rei Eco
+75¦Ash Alpha¦Alfa de Cinzas
+76¦Rival¦Rival
+77¦Duelist¦Duelista
+79¦Hunter Shadow¦Sombra Caçadora
+80¦Bread Stall¦Banca de Pão
+81¦Smithy¦Ferraria
+82¦Rune Workshop¦Oficina de Runas
+83¦Market¦Mercado
+84¦Arcane Bank¦Banco Arcano
+85¦Academy¦Academia
+86¦Heavy Sandbag¦Saco de Areia Pesado
+87¦Runic Kata Posts¦Postes de Kata Rúnicos
+88¦Serene Waterfall¦Cascata Serena
+89¦Silver Bracelet¦Bracelete de Prata
+90¦Permanent ×1.4 Power in the element you choose. Never lost in the tournament.¦Poder ×1.4 permanente no elemento que você escolher. Nunca se perde no torneio.
+91¦Gold Bracelet¦Bracelete de Ouro
+92¦Permanent ×2 Power. Never lost in the tournament.¦Poder ×2 permanente. Nunca se perde no torneio.
+93¦Ink Aura¦Aura de Tinta
+94¦Cosmetic: comic strokes as you move.¦Cosmético: traços de quadrinho ao se mover.
+95¦Eclipse Cape¦Capa do Eclipse
+96¦Cosmetic: billowing cape.¦Cosmético: capa esvoaçante.
+97¦Safe +1 h¦Cofre +1 h
+98¦Your business keeps 1 more hour of earnings while you're away.¦Seu negócio guarda 1 hora a mais de ganhos enquanto você não joga.
+99¦Bronze League¦Liga de Bronze
+100¦Eclipse Champion¦Campeão do Eclipse
+101¦Silver League¦Liga de Prata
+102¦Silver Champion¦Campeão de Prata
+103¦Gold League¦Liga de Ouro
+104¦Gold Champion¦Campeão de Ouro
+105¦League of Legends¦Liga das Lendas
+106¦Eclipse Legend¦Lenda do Eclipse
+107¦Hi! 👋¦Oi! 👋
+108¦Tournament, anyone?¦Bora pro torneio?
+110¦Teach me to forge?¦Me ensina a forjar?
+111¦To the Dojo!¦Pro Dojo!
+112¦Watch out for Echoes¦Cuidado com os Ecos
+113¦Thanks 💛¦Valeu 💛
+114¦What a combo!¦Que combo!
+115¦Friends?¦Amigos?
+116¦You got this 💪¦Você consegue 💪
+117¦anyone for the tournament?¦alguém pro torneio?
+118¦hi :D¦oi :D
+119¦my bracelet is silver!!¦meu bracelete é de prata!!
+120¦Pip knows everything lol¦o Pip sabe tudo kkk
+121¦who sells bread¦quem vende pão
+122¦gg yesterday at the coliseum¦gg ontem no coliseu
+123¦looking for friends 👋¦procurando amigos 👋
+124¦breathe... 🧘¦respira... 🧘
+125¦100 more hits¦mais 100 golpes
+126¦master Ren is scary lol¦a mestra Ren dá medo kkk
+128¦my katas are improving¦meus katas estão melhorando
+129¦got my bank now 🏦¦já tenho banco 🏦
+130¦buy bread 🥖¦comprem pão 🥖
+131¦the anvil gives gold if you hit it¦a bigorna dá ouro se você bater nela
+132¦got the smithy to 25¦subi a ferraria pro 25
+133¦watch out wolves¦cuidado lobos
+134¦help at ring 2¦ajuda no anel 2
+135¦the golem knocked me out 😭¦o golem me derrubou 😭
+136¦farming sparks¦farmando faíscas
+137¦anyone pvp?¦alguém pvp?
+138¦the Night scares me¦a Noite me dá medo
+139¦got 12th place!¦fiquei em 12º!
+140¦don't look at the shadows... or do?¦não olhe para as sombras... ou olhe?
+141¦the Host is weird¦o Anfitrião é estranho
+142¦hi!¦oi!
+143¦haha yes¦kkk sim
+144¦let's go!!¦bora!!
+145¦thanks :)¦valeu :)
+146¦sure thing¦fechou
+147¦you too 💪¦você também 💪
+148¦friends ✋¦amigos ✋
+204¦Player¦Jogador
+205¦Awakening¦Despertar
+206¦You're late, but you're here. That already says something about you.¦Chegou tarde, mas chegou. Isso já diz algo sobre você.
+207¦That bracelet on your wrist isn't jewelry. It answers to what you train, not to what you wish.¦Esse bracelete no seu pulso não é enfeite. Ele responde ao que você treina, não ao que deseja.
+208¦Hit the bag thirty times. With rhythm, not rage.¦Bata no saco trinta vezes. Com ritmo, não com raiva.
+209¦Finally! Here it doesn't matter where you come from: it matters what you build.¦Enfim chegou! Aqui não importa de onde você vem: importa o que você constrói.
+210¦In Ánima, power is magic. And magic used well becomes bread, tools and gold.¦Em Ánima o poder é magia. E magia bem usada vira pão, ferramentas e ouro.
+211¦Build your first Bread Stall at the Tycoon table. A small business feeds big dreams.¦Construa sua primeira Banca de Pão na mesa do Tycoon. Um negócio pequeno alimenta grandes sonhos.
+212¦Shh. Get down. In the Broken Lands, noise draws Echoes.¦Shh. Abaixe-se. Nas Terras Partidas o barulho atrai Ecos.
+213¦Your bracelet barely glows. That changes by fighting… and surviving.¦Seu bracelete brilha pouco. Isso muda lutando… e sobrevivendo.
+214¦Defeat three Echoes. If they knock you down, you get up. That's how you learn here.¦Derrote três Ecos. Se te derrubarem, levante-se. É assim que se aprende aqui.
+215¦First step¦Primeiro passo
+216¦Hit the bag 30 times (Dojo)¦Bata no saco 30 vezes (Dojo)
+217¦Buy 1 building at the Tycoon table (Forge)¦Compre 1 edifício na mesa do Tycoon (Forja)
+218¦Defeat 3 Echoes (Broken Lands)¦Derrote 3 Ecos (Terras Partidas)
+219¦Agora Square¦A Praça Ágora

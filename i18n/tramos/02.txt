@@ -1,0 +1,242 @@
+220¦Go to Agora Square and talk to Pip¦Vá à Praça Ágora e fale com o Pip
+221¦Every road in Ánima crosses at Agora Square. Find the portal.¦Todos os caminhos de Ánima se cruzam na Praça Ágora. Procure o portal.
+222¦Hi! I'm Pip, the Square's guide. Well, not official… but I know everything.¦Oi! Eu sou o Pip, guia da Praça. Bom, não oficial… mas conheço tudo.
+223¦There are three paths to grow: the Dojo trains your body, Forge City turns magic into gold, and in the Broken Lands… you fight.¦Há três caminhos para crescer: o Dojo treina seu corpo, a Cidade Forja transforma magia em ouro e, nas Terras Partidas… se luta.
+224¦To the north is the Eclipse Coliseum. Everyone dreams of its tournament. I'd rather watch from afar.¦Ao norte fica o Coliseu do Eclipse. Todos sonham com o torneio dele. Eu prefiro olhar de longe.
+225¦Here, my lucky charm: in your first tournament you won't lose more than 25% of your power. Don't tell anyone!¦Toma, meu amuleto da sorte: no seu primeiro torneio você não vai perder mais de 25% do seu poder. Não conta pra ninguém!
+226¦Three paths¦Três caminhos
+227¦Reach 60 Power (Apprentice rank)¦Alcance 60 de Poder (nível Aprendiz)
+228¦Train, fight or invest. Any path works. What matters is not giving up.¦Treine, lute ou invista. Qualquer caminho serve. O importante é não desistir.
+229¦Breathe¦Respire
+230¦Complete 3 breaths at the Waterfall (Dojo)¦Complete 3 respirações na Cascata (Dojo)
+231¦Power without calm overflows. Come to the waterfall and breathe with me.¦Poder sem calma transborda. Venha à cascata e respire comigo.
+232¦Breathe in for four seconds. Breathe out for four. This works outside the game too.¦Inspire por quatro segundos. Expire por quatro. Isso também serve fora do jogo.
+233¦Gold with purpose¦Ouro com propósito
+234¦Earn 300 gold¦Ganhe 300 de ouro
+235¦Your Spirit makes your businesses produce more. Tangible magic, see? Earn 300 gold.¦Seu Espírito faz seus negócios produzirem mais. Magia tangível, viu? Ganhe 300 de ouro.
+236¦Echoes in the dust¦Ecos na poeira
+237¦Defeat 10 enemies in the Broken Lands¦Derrote 10 inimigos nas Terras Partidas
+238¦Echoes are leftover power with no owner. Clear ten and come back alive.¦Os Ecos são restos de poder sem dono. Limpe dez e volte com vida.
+239¦The invitation¦O convite
+240¦Visit the Coliseum and talk to the Herald¦Visite o Coliseu e fale com o Arauto
+241¦Welcome, welcome, to the Eclipse Coliseum!¦Bem-vindas, bem-vindos ao Coliseu do Eclipse!
+242¦A hundred enter. One wins. Everyone learns what they're worth.¦Cem entram. Um vence. Todos aprendem quanto valem.
+243¦Don't fear losing. The power you lose… will find a good home.¦Não tema perder. O poder que você perder… vai encontrar um bom lar.
+244¦To sign up you need 120 Power. And courage!¦Para se inscrever você precisa de 120 de Poder. E coragem!
+245¦Ready for the Eclipse¦Pronto para o Eclipse
+246¦Reach 120 Power¦Alcance 120 de Poder
+247¦The World Tournament¦O Torneio Mundial
+248¦Take part in the World Tournament (Coliseum)¦Participe do Torneio Mundial (Coliseu)
+249¦Sign-ups are open. The first trial is the Night: survive the shadows.¦As inscrições estão abertas. A primeira prova é a Noite: sobreviva às sombras.
+250¦Interesting. You'll be back. Everyone comes back.¦Interessante. Você vai voltar. Todos voltam.
+251¦END OF ACT I · THE SPARK¦FIM DO ATO I · A FAÍSCA
+252¦A broken rival¦Um rival quebrado
+253¦Find Dax in the Broken Lands¦Procure o Dax nas Terras Partidas
+254¦ACT II · THE TOURNAMENT'S SHADOW¦ATO II · A SOMBRA DO TORNEIO
+255¦There's someone new near the Lands portal. They say he was Top 10.¦Tem alguém novo perto do portal das Terras. Dizem que foi do Top 10.
+256¦What are you looking at? A month ago I was in the Top 10.¦O que está olhando? Há um mês eu estava no Top 10.
+257¦I finished 97th. I lost almost everything. They say lost power just fades away.¦Fiquei em 97º. Perdi quase tudo. Dizem que o poder perdido some.
+258¦Lies. I saw it: a thread of light left me and flew to the Host's box.¦Mentira. Eu vi: um fio de luz saiu de mim e voou para o camarote do Anfitrião.
+259¦The golem that never sleeps¦O golem que não dorme
+260¦Defeat the Obsidian Golem (ring 3)¦Derrote o Golem de Obsidiana (anel 3)
+261¦If Dax is right, the Golem at the far end holds traces of that power. Be careful: I recommend 400 Power.¦Se o Dax tiver razão, o Golem do fundo guarda restos desse poder. Vá com cuidado: recomendo 400 de Poder.
+262¦A fragment¦Um fragmento
+263¦Take the fragment to your mentor¦Leve o fragmento ao seu mentor
+264¦This is a fragment of the Origin Bracelet. Centuries ago it shared power among everyone.¦Isto é um fragmento do Bracelete da Origem. Há séculos ele repartiu o poder entre todos.
+265¦If someone gathered the fragments with the power of a hundred defeats each tournament…¦Se alguém juntasse os fragmentos com o poder de cem derrotas em cada torneio…
+266¦Train. But not to be cruel. Train so that no one has to lose everything.¦Treine. Mas não para ser cruel. Treine para que ninguém tenha que perder tudo.
+267¦Forge your will¦Forje sua vontade
+268¦Get a Silver bracelet or better (Forge)¦Consiga um bracelete de Prata ou melhor (Forja)
+269¦A Silver bracelet multiplies your power and is never lost. Forging it costs gold and sparks.¦Um bracelete de Prata multiplica seu poder e nunca se perde. Forjá-lo custa ouro e faíscas.
+270¦Reach 1,500 Power (Warrior rank)¦Alcance 1.500 de Poder (nível Guerreiro)
+271¦Survive the Night¦Sobreviver à Noite
+272¦Finish in the tournament's top 32¦Fique entre os 32 melhores do torneio
+273¦You survived my shadows. Do you know where they come from? From all of you.¦Você sobreviveu às minhas sombras. Sabe de onde elas vêm? De vocês.
+274¦Unlocked: SHADOW element at the Forge.¦Desbloqueado: elemento SOMBRA na Forja.
+275¦END OF ACT II¦FIM DO ATO II
+276¦The oracle¦A oráculo
+277¦Talk to Oracle Nima (Square)¦Fale com o Oráculo Nima (Praça)
+278¦ACT III · THE ORIGIN BRACELET¦ATO III · O BRACELETE DA ORIGEM
+279¦Let me tell you about Vant. He was born without a bracelet, in a world where power was everything.¦Vou te contar sobre o Vant. Ele nasceu sem bracelete, num mundo onde o poder era tudo.
+280¦They laughed at him. He swore he would never again be “the one who's worth nothing”.¦Riram dele. Ele jurou que nunca mais seria “o que não vale nada”.
+281¦He created the tournament. Today he's worth more than anyone… and still feels empty.¦Ele criou o torneio. Hoje vale mais que ninguém… e continua se sentindo vazio.
+282¦Power doesn't define your worth. He never learned that. Will you?¦O poder não define seu valor. Ele nunca aprendeu isso. Você vai aprender?
+283¦A hand¦Uma mão
+284¦Help Dax with 500 gold (Broken Lands)¦Ajude o Dax com 500 de ouro (Terras Partidas)
+285¦Why are you helping me? Nobody helps in Ánima…¦Por que você me ajuda? Ninguém ajuda em Ánima…
+286¦Thanks. I'm going to rebuild my workshop. This time to teach, not to show off.¦Obrigado. Vou reconstruir minha oficina. Desta vez para ensinar, não para me exibir.
+287¦Reach 8,000 Power (Elite rank)¦Alcance 8.000 de Poder (nível Elite)
+288¦The top ten¦Os dez melhores
+289¦Finish in the tournament's Top 10¦Fique no Top 10 do torneio
+290¦Unlocked: LIGHT element at the Forge.¦Desbloqueado: elemento LUZ na Forja.
+291¦Ten. Almost there. When you win, you'll come up to my box. Alone.¦Dez. Quase lá. Quando vencer, você vai subir ao meu camarote. Sozinho.
+292¦The Eclipse champion¦O campeão do Eclipse
+293¦Win the tournament and defeat Vant¦Vença o torneio e derrote o Vant
+294¦How…? I had the power of thousands…¦Como…? Eu tinha o poder de milhares…
+295¦Take it. Take the Origin Bracelet. Now you decide who is worth something.¦Pegue. Pegue o Bracelete da Origem. Agora você decide quem vale.
+296¦The decision¦A decisão
+297¦Decide what to do with the Origin Bracelet¦Decida o que fazer com o Bracelete da Origem
+298¦Ownerless lights¦Luzes sem dono
+299¦ACT IV · THE OWNERLESS LIGHTS¦ATO IV · AS LUZES SEM DONO
+300¦Weeks later, something strange happens in Ánima: at night, small lights drift aimlessly.¦Semanas depois, algo estranho acontece em Ánima: à noite, pequenas luzes flutuam sem rumo.
+301¦You broke the Bracelet and the power went back to the people… but not all of it found its way.¦Você quebrou o Bracelete e o poder voltou para as pessoas… mas nem tudo encontrou seu caminho.
+302¦The jars in the box held the lights of people who no longer live in Ánima. Those lights have nowhere to return to.¦Os frascos do camarote guardavam luzes de pessoas que já não vivem em Ánima. Essas luzes não têm para onde voltar.
+303¦You carry the Origin Bracelet. Do you feel its weight? It's thousands of other people's lights.¦Você carrega o Bracelete da Origem. Sente o peso dele? São milhares de luzes alheias.
+304¦Some no longer have an owner to return to. They wander. And if no one looks after them, they become Echoes.¦Algumas já não têm dono para quem voltar. Vagam. E se ninguém cuidar delas, viram Ecos.
+305¦The empty box¦O camarote vazio
+306¦Find Vant at the Coliseum¦Procure o Vant no Coliseu
+307¦You came. I thought no one would ever speak to me again.¦Você veio. Pensei que ninguém voltaria a falar comigo.
+308¦Every light in those jars had a name. I know them all. I repeat them at night.¦Cada luz daqueles frascos tinha um nome. Sei todos. Repito à noite.
+309¦I'm not asking you to forgive me. I'm asking for help to do something right, for once.¦Não peço que me perdoe. Peço ajuda para fazer algo certo, pela primeira vez.
+310¦Kings of the lost¦Reis do perdido
+311¦Free 2 Echo Kings (Broken Lands, ring 1)¦Liberte 2 Reis Eco (Terras Partidas, anel 1)
+312¦Echo Kings are lights that grew tired of searching. Freeing them isn't destroying them: it's letting them rest.¦Os Reis Eco são luzes que se cansaram de procurar. Libertá-los não é destruí-los: é deixá-los descansar.
+313¦Lights in the water¦Luzes na água
+314¦Catch 5 fish in the Square's fountain¦Pesque 5 peixes na fonte da Praça
+315¦The shyest lights hide in the water. Fishing them patiently calms them.¦As luzes mais tímidas se escondem na água. Pescá-las com paciência as acalma.
+316¦I'll teach you to fish! Cast, wait for the bite and don't pull too hard.¦Eu te ensino a pescar! Lance, espere a fisgada e não puxe forte demais.
+317¦What isn't forgotten¦O que não se esquece
+318¦Talk to your mentor about forgiveness¦Fale com seu mentor sobre o perdão
+319¦Forgive Vant? Forgiving isn't forgetting what he did.¦Perdoar o Vant? Perdoar não é esquecer o que ele fez.
+320¦It's deciding that the harm won't decide who you are.¦É decidir que o dano não vai decidir quem você é.
+321¦And sometimes, it's giving someone the chance to fix what they broke.¦E às vezes é dar a alguém a chance de consertar o que quebrou.
+322¦Mastery¦Maestria
+323¦Reach 40,000 Power (Master rank)¦Alcance 40.000 de Poder (nível Mestre)
+324¦The Origin Festival¦O Festival da Origem
+325¦Finish in the tournament's Top 3 (Origin Festival)¦Fique no Top 3 do torneio (Festival da Origem)
+326¦This year the people run the tournament. It's called the Origin Festival. And the box… is open to everyone.¦Este ano o torneio é organizado pelo povo. Chama-se Festival da Origem. E o camarote… está aberto para todos.
+327¦A new name¦Um nome novo
+328¦Talk to Vant after the Festival¦Fale com o Vant depois do Festival
+329¦I watched you fight. Not to take anything from anyone. To prove something to yourself.¦Eu te vi lutar. Não para tirar nada de ninguém. Para provar algo a você.
+330¦I returned the last light this morning. It belonged to a girl who smiled at me once, when no one else did.¦Devolvi a última luz hoje de manhã. Era de uma menina que sorriu para mim uma vez, quando ninguém sorria.
+331¦I don't want to be called the Host anymore. Call me Vant. Just Vant.¦Não quero mais que me chamem de Anfitrião. Me chame de Vant. Só Vant.
+332¦END OF ACT IV · Ánima goes on. So do you. Thank you for playing with your heart.¦FIM DO ATO IV · Ánima continua. Você também. Obrigado por jogar com o coração.
+333¦Epilogue: Ánima set free¦Epílogo: Ánima livre
+334¦Free play: keep improving, the tournament goes on¦Jogo livre: continue melhorando, o torneio continua
+336¦Earn¦Ganhe
+337¦gold¦de ouro
+345¦Talk to¦Fale com
+346¦Heart of Ánima¦Coração de Ánima
+347¦New Host¦Novo Anfitrião
+348¦Pip's cat¦O gato do Pip
+349¦Find Whiskers in the Square (listen for the meows)¦Procure o Bigode na Praça (escute os miados)
+350¦Have you seen Whiskers? He's my cat. He ran off when the Coliseum trumpets sounded…¦Você viu o Bigode? É meu gato. Ele fugiu quando tocaram as trombetas do Coliseu…
+351¦Loud noises scare him. Same as me, honestly.¦Ele tem medo de barulho alto. Igual a mim, para falar a verdade.
+352¦WHISKERS! Thank you, thank you…¦BIGODE! Obrigado, obrigado…
+353¦You know? Sometimes I think that without power I'm good for nothing.¦Sabe? Às vezes acho que sem poder eu não sirvo para nada.
+354¦But you came back with him. A bracelet doesn't do that. A good person does.¦Mas você voltou com ele. Isso não é coisa de bracelete. É coisa de gente boa.
+355¦Discipline¦Disciplina
+356¦Land 10 PERFECT katas (Dojo)¦Faça 10 katas PERFEITOS (Dojo)
+357¦Strength is earned in a day. Technique, in a thousand. Do ten perfect katas.¦A força se ganha em um dia. A técnica, em mil. Faça dez katas perfeitos.
+358¦If you miss, breathe and start again. No one is rushing you.¦Se errar, respire e comece de novo. Ninguém está com pressa.
+359¦Good. Do you notice that patience is a power too?¦Bom. Percebe que a paciência também é um poder?
+360¦Rush order¦Pedido urgente
+361¦Hit the anvil 40 times (Forge)¦Bata na bigorna 40 vezes (Forja)
+362¦An order of horseshoes for the Square and my helper went off to the tournament!¦Um pedido de ferraduras para a Praça e meu ajudante foi para o torneio!
+363¦Forty hammer blows. Honest work, honest pay.¦Quarenta marteladas. Trabalho honesto, pagamento honesto.
+364¦Perfect! Gold earned by working weighs different in your pocket.¦Perfeito! O ouro ganho trabalhando pesa diferente no bolso.
+365¦Ring 2 patrol¦Patrulha do anel 2
+366¦Defeat 8 Ash Wolves (Broken Lands)¦Derrote 8 Lobos de Cinzas (Terras Partidas)
+367¦The wolves are getting close to the Square. If they get there, the kids won't be able to play outside.¦Os lobos estão chegando perto da Praça. Se chegarem, as crianças não vão poder brincar lá fora.
+368¦Eight wolves. Go with friends if you can: it's easier in a group.¦Oito lobos. Vá com amigos se puder: em grupo é mais fácil.
+369¦Good job. Protecting others: that's what strength is for.¦Bom trabalho. Proteger os outros: é para isso que serve a força.
+370¦Legends of the Coliseum¦Lendas do Coliseu
+371¦Finish in a tournament's Top 50¦Fique no Top 50 de um torneio
+372¦Psst… Did you know no old champion ever fought again? Not one.¦Psiu… Sabia que nenhum campeão antigo voltou a lutar? Nenhum.
+373¦They say they go up to the Host's box… and come down different. Make the top 50 and I'll tell you more.¦Dizem que sobem ao camarote do Anfitrião… e descem diferentes. Fique entre os 50 melhores e eu te conto mais.
+374¦Here's the thing: they come down with no shine in their eyes. As if something were missing.¦Te conto: descem sem brilho nos olhos. Como se faltasse algo.
+375¦I just announce the fights. But I don't like what I see.¦Eu só anuncio as lutas. Mas não gosto do que vejo.
+376¦Tools for Dax¦Ferramentas para o Dax
+377¦Bring 15 sparks to Dax (Broken Lands)¦Leve 15 faíscas ao Dax (Terras Partidas)
+378¦The workshop has a roof now. I need sparks for the apprentices' forge.¦A oficina já tem teto. Faltam faíscas para a fornalha dos aprendizes.
+379¦Fifteen sparks. I know they're costly… that's why I ask with respect.¦Quinze faíscas. Sei que custam… por isso peço com respeito.
+380¦Look: three kids learning to forge. A month ago I only thought about myself.¦Olha: três jovens aprendendo a forjar. Há um mês eu só pensava em mim.
+381¦The water's mirror¦O espelho da água
+382¦Serene Soul¦Alma Serena
+383¦Land 5 PERFECT breaths (Dojo)¦Faça 5 respirações PERFEITAS (Dojo)
+384¦Look at your reflection in the Dojo waterfall. What do you see? A number? Or someone?¦Olhe seu reflexo na cascata do Dojo. O que você vê? Um número? Ou alguém?
+385¦Breathe five times, perfectly. Then come back.¦Respire cinco vezes, perfeito. Depois volte.
+386¦Water doesn't reflect your power. It reflects your calm.¦A água não reflete seu poder. Reflete sua calma.
+387¦I give you a name: Serene Soul. Use it when you need it.¦Te dou um nome: Alma Serena. Use quando precisar.
+388¦The Ash Alpha¦O Alfa de Cinzas
+389¦Defeat the Ash Alpha (ring 2)¦Derrote o Alfa de Cinzas (anel 2)
+390¦There's a huge wolf leading the pack. They call it the Ash Alpha.¦Tem um lobo enorme guiando a matilha. Chamam de Alfa de Cinzas.
+391¦When it lowers its head, it'll charge in a straight line. Don't stay in front: dodge to the side.¦Quando ele baixar a cabeça, vai investir em linha reta. Não fique na frente: desvie para o lado.
+392¦You did it. Without it, the pack scatters and stops attacking people.¦Você conseguiu. Sem ele, a matilha se dispersa e para de atacar as pessoas.
+393¦Sometimes courage isn't hitting harder. It's reading the other and moving in time.¦Às vezes a coragem não é bater mais forte. É ler o outro e se mover a tempo.
+394¦The first harvest¦A primeira colheita
+395¦Harvest 20 times in the Valley Orchards¦Colha 20 vezes nas Hortas do Vale
+396¦Oh, what a joy to see young people in the valley! My knees won't let me bend down anymore.¦Ai, que alegria ver gente jovem no vale! Meus joelhos já não me deixam abaixar.
+397¦The soil answers to patience, just like your bracelet. Water, wait and harvest twenty times.¦A terra responde à paciência, igual ao seu bracelete. Regue, espere e colha vinte vezes.
+398¦Look at that basket! What you sow with love feeds many.¦Olha só essa cesta! O que se planta com carinho alimenta muitos.
+399¦Come back whenever you like. There's always hot soup here.¦Volte quando quiser. Aqui sempre tem sopa quente.
+400¦What the mist keeps¦O que a névoa guarda
+401¦Get 3 chests out of the Mist Forest and leave alive¦Tire 3 baús da Floresta da Névoa e saia com vida
+402¦That forest wasn't always like this. The mist is lights that lost hope.¦Essa floresta nem sempre foi assim. A névoa são luzes que perderam a esperança.
+403¦Inside are chests left by travelers. If the shadows catch you, you lose what you carry. If you get out, it's yours.¦Lá dentro há baús deixados pelos viajantes. Se as sombras te alcançarem, você perde o que carrega. Se sair, é seu.
+404¦Ranger's rule: fear warns, but it doesn't command.¦Regra do guarda: o medo avisa, mas não manda.
+405¦You got out. And with your hands full.¦Você saiu. E de mãos cheias.
+406¦It's not that you weren't afraid. It's that you walked on anyway. That's bravery.¦Não é que você não tivesse medo. É que caminhou mesmo assim. Isso é coragem.
+407¦The sharing¦A partilha
+408¦A thousand years ago, the Origin Bracelet shattered into a thousand lights.¦Há mil anos, o Bracelete da Origem se partiu em mil luzes.
+409¦Every newborn in Ánima received one. No one received more than anyone else.¦Cada recém-nascido de Ánima recebeu uma. Ninguém recebeu mais que ninguém.
+410¦That's why bracelets answer to what you do, not to who you are.¦Por isso os braceletes respondem ao que você faz, não a quem você é.
+411¦The first contest¦A primeira competição
+412¦The first tournaments were festivals on the summit.¦Os primeiros torneios eram festas no cume.
+413¦People fought for honor and, in the end, winners and losers ate together.¦Lutava-se por honra e, no fim, vencedores e perdedores comiam juntos.
+414¦No one lost anything. They only learned.¦Ninguém perdia nada. Só se aprendia.
+415¦Gold and magic¦O ouro e a magia
+416¦One day someone discovered that magic could become bread, tools and gold.¦Um dia alguém descobriu que a magia podia virar pão, ferramentas e ouro.
+417¦It was a great invention. There was food for everyone.¦Foi uma grande invenção. Houve comida para todos.
+418¦But some began to keep more than they needed.¦Mas alguns começaram a guardar mais do que precisavam.
+419¦The Echoes¦Os Ecos
+420¦When someone abandons their power out of fear or sadness, an Echo remains.¦Quando alguém abandona seu poder por medo ou tristeza, fica um Eco.
+421¦Echoes aren't evil: they're lost. They're looking for who they used to be.¦Os Ecos não são maus: estão perdidos. Procuram quem eram.
+422¦Defeating them sets them free. That's why they shine as they vanish.¦Derrotá-los os liberta. Por isso brilham ao desaparecer.
+423¦The boy without light¦O menino sem luz
+424¦One night a baby was born without a bracelet. His name was Vant.¦Uma noite nasceu um bebê sem bracelete. Seu nome era Vant.
+425¦The other families kept their children away from him, as if he were contagious.¦As outras famílias afastavam os filhos dele, como se fosse contagioso.
+426¦Vant learned to smile without the smile reaching his eyes.¦Vant aprendeu a sorrir sem que o sorriso chegasse aos olhos.
+427¦The rule of a hundred¦A regra dos cem
+428¦As an adult, Vant offered the Council a grand tournament: a hundred enter, one wins.¦Já adulto, Vant ofereceu ao Conselho um torneio grandioso: cem entram, um vence.
+429¦Everyone applauded. No one read the fine print:¦Todos aplaudiram. Ninguém leu as letras miúdas:
+430¦“Lost power shall be kept by the Host”.¦“O poder perdido será guardado pelo Anfitrião”.
+431¦What goes untold¦O que não se conta
+432¦In his box, Vant keeps jars of light with handwritten names.¦No camarote, Vant guarda frascos de luz com nomes escritos à mão.
+433¦Each jar is a piece of someone who trusted him.¦Cada frasco é um pedaço de alguém que confiou nele.
+434¦Sometimes, at night, he talks to them. He asks for forgiveness. And starts over.¦Às vezes, à noite, ele fala com eles. Pede perdão. E recomeça.
+435¦Red Flame Clan¦Clã Chama Vermelha
+436¦Strength and courage. +5% when training Strength.¦Força e coragem. +5% ao treinar Força.
+437¦Green Wind Clan¦Clã Vento Verde
+438¦Technique and exploration. +5% when training Technique.¦Técnica e exploração. +5% ao treinar Técnica.
+439¦Blue Tide Clan¦Clã Maré Azul
+440¦Spirit and trade. +5% when training Spirit and +5% business gold.¦Espírito e comércio. +5% ao treinar Espírito e +5% de ouro do negócio.
+441¦Dojo Week¦Semana do Dojo
+442¦Training yields +25%.¦Treinar rende +25%.
+443¦Forge Fair¦Feira da Forja
+444¦Your business makes +25% gold.¦Seu negócio produz +25% de ouro.
+445¦Moon of Echoes¦Lua dos Ecos
+446¦Defeating enemies gives +25% power and double sparks.¦Derrotar inimigos dá +25% de poder e faíscas em dobro.
+447¦Friendship Week¦Semana da Amizade
+448¦Friendship grows twice as fast and clan points count double.¦A amizade cresce em dobro e os pontos de clã valem o dobro.
+449¦Iron fist¦Punho de ferro
+450¦Train 500 times¦Treine 500 vezes
+451¦Echo Hunter¦Caçador de Ecos
+452¦Defeat 100 enemies¦Derrote 100 inimigos
+453¦A thousand battles¦Mil batalhas
+454¦Defeat 1,000 enemies¦Derrote 1.000 inimigos
+455¦First Night¦Primeira Noite
+456¦Play your first tournament¦Jogue seu primeiro torneio
+457¦Eclipse Veteran¦Veterano do Eclipse
+458¦Play 10 tournaments¦Jogue 10 torneios
+459¦Win a tournament¦Vença um torneio
+460¦First million¦Primeiro milhão
+461¦Earn 1 M gold in total¦Ganhe 1 M de ouro no total
+462¦Good company¦Boa companhia
+463¦Have 5 friends¦Tenha 5 amigos
+464¦Archaeology¦Arqueologia
+465¦Find 3 fragments¦Encontre 3 fragmentos
+466¦Guardian¦Guardião
+467¦Complete the Codex¦Complete o Códice
+468¦Good person¦Boa pessoa
+469¦Complete 4 side quests¦Complete 4 missões secundárias

@@ -387,6 +387,7 @@ var PANELS = {
       h += '<h2 class="mega">Ajustes</h2><p class="m">' + esc(ED.name) + ' · v' + ED.ver + (ED.ver !== ED.core ? ' · reglas ' + ED.core : '') + '</p><div class="list">' + item('🔊', 'Sonido', 'Efectos sintetizados', bt('cfg', 'snd', on('snd'))) + item('🎵', 'Música', 'Melodías por zona', bt('cfg', 'mus', on('mus'))) + item('📱', 'Calidad alta', 'Desactívala en celulares modestos', bt('cfg', 'q', on('q'))) + item('📳', 'Vibración', 'En golpes y daño', bt('cfg', 'vib', on('vib'))) + item('🔠', 'Texto grande', 'Diálogos, misiones y avisos más grandes', bt('cfg', 'big', on('big'))) + item('🕊️', 'Modo calma', 'Sin destellos ni sacudidas de pantalla (fotosensibilidad)', bt('cfg', 'calm', on('calm'))) + '</div>';
       if (ANIMA) { h += '<div class="spaced gold" style="margin:14px 0 6px">Dificultad</div><div class="list">' + DIFS.map(function (d, i) { return item(['🌱', '⚔', '🔥'][i], d.n, d.d, S.cfg.dif === i ? '<span class="tag ok">Activa</span>' : bt('dif', i, 'Elegir', undefined, '', 'pap')); }).join('') + '</div><div class="spaced gold" style="margin:14px 0 6px">Tu sesión</div>' + sessHTML(); }
       h += '<div class="spaced gold" style="margin:14px 0 6px">Tu partida</div><div class="row">' + (ANIMA ? bt('fromOrig', '', '⇄ Traer de la Original', undefined, '', 'blk') : '') + bt('exp', '', '⬇ Exportar partida', undefined, '', 'tea') + bt('imp', '', '⬆ Importar', undefined, '', 'pap') + bt('reset', '', 'Borrar partida', undefined, '', 'red') + '</div><p class="m">Se guarda sola en este dispositivo. Exporta un archivo para respaldarla o pasarla a otro teléfono.</p><p class="pag">Versión ' + C.VERSION + '</p>';
+      h += '<div class="spaced gold" style="margin:14px 0 6px">Idioma · Language</div>' + idiomas();
       var mm = med(S); h += '<div class="spaced gold" style="margin:14px 0 6px">Medición de la beta</div><p class="m">Se guarda solo en este equipo, sin tu nombre ni ningún dato tuyo, y nunca sale de aquí. Si estás probando el juego, copia el código y envíaselo al autor si quieres.</p>' + (mm ? '<div class="film">' + esc(C.medCode(mm, ED.id)) + '</div>' : '') + '<div class="row">' + bt('medCopy', '', '📋 Copiar código', undefined, '', 'pap') + '</div>';
       return h;
     }
@@ -451,6 +452,8 @@ function showResults(res, cb) { res.cb = cb; sfx(res.rank <= 10 ? 'win' : 'ko');
 function cinematic(t, s, cb) { openPanel('cine', { t: t, s: s, cb: cb }); }
 
 /* ---------- guardado ---------- */
+/* Idiomas: cada idioma es su propia página (/, /en/, /pt/) con la misma partida. */
+function idiomas() { var L = ED.langs || {}, n = { es: 'Español', en: 'English', pt: 'Português' }; return '<nav class="langs" aria-label="Idioma · Language">' + ['es', 'en', 'pt'].map(function (k) { return k === ED.lang ? '<b>' + n[k] + '</b>' : L[k] ? '<a href="' + L[k] + '" hreflang="' + k + '" lang="' + k + '">' + n[k] + '</a>' : ''; }).join(' · ') + '</nav>'; }
 var MKEY = 'bdp.med' + (ED.save || '');
 function med(s) { try { var m = null; try { m = JSON.parse(localStorage.getItem(MKEY)); } catch (e) { } m = C.medNote(m, s, Date.now(), '2d'); localStorage.setItem(MKEY, JSON.stringify(m)); return m; } catch (e) { return null; } }
 function save() { if (!S) return; med(S); S.last = Date.now(); if (P && mode === 'world') S.hp = P.hp; try { localStorage.setItem(SKEY, C.serialize(S)); } catch (e) { } }
@@ -677,7 +680,7 @@ function coverHTML(st) {
     '<div class="ctag">Entrena. Forja.<br>Sobrevive a la Noche.</div><div class="cbtns">' +
     (st ? '<button class="btn red" id="cvCont">Continuar · ' + esc(st.name) + ' · ⚡' + C.fmt(C.poder(st)) + '</button>' : '') +
     '<button class="btn" id="cvNew">' + (st ? 'Nueva partida' : '¡Jugar!') + '</button><button class="btn pap" id="cvImp">Importar partida</button><a class="btn tea" id="cv3d" href="3d/index.html">Probar en 3D (beta)</a>' +
-    '<button class="btn blk" id="cvInst" hidden>Instalar app</button></div></div>' +
+    '<button class="btn blk" id="cvInst" hidden>Instalar app</button></div>' + idiomas() + '</div>' +
     '<div class="cfoot"><div class="mega">Revista de aventuras de Ánima</div><div class="adv">Para<b>7 a 25</b>años</div></div>';
 }
 function showCover(st) {

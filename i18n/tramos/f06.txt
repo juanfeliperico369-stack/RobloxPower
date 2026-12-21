@@ -1,0 +1,175 @@
+10¦combo x20!!¦combo x20!!
+102¦never¦nunca
+120¦Story ·¦História ·
+121¦Act¦Ato
+122¦Epilogue¦Epílogo
+123¦Side quests¦Secundárias
+124¦Completed¦Completada
+125¦· go back to¦· volte a
+126¦Story completed¦História completada
+127¦Near other players, open 💬 and say «Friends?». Up to 2 friends can join your group: they follow you and fight with you in the Broken Lands. Every 25 friendship they give you 3 ◆.¦Perto de outros jogadores, abra 💬 e diga «Amigos?». Até 2 amigos podem ir no seu grupo: eles te seguem e lutam com você nas Terras Partidas. A cada 25 de amizade te dão 3 ◆.
+128¦You don't have friends yet. Go to the Square and say hi!¦Você ainda não tem amigos. Vá à Praça e diga oi!
+129¦· in your group¦· no seu grupo
+130¦· friendship¦· amizade
+131¦Remove¦Tirar
+132¦Invite¦Convidar
+133¦· each achievement gives gems only once.¦· cada conquista dá gemas uma única vez.
+134¦· achieved!¦· conseguida!
+135¦Fragments of the Origin Bracelet:¦Fragmentos do Bracelete da Origem:
+136¦. Look for beams of blue light in the zones.¦. Procure feixes de luz azul nas zonas.
+137¦Not found yet · somewhere in¦Ainda não encontrado · em algum lugar de
+138¦Yes¦Sim
+139¦No¦Não
+140¦· rules¦· regras
+141¦Sound¦Som
+142¦Synthesized effects¦Efeitos sintetizados
+143¦Music¦Música
+144¦Melodies for each zone¦Melodias por zona
+145¦High quality¦Qualidade alta
+146¦Turn it off on modest phones¦Desative em celulares modestos
+147¦Vibration¦Vibração
+148¦On hits and damage¦Em golpes e dano
+149¦Large text¦Texto grande
+150¦Bigger dialogues, quests and notices¦Diálogos, missões e avisos maiores
+151¦Calm mode¦Modo calmo
+152¦No flashes or screen shake (photosensitivity)¦Sem lampejos nem tremor de tela (fotossensibilidade)
+153¦Difficulty¦Dificuldade
+154¦Active¦Ativa
+155¦Your session¦Sua sessão
+156¦Your save¦Sua partida
+157¦⇄ Bring from the Original¦⇄ Trazer da Original
+158¦⬇ Export save¦⬇ Exportar partida
+159¦⬆ Import¦⬆ Importar
+160¦Delete save¦Apagar partida
+161¦It saves itself on this device. Export a file to back it up or move it to another phone.¦Salva sozinha neste dispositivo. Exporte um arquivo para fazer backup ou passar para outro celular.
+162¦Version¦Versão
+163¦Beta measurement¦Medição da beta
+164¦Stored only on this device, without your name or any data about you, and it never leaves here. If you're testing the game, copy the code and send it to the author if you want.¦Fica guardada só neste aparelho, sem seu nome nem nenhum dado seu, e nunca sai daqui. Se você está testando o jogo, copie o código e envie ao autor se quiser.
+165¦📋 Copy code¦📋 Copiar código
+166¦How to play¦Como jogar
+167¦MOVE: joystick (left) or WASD · HIT: ⚔ or J/space · POWER: K · DODGE: » or L/shift · INTERACT: yellow button or E · MENU: M¦MOVER: joystick (esquerda) ou WASD · GOLPE: ⚔ ou J/espaço · PODER: K · ESQUIVA: » ou L/shift · INTERAGIR: botão amarelo ou E · MENU: M
+168¦Power¦Poder
+169¦= (Strength + Technique + Spirit) × bracelet × legacy.¦= (Força + Técnica + Espírito) × bracelete × legado.
+171¦: train with rhythm (bag), precision (katas) and calm (4-4 breathing).¦: treine com ritmo (saco), precisão (katas) e calma (respiração 4-4).
+172¦Forge¦Forja
+173¦: your business makes gold. Spirit multiplies production. Gold buys elixirs, gear and bracelets.¦: seu negócio produz ouro. O Espírito multiplica a produção. O ouro compra elixires, equipamento e braceletes.
+174¦: 3 difficulty rings. Defeating enemies gives power, gold and sparks. Dodge the red circles.¦: 3 anéis de dificuldade. Derrotar inimigos dá poder, ouro e faíscas. Desvie dos círculos vermelhos.
+175¦(northwest of the Square): your home. Furniture = comfort (faster energy), wardrobe, pets and friends' visits.¦(noroeste da Praça): sua casa. Móveis = conforto (energia mais rápida), armário, mascotes e visitas de amigos.
+176¦Leagues¦Ligas
+177¦: Bronze, Silver, Gold and Legends. Higher = stronger rivals and bigger rewards. The tournament has 3 phases: the Night, the Closing Ring and the duels.¦: Bronze, Prata, Ouro e Lendas. Mais alta = rivais mais fortes e mais prêmio. O torneio tem 3 fases: a Noite, o Cerco e os duelos.
+178¦Martial arts¦Artes marciais
+179¦: learn styles with Master Ren (Tiger, Crane, Dragon). Each bracelet gains mastery as you use it.¦: aprenda estilos com a Mestra Ren (Tigre, Garça, Dragão). Cada bracelete ganha maestria com o uso.
+180¦(north of the Forge): tycoon farm. Tap to water, harvest and hire helpers.¦(ao norte da Forja): fazenda tycoon. Toque para regar, colha e contrate ajudantes.
+181¦(south of the Broken Lands): horror zone. Your lantern runs down; chests are only yours if you get out alive.¦(ao sul das Terras Partidas): zona de terror. Sua lanterna se gasta; os baús só são seus se você sair com vida.
+182¦Elements¦Elementos
+183¦: 🔥 Fire > 🌀 Wind > ⛰️ Earth > ⚡ Lightning > 💧 Water > 🔥 Fire (×1.25 damage to the one you beat, ×0.8 to the one that beats you). 🌑 Shadow and ✨ Light deal ×1.25 to each other. Before each duel you can switch bracelets.¦: 🔥 Fogo > 🌀 Vento > ⛰️ Terra > ⚡ Raio > 💧 Água > 🔥 Fogo (×1.25 de dano a quem você vence, ×0.8 a quem te vence). 🌑 Sombra e ✨ Luz causam ×1.25 entre si. Antes de cada duelo você pode trocar de bracelete.
+184¦: 7 Origin fragments hidden (beams of blue light). Each one tells part of Ánima's story.¦: 7 fragmentos da Origem escondidos (feixes de luz azul). Cada um conta parte da história de Ánima.
+185¦Tournament¦Torneio
+186¦: you lose a % of power equal to your place. 25% comes back as Legacy. Bracelets, gear and business are never lost.¦: você perde o % de poder igual à sua posição. 25% volta como Legado. Braceletes, equipamento e negócio nunca se perdem.
+187¦Play calmly, take breaks and treat others well. Power doesn't define your worth.¦Jogue com calma, faça pausas e trate bem os outros. O poder não define seu valor.
+188¦+40 energy 🥖¦+40 de energia 🥖
+189¦Bracelet upgraded!¦Bracelete melhorado!
+190¦You're short on resources¦Faltam recursos
+191¦Already maxed out¦Já está no máximo
+192¦New bracelet of¦Novo bracelete de
+193¦Unlocks with the story¦Desbloqueia com a história
+194¦Bought!¦Comprado!
+195¦Not enough gems¦Gemas insuficientes
+196¦You already have it¦Você já tem
+197¦Not available¦Não disponível
+198¦+3 ◆ and gold¦+3 ◆ e ouro
+199¦You learned¦Você aprendeu o
+200¦is now in your home¦já está na sua casa
+201¦Difficulty:¦Dificuldade:
+202¦There's no Original edition save on this device¦Não há partida da edição Original neste dispositivo
+203¦Bring the save of¦Trazer a partida de
+204¦) from the Original edition? It replaces the Ánima save on this device; the Original isn't touched.¦) da edição Original? Substitui a de Ánima neste dispositivo; a Original não é alterada.
+205¦Welcome to the¦Boas-vindas ao
+206¦You can only switch clans once every 24 h¦Você só pode trocar de clã uma vez a cada 24 h
+207¦New plot! 🌱¦Nova parcela! 🌱
+208¦Fertilizer upgraded! 🧪¦Adubo melhorado! 🧪
+209¦New helper! 👩‍🌾¦Novo ajudante! 👩‍🌾
+210¦GUARDIAN OF THE ORIGIN!¦GUARDIÃO DA ORIGEM!
+211¦You completed the Codex¦Você completou o Códice
+212¦It's yours! You're wearing it now¦É seu! Você já está usando
+213¦THE END¦FIM
+214¦joins your group 🤝¦entra no seu grupo 🤝
+215¦left the group¦saiu do grupo
+216¦Code copied. Send it only if you want to.¦Código copiado. Envie só se quiser.
+217¦Press and hold the code above to copy it¦Mantenha pressionado o código acima para copiá-lo
+218¦Delete your save? Export it first if you want to keep it.¦Apagar sua partida? Exporte antes se quiser guardá-la.
+219¦Are you sure? This can't be undone.¦Tem certeza? Não dá para desfazer.
+221¦Save exported:¦Partida exportada:
+222¦File too large (max. 512 KB)¦Arquivo grande demais (máx. 512 KB)
+223¦Invalid file¦Arquivo inválido
+224¦Replace the current save with the one of¦Substituir a partida atual pela de
+225¦Strength Bag¦Saco de Força
+226¦Hit with RHYTHM (3–6 hits/s). Spamming without technique yields less.¦Bata com RITMO (3–6 golpes/s). Spammar sem técnica rende menos.
+227¦Hit!¦Golpe!
+228¦Technique Katas¦Katas de Técnica
+229¦Tap when the ring matches the circle. Streaks = harder and bigger rewards.¦Toque quando o anel coincidir com o círculo. Sequências = mais difícil e mais prêmio.
+230¦Now!¦Agora!
+231¦HOLD to breathe in 4 s · RELEASE to breathe out 4 s. Restores energy.¦SEGURE para inspirar 4 s · SOLTE para expirar 4 s. Recupera energia.
+232¦Hold¦Segure
+233¦Anvil¦Bigorna
+234¦Hit the anvil to forge coins.¦Bata na bigorna para forjar moedas.
+235¦Hammer!¦Martelo!
+236¦Fishing at the Fountain¦Pesca na Fonte
+237¦Cast when the bar is high · wait for the bite (not before!) · HOLD to raise the green zone and keep the fish inside.¦Lance quando a barra estiver no alto · espere a fisgada (não antes!) · SEGURE para subir a zona verde e manter o peixe dentro.
+238¦Cast!¦Lançar!
+239¦Bakery Kitchen¦Cozinha da Padaria
+240¦Look at the recipe and repeat it by tapping the ingredients in the same order. Each round: gold and energy.¦Veja a receita e repita tocando os ingredientes na mesma ordem. Cada rodada: ouro e energia.
+241¦See recipe¦Ver receita
+242¦Session: +¦Sessão: +
+243¦STR¦FOR
+244¦TEC¦TÉC
+245¦SPI¦ESP
+246¦Watching…¦Olhando…
+247¦Waiting…¦Esperando…
+248¦PERFECT CAST!¦LANÇAMENTO PERFEITO!
+249¦Cast¦Lançado
+250¦Too soon! The fish got scared¦Cedo demais! O peixe se assustou
+251¦HOLD¦SEGURE
+252¦Again¦De novo
+253¦It burned! Recipe for¦Queimou! Receita de
+254¦Round¦Rodada
+255¦Next recipe¦Próxima receita
+256¦NO ENERGY · meditate or eat bread¦SEM ENERGIA · medite ou coma pão
+257¦No energy. Meditate at the waterfall (it gives energy back) or eat bread at the Forge.¦Sem energia. Medite na cascata (devolve energia) ou coma pão na Forja.
+258¦PERFECT RHYTHM ×1.25¦RITMO PERFEITO ×1.25
+259¦NO TECHNIQUE ×0.6¦SEM TÉCNICA ×0.6
+260¦GOOD¦BOM
+261¦COMBO ×¦COMBO ×
+262¦NO ENERGY¦SEM ENERGIA
+263¦PERFECT!¦PERFEITO!
+264¦MISS¦ERROU
+265¦PERFECT BREATH¦RESPIRAÇÃO PERFEITA
+266¦BREATH¦RESPIRAÇÃO
+267¦SPI · +12 ⚡¦ESP · +12 ⚡
+268¦LATE¦TARDE
+269¦PULL!¦PUXE!
+270¦It got away… tap as soon as it bites!¦Escapou… toque assim que fisgar!
+271¦The fish broke the line¦O peixe arrebentou a linha
+272¦Your turn!¦Sua vez!
+273¦RHYTHM¦RITMO
+274¦hits/s¦golpes/s
+275¦STREAK ×¦SEQUÊNCIA ×
+276¦BREATHE IN ·¦INSPIRE ·
+277¦BREATHE OUT ·¦EXPIRE ·
+278¦HOLD TO BREATHE IN¦SEGURE PARA INSPIRAR
+280¦Breathing slowly calms you outside the game too.¦Respirar devagar também te acalma fora do jogo.
+281¦STRENGTH¦FORÇA
+282¦COLLECTION¦COLEÇÃO
+283¦WATCH THE RECIPE…¦VEJA A RECEITA…
+284¦REPEAT ·¦REPITA ·
+285¦TAP «AGAIN»¦TOQUE «DE NOVO»
+286¦RECIPE¦RECEITA
+289¦Ánima Edition · v¦Edição Ánima · v
+290¦Edition No. 1 · Ánima¦Edição Nº 1 · Ánima
+291¦Works offline¦Funciona sem internet
+292¦Action RPG · Comic & anime · Tycoon · Survival tournament¦RPG de ação · Quadrinhos & anime · Tycoon · Torneio de sobrevivência
+296¦What is your power worth?¦Quanto vale o seu poder?
+297¦Train. Forge.¦Treine. Forje.
+298¦Survive the Night.¦Sobreviva à Noite.
+299¦Continue ·¦Continuar ·
+300¦New game¦Novo jogo

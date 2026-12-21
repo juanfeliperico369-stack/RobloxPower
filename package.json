@@ -1,6 +1,6 @@
 {
   "name": "brazaletes-del-poder",
-  "version": "0.13.1",
+  "version": "0.14.0",
   "private": true,
   "license": "SEE LICENSE IN LICENSE",
   "description": "Brazaletes del Poder (Original) y Brazalete del Poder: Ánima · juego HTML offline + PWA + Android + núcleo Luau para Roblox",
@@ -8,7 +8,7 @@
     "build": "node tools/build.js",
     "check": "node tools/check.js",
     "sim": "node tools/sim.js",
-    "bot": "node tools/bot.js 3 original && node tools/bot.js 3 anima && node tools/bot3d.js original && node tools/bot3d.js anima",
+    "bot": "node tools/bot.js 3 original && node tools/bot.js 3 anima && node tools/bot3d.js original && node tools/bot3d.js anima && node tools/bot-idiomas.js",
     "verify": "node tools/verify.js",
     "docs": "node tools/biblia.js && node tools/evidencia.js",
     "mercado": "node tools/mercado.js",

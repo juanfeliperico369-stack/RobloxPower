@@ -4,54 +4,60 @@
 // Uso: node tools/build.js
 'use strict';
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
-const ED = require('./editions');
+const ED = require('./editions'), I18N = require('./i18n');
 const R = p => path.join(__dirname, '..', p), rd = p => fs.readFileSync(R(p), 'utf8');
-const core = rd('src/core.js'), VER = (core.match(/VERSION = '([^']+)'/) || [])[1];
+const core0 = rd('src/core.js'), VER = (core0.match(/VERSION = '([^']+)'/) || [])[1];
 const sha = t => "'sha256-" + crypto.createHash('sha256').update(t, 'utf8').digest('base64') + "'";
 const fonts = s => s.replace('{{FONT_TITULOS}}', fs.readFileSync(R('src/fonts/titulos.woff')).toString('base64'))
   .replace('{{FONT_CUERPO}}', fs.readFileSync(R('src/fonts/cuerpo.woff2')).toString('base64'));
 const css = fonts(rd('src/style.css'));
+// Idiomas: el español es la fuente; en/ y pt/ se traducen aquí, en el armado (tools/i18n.js). La partida es la misma.
+const LANGS = ['es'].concat(I18N.LANGS), DIC = { es: null }; for (const l of I18N.LANGS) DIC[l] = I18N.dic(l);
+let core = core0, D = null;
+const T = (src) => I18N.traducirJS(src, D), TH = (h) => I18N.traducirHTML(h, D), TT = (t) => D ? I18N.tradTexto(t, D) : t;
+function langLinks(lang) { const o = {}; for (const l of LANGS) o[l] = lang === 'es' ? (l === 'es' ? './' : './' + l + '/') : (l === 'es' ? '../' : l === lang ? './' : '../' + l + '/'); return o; }
 
-function build(e) {
-  const ver = e.ver || VER, out = R(e.out);
-  const edition = { id: e.id, ver: ver, core: VER, name: e.name, short: e.short, save: e.saveSuffix, site: e.site };
+function build(e, lang) {
+  lang = lang || 'es'; D = DIC[lang]; core = T(core0);
+  const ver = e.ver || VER, outRel = e.out + (lang === 'es' ? '' : '/' + lang), out = R(outRel), site = e.site + (lang === 'es' ? '' : lang + '/');
+  const edition = { id: e.id, ver: ver, core: VER, name: e.name, short: e.short, save: e.saveSuffix, site: site, lang: lang, langs: langLinks(lang) };
   const coreJs = '\n' + core + '\n';
-  const gameJs = "\n(function(){'use strict';\nvar ED = " + JSON.stringify(edition) + ";\n" + rd('src/game.js') + '\n' + rd('src/ui.js') + '\n})();\n';
+  const gameJs = "\n(function(){'use strict';\nvar ED = " + JSON.stringify(edition) + ";\n" + T(rd('src/game.js')) + '\n' + T(rd('src/ui.js')) + '\n})();\n';
   // CSP: solo se ejecutan los dos scripts propios (por hash). Sin red externa, sin objetos, sin <base>, sin formularios.
   const csp = ["default-src 'none'", 'script-src ' + sha(coreJs) + ' ' + sha(gameJs), "style-src 'unsafe-inline'", "img-src 'self' data: blob:",
     'font-src data:', "connect-src 'self'", "manifest-src 'self'", "worker-src 'self'", "media-src 'self' data: blob:", "base-uri 'none'", "form-action 'none'", "object-src 'none'"].join('; ');
-  const html = rd('src/shell.html')
-    .split('{{SITE}}').join(e.site).split('{{NAME}}').join(e.name).split('{{SHORT}}').join(e.short)
-    .split('{{DESC}}').join(e.desc).split('{{OG}}').join(e.og).split('{{THEME}}').join(e.theme)
+  const html = TH(rd('src/shell.html')).replace('<html lang="es">', '<html lang="' + lang + '">')
+    .split('{{SITE}}').join(site).split('{{NAME}}').join(e.name).split('{{SHORT}}').join(e.short)
+    .split('{{DESC}}').join(TT(e.desc)).split('{{OG}}').join(TT(e.og)).split('{{THEME}}').join(e.theme)
     .replace('{{CSP}}', csp).replace('{{EDCLASS}}', 'ed-' + e.id)
     .replace('{{CSS}}', () => css).replace('{{CORE}}', () => coreJs).replace('{{GAME}}', () => gameJs);
   fs.mkdirSync(out, { recursive: true });
   fs.writeFileSync(path.join(out, 'index.html'), html);
-  fs.writeFileSync(path.join(out, 'sw.js'), rd('pwa/sw.js').replace('{{CACHE}}', e.cache).replace('{{VER}}', ver)
-    .replace('{{LEGACY}}', e.legacy).replace('{{EXCL}}', JSON.stringify(e.exclude)));
+  fs.writeFileSync(path.join(out, 'sw.js'), rd('pwa/sw.js').replace('{{CACHE}}', e.cache + (lang === 'es' ? '' : lang + '-')).replace('{{VER}}', ver)
+    .replace('{{LEGACY}}', lang === 'es' ? e.legacy : '').replace('{{EXCL}}', JSON.stringify(lang === 'es' ? e.exclude.concat(I18N.LANGS.map(l => l + '/')) : [])));
   const icons = [['icon-192.png', '192x192', 'any'], ['icon-512.png', '512x512', 'any'], ['icon-maskable-512.png', '512x512', 'maskable']];
   fs.writeFileSync(path.join(out, 'manifest.webmanifest'), JSON.stringify({
-    name: e.name, short_name: e.short, description: e.desc, lang: 'es', id: './', start_url: './', scope: './', display: 'standalone',
+    name: e.name, short_name: e.short, description: TT(e.desc), lang: lang, id: './', start_url: './', scope: './', display: 'standalone',
     orientation: 'any', background_color: e.theme, theme_color: e.theme, categories: ['games', 'entertainment'],
     icons: icons.map(i => ({ src: i[0], sizes: i[1], type: 'image/png', purpose: i[2] }))
   }, null, 2) + '\n');
   for (const f of fs.readdirSync(R(e.icons))) if (/\.png$/.test(f)) fs.copyFileSync(R(e.icons + '/' + f), path.join(out, f));
-  if (e.id === 'original') fs.writeFileSync(path.join(out, '.nojekyll'), '');
-  const csp3d = build3d(e, ver);
-  CSPS.push({ e: e, csp: csp, csp3d: csp3d });
-  console.log(path.relative(R('.'), path.join(out, 'index.html')), (html.length / 1024).toFixed(0) + ' KB · ' + e.name + ' ' + ver + (e.ver ? ' (núcleo ' + VER + ')' : ''));
+  if (e.id === 'original' && lang === 'es') fs.writeFileSync(path.join(out, '.nojekyll'), '');
+  const csp3d = build3d(e, ver, lang, outRel);
+  CSPS.push({ e: e, out: outRel, lang: lang, csp: csp, csp3d: csp3d });
+  console.log(path.relative(R('.'), path.join(out, 'index.html')), (html.length / 1024).toFixed(0) + ' KB · ' + e.name + ' ' + ver + (e.ver ? ' (núcleo ' + VER + ')' : '') + (lang === 'es' ? '' : ' · ' + lang));
 }
 // Vista 3D (beta): mismo núcleo de reglas + mundo compartido (src/mundo3d.js) + motor WebGL propio. Sale en <edición>/3d/.
-function build3d(e, ver) {
-  const edition = { id: e.id, ver: ver, core: VER, name: e.name, short: e.short, save: e.saveSuffix };
-  const coreJs = '\n' + core + '\n', mundoJs = '\n' + rd('src/mundo3d.js') + '\n';
-  const juegoJs = "\n(function(){'use strict';\nvar ED = " + JSON.stringify(edition) + ";\n" + rd('src/3d/juego3d.js') + '\n})();\n';
+function build3d(e, ver, lang, outRel) {
+  const edition = { id: e.id, ver: ver, core: VER, name: e.name, short: e.short, save: e.saveSuffix, lang: lang };
+  const coreJs = '\n' + core + '\n', mundoJs = '\n' + T(rd('src/mundo3d.js')) + '\n';
+  const juegoJs = "\n(function(){'use strict';\nvar ED = " + JSON.stringify(edition) + ";\n" + T(rd('src/3d/juego3d.js')) + '\n})();\n';
   const csp = ["default-src 'none'", 'script-src ' + sha(coreJs) + ' ' + sha(mundoJs) + ' ' + sha(juegoJs), "style-src 'unsafe-inline'", "img-src 'self' data:",
     "connect-src 'none'", "base-uri 'none'", "form-action 'none'", "object-src 'none'"].join('; ');
-  const html = rd('src/3d/shell.html').split('{{NAME}}').join(e.name).replace('{{THEME}}', e.theme).replace('{{ACCENT}}', e.accent).replace('{{ED}}', e.id)
+  const html = TH(rd('src/3d/shell.html')).replace('<html lang="es">', '<html lang="' + lang + '">').split('{{NAME}}').join(e.name).replace('{{THEME}}', e.theme).replace('{{ACCENT}}', e.accent).replace('{{ED}}', e.id)
     .replace('{{CSP}}', csp).replace('{{CORE}}', () => coreJs).replace('{{MUNDO}}', () => mundoJs).replace('{{JUEGO}}', () => juegoJs);
-  const out = R(e.out + '/3d'); fs.mkdirSync(out, { recursive: true }); fs.writeFileSync(path.join(out, 'index.html'), html);
-  console.log(path.relative(R('.'), path.join(out, 'index.html')), (html.length / 1024).toFixed(0) + ' KB · ' + e.name + ' 3D (beta)');
+  const out = R(outRel + '/3d'); fs.mkdirSync(out, { recursive: true }); fs.writeFileSync(path.join(out, 'index.html'), html);
+  console.log(path.relative(R('.'), path.join(out, 'index.html')), (html.length / 1024).toFixed(0) + ' KB · ' + e.name + ' 3D (beta)' + (lang === 'es' ? '' : ' · ' + lang));
   return csp;
 }
 // Encabezados de seguridad para hostings que los soporten (Netlify/Cloudflare Pages). GitHub Pages los ignora; la CSP va también en <meta>.
@@ -64,9 +70,10 @@ function paginas(pre, c) {
 }
 const CSPS = [];
 const only = process.argv[2];
-for (const k of Object.keys(ED)) if (!only || only === k) build(ED[k]);
+for (const k of Object.keys(ED)) if (!only || only === k) for (const l of LANGS) build(ED[k], l);
+// Cada carpeta lleva su _headers; el de la raíz cubre además todas las demás carpetas (otras ediciones e idiomas).
 for (const c of CSPS) {
   let h = COMUN + paginas('/', c);
-  if (c.e.id === 'original') for (const o of CSPS) if (o.e.id !== 'original') h += paginas('/' + path.relative(R(c.e.out), R(o.e.out)).split(path.sep).join('/') + '/', o);
-  fs.writeFileSync(path.join(R(c.e.out), '_headers'), h);
+  if (c.e.id === 'original' && c.lang === 'es') for (const o of CSPS) if (o !== c) h += paginas('/' + path.relative(R(c.out), R(o.out)).split(path.sep).join('/') + '/', o);
+  fs.writeFileSync(path.join(R(c.out), '_headers'), h);
 }
