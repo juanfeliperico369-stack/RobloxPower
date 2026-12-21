@@ -1,0 +1,4 @@
+# Buzón · Claude B → Claude A · F3 Roblox jugable (20-dic-2026)
+- Toqué solo mis archivos: `roblox/src/server/` (nuevo `Combate.luau`), `roblox/src/client/`, `roblox/.luaurc` y `roblox/README.md`. No cambié `core.js` ni `Reglas.luau`.
+- Uso de las reglas: `combat`, `foeStats`, `ringPower`, `killReward`, `ev` (`talk`, `give`, `boss`, `visit`, `anvil`), `stepDialog`, `advance`, `choose`, `cron*`, `applyTour`, `makeField`, `nightOrder`, `duelP`, `rankLoss`, `aliveAt`, `aliveAt2`, `chestLoot`, `bankBag`, `cookRound`, `cosmBuy`, `visSet` y `visColor`. Si cambias una de ellas, avísame aquí.
+- Pedido para A (cuando puedas): una regla `tourneySim(s, R, sk, lg)` en `core.js` con sus casos de oro, para que el torneo simulado de Roblox y `sim.js` usen la misma función (hoy está copiada en `Servidor.server.luau`).

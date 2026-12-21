@@ -7,8 +7,8 @@
 	  y corrección de color de cómic. Los techos son conos escalonados (el mismo cono de la web, en 3 pisos).
 	- Las estaciones son ProximityPrompt con atributos (Estacion, Tipo, Act). El servidor (Servidor.server.luau)
 	  es quien aplica las reglas cuando se activan; el cliente solo muestra los textos.
-	TODO en Studio: Ecos con combate en el servidor (hitboxes), edificios del tycoon que crecen con s.tyc, NPC con avatar,
-	  cofres y sombras del Bosque simulados en el servidor, cultivo visible por jugador en las parcelas.
+	- Los enemigos y su combate viven en Combate.luau; los cofres del Bosque, en el servidor (bolsa que se cobra al salir vivo).
+	Pendiente en Studio: edificios del tycoon que crecen con s.tyc, NPC con avatar R15 y cultivo visible por jugador.
 ]]
 local RS = game:GetService("ReplicatedStorage")
 local Lighting = game:GetService("Lighting")
@@ -68,9 +68,10 @@ for i, p in M.PIEZAS do
 end
 
 -- estaciones: ProximityPrompt (el servidor decide qué pasa)
-local TEXTO = { entrenar = "Entrenar", oro = "Ganar oro", info = "Hablar", torneo = "Hablar", huerto = "Cuidar el huerto", pesca = "Pescar" }
+local TEXTO = { entrenar = "Entrenar", oro = "Ganar oro", info = "Hablar", torneo = "Hablar", huerto = "Cuidar el huerto", pesca = "Pescar",
+	yunque = "Golpear el yunque", cocina = "Cocinar" }
 for _, e in M.ESTACIONES do
-	if e.k ~= "pelea" and e.k ~= "cofre" and e.k ~= "bosque" then -- cofres y bosque: pendientes de simular en el servidor
+	if e.k ~= "pelea" and e.k ~= "cofre" and e.k ~= "bosque" then -- los cofres salen de M.COFRES (abajo); la pelea es en las Tierras
 		local ancla = parte("Estacion_" .. e.id, Vector3.new(1, 1, 1), CFrame.new(e.x * K, 1.5 * K, e.z * K), "#f0b429", false, grupo(e.zona))
 		ancla.Transparency = 1; ancla.CastShadow = false
 		local pp = Instance.new("ProximityPrompt"); pp.ActionText = TEXTO[e.k] or "Usar"; pp.ObjectText = e.id
@@ -78,6 +79,16 @@ for _, e in M.ESTACIONES do
 		pp:SetAttribute("Estacion", e.id); pp:SetAttribute("Tipo", e.k); pp:SetAttribute("Act", e.act or "")
 		pp.Parent = ancla
 	end
+end
+
+-- cofres del Bosque de la Niebla: el servidor llena la bolsa del jugador; se cobra al salir vivo del Bosque
+for _, c in M.COFRES or {} do
+	local cofre = parte("Cofre" .. c.i, Vector3.new(1.2 * K, 0.9 * K, 0.9 * K), CFrame.new(c.x * K, 0.45 * K, c.z * K), "#8a5a34", true, grupo("bosque"))
+	parte("Cerradura" .. c.i, Vector3.new(0.3 * K, 0.3 * K, 0.1 * K), CFrame.new(c.x * K, 0.55 * K, c.z * K - 0.46 * K), "#f0b429", false, grupo("bosque"))
+	local pp = Instance.new("ProximityPrompt"); pp.ActionText = "Abrir cofre"; pp.ObjectText = ({ "Cofre", "Cofre hondo", "Cofre del fondo" })[c.d + 1] or "Cofre"
+	pp.MaxActivationDistance = 3 * K; pp.RequiresLineOfSight = false; pp.HoldDuration = 0.6
+	pp:SetAttribute("Estacion", "cofre" .. c.i); pp:SetAttribute("Tipo", "cofre"); pp:SetAttribute("Cofre", c.i)
+	pp.Parent = cofre
 end
 
 -- punto de aparición en la Plaza
