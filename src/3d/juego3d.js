@@ -122,7 +122,9 @@ function load() {
     : 'Hola, <b>' + esc(S.name) + '</b>. Es tu misma partida (⚡ ' + C.fmt(C.poder(S)) + '): lo que ganes aquí también vale en el 2D.';
   if (S.cfg && S.cfg.calm) document.body.classList.add('calm');
 }
-function save() { if (VISITA || !S) return; S.last = Date.now(); S.hp = Math.round(PL.hp); try { localStorage.setItem(SKEY, C.serialize(S)); } catch (e) { } }
+var MKEY = 'bdp.med' + (ED.save || '');
+function med(s) { try { var m = null; try { m = JSON.parse(localStorage.getItem(MKEY)); } catch (e) { } localStorage.setItem(MKEY, JSON.stringify(C.medNote(m, s, Date.now(), '3d'))); } catch (e) { } }
+function save() { if (VISITA || !S) return; med(S); S.last = Date.now(); S.hp = Math.round(PL.hp); try { localStorage.setItem(SKEY, C.serialize(S)); } catch (e) { } }
 
 /* ---------------- interfaz ---------------- */
 function toast(t, bad) { var d = document.createElement('div'); d.className = 't' + (bad ? ' bad' : ''); d.textContent = t; $('toasts').appendChild(d); setTimeout(function () { d.remove(); }, 2700); }
@@ -852,7 +854,7 @@ function frame(t) {
   requestAnimationFrame(frame);
 }
 var running = false;
-function start() { $('cover').hidden = true; running = true; questBox(); storyCheck(); if (VISITA) toast('Modo visita: no se guarda'); }
+function start() { $('cover').hidden = true; running = true; if (!VISITA) med(S); questBox(); storyCheck(); if (VISITA) toast('Modo visita: no se guarda'); }
 function boot() {
   if (!gl) { $('cvTxt').textContent = 'Este dispositivo no tiene WebGL: juega la versión 2D, que funciona en todos.'; $('cvGo').hidden = true; return; }
   try { initGL(); } catch (e) { $('cvTxt').textContent = 'No se pudo iniciar el 3D en este dispositivo. Juega la versión 2D.'; $('cvGo').hidden = true; return; }

@@ -1,6 +1,6 @@
 # RELEVO · estado del proyecto para quien continúe (persona o IA)
 
-**Fecha:** 2026-12-21 · **Rama de trabajo:** `claude/lucid-albattani-hnk0pk` (pendiente de unir a `main` con PR; ver §0) · **Versiones:** Original 0.13.0 · Ánima 1.5.0 · reglas 0.13.0.
+**Fecha:** 2026-12-21 · **Rama de trabajo:** `claude/lucid-albattani-hnk0pk` (pendiente de unir a `main` con PR; ver §0) · **Versiones:** Original 0.13.1 · Ánima 1.5.1 · reglas 0.13.1.
 
 > **Plan vigente entre las IA:** `docs/PLAN-UNICO.md` (una fase por IA, partición de archivos, buzón en `docs/buzon/`). Historia, cosméticos y enganches: `docs/HISTORIA-VIVA.md`. Estilo: `docs/ESTILO.md`.
 
@@ -29,6 +29,8 @@
 | Estabilizar el proyecto para los siguientes pasos (20-dic) | En proceso |
 | Plan único con la otra IA, una fase cada una (20-dic) | Completado (`docs/PLAN-UNICO.md`) |
 | Todo el 2D jugable en 3D: secundarias, ranking, clanes, granja y casa (21-dic) | Completado (0.13.0 / Ánima 1.5.0) |
+| F4 web · medición local de la beta (21-dic) | Completado (0.13.1 / Ánima 1.5.1) |
+| F4 web · idiomas EN/PT | No completado (grande: sesión dedicada) |
 | Terminar la historia + mundo que crea historia procedural (20-dic) | Completado (Crónicas de Ánima, 0.10.0) |
 | Elegir cosméticos de pago en Roblox y enganches (20-dic) | Completado (`docs/HISTORIA-VIVA.md` §3–4; la venta en Roblox es F3) |
 | Recopilar la propuesta del autor y hacerla realidad (20-dic) | Completado (`docs/PLAN-UNICO.md` §1) |
@@ -87,6 +89,13 @@
   - el entrenamiento perfecto cuenta para las secundarias.
 - **Pruebas:** bot3d 68/69, bot 2D, check, sim y Roblox 5669/5669.
 - **Nuevas estaciones `casa` y `gato` en `Mundo.luau`:** Claude B debe darles uso en el cliente de Roblox.
+- **0.13.1 · F4 de la web, medición de la beta:**
+  - los mismos 6 pasos que Roblox (`MED`, `medNote`, `medCode` en `core.js`) y los días jugados (D1 y D7);
+  - se guarda solo en el equipo (`bdp.med*`), sin datos personales ni red;
+  - el probador copia su código en Ajustes y se lo envía al autor si quiere;
+  - detalle en `SECURITY.md`.
+- **Idiomas EN/PT de la web:** no están hechos. Son unas 1.500 frases entre `core.js`, `ui.js` y el 3D, y conviene hacerlas con más esfuerzo o en una sesión dedicada.
+- **Prueba intermitente:** `bot.js anima` a veces marca 1 problema por tiempos; al repetirla pasa.
 
 ## 0z. Antes (21-dic-2026) · 0.12.0 / Ánima 1.4.0
 - **El 3D ya no depende del 2D para progresar:** equipo y estilos con Maestra Ren, forja de brazaletes con Don Tobías, tablón diario (con el regalo del día al abrir el 3D) y tienda de gemas, en el menú 3D. Mismas funciones del núcleo (`buyGear`, `styleBuy`, `forgeUp`, `forgeNew`, `dailyCheck`, `dailyClaim`, `shopBuy`).

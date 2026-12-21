@@ -147,6 +147,7 @@ const until = async (p, f, ms) => { const t0 = Date.now(); while (Date.now() - t
   await p.click('#pc [data-a=look][data-v="skin:2"]'); check(await E(() => __bdp3d.S.look.skin === 2), 'cambia su aspecto (setLook)');
   await E(() => { __bdp3d.S.side.gato.s = 2; __bdp3d.openPan('casa'); }); const pb = await p.$('#pc [data-a=pet][data-v=gato]'); if (pb) { await pb.click(); check(await E(() => __bdp3d.S.pet === 'gato'), 'lleva la mascota ganada (setPet)'); }
   await E(() => __bdp3d.closePan());
+  check(await E(() => { const m = JSON.parse(localStorage.getItem(Object.keys(localStorage).find(k => k.startsWith('bdp.med')))); return m.v === 1 && m.via['3d'] === 1 && m.p.personaje === 0 && !/[a-zA-Z]{3,}@/.test(JSON.stringify(m)); }), 'medición local de la beta, sin datos personales');
   // Torneo en 3D: la Noche, el Cerco y los duelos, con applyTour real
   await E(() => { const S = __bdp3d.S; S.stats.fue += 3000; S.stats.tec += 3000; S.stats.esp += 3000; __bdp3d.tp(0, -33.5); });
   await sleep(150); await p.click('#bAct'); await flush(); check(await E(() => __bdp3d.pan === 'tour'), 'el Heraldo abre el Torneo');

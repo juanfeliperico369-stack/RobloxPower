@@ -12,7 +12,7 @@ module.exports = {
     og: '¿Cuánto vale tu poder? Entrena, forja, sobrevive a la Noche y conquista el Torneo Mundial.'
   },
   anima: {
-    id: 'anima', ver: '1.5.0', out: 'dist/anima', site: BASE + 'anima/', icons: 'pwa-anima',
+    id: 'anima', ver: '1.5.1', out: 'dist/anima', site: BASE + 'anima/', icons: 'pwa-anima',
     name: 'Brazalete del Poder: Ánima', short: 'Ánima', label: 'Brazalete Ánima', tag: 'anima-v', appId: 'com.juanfeliperico.brazalete.anima',
     theme: '#0a0b14', bgAndroid: '#0A0B14', cache: 'bdp-anima-v', legacy: '', exclude: [], accent: '#a42cff',
     saveSuffix: '-anima', apk: 'brazalete-del-poder-anima',

@@ -2,7 +2,7 @@
    Lo usan el juego (navegador) y tools/sim.js (Node). Todas las fórmulas viven aquí. */
 (function (root) {
 'use strict';
-var VERSION = '0.13.0';
+var VERSION = '0.13.1';
 var SAVE_KEY = 'bdp.save.v1';
 
 /* ---------- utilidades ---------- */
@@ -1083,6 +1083,23 @@ function offline(s, now) {
   return { secs: el, oro: o, capped: el > capS, farm: fh };
 }
 
+
+/* Medición de la beta (F4): solo en el equipo del jugador, sin nombre ni identificador.
+   Seis pasos del embudo (los mismos de Roblox) y los días en que se jugó, contados desde el primero. */
+var MED = ['entro', 'personaje', 'mision1', 'pelea1', 'torneo1', 'cronica1'];
+function medDia(now) { return Math.floor(now / 864e5); }
+function medNote(m, s, now, via) {
+  if (!m || m.v !== 1 || !Array.isArray(m.d) || typeof m.p !== 'object') m = { v: 1, t0: medDia(now), d: [], p: {}, via: {} };
+  var di = Math.max(0, medDia(now) - m.t0), hit = { entro: 1, personaje: !!s, mision1: s && s.story.i >= 1, pelea1: s && s.cnt.kills > 0, torneo1: s && s.cnt.tours > 0, cronica1: s && s.cnt.cron > 0 };
+  if (m.d.indexOf(di) < 0 && m.d.length < 90) m.d.push(di);
+  MED.forEach(function (k) { if (hit[k] && m.p[k] === undefined) m.p[k] = di; });
+  if (via === '2d' || via === '3d') m.via[via] = 1;
+  return m;
+}
+function medCode(m, ed) {
+  var d = m.d || [], vol = function (a, b) { return d.some(function (x) { return x >= a && x <= b; }) ? 1 : 0; };
+  return 'BDP-' + (ed || 'x') + '-' + VERSION + ' · pasos ' + MED.map(function (k) { return m.p[k] === undefined ? '-' : m.p[k]; }).join('.') + ' · D1 ' + vol(1, 1) + ' · D7 ' + vol(7, 13) + ' · días ' + d.length + ' · ' + Object.keys(m.via || {}).sort().join('+');
+}
 var API = {
   VERSION: VERSION, SAVE_KEY: SAVE_KEY, EL: EL, ELK5: ELK5, TIERS: TIERS, RANKS: RANKS, ORIG: ORIG, NPC: NPC, ZONES: ZONES, FOES: FOES, RINGS: RINGS,
   BLD: BLD, BLDI: BLDI, ACT: ACT, GEAR: GEAR, SHOP: SHOP, TOUR: TOUR, tourneySim: tourneySim, LOOK: LOOK, CHAT: CHAT, BOTCHAT: BOTCHAT, REPLY: REPLY, STORY: STORY, STI: STI, FORGE: FORGE, NEWB: NEWB,
@@ -1108,7 +1125,8 @@ var API = {
   FISH: FISH, FISHI: FISHI, fishRoll: fishRoll, fishValue: fishValue, fishCatch: fishCatch, cookRound: cookRound,
   farmG: farmG, farmVal: farmVal, farmCost: farmCost, farmBuy: farmBuy, farmTick: farmTick, farmHarvest: farmHarvest, farmWater: farmWater, chestLoot: chestLoot, bankBag: bankBag,
   LEAGUES: LEAGUES, LEAGUEI: LEAGUEI, league: league, leagueOpen: leagueOpen, aliveAt2: aliveAt2, mastLv: mastLv,
-  FURN: FURN, FURNI: FURNI, comfort: comfort, furnBuy: furnBuy, setLook: setLook, PETS: PETS, PETI: PETI, petOwned: petOwned, setPet: setPet, STYLES: STYLES, styleBuy: styleBuy, styleSet: styleSet
+  FURN: FURN, FURNI: FURNI, comfort: comfort, furnBuy: furnBuy, setLook: setLook, PETS: PETS, PETI: PETI, petOwned: petOwned, setPet: setPet, STYLES: STYLES, styleBuy: styleBuy, styleSet: styleSet,
+  MED: MED, medNote: medNote, medCode: medCode
 };
 root.BDP = API;
 if (typeof module !== 'undefined' && module.exports) module.exports = API;

@@ -38,7 +38,7 @@ const reg = fs.readFileSync(path.join(ROOT, 'shared/Reglas.luau'), 'utf8'), defs
 for (const l of reg.split('\n')) { const m = /^\s*(Reglas\.\w+(?:\s*,\s*Reglas\.\w+)+)\s*=[^=]/.exec(l); if (m) for (const n of m[1].matchAll(/Reglas\.(\w+)/g)) defs.add(n[1]); }
 for (const f of files) { const s = fs.readFileSync(f, 'utf8'); for (const m of s.matchAll(/Reglas\.(\w+)/g)) if (!defs.has(m[1]) && !['D', 'BLDI', 'STI', 'SIDEI', 'clamp', 'round', 'deepcopy', 'nowMs'].includes(m[1])) { bad++; console.error('✖ ' + path.basename(f) + ' usa Reglas.' + m[1] + ' que no existe'); } }
 // las funciones del núcleo JS deben tener su par en Luau
-const C = require('../src/core.js'), skip = new Set(['serialize', 'deserialize', 'clamp', 'pick']);
+const C = require('../src/core.js'), skip = new Set(['serialize', 'deserialize', 'clamp', 'pick', 'medNote', 'medCode']); // med*: la medición web es local; Roblox mide con AnalyticsService (Medicion.luau)
 const miss = Object.keys(C).filter(k => typeof C[k] === 'function' && !defs.has(k) && !skip.has(k) && !['gauss', 'mulberry', 'fmt', 'today', 'botName', 'cleanName'].includes(k) ? !defs.has(k) : false);
 if (miss.length) { bad++; console.error('✖ Faltan en Reglas.luau: ' + miss.join(', ')); }
 console.log(bad ? 'LUACHECK: ' + bad + ' problema(s)' : 'LUACHECK OK · ' + files.length + ' archivos');

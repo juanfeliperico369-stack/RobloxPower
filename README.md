@@ -4,8 +4,8 @@
 
 | Edición | Jugar en la web | 3D (beta) | Android |
 |---|---|---|---|
-| **Original** · v0.13.0 (la idea del autor) | https://juanfeliperico369-stack.github.io/RobloxPower/ | [/3d/](https://juanfeliperico369-stack.github.io/RobloxPower/3d/) | APK y AAB (ver abajo) |
-| **Ánima** · v1.5.0 (segunda versión mejorada) | https://juanfeliperico369-stack.github.io/RobloxPower/anima/ | [/anima/3d/](https://juanfeliperico369-stack.github.io/RobloxPower/anima/3d/) | APK y AAB (ver abajo) |
+| **Original** · v0.13.1 (la idea del autor) | https://juanfeliperico369-stack.github.io/RobloxPower/ | [/3d/](https://juanfeliperico369-stack.github.io/RobloxPower/3d/) | APK y AAB (ver abajo) |
+| **Ánima** · v1.5.1 (segunda versión mejorada) | https://juanfeliperico369-stack.github.io/RobloxPower/anima/ | [/anima/3d/](https://juanfeliperico369-stack.github.io/RobloxPower/anima/3d/) | APK y AAB (ver abajo) |
 
 Las dos son el mismo juego (mismas reglas y mismo formato de partida) con distinta identidad y firma. Ánima suma dificultad ajustable, zonas que se abren con la historia, viñetas de cómic por acto y pausas saludables. Ver [`docs/SEGUNDA-VERSION.md`](docs/SEGUNDA-VERSION.md).
 

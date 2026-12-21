@@ -2,6 +2,13 @@
 
 Formato: una entrada por sesión, la más reciente arriba. Máximo ~10 líneas: qué cambió, qué se probó, qué falta.
 
+## 2026-12-21 · v0.13.1 + Ánima 1.5.1 · F4 web: medición local (Claude A)
+- **Embudo de 6 pasos (igual que Roblox), D1 y D7:**
+  - se guarda solo en el equipo, sin datos personales;
+  - el código para copiar está en Ajustes.
+- **Probado:** check, sim y Roblox; bot3d 69 y 70; bot 2D de Ánima con la medición.
+- **Falta:** EN/PT.
+
 ## 2026-12-21 · v0.13.0 + Ánima 1.5.0 · el 3D hace todo lo del 2D (Claude A)
 - **Ya en 3D:**
   - las secundarias (diálogo de oferta y de cierre, aviso cuando están listas, el gato de Pip);
