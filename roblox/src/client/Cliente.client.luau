@@ -20,6 +20,7 @@ local Dialogo, Aviso, Golpe = remotos:WaitForChild("Dialogo"), remotos:WaitForCh
 local Mundo = require(RS:WaitForChild("Shared"):WaitForChild("Mundo"))
 local D = require(RS:WaitForChild("Shared"):WaitForChild("Datos"))
 local Dojo = remotos:WaitForChild("Dojo")
+local TorneoEv = remotos:WaitForChild("Torneo")
 local TextChatService = game:GetService("TextChatService")
 local RunService = game:GetService("RunService")
 local yo = Players.LocalPlayer
@@ -215,6 +216,29 @@ local function abrirChat()
 	end
 end
 boton(menu, "FRASES", UDim2.fromOffset(122, 44), UDim2.fromOffset(0, 108), C.verde, abrirChat)
+
+---------------------------------------------------------------- torneo jugable: tablero y ventaja antes de cada duelo
+local tablero = caja(gui, UDim2.fromOffset(460, 58), UDim2.new(0.5, -230, 0, 12), C.tinta); tablero.Visible = false
+local tTablero = texto(tablero, "", UDim2.new(1, -16, 1, -8), UDim2.fromOffset(8, 4), 15, C.mostaza, FUENTE)
+tTablero.TextXAlignment = Enum.TextXAlignment.Center
+local function afinTxt(x) return x > 1 and "×1,25 ✔" or x < 1 and "×0,8 ✖" or "normal" end
+TorneoEv.OnClientEvent:Connect(function(d)
+	if not d then tablero.Visible = false; return end
+	if d.fase == "estrategia" then
+		limpiar("TORNEO · " .. d.ronda)
+		texto(fila(60), ("VS %s · %s · Poder %s (tú: %s)\nTu daño: %s · su daño: %s"):format(d.rival, d.el, d.poder, d.tu, afinTxt(d.af), afinTxt(d.ad)), UDim2.fromScale(1, 1), UDim2.new(), 14)
+		texto(fila(22), "ELIGE UNA VENTAJA (SE ACUMULA)", UDim2.fromScale(1, 1), UDim2.new(), 14, C.rojo, FUENTE)
+		boton(fila(52), ("🎯 Concentración · daño +12%% (llevas ×%.2f)"):format(d.atk), UDim2.new(1, -8, 0, 46), UDim2.new(), C.mostaza, function()
+			panel.Visible = false; Accion:InvokeServer("estrategia", "atk")
+		end)
+		boton(fila(52), ("🛡️ Aguante · vida +15%% (llevas ×%.2f)"):format(d.hp), UDim2.new(1, -8, 0, 46), UDim2.new(), C.verde, function()
+			panel.Visible = false; Accion:InvokeServer("estrategia", "hp")
+		end)
+		return
+	end
+	tablero.Visible = true; tTablero.Text = d.txt or ""
+	tablero.Size = UDim2.fromOffset(460, string.find(d.txt or "", "\n") and 58 or 36)
+end)
 
 ---------------------------------------------------------------- creación del personaje
 local eleccion = { origen = nil, el = nil }

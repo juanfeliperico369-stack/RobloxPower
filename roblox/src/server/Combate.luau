@@ -31,8 +31,9 @@ local ASPECTO = {
 	golem = { tam = 3.6, c = "2b2b33", forma = Enum.PartType.Block },
 	reyeco = { tam = 2.6, c = "a42cff", forma = Enum.PartType.Ball },
 	vant = { tam = 1.9, c = "0b0b0f", forma = Enum.PartType.Block },
+	duelo = { tam = 1.7, c = "e0262f", forma = Enum.PartType.Block },
 }
-local ANILLO = { eco = 0, lobo = 1, bandido = 2, golem = 2, reyeco = 2, vant = 2 }
+local ANILLO = { eco = 0, lobo = 1, bandido = 2, golem = 2, reyeco = 2, vant = 2, duelo = 2 }
 local EXTRA = { golem = 1.1, reyeco = 1.05 } -- los jefes pegan un poco más que su anillo (como en la web)
 local CUPO = { tierras = { eco = 6, lobo = 4, bandido = 3 }, bosque = { lobo = 2 } }
 local JEFE = { golem = 60, reyeco = 90 } -- segundos hasta que vuelve a aparecer
@@ -43,6 +44,7 @@ local enemigos = {} -- [Part] = enemigo
 local vida = {} -- [Player] = fracción
 local cd = {} -- [Player] = { golpe = t, aura = t, combo = n, comboT = t }
 local jefeT = { golem = 0, reyeco = 0 }
+Combate.buf = {} -- [Player] = { atk, hp } ventajas del torneo (Torneo.luau)
 Combate.alMorir = nil -- function(p, enemigo) que pone el servidor (historia, cofres)
 Combate.alGanar = nil -- function(p, tipo, recompensa)
 
@@ -59,14 +61,17 @@ local function etiqueta(parte, nombre)
 	return barra
 end
 
-local function crear(tipo, zona, pos, dueno, eP)
+-- op (opcional): { el = elemento, nombre = texto, alCaer = function(e) (sin premio normal), quieto = os.clock() hasta el que no se mueve }
+local function crear(tipo, zona, pos, dueno, eP, op)
 	local a = ASPECTO[tipo]
 	local parte = Instance.new("Part"); parte.Name = tipo; parte.Shape = a.forma; parte.Anchored = true; parte.CanCollide = false
 	parte.Size = Vector3.new(a.tam, a.tam, a.tam) * K; parte.Color = Color3.fromHex(a.c); parte.Material = Enum.Material.SmoothPlastic
 	parte.CFrame = CFrame.new(pos + Vector3.new(0, parte.Size.Y / 2, 0))
 	if tipo == "eco" or tipo == "reyeco" then parte.Material = Enum.Material.Neon; parte.Transparency = 0.15 end
-	local e = { tipo = tipo, zona = zona, casa = pos, f = 1, t = 0, golpes = {}, dueno = dueno, eP = eP, parte = parte }
-	e.barra = etiqueta(parte, D.FOES[tipo].n)
+	op = op or {}
+	local e = { tipo = tipo, zona = zona, casa = pos, f = 1, t = 0, golpes = {}, dueno = dueno, eP = eP, parte = parte,
+		el = op.el or (D.FOE_EL and D.FOE_EL[tipo]) or "sombra", alCaer = op.alCaer, quieto = op.quieto or 0 }
+	e.barra = etiqueta(parte, op.nombre or D.FOES[tipo].n)
 	parte:SetAttribute("Enemigo", tipo)
 	parte.Parent = carpeta
 	enemigos[parte] = e
@@ -91,30 +96,41 @@ function Combate.salir(p)
 	end
 end
 
--- Vant: rival personal del capítulo c5, en el centro del Coliseo
-function Combate.vant(p, s)
-	for _, e in pairs(enemigos) do if e.dueno == p then return end end
-	local z = ZONA.coliseo
-	crear("vant", "coliseo", Vector3.new(z.x * K, 0, (z.z - 4) * K), p, Reglas.poder(s) * 1.25)
+Combate.crear = crear
+function Combate.quitar(e) if enemigos[e.parte] then enemigos[e.parte] = nil; e.parte:Destroy() end end
+function Combate.vivo(e) return enemigos[e.parte] ~= nil end
+-- daño o cura al jugador en fracción de su vida (la Noche, el Cerco); devuelve true si cayó
+function Combate.cambiarVida(p, df)
+	if not vida[p] or vida[p] <= 0 then return false end
+	vida[p] = math.clamp(vida[p] + df, 0, 1)
+	if vida[p] <= 0 then
+		local hum = p.Character and p.Character:FindFirstChildOfClass("Humanoid")
+		if hum then hum.Health = 0 end
+		return true
+	end
+	return false
 end
+function Combate.llenar(p) if vida[p] then vida[p] = 1 end end
 
 local function matar(e, estados)
 	enemigos[e.parte] = nil; e.parte:Destroy()
+	if e.alCaer then e.alCaer(e) return end -- enemigos del torneo: los decide Torneo.luau
 	if JEFE[e.tipo] then jefeT[e.tipo] = JEFE[e.tipo] end
 	local ahora = os.clock()
 	for p, t in pairs(e.golpes) do
 		local s = estados[p]
 		if s and ahora - t <= 15 then
 			local r = nil
-			if e.tipo == "vant" then Reglas.ev(s, "boss", { who = "vant" })
-			else r = Reglas.killReward(s, e.tipo, eP(e, s), R) end
+			r = Reglas.killReward(s, e.tipo, eP(e, s), R)
 			if Combate.alGanar then Combate.alGanar(p, e.tipo, r) end
 		end
 	end
 end
 
 local function danar(p, s, e, dmg, estados)
-	local fs = Reglas.foeStats(e.tipo, eP(e, s), D.FOE_EL and D.FOE_EL[e.tipo] or "sombra")
+	local fs = Reglas.foeStats(e.tipo, eP(e, s), e.el)
+	local b = Combate.buf[p]
+	dmg *= (b and b.atk or 1) * Reglas.afin(Reglas.eqB(s).el, e.el)
 	e.f -= dmg / fs.hp; e.golpes[p] = os.clock()
 	e.barra.Size = UDim2.fromScale(math.max(0, e.f), 1)
 	if e.f <= 0 then matar(e, estados) end
@@ -174,12 +190,14 @@ function Combate.paso(dt, estados)
 		if s and v > 0 and v < 1 then vida[p] = math.min(1, v + Reglas.combat(s).regen * dt) end
 	end
 	-- enemigos: buscan al jugador más cercano, se acercan y pegan
+	local ahora = os.clock()
 	for _, e in pairs(enemigos) do
 		local F = D.FOES[e.tipo]
-		local obj, od = nil, AGRO
+		local obj, od = nil, e.dueno and math.huge or AGRO -- los rivales personales (torneo) siempre te buscan
+		if ahora < e.quieto then obj = false end -- cuenta regresiva del duelo
 		for p in pairs(vida) do
 			local h = hrp(p)
-			if h and vida[p] > 0 and (not e.dueno or e.dueno == p) then
+			if obj ~= false and h and vida[p] > 0 and (not e.dueno or e.dueno == p) then
 				local d = (h.Position - e.parte.Position).Magnitude
 				if d < od then obj, od = p, d end
 			end
@@ -198,8 +216,9 @@ function Combate.paso(dt, estados)
 			local s = estados[obj]
 			if s then
 				local f = Reglas.combat(s)
-				local fs = Reglas.foeStats(e.tipo, eP(e, s), "sombra")
-				vida[obj] -= fs.dmg * (1 - f.def) / f.maxHp
+				local fs = Reglas.foeStats(e.tipo, eP(e, s), e.el)
+				local b = Combate.buf[obj]
+				vida[obj] -= fs.dmg * Reglas.afin(e.el, Reglas.eqB(s).el) * (1 - f.def) / (f.maxHp * (b and b.hp or 1))
 				if vida[obj] <= 0 then
 					vida[obj] = 0
 					local hum = obj.Character and obj.Character:FindFirstChildOfClass("Humanoid")

@@ -5,8 +5,8 @@
 	  un candado por jugador (servidor + hora) que se renueva cada minuto; otro servidor no carga la partida mientras
 	  el candado esté vivo (2 min), así nunca hay dos servidores escribiendo la misma partida.
 	- El servidor es la autoridad: el cliente solo PIDE acciones; aquí se validan y se aplican con Shared.Reglas.
-	- Historia (talk, give, boss, choice), Crónicas de Ánima (cronNew/Step/Finish), torneo del Coliseo simulado en el
-	  servidor, cofres del Bosque con bolsa que se pierde si caes, combate (Combate.luau), visitas por zona y cosméticos.
+	- Historia (talk, give, boss, choice), Crónicas de Ánima (cronNew/Step/Finish), torneo del Coliseo jugable en el
+	  servidor (Torneo.luau: la Noche, el Cerco y los duelos jugables), cofres del Bosque con bolsa que se pierde si caes, combate (Combate.luau), visitas por zona y cosméticos.
 	- Ética del proyecto: nada comprado se pierde, sin cajas aleatorias pagadas, precios claros, los cosméticos no dan poder,
 	  los trofeos (rbx = 0) no se venden.
 	- Seguridad: argumentos remotos solo números/textos cortos, tope de 25 acciones/s por jugador, nada que dé recursos se
@@ -20,7 +20,8 @@ local RS = game:GetService("ReplicatedStorage")
 local Reglas = require(RS:WaitForChild("Shared"):WaitForChild("Reglas"))
 local Mundo = require(RS:WaitForChild("Shared"):WaitForChild("Mundo"))
 local Combate = require(script.Parent:WaitForChild("Combate"))
-local Gemas = require(script.Parent:WaitForChild("Gemas")) -- Plata y Oro solo con gemas ganadas (decisión del 20-dic)
+local Gemas = require(script.Parent:WaitForChild("Gemas"))
+local Torneo = require(script.Parent:WaitForChild("Torneo")) -- la Noche, el Cerco y los duelos, jugables -- Plata y Oro solo con gemas ganadas (decisión del 20-dic)
 local D, K = Reglas.D, Mundo.escalaRoblox
 
 local store = DataStoreService:GetDataStore("BrazaletesDelPoder_v1")
@@ -55,6 +56,7 @@ local Estado = Instance.new("RemoteEvent"); Estado.Name = "Estado"; Estado.Paren
 local Dialogo = Instance.new("RemoteEvent"); Dialogo.Name = "Dialogo"; Dialogo.Parent = carpeta -- { titulo, lineas = {{nombre, texto}} }
 local Aviso = Instance.new("RemoteEvent"); Aviso.Name = "Aviso"; Aviso.Parent = carpeta -- (texto, tono)
 local Golpe = Instance.new("RemoteEvent"); Golpe.Name = "Golpe"; Golpe.Parent = carpeta -- ("golpe" | "aura")
+local TorneoEv = Instance.new("RemoteEvent"); TorneoEv.Name = "Torneo"; TorneoEv.Parent = carpeta -- {fase, txt} · estrategia · nil (fin)
 local Dojo = Instance.new("RemoteEvent"); Dojo.Name = "Dojo"; Dojo.Parent = carpeta -- servidor→cliente: {act, periodo} o nil (cerrar)
 
 ---------------------------------------------------------------- guardado con bloqueo de sesión
@@ -144,7 +146,7 @@ local function resumen(p, s)
 	return { poder = Reglas.poder(s), oro = s.oro, gemas = s.gemas, gemasGanadas = Gemas.ganadas(s), chispas = s.chispas, en = s.en, enMax = Reglas.enMax(s),
 		rango = D.RANKS[Reglas.rankOf(Reglas.poder(s)) + 1][2], mision = st.t, pista = Reglas.stepHint(s),
 		prog = Reglas.stepProg(s), prod = Reglas.prod(s), vida = Combate.vida(p), cron = cron,
-		eleccion = st.id == "c6" and s.ending == "", nuevo = nuevo[p] or false, bolsa = b and b.n or 0, torneo = torneoT[p] and torneoT[p] > os.clock() or false }
+		eleccion = st.id == "c6" and s.ending == "", nuevo = nuevo[p] or false, bolsa = b and b.n or 0, torneo = Torneo.activo(p) }
 end
 local function avisar(p) local s = estados[p]; if s then Estado:FireClient(p, resumen(p, s)) end end
 
@@ -231,6 +233,7 @@ Players.PlayerRemoving:Connect(function(p)
 	if estados[p] and guardar(p) then candadoAsync(p, true) end
 	Combate.salir(p)
 	nuevo[p] = nil; dojo[p] = nil
+	Torneo.salir(p)
 	estados[p] = nil; ritmo[p] = nil; respiro[p] = nil; bolsa[p] = nil; zonaDe[p] = nil; torneoT[p] = nil; cofreT[p] = nil
 end)
 game:BindToClose(function()
@@ -371,37 +374,13 @@ local CONSULTAS = {
 	end,
 }
 
----------------------------------------------------------------- torneo del Coliseo (simulado en el servidor)
--- La misma lógica que la simulación de balance (tools/sim.js): la Noche, el Cerco y los duelos, con la habilidad media.
-local function correrTorneo(p, s, L)
-	local R = Reglas.mulberry(rng:NextInteger(1, 2 ^ 31 - 1))
-	local P = Reglas.poder(s)
-	local field = Reglas.makeField(s, R, L.id)
-	local order = Reglas.nightOrder(field, P * L.pw, R)
-	local sk, rk, fase = 0.6, 1, "final"
-	if R() > 0.3 + sk * 0.6 then rk = Reglas.aliveAt(3 + R() * (L.night - 3), L.night) + 1; fase = "noche"
-	elseif R() > 0.45 + sk * 0.5 then rk = Reglas.aliveAt2(R() * D.TOUR.cercoT) + 1; fase = "cerco"
-	else
-		local pool = {}
-		for i = #order - 14, #order do table.insert(pool, field[order[i] + 1].p) end
-		for ronda = 1, 4 do
-			local opp = pool[math.floor(R() * #pool) + 1] * (1 + ronda * 0.08)
-			if R() > Reglas.duelP(P * (0.7 + sk * 0.6), opp) then rk = Reglas.rankLoss(ronda, R()); fase = "duelo"; break end
-		end
-	end
-	Reglas.setPend(s, rk) -- si se va a mitad, el puesto ya está decidido
-	local guion = { "LA NOCHE · 100 jugadores en el Coliseo del Eclipse…" }
-	if fase ~= "noche" then table.insert(guion, "Sobreviviste a la Noche. EL CERCO: la niebla se cierra…") end
-	if fase == "duelo" or fase == "final" then table.insert(guion, "¡Pasaste el Cerco! Top 16 · empiezan los DUELOS…") end
-	for _, t in ipairs(guion) do Aviso:FireClient(p, t, "info"); task.wait(3); if estados[p] ~= s then return end end
-	local r = Reglas.applyTour(s, rk, L.id)
-	Aviso:FireClient(p, ("Puesto %d · pierdes %d%% de poder · +● %s +◆%d"):format(r.rank, r.pct, Reglas.fmt(r.oro), r.gem), r.rank <= 10 and "oro" or "info")
-	if r.rank == 1 and D.STORY[s.story.i + 1].id == "c5" then
-		hablar(p, { { "vant", "Felicidades, campeón. Sube a mi palco… y veamos cuánto vale tu poder contra el de miles." } }, "El palco del Anfitrión")
-		Combate.vant(p, s)
-	end
-	revisar(p)
-end
+---------------------------------------------------------------- torneo del Coliseo (jugable: Torneo.luau)
+Torneo.api = {
+	evento = TorneoEv,
+	aviso = function(p, t, tono) Aviso:FireClient(p, t, tono) end,
+	hablar = function(p, l, titulo) hablar(p, l, titulo) end,
+	alTerminar = function(p) torneoT[p] = os.clock() + 30; revisar(p) end, -- 30 s de descanso entre torneos
+}
 
 ---------------------------------------------------------------- minijuego del Dojo (el servidor mide el tiempo)
 -- Una marca va y viene por una barra (ida y vuelta en PERIODO s); el centro es lo mejor. El servidor calcula dónde estaba la
@@ -446,11 +425,11 @@ local ESPECIALES = {
 		local L = D.LEAGUES[1]
 		for _, x in D.LEAGUES do if x.id == lg then L = x end end
 		if not Reglas.leagueOpen(s, L.id) then return "falta" end
-		if (torneoT[p] or 0) > os.clock() then return "espera" end
-		torneoT[p] = os.clock() + 90
-		task.spawn(correrTorneo, p, s, L)
+		if Torneo.activo(p) or (torneoT[p] or 0) > os.clock() then return "espera" end
+		if not Torneo.iniciar(p, s, L) then return "espera" end
 		return "ok"
 	end,
+	estrategia = function(p, _, v) return Torneo.ventaja(p, v) end,
 	cronFin = function(p, s, o)
 		local r = Reglas.cronFinish(s, entero(o))
 		if not r then return false end

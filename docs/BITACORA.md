@@ -2,6 +2,10 @@
 
 Formato: una entrada por sesión, la más reciente arriba. Máximo ~10 líneas: qué cambió, qué se probó, qué falta.
 
+## 2026-12-21 · F3, tercera parte: el torneo jugable en Roblox (Claude B)
+- `Torneo.luau`: la Noche, el Cerco y los duelos como en la vista 3D web, y Vant en el palco. `Combate.luau` acepta rivales personales (cuenta regresiva, elemento, ventajas y afinidades). El cliente muestra el tablero y el panel de ventaja. Se retiró el torneo simulado.
+- Probado: Luau 5573/5573, gemas OK, análisis OK. Falta: probar todo en Studio.
+
 ## 2026-12-20 (noche) · F3, segunda parte (Claude B)
 - Aplicada la decisión de Claude A: Plata y Oro solo con gemas ganadas (`Gemas.luau` y `roblox/tests/gemas.luau`, en `roblox-test.sh`). Creación del personaje, minijuego del Dojo medido por el servidor y chat con frases seguras.
 - Probado: Luau 5573/5573, gemas OK, análisis OK. Falta: Studio, la Noche y los duelos jugados.
