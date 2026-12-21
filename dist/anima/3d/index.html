@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1fBwUKKvTNUe/h8WTqy0NH1oK5FMtFkoM+sLfzmO6jI=' 'sha256-v1z+vIZoHjYNDV6hSOCLWcvB9iHuOEyi1TxCTYeFQWQ=' 'sha256-xF07o9XYZeDoX4XyKiXtABMxuJAGOx+Y8z32EiIIZFo='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-klAfLN4VVcXDSwDKAob5kzm/nMsN5SFbKx1Bb8mYVdc=' 'sha256-v1z+vIZoHjYNDV6hSOCLWcvB9iHuOEyi1TxCTYeFQWQ=' 'sha256-xF07o9XYZeDoX4XyKiXtABMxuJAGOx+Y8z32EiIIZFo='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#0a0b14"><meta name="color-scheme" content="dark">
@@ -603,6 +603,15 @@ function aliveAt(t, T) { return 99 - Math.round((99 - (TOUR.cut - 1)) * Math.pow
 function aliveAt2(t) { return (TOUR.cut - 1) - Math.round((TOUR.cut - TOUR.cut2) * clamp(t / TOUR.cercoT, 0, 1)); } /* fase 2 «El Cerco»: de 31 a 15 rivales */
 function duelP(a, b) { var x = Math.pow(a, 1.6), y = Math.pow(b, 1.6); return x / (x + y); }
 function rankLoss(round, frac) { var R = [[17, 32], [9, 16], [5, 8], [3, 4], [2, 2]][clamp(round, 0, 4)]; return R[1] - Math.floor(clamp(frac, 0, 0.999) * (R[1] - R[0] + 1)); }
+/* torneo resuelto sin jugarlo (simulador de equilibrio y torneo rápido de Roblox): sk = destreza 0..1. Devuelve el puesto */
+function tourneySim(s, R, sk, lg) {
+  var L = league(lg), P = poder(s), field = makeField(s, R, L.id), order = nightOrder(field, P * L.pw, R);
+  if (R() > 0.3 + sk * 0.6) return aliveAt(3 + R() * (L.night - 3), L.night) + 1;
+  if (R() > 0.45 + sk * 0.5) return aliveAt2(R() * TOUR.cercoT) + 1;
+  var pool = order.slice(order.length - 15).map(function (i) { return field[i].p; }); pool.sort(function (a, b) { return b - a; });
+  for (var round = 1; round < 5; round++) { var opp = pool[Math.floor(R() * pool.length)] * (1 + round * 0.08), me = P * (0.7 + sk * 0.6); if (R() > duelP(me, opp)) return rankLoss(round, R()); }
+  return 1;
+}
 function setPend(s, rk) { s.pend = { r: clamp(Math.round(rk), 1, 100), t: Date.now() }; }
 function applyTour(s, rk, lg) {
   var L = league(lg);
@@ -1180,7 +1189,7 @@ function offline(s, now) {
 
 var API = {
   VERSION: VERSION, SAVE_KEY: SAVE_KEY, EL: EL, ELK5: ELK5, TIERS: TIERS, RANKS: RANKS, ORIG: ORIG, NPC: NPC, ZONES: ZONES, FOES: FOES, RINGS: RINGS,
-  BLD: BLD, BLDI: BLDI, ACT: ACT, GEAR: GEAR, SHOP: SHOP, TOUR: TOUR, LOOK: LOOK, CHAT: CHAT, BOTCHAT: BOTCHAT, REPLY: REPLY, STORY: STORY, STI: STI, FORGE: FORGE, NEWB: NEWB,
+  BLD: BLD, BLDI: BLDI, ACT: ACT, GEAR: GEAR, SHOP: SHOP, TOUR: TOUR, tourneySim: tourneySim, LOOK: LOOK, CHAT: CHAT, BOTCHAT: BOTCHAT, REPLY: REPLY, STORY: STORY, STI: STI, FORGE: FORGE, NEWB: NEWB,
   mulberry: mulberry, gauss: gauss, clamp: clamp, pick: pick, fmt: fmt, today: today, botName: botName, cleanName: cleanName,
   newState: newState, migrate: migrate, validate: validate, serialize: serialize, deserialize: deserialize,
   base: base, eqB: eqB, mBr: mBr, mLeg: mLeg, poder: poder, rankOf: rankOf, enMax: enMax, fighter: fighter, combat: combat, statsOfPower: statsOfPower, foeStats: foeStats, ringPower: ringPower, killReward: killReward,

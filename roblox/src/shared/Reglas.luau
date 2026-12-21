@@ -548,6 +548,22 @@ function Reglas.aliveAt2(t) return (D.TOUR.cut - 1) - round((D.TOUR.cut - D.TOUR
 function Reglas.duelP(a, b) local x, y = a ^ 1.6, b ^ 1.6; return x / (x + y) end
 local RL = { { 17, 32 }, { 9, 16 }, { 5, 8 }, { 3, 4 }, { 2, 2 } }
 function Reglas.rankLoss(round_, frac) local r = RL[clamp(round_, 0, 4) + 1]; return r[2] - math.floor(clamp(frac, 0, 0.999) * (r[2] - r[1] + 1)) end
+-- torneo resuelto sin jugarlo (simulador y torneo rápido): sk = destreza 0..1. Devuelve el puesto. Igual a tourneySim de core.js
+function Reglas.tourneySim(s, R, sk, lg)
+	local L, P = Reglas.league(lg), Reglas.poder(s)
+	local field = Reglas.makeField(s, R, L.id)
+	local order = Reglas.nightOrder(field, P * L.pw, R)
+	if R() > 0.3 + sk * 0.6 then return Reglas.aliveAt(3 + R() * (L.night - 3), L.night) + 1 end
+	if R() > 0.45 + sk * 0.5 then return Reglas.aliveAt2(R() * D.TOUR.cercoT) + 1 end
+	local pool = {}
+	for k = #order - 14, #order do table.insert(pool, field[order[k] + 1].p) end
+	table.sort(pool, function(a, b) return a > b end)
+	for round_ = 1, 4 do
+		local opp, me = pool[math.floor(R() * #pool) + 1] * (1 + round_ * 0.08), P * (0.7 + sk * 0.6)
+		if R() > Reglas.duelP(me, opp) then return Reglas.rankLoss(round_, R()) end
+	end
+	return 1
+end
 function Reglas.setPend(s, rk) s.pend = { r = clamp(round(rk), 1, 100), t = nowMs() } end
 function Reglas.applyTour(s, rk, lgId)
 	local L = Reglas.league(lgId)
