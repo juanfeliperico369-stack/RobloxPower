@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-MlScOXheC4jfBRSd4eUnltLzdXeIIHuvtB7j+n3UIiU=' 'sha256-MwtT4TxBNWh3L2f9ycjOMt7m5jL2RPZZ9aMkUMSV1bM=' 'sha256-orPMTbvYoLXULe+FlPniJ1vMB6wKvb2CsQGq8nhS78g='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ZX2xZL6jtKOrOAPI3M14hWwSPSxCTtnlLN6P0aTDnuU=' 'sha256-MwtT4TxBNWh3L2f9ycjOMt7m5jL2RPZZ9aMkUMSV1bM=' 'sha256-u1Rib3FQPuFYC+FZ4VWYSv+UNKUCBcsSZsenJkq5kzs='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#0b0b0f"><meta name="color-scheme" content="dark">
@@ -107,7 +107,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--mus);outline-offset
    Lo usan el juego (navegador) y tools/sim.js (Node). Todas las fórmulas viven aquí. */
 (function (root) {
 'use strict';
-var VERSION = '0.15.0';
+var VERSION = '0.15.1';
 var SAVE_KEY = 'bdp.save.v1';
 
 /* ---------- utilidades ---------- */
@@ -1362,7 +1362,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = M;
 </script>
 <script>
 (function(){'use strict';
-var ED = {"id":"original","ver":"0.15.0","core":"0.15.0","name":"Brazaletes del Poder","short":"Brazaletes","save":"","lang":"en"};
+var ED = {"id":"original","ver":"0.15.1","core":"0.15.1","name":"Brazaletes del Poder","short":"Brazaletes","save":"","lang":"en"};
 /* BRAZALETES DEL PODER · VISTA 3D (beta)
    Motor 3D propio en WebGL 1 (sin librerías): sombreado de cómic en 3 tonos + contorno de tinta (casco invertido).
    Reglas: las MISMAS de src/core.js (BDP). Mundo: src/mundo3d.js (MUNDO3D), que también se traduce a Roblox.
@@ -2352,14 +2352,14 @@ boot();
     5: { k: 'EPILOGUE', t: 'Ánima set free', f: [['🎉', 'The Origin Festival brings the whole town together.'], ['✨', 'Your bracelet no longer measures what you have, but what you do.'], ['📖', 'The story goes on. So do you.']] }
   };
   function actoCheck() {
-    if (ED.id !== 'anima' || VISITA) return true; if (busy() || TR) return false; var a = C.STORY[S.story.i].act;
+    if (ED.id !== 'anima' || VISITA) return true; if (busy() || TR || QUIET) return false; var a = C.STORY[S.story.i].act;
     if (!ACTOS[a] || S.tips['acto' + a]) return true; S.tips['acto' + a] = 1; save(); openPan('acto', { n: a }); return true;
   }
   step = function (dt) {
     step0(dt); banda(dt);
     if ((calT -= dt) <= 0) { calT = 10; calendario(); }
     if (actoVisto !== S.story.i && actoCheck()) actoVisto = S.story.i;
-    if (ED.id === 'anima' && !VISITA && !document.hidden) { sesT += dt; if (sesT >= pausaEn && !busy() && !TR) { pausaEn = sesT + 45 * 60; openPan('pausa', { min: Math.round(sesT / 60) }); } }
+    if (ED.id === 'anima' && !VISITA && !document.hidden) { sesT += dt; if (sesT >= pausaEn && !busy() && !TR && !QUIET) { pausaEn = sesT + 45 * 60; openPan('pausa', { min: Math.round(sesT / 60) }); } }
     vidaSocial(dt);
     jefeBarra();
     if (GESTO.t > 0) GESTO.t -= dt;
