@@ -124,7 +124,10 @@
     - `node tools/bot-idiomas.js` recorre portada, creación, paneles y 3D sin restos de español;
     - `bot.js` y `bot3d.js` aceptan el idioma como último argumento (`node tools/bot3d.js anima pt`).
   - **No se traduce:** la marca «Brazaletes del Poder» ni las APK, que siguen en español.
-- **Prueba intermitente:** `bot.js anima` a veces marca 1 problema por tiempos; al repetirla pasa.
+- **Prueba intermitente, corregida el 22-dic:**
+  - Causa: en `bot.js anima`, el salto de la historia al Acto II abría su viñeta, y con ella abierta la crónica no avanzaba.
+  - Arreglo: la prueba de crónicas marca las viñetas como vistas. Las viñetas se prueban aparte.
+  - Resultado: 8 de 8 corridas en verde.
 - **Auditoría del 21-dic, todo en verde:**
   - en vivo, las 4 páginas muestran 0.13.1 / 1.5.1;
   - `verify.js` OK en las dos ediciones (sin conexión, sin errores);

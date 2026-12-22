@@ -83,7 +83,7 @@ async function run(b, i, port) {
   await step('crónicas', async () => {
     /* historia procedural: abrir, jugar 3 capítulos con eventos reales, decidir, quedar en los Anales, temporada y armario */
     const r = await E(async () => {
-      const C = __bdp.C, S = __bdp.S, bad = []; S.story.i = C.STI.a7; __bdp.close(); __bdp.go('plaza');
+      const C = __bdp.C, S = __bdp.S, bad = []; for (let n = 1; n <= 5; n++) S.tips['acto' + n] = 1; S.story.i = C.STI.a7; __bdp.close(); __bdp.go('plaza');
       for (let k = 0; k < 2; k++) {
         __bdp.crw = 0; for (let w = 0; w < 300 && !S.cron.cur; w++) { while (__bdp.dlg) __bdp.dlgNext(); if (__bdp.paused) __bdp.close(); __bdp.storyCheck(); await new Promise(r => setTimeout(r, 40)); }
         if (!S.cron.cur) { bad.push('no nace la crónica'); break; }
@@ -93,7 +93,9 @@ async function run(b, i, port) {
           C.ev(S, o.k, { st: o.st, type: o.type, z: o.z, rank: 3, n: o.n });
           for (let w = 0; w < 30 && S.cron.cur && S.cron.cur.c === c && !__bdp.paused; w++) { __bdp.storyCheck(); await new Promise(r => setTimeout(r, 30)); }
         }
-        const b = document.querySelector('[data-a="cronOpt"]'); if (!b) { bad.push('sin decisión final'); break; }
+        // La decisión final puede tardar o quedar detrás de la viñeta del acto (Ánima): se espera por estado, hasta 4 s.
+        let b = null; for (let w = 0; w < 100 && !(b = document.querySelector('[data-a="cronOpt"]')); w++) { if (__bdp.paused && document.querySelector('[data-a="actoOk"]')) __bdp.act('actoOk'); while (__bdp.dlg) __bdp.dlgNext(); __bdp.storyCheck(); await new Promise(r => setTimeout(r, 40)); }
+        if (!b) { bad.push('sin decisión final (cap. ' + (S.cron.cur ? S.cron.cur.c : '-') + ', pausa ' + __bdp.paused + ': ' + (document.getElementById('ov').innerText || '').replace(/\s+/g, ' ').slice(0, 90) + ')'); break; }
         b.click(); await new Promise(r => setTimeout(r, 60));
         if (!document.querySelector('.cronfilm')) bad.push('sin anal'); document.querySelector('[data-a="cronOk"]').click();
       }

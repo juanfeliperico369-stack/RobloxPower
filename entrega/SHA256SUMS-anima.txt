@@ -1,0 +1,4 @@
+936c1220c19f34378af87d4bd4d3dc0b48343661721469a01602222b4c40d8cd  brazalete-del-poder-anima-v1.7.1-prueba-debug.apk
+94ddf2b2b39bac06fff64a5cf9d62c2f3843fe055e96a540151babf14ad24253  brazalete-del-poder-anima-v1.7.1-sin-firmar.aab
+56fa6ec68d395f9612766ad85f475678c689604bde9f55ba88cf96d273c986c0  brazalete-del-poder-anima-v1.7.1-sin-firmar.apk
+9b2dcb1d2a7d0ae7aa2199f6c354ae3018b18fadd87fa22b66d4f2a1da702515  brazalete-del-poder-anima-v1.7.1-web.zip

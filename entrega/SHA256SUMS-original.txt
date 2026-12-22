@@ -1,0 +1,4 @@
+071b5a596b68f702f45ecc6d6d955fad2e4e373b74e3c81ecb3c728f7c28827a  brazaletes-del-poder-v0.15.1-prueba-debug.apk
+4d7c476004276b06da406028a1d81c42c89bbc0fabbcd9a481994d681730716d  brazaletes-del-poder-v0.15.1-sin-firmar.aab
+2b99252aa4238909587e60f7271cc063f4329fbea0aa21add6b671221e1d98bb  brazaletes-del-poder-v0.15.1-sin-firmar.apk
+68f510221818015749517c458a74e2f3550dbfa89484279b862711b0265907a6  brazaletes-del-poder-v0.15.1-web.zip
