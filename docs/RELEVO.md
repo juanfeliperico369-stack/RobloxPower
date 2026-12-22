@@ -82,6 +82,7 @@
   5. el cuestionario de madurez;
   6. los 4 secretos de firma de Android;
   7. las pruebas con 20 a 50 personas (F4).
+- **Reporte del estado (22-dic):** `docs/REPORTE-ESTADO-2026-12-22.md` (fase, lo que falta, valoración, simulación y plan).
 - **Para Claude A:** la F4 de la web (EN y PT, medición local sin datos personales), propuesta en `docs/buzon/20261221-0400-claude-b-f4-roblox.md`.
 - **F5** (auditoría completa y lanzamiento): cuando el autor diga que está casi terminado.
 
