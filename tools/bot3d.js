@@ -53,7 +53,7 @@ const until = async (p, f, ms) => { const t0 = Date.now(); while (Date.now() - t
   // tierras rotas: pelear con Ecos
   await E(() => { __bdp3d.S.stats.fue += 400; __bdp3d.tp(0, 36); }); const k0 = await E(() => __bdp3d.S.cnt.kills);
   check(await until(p, () => __bdp3d.foes.some(f => f.hp > 0), 8000), 'aparecen Ecos');
-  for (let i = 0; i < 80 && !(await E(k0 => __bdp3d.S.cnt.kills > k0, k0)); i++) { await E(() => { const f = __bdp3d.foes.find(q => q.hp > 0); if (f) __bdp3d.tp(f.x + 1, f.z); }); await p.click('#bHit'); await sleep(120); }
+  for (let i = 0; i < 80 && !(await E(k0 => __bdp3d.S.cnt.kills > k0, k0)); i++) { await E(() => { const f = __bdp3d.foes.find(q => q.hp > 0 && q.t === 'eco'); if (f) __bdp3d.tp(f.x + 1, f.z); }); await p.click('#bHit'); await sleep(120); }
   check(await E(k0 => __bdp3d.S.cnt.kills > k0, k0), 'derrota un Eco con killReward');
   if (SHOTS) { await E(() => { __bdp3d.CAM.tz = 0.9; }); await sleep(600); await p.screenshot({ path: path.join(SHOTS, '3d-tierras-' + EDN + '.png') }); }
   // Huertos: regar y cosechar con la granja real; comprar parcela
@@ -85,6 +85,8 @@ const until = async (p, f, ms) => { const t0 = Date.now(); while (Date.now() - t
   const tk = await E(() => { const C = __bdp3d.C, S = __bdp3d.S, W = __bdp3d.W; for (let i = 0; i < C.STORY.length; i++) { S.story.i = i; const o = C.stepObj(S); if (o && o.k === 'talk') { const k = C.who(S, o.who), e = W.ESTACIONES.find(q => q.npc === k); if (e) { S.story.n = 0; S.story.seen = C.STORY[i].id; __bdp3d.tp(e.x, e.z + 0.8); __bdp3d.quiet = false; return [i, k]; } } } return null; });
   check(!!tk, 'hay una misión de hablar con un NPC del mundo 3D'); await sleep(150);
   if (tk) { await p.click('#bAct'); await sleep(100); check(await E(() => !!__bdp3d.dlg), 'Historia: el diálogo en viñeta se abre (' + tk[1] + ')'); await flush(); await sleep(700); await flush(); check(await E(i => __bdp3d.S.story.i > i, tk[0]), 'Historia: hablar con ' + tk[1] + ' completa la misión'); }
+  if (EDN === 'anima') { await E(() => { const C = __bdp3d.C, S = __bdp3d.S; __bdp3d.closePan(); delete S.tips.acto3; S.story.i = C.STORY.findIndex(x => x.act === 3); S.story.seen = C.STORY[S.story.i].id; }); check(await until(p, () => __bdp3d.pan === 'acto', 3000), 'Ánima: las viñetas del acto se abren en 3D'); await E(() => __bdp3d.closePan()); }
+  await E(() => { const S = __bdp3d.S; [2, 3, 4, 5].forEach(n => { S.tips['acto' + n] = 1; }); });
   await E(() => { const C = __bdp3d.C, S = __bdp3d.S; S.story.i = C.STORY.length - 1; S.story.seen = C.STORY[S.story.i].id; S.ending = 'compartir'; __bdp3d.crw = 0; __bdp3d.closePan(); });
   check(await until(p, () => !!__bdp3d.dlg, 3000), 'Crónicas: nace una crónica con su diálogo'); await flush();
   check(await E(() => !!__bdp3d.S.cron.cur && !document.getElementById('qc').hidden), 'Crónicas: la tarjeta de misión la muestra');

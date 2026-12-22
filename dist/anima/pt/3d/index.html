@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-iwCFeWykbBMrTx3CitkR2QRpE3v4JZFvT/N9IbqLRik=' 'sha256-bLS/xikocufLQfeQd+p0LY3Vxxb1+gUFxQcRsrB25ZY=' 'sha256-U9JVY50mItub7/6mXT09gmxjRGZD2WLcwOQtSUbVTXM='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-iwCFeWykbBMrTx3CitkR2QRpE3v4JZFvT/N9IbqLRik=' 'sha256-bLS/xikocufLQfeQd+p0LY3Vxxb1+gUFxQcRsrB25ZY=' 'sha256-xAkBns22JVhr/ZT/Wg/Y//8zme9tcEmuj3Cu0/jWOCY='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#0a0b14"><meta name="color-scheme" content="dark">
@@ -2352,14 +2352,14 @@ boot();
     5: { k: 'EPÍLOGO', t: 'Ánima livre', f: [['🎉', 'O Festival da Origem une todo o povo.'], ['✨', 'Seu bracelete já não mede o que você tem, mas o que você faz.'], ['📖', 'A história continua. Você também.']] }
   };
   function actoCheck() {
-    if (ED.id !== 'anima' || VISITA) return true; if (busy() || TR) return false; var a = C.STORY[S.story.i].act;
+    if (ED.id !== 'anima' || VISITA) return true; if (busy() || TR || QUIET) return false; var a = C.STORY[S.story.i].act;
     if (!ACTOS[a] || S.tips['acto' + a]) return true; S.tips['acto' + a] = 1; save(); openPan('acto', { n: a }); return true;
   }
   step = function (dt) {
     step0(dt); banda(dt);
     if ((calT -= dt) <= 0) { calT = 10; calendario(); }
     if (actoVisto !== S.story.i && actoCheck()) actoVisto = S.story.i;
-    if (ED.id === 'anima' && !VISITA && !document.hidden) { sesT += dt; if (sesT >= pausaEn && !busy() && !TR) { pausaEn = sesT + 45 * 60; openPan('pausa', { min: Math.round(sesT / 60) }); } }
+    if (ED.id === 'anima' && !VISITA && !document.hidden) { sesT += dt; if (sesT >= pausaEn && !busy() && !TR && !QUIET) { pausaEn = sesT + 45 * 60; openPan('pausa', { min: Math.round(sesT / 60) }); } }
     vidaSocial(dt);
     jefeBarra();
     if (GESTO.t > 0) GESTO.t -= dt;
