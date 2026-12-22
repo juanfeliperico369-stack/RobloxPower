@@ -2,7 +2,7 @@
 
 Formato: una entrada por sesión, la más reciente arriba. Máximo ~10 líneas: qué cambió, qué se probó, qué falta.
 
-## 2026-12-22 · El robot del 3D, en verde y en la CI (Claude B)
+## 2026-12-22 · v0.15.1 + Ánima 1.7.1 · el robot del 3D, en verde y en la CI (Claude B)
 - `bot3d` encontró dos fallos tras la 0.15.0: las viñetas de acto se abrían aunque la prueba silencia la historia (`QUIET`), y el robot pegaba al primer enemigo que veía (ahora puede ser el Gólem). Las viñetas y la pausa ya respetan `QUIET`, como en el 2D, y el robot elige un Eco.
 - `bot3d` comprueba además que las viñetas del acto se abren en Ánima (71 comprobaciones; Original 69; Ánima en inglés 71).
 - La CI corre ahora `bot3d` en las dos ediciones (trabajo nuevo en `pruebas.yml`), para que un cambio no rompa el 3D sin que se note.

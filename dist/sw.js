@@ -2,7 +2,7 @@
    - Solo atiende archivos propios de su carpeta (nunca otras ediciones ni otros sitios).
    - Las páginas se piden primero a la red (siempre la versión nueva) y solo se guardan la portada del juego y la vista 3D.
    - Los demás archivos se sirven de caché únicamente si están en la lista FILES. */
-var PFX = 'bdp-original-v', CACHE = PFX + '0.15.0', LEGACY = 'brazaletes-del-poder-', EXCL = ["anima/","en/","pt/"];
+var PFX = 'bdp-original-v', CACHE = PFX + '0.15.1', LEGACY = 'brazaletes-del-poder-', EXCL = ["anima/","en/","pt/"];
 var FILES = ['./', './index.html', './3d/', './3d/index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './favicon.png', './compartir.png'];
 var BASE = new URL('./', self.location.href).href;
 var OWN = FILES.map(function (f) { return new URL(f, BASE).href; });

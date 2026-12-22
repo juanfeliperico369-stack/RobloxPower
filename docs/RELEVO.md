@@ -53,7 +53,8 @@
 - **F4 · Beta con jugadores:** medir retención 2D frente a 3D; idiomas EN/PT.
 - **F5 · Auditoría y lanzamiento:** prueba completa, tiendas, DNDA y SIC, campaña.
 
-## 0·0. Lo último (21-dic-2026) · v0.15.0 / Ánima 1.7.0, estabilizado (Claude B)
+## 0·0. Lo último (22-dic-2026) · v0.15.1 / Ánima 1.7.1, estabilizado (Claude B)
+- **22-dic:** el robot del 3D (`bot3d`) corre ya en la CI con las dos ediciones; arreglados los dos fallos que encontró.
 - **En `main` y en línea:** todo lo de las dos IA. El 3D tiene ya todo lo del 2D, en español, inglés y portugués.
 - **Pruebas en verde:** check, i18n, sim, Luau 5669/5669, gemas y CI.
 - **Solo el autor puede:** los 4 secretos de firma de Android; las pruebas con 20 a 50 personas; en Roblox, Studio, R15, IDs de productos, traducción automática y cuestionario de madurez.

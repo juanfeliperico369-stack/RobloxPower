@@ -4,8 +4,8 @@
 
 | Edición | Jugar en la web | 3D (beta) | Android |
 |---|---|---|---|
-| **Original** · v0.15.0 (la idea del autor) | https://juanfeliperico369-stack.github.io/RobloxPower/ | [/3d/](https://juanfeliperico369-stack.github.io/RobloxPower/3d/) | APK y AAB (ver abajo) |
-| **Ánima** · v1.7.0 (segunda versión mejorada) | https://juanfeliperico369-stack.github.io/RobloxPower/anima/ | [/anima/3d/](https://juanfeliperico369-stack.github.io/RobloxPower/anima/3d/) | APK y AAB (ver abajo) |
+| **Original** · v0.15.1 (la idea del autor) | https://juanfeliperico369-stack.github.io/RobloxPower/ | [/3d/](https://juanfeliperico369-stack.github.io/RobloxPower/3d/) | APK y AAB (ver abajo) |
+| **Ánima** · v1.7.1 (segunda versión mejorada) | https://juanfeliperico369-stack.github.io/RobloxPower/anima/ | [/anima/3d/](https://juanfeliperico369-stack.github.io/RobloxPower/anima/3d/) | APK y AAB (ver abajo) |
 
 **Idiomas (0.14):** español, [English](https://juanfeliperico369-stack.github.io/RobloxPower/en/) y [Português](https://juanfeliperico369-stack.github.io/RobloxPower/pt/), también en Ánima ([/anima/en/](https://juanfeliperico369-stack.github.io/RobloxPower/anima/en/), [/anima/pt/](https://juanfeliperico369-stack.github.io/RobloxPower/anima/pt/)) y en 3D. La partida es la misma en los tres idiomas y el selector está en la portada y en Ajustes.
 
