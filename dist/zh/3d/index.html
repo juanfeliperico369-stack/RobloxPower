@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DUCd0BxfxiABBomCE6Ax/wbg+iFLt5ktrcdhd0ASFks=' 'sha256-+sa0b2guKX9LaBj0ZiI2jM/8sozPR/zy1MkA0LfKfTQ=' 'sha256-5rDVU+VV+eDb7kNAqha1W/0pvS0wW+qDe+P1i4EPhLQ='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-UzMs5Rinty8hrDtdahICWcMiPMGfPt22YJI0c+xh6cg=' 'sha256-+sa0b2guKX9LaBj0ZiI2jM/8sozPR/zy1MkA0LfKfTQ=' 'sha256-54YGRXIpJb2Uf+e/57VDwX7/WyNSogWb9PZ0vgxEdn4='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#0b0b0f"><meta name="color-scheme" content="dark">
@@ -159,7 +159,7 @@ body[data-marco] .panel,body[data-marco] .dp{border-color:var(--marco);outline:3
    Lo usan el juego (navegador) y tools/sim.js (Node). Todas las fórmulas viven aquí. */
 (function (root) {
 'use strict';
-var VERSION = '1.0.0';
+var VERSION = '1.0.1';
 var SAVE_KEY = 'bdp.save.v1';
 
 /* ---------- utilidades ---------- */
@@ -1722,7 +1722,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = M;
 </script>
 <script>
 (function(){'use strict';
-var ED = {"id":"original","ver":"1.0.0","core":"1.0.0","name":"Brazaletes del Poder","short":"Brazaletes","save":"","site":"https://juanfeliperico369-stack.github.io/RobloxPower/zh/","lang":"zh","canal":"web","neg":{"precio":"2,99 USD","propina":"0,99 USD","precios":{"rastro":"0,49 USD","golpe":"0,49 USD","marco":"0,49 USD","aura":"0,99 USD","gorro":"0,99 USD","mascara":"0,99 USD","tinta":"0,99 USD","capa":"1,49 USD"},"espera":45,"donar":"","adsense":""}};
+var ED = {"id":"original","ver":"1.0.1","core":"1.0.1","name":"Brazaletes del Poder","short":"Brazaletes","save":"","site":"https://juanfeliperico369-stack.github.io/RobloxPower/zh/","lang":"zh","canal":"web","neg":{"precio":"2,99 USD","propina":"0,99 USD","precios":{"rastro":"0,49 USD","golpe":"0,49 USD","marco":"0,49 USD","aura":"0,99 USD","gorro":"0,99 USD","mascara":"0,99 USD","tinta":"0,99 USD","capa":"1,49 USD"},"espera":45,"donar":"","adsense":""}};
 /* BRAZALETES DEL PODER · ruta.js — lo que comparten el juego 2D y la vista 3D:
    la Ruta de 100 niveles, tienda, «todo desbloqueado», anuncios por nivel, decisiones, tu novela y la partida en compañía.
    Se pega dentro del cierre de cada vista. La vista entrega un adaptador con RU.usar({...}); aquí no se dibuja el mundo. */
@@ -2477,13 +2477,13 @@ function modo(m) { gl.uniform1f(U.uModo, m); }
 function dib(m, M, tint, glow, grow, sombra) {
   bind(m); gl.uniformMatrix4fv(U.uM, false, M); gl.uniform3fv(U.uT, tint || BL); gl.uniform1f(U.uGlow, glow || 0); modo(0); gl.drawArrays(gl.TRIANGLES, 0, m.k); DRAWS++;
   if (grow !== 0) { gl.uniform1f(U.uGrow, grow || 0.028); modo(1); gl.cullFace(gl.FRONT); gl.drawArrays(gl.TRIANGLES, 0, m.k); gl.cullFace(gl.BACK); DRAWS++; }
-  if (sombra !== 0) SOM.push(m, M);
+  if (sombra !== 0 && (UD || (M !== MI && Math.hypot(M[12] - PL.x, M[14] - PL.z) < 7))) SOM.push(m, M);
 }
 var BL = [1, 1, 1], ID = MI, EYE = [0, 0, 0], MIRA = [0, 0, 1], CIERRE = 0.6;
 function seVe(x, z, r) { var dx = x - EYE[0], dz = z - EYE[2], f = dx * MIRA[0] + dz * MIRA[2]; if (f < -r) return false; var l = Math.abs(dx * MIRA[2] - dz * MIRA[0]); return l < Math.max(0, f) * CIERRE + r * 1.6; }
-function mundoFijo() { STAT.forEach(function (q) { q.v = q.r > 900 || EYE[1] > 14 || seVe(q.x, q.z, q.r); if (q.v) dib(q.m, MI, BL, 0, q.s ? 0 : 0.022, q.s ? 0 : 1); }); }
+function mundoFijo() { STAT.forEach(function (q) { q.v = q.r > 900 || EYE[1] > 14 || seVe(q.x, q.z, q.r); if (q.v) dib(q.m, MI, BL, 0, q.s || (QUAL < 0.6 && Math.hypot(q.x - PL.x, q.z - PL.z) > q.r + 14) ? 0 : 0.022, q.s ? 0 : 1); }); } /* en calidad ligera, lo lejano va sin tinta */
 function finDibujo() {
-  if (UD) { gl.enable(gl.BLEND); gl.enable(gl.STENCIL_TEST); gl.stencilFunc(gl.EQUAL, 0, 255); gl.stencilOp(gl.KEEP, gl.KEEP, gl.INCR); gl.depthMask(false); gl.disable(gl.CULL_FACE); modo(2);
+  if (SOM.length) { gl.enable(gl.BLEND); gl.enable(gl.STENCIL_TEST); gl.stencilFunc(gl.EQUAL, 0, 255); gl.stencilOp(gl.KEEP, gl.KEEP, gl.INCR); gl.depthMask(false); gl.disable(gl.CULL_FACE); modo(2);
     for (var i = 0; i < SOM.length; i += 2) { bind(SOM[i]); gl.uniformMatrix4fv(U.uM, false, SOM[i + 1]); gl.drawArrays(gl.TRIANGLES, 0, SOM[i].k); DRAWS++; }
     gl.disable(gl.BLEND); gl.disable(gl.STENCIL_TEST); gl.enable(gl.CULL_FACE); gl.depthMask(true); }
   SOM.length = 0; bind(CAJON); gl.uniformMatrix4fv(U.uM, false, mt(EYE[0], EYE[1], EYE[2], 0, 0, 0)); modo(3); gl.cullFace(gl.FRONT); gl.drawArrays(gl.TRIANGLES, 0, CAJON.k); gl.cullFace(gl.BACK); DRAWS++;
@@ -3450,7 +3450,7 @@ function amigos3() {
 }
 var NPCPOS = W.ESTACIONES.filter(function (e) { return e.npc; });
 function draw() {
-  var dpr = Math.min(devicePixelRatio || 1, 2) * (QUAL < 1 ? 0.75 : 1); PIX = !!(S && S.cfg && S.cfg.px); cv.classList.toggle('px', PIX); if (PIX) dpr = Math.min(1, 250 / Math.min(cv.clientWidth, cv.clientHeight));
+  var dpr = Math.min(devicePixelRatio || 1, 2) * QUAL; PIX = !!(S && S.cfg && S.cfg.px); cv.classList.toggle('px', PIX); if (PIX) dpr = Math.min(1, 250 / Math.min(cv.clientWidth, cv.clientHeight));
   var w = Math.floor(cv.clientWidth * dpr), h = Math.floor(cv.clientHeight * dpr);
   if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
   var z = CAM.zoom, dist = 30 - 24 * z, B = W.ZONAS.filter(function (q) { return q.id === 'bosque'; })[0], nb = C.clamp(1 - (Math.hypot(PL.x - B.x, PL.z - B.z) - B.r + 2) / 8, 0, 1);
@@ -3461,7 +3461,7 @@ function draw() {
   var pitch = 1.08 - 0.78 * z, tx = PL.x, ty = 1.2, tz = PL.z;
   var eye = [tx + Math.sin(CAM.yaw) * Math.cos(pitch) * dist, ty + Math.sin(pitch) * dist, tz + Math.cos(CAM.yaw) * Math.cos(pitch) * dist];
   var VP = mul(persp(0.9, w / h, 0.3, 420), look(eye, [tx, ty, tz])); VPm = VP; EYE = eye; MIRA = [-Math.sin(CAM.yaw), 0, -Math.cos(CAM.yaw)]; CIERRE = Math.tan(0.45) * w / h * (1 + pitch * 0.6);
-  UD = QUAL < 1 && !QA ? 0 : 1; gl.uniform1f(U.uDet, UD); gl.uniform1f(U.uTime, time % 600); gl.uniform1f(U.uPx, PIX ? 1 : Math.max(2.5, 4 * dpr));
+  UD = QUAL < 0.6 ? 0 : 1; gl.uniform1f(U.uDet, UD); gl.uniform1f(U.uTime, time % 600); gl.uniform1f(U.uPx, PIX ? 1 : Math.max(2.5, 4 * dpr));
   gl.uniformMatrix4fv(U.uVP, false, VP); gl.uniform3fv(U.uCam, eye); DRAWS = 0; VISTO = null; person.cuadro();
   mundoFijo();
   /* edificios del tycoon: crecen con tu negocio real */
@@ -3507,11 +3507,13 @@ function fx(dt) {
     if (f.life <= 0) { f.el.remove(); return false; } return true;
   });
 }
-var fpsT = 0, fpsN = 0, FPS = 60;
+/* calidad: 1 completa · 0,75 igual con menos puntos · 0,5 ligera: sin texturas, y sombra solo de lo cercano. Baja sola tras dos medidas lentas seguidas (los cuadros se miden sin recortar) */
+var fpsT = 0, fpsN = 0, FPS = 60, LENTO = 0, QFIJA = false;
 function frame(t) {
-  var dt = Math.min(0.05, (t - last) / 1000 || 0.016); last = t; DT = dt;
+  var real = (t - last) / 1000 || 0.016, dt = Math.min(0.05, real); last = t; DT = dt;
   if (running) { COOP.tic(dt); if (!busy()) { step(dt); if ((chkT += dt) > 0.5) { chkT = 0; storyCheck(); questBox(); } } draw(); finDibujo(); fx(dt); hud(); }
-  fpsN++; fpsT += dt; if (fpsT > 2) { FPS = fpsN / fpsT; fpsN = 0; fpsT = 0; if (FPS < 40 && QUAL === 1) QUAL = 0.75; }
+  if (running && real < 2) { fpsN++; fpsT += real; } /* más de 2 s es otra pestaña, no lentitud */
+  if (fpsT > 1.5) { FPS = fpsN / fpsT; fpsN = 0; fpsT = 0; LENTO = FPS < (QUAL === 1 ? 40 : 26) ? LENTO + 1 : 0; if (LENTO > 1 && QUAL > 0.5 && !QFIJA) { QUAL -= 0.25; LENTO = 0; } }
   requestAnimationFrame(frame);
 }
 var running = false;
@@ -3528,7 +3530,7 @@ function boot() {
 }
 if (QA) window.__bdp3d = {
   C: C, W: W, get S() { return S; }, PL: PL, CAM: CAM, get near() { return near; }, get foes() { return FOE; }, get draws() { return DRAWS; }, get fps() { return FPS; }, get visita() { return VISITA; },
-  start: start, act: act, hit: hit, buy: buy, save: save, get bag() { return BAG; }, get ct() { return CT; }, tp: function (x, z) { PL.x = x; PL.z = z; }, talk: talk, dlgNext: dlgNext, openPan: openPan, closePan: closePan, acts: ACTS, RU: RU, COOP: COOP, get dlg() { return DLG; }, get pan() { return PAN && PAN.n; }, set crw(v) { CRW = v; }, set quiet(v) { QUIET = v; }, storyCheck: storyCheck, get tr() { return TR; }, get pz() { return PZ; }, get ck() { return CK; }, tourStart: tourStart
+  start: start, get qual() { return QUAL; }, set qual(v) { QUAL = v; QFIJA = true; }, act: act, hit: hit, buy: buy, save: save, get bag() { return BAG; }, get ct() { return CT; }, tp: function (x, z) { PL.x = x; PL.z = z; }, talk: talk, dlgNext: dlgNext, openPan: openPan, closePan: closePan, acts: ACTS, RU: RU, COOP: COOP, get dlg() { return DLG; }, get pan() { return PAN && PAN.n; }, set crw(v) { CRW = v; }, set quiet(v) { QUIET = v; }, storyCheck: storyCheck, get tr() { return TR; }, get pz() { return PZ; }, get ck() { return CK; }, tourStart: tourStart
 };
 boot();
 

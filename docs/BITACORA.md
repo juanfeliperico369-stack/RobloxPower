@@ -2,6 +2,13 @@
 
 Formato: una entrada por sesión, la más reciente arriba. Máximo ~10 líneas: qué cambió, qué se probó, qué falta.
 
+## 2026-12-25 (c) · v1.0.1 + Ánima 2.0.1 · el 3D va mejor en equipos modestos
+- El medidor de fps del 3D recortaba los cuadros lentos y nunca bajaba de 20: las cifras de fps en 3D anteriores a esta fecha no son fiables. Ya mide de verdad.
+- Calidad automática de tres niveles: completa, con menos puntos y ligera (sin texturas, tinta y sombra solo de lo cercano). Sin tarjeta gráfica: de 11-18 a unos 19-30 fps según la zona. Falta medirlo en teléfonos reales.
+- `bot3d.js` espera cuadros dibujados, no milisegundos: por eso fallaba en GitHub y aquí no.
+- Descargas de escritorio de la 1.0.0 publicadas y comprobadas (los 8 enlaces).
+- Al armar `dist`, usar `node tools/build.js` completo: por separado, `_headers` queda incompleto.
+
 ## 2026-12-25 (b) · Gráficos nuevos en 3D, 2D y píxel
 - Pedido del autor: «hay que mejorar los detalles de esos gráficos básicos… tanto los 3D como también los 2d vectoriales y el pixel».
 - 3D: kit de mallas propio (`malla3d.js`), personajes articulados con peinado y ropa propios, enemigos con forma, mundo de 219 a 2.743 piezas, materiales, sombras, cielo y mar.

@@ -8,13 +8,14 @@ const srv = http.createServer((q, r) => {
   let f = path.join(DIST, decodeURIComponent(q.url.split('?')[0])); if (!f.startsWith(DIST)) { r.writeHead(403); r.end(); return; } if (f.endsWith('/')) f += 'index.html';
   fs.readFile(f, (e, d) => { if (e) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'Content-Type': MIME[path.extname(f)] || 'application/octet-stream' }); r.end(d); });
 });
-const sleep = ms => new Promise(r => setTimeout(r, ms));
-const until = async (p, f, ms) => { const t0 = Date.now(); while (Date.now() - t0 < ms) { if (await p.evaluate(f)) return true; await sleep(50); } return false; };
+// espera el tiempo pedido y, además, que el juego haya dibujado 3 cuadros: en equipos sin tarjeta gráfica un cuadro puede tardar más que la espera
+let PG = null; const sleep = async ms => { await new Promise(r => setTimeout(r, ms)); if (PG) await PG.evaluate(() => new Promise(ok => { let n = 3; (function f() { n-- ? requestAnimationFrame(f) : ok(); })(); setTimeout(ok, 3000); })).catch(() => { }); };
+const until = async (p, f, ms) => { const t0 = Date.now(); while (Date.now() - t0 < ms * 3) { if (await p.evaluate(f)) return true; await sleep(50); } return false; };
 (async () => {
   await new Promise(r => srv.listen(0, r)); const port = srv.address().port, U = 'http://localhost:' + port + BASEP;
   const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), errs = [], ok = [];
   const ctx = await b.newContext({ viewport: { width: 412, height: 860 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1 });
-  const p = await ctx.newPage();
+  const p = PG = await ctx.newPage();
   p.on('pageerror', e => errs.push('pageerror: ' + e.message)); p.on('console', m => { if (m.type() === 'error' && !/favicon|404/.test(m.text())) errs.push('console: ' + m.text()); });
   const E = (f, a) => p.evaluate(f, a), check = (c, msg) => { (c ? ok : errs).push(msg); };
   // 1) modo visita: sin partida no se guarda nada
@@ -186,7 +187,7 @@ const until = async (p, f, ms) => { const t0 = Date.now(); while (Date.now() - t
   // CPU 4× más lenta (celular modesto)
   await p.goto(U + '3d/?qa=1'); await sleep(300); await E(() => __bdp3d.start());
   const cdp = await ctx.newCDPSession(p); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 }); await sleep(4500);
-  const fps = await E(() => __bdp3d.fps); ok.push('CPU 4× (swiftshader, sin GPU): ' + fps.toFixed(0) + ' fps');
+  await sleep(4000); const [fps, q] = await E(() => [__bdp3d.fps, __bdp3d.qual]); ok.push('CPU 4× y sin tarjeta gráfica: ' + fps.toFixed(0) + ' fps reales, calidad ' + q);
   await b.close(); srv.close();
   ok.forEach(m => console.log('  ✓ ' + m)); errs.forEach(m => console.error('  ✗ ' + m));
   console.log(errs.length ? 'BOT3D ' + EDN + ': ' + errs.length + ' problema(s)' : 'BOT3D ' + EDN + ' OK · ' + ok.length + ' comprobaciones');

@@ -29,10 +29,10 @@ srv.listen(0, async () => {
       await foto(p, n);
     }
   };
-  const tres = async () => { const p = await nueva('3d/index.html', 0); await p.evaluate(() => { __bdp3d.quiet = true; __bdp3d.start(); __bdp3d.tp(3.5, 12); __bdp3d.CAM.yaw = 0.35; __bdp3d.PL.a = 0.9; __bdp3d.CAM.tz = __bdp3d.CAM.zoom = 0.86; }); await espera(1500); await p.evaluate(() => { while (__bdp3d.dlg) __bdp3d.dlgNext(); __bdp3d.closePan(); }).catch(() => {}); await espera(300); await foto(p, 'tres'); };
+  const tres = async () => { const p = await nueva('3d/index.html', 0); await p.evaluate(() => { __bdp3d.quiet = true; __bdp3d.start(); __bdp3d.qual = 1; __bdp3d.tp(3.5, 12); __bdp3d.CAM.yaw = 0.35; __bdp3d.PL.a = 0.9; __bdp3d.CAM.tz = __bdp3d.CAM.zoom = 0.86; }); await espera(1500); await p.evaluate(() => { while (__bdp3d.dlg) __bdp3d.dlgNext(); __bdp3d.closePan(); }).catch(() => {}); await espera(300); await foto(p, 'tres'); };
   const sala = async () => { // una sala real entre dos navegadores
     const a = await nueva('3d/index.html', 0), c = await nueva('3d/index.html', 0, { name: 'Beto', look: { skin: 3, shirt: 3, hair: 3 } });
-    for (const [p, x, z] of [[a, 3.4, 12], [c, 4.35, 11.75]]) await p.evaluate(([x, z]) => { __bdp3d.quiet = true; __bdp3d.start(); __bdp3d.tp(x, z); __bdp3d.PL.a = 0.7; __bdp3d.CAM.yaw = 0.35; __bdp3d.CAM.tz = __bdp3d.CAM.zoom = 0.88; }, [x, z]);
+    for (const [p, x, z] of [[a, 3.4, 12], [c, 4.35, 11.75]]) await p.evaluate(([x, z]) => { __bdp3d.quiet = true; __bdp3d.start(); __bdp3d.qual = 1; __bdp3d.tp(x, z); __bdp3d.PL.a = 0.7; __bdp3d.CAM.yaw = 0.35; __bdp3d.CAM.tz = __bdp3d.CAM.zoom = 0.88; }, [x, z]);
     await a.evaluate(() => { __bdp3d.openPan('coop'); __bdp3d.acts.coInv(); }); await a.waitForFunction(() => __bdp3d.COOP.x.paso === 'invita', null, { timeout: 9000 }); const k = await a.evaluate(() => __bdp3d.COOP.x.codigo);
     await c.evaluate(k => { __bdp3d.openPan('coop'); document.getElementById('coIn').value = k; __bdp3d.acts.coUne(); }, k); await c.waitForFunction(() => __bdp3d.COOP.x.paso === 'responde', null, { timeout: 9000 });
     const r = await c.evaluate(() => __bdp3d.COOP.x.codigo); await a.evaluate(k => { document.getElementById('coIn').value = k; __bdp3d.acts.coAcepta(); }, r); await a.waitForFunction(() => Object.keys(__bdp3d.COOP.x.gente).length === 1, null, { timeout: 15000 });

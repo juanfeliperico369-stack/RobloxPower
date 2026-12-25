@@ -200,13 +200,13 @@ function modo(m) { gl.uniform1f(U.uModo, m); }
 function dib(m, M, tint, glow, grow, sombra) {
   bind(m); gl.uniformMatrix4fv(U.uM, false, M); gl.uniform3fv(U.uT, tint || BL); gl.uniform1f(U.uGlow, glow || 0); modo(0); gl.drawArrays(gl.TRIANGLES, 0, m.k); DRAWS++;
   if (grow !== 0) { gl.uniform1f(U.uGrow, grow || 0.028); modo(1); gl.cullFace(gl.FRONT); gl.drawArrays(gl.TRIANGLES, 0, m.k); gl.cullFace(gl.BACK); DRAWS++; }
-  if (sombra !== 0) SOM.push(m, M);
+  if (sombra !== 0 && (UD || (M !== MI && Math.hypot(M[12] - PL.x, M[14] - PL.z) < 7))) SOM.push(m, M);
 }
 var BL = [1, 1, 1], ID = MI, EYE = [0, 0, 0], MIRA = [0, 0, 1], CIERRE = 0.6;
 function seVe(x, z, r) { var dx = x - EYE[0], dz = z - EYE[2], f = dx * MIRA[0] + dz * MIRA[2]; if (f < -r) return false; var l = Math.abs(dx * MIRA[2] - dz * MIRA[0]); return l < Math.max(0, f) * CIERRE + r * 1.6; }
-function mundoFijo() { STAT.forEach(function (q) { q.v = q.r > 900 || EYE[1] > 14 || seVe(q.x, q.z, q.r); if (q.v) dib(q.m, MI, BL, 0, q.s ? 0 : 0.022, q.s ? 0 : 1); }); }
+function mundoFijo() { STAT.forEach(function (q) { q.v = q.r > 900 || EYE[1] > 14 || seVe(q.x, q.z, q.r); if (q.v) dib(q.m, MI, BL, 0, q.s || (QUAL < 0.6 && Math.hypot(q.x - PL.x, q.z - PL.z) > q.r + 14) ? 0 : 0.022, q.s ? 0 : 1); }); } /* en calidad ligera, lo lejano va sin tinta */
 function finDibujo() {
-  if (UD) { gl.enable(gl.BLEND); gl.enable(gl.STENCIL_TEST); gl.stencilFunc(gl.EQUAL, 0, 255); gl.stencilOp(gl.KEEP, gl.KEEP, gl.INCR); gl.depthMask(false); gl.disable(gl.CULL_FACE); modo(2);
+  if (SOM.length) { gl.enable(gl.BLEND); gl.enable(gl.STENCIL_TEST); gl.stencilFunc(gl.EQUAL, 0, 255); gl.stencilOp(gl.KEEP, gl.KEEP, gl.INCR); gl.depthMask(false); gl.disable(gl.CULL_FACE); modo(2);
     for (var i = 0; i < SOM.length; i += 2) { bind(SOM[i]); gl.uniformMatrix4fv(U.uM, false, SOM[i + 1]); gl.drawArrays(gl.TRIANGLES, 0, SOM[i].k); DRAWS++; }
     gl.disable(gl.BLEND); gl.disable(gl.STENCIL_TEST); gl.enable(gl.CULL_FACE); gl.depthMask(true); }
   SOM.length = 0; bind(CAJON); gl.uniformMatrix4fv(U.uM, false, mt(EYE[0], EYE[1], EYE[2], 0, 0, 0)); modo(3); gl.cullFace(gl.FRONT); gl.drawArrays(gl.TRIANGLES, 0, CAJON.k); gl.cullFace(gl.BACK); DRAWS++;
