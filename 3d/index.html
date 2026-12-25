@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-d+5p4qnx5Hx/1Oj6Q8ZbRFgcwuiPfJhMzBcgTj6dbJI=' 'sha256-y40/Q4PxQQIQKilxhhBTOJwWM9xOFkubARTP2dtEa/Q=' 'sha256-3d0NkaLYRpjpasO8UHl0h0yfUJ+uk6FD8wIBBPC6gdQ='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0GJ5zlj+ju7rggLpMpnTaAQev4JsA7Mpdnlwr78I1aU=' 'sha256-y40/Q4PxQQIQKilxhhBTOJwWM9xOFkubARTP2dtEa/Q=' 'sha256-N7aodVqjEC071v1Eqs4tahhKLopmrZwE9vi1C0u0zWw='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#0b0b0f"><meta name="color-scheme" content="dark">
@@ -242,7 +242,7 @@ body[data-marco] .panel,body[data-marco] .dp{border-color:var(--marco);outline:3
    Lo usan el juego (navegador) y tools/sim.js (Node). Todas las fórmulas viven aquí. */
 (function (root) {
 'use strict';
-var VERSION = '1.1.0';
+var VERSION = '1.1.1';
 var SAVE_KEY = 'bdp.save.v1';
 
 /* ---------- utilidades ---------- */
@@ -1806,7 +1806,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = M;
 </script>
 <script>
 (function(){'use strict';
-var ED = {"id":"original","ver":"1.1.0","core":"1.1.0","name":"Brazaletes del Poder","short":"Brazaletes","save":"","site":"https://juanfeliperico369-stack.github.io/RobloxPower/","lang":"es","canal":"web","neg":{"precio":"2,99 USD","propina":"0,99 USD","precios":{"rastro":"0,49 USD","golpe":"0,49 USD","marco":"0,49 USD","aura":"0,99 USD","gorro":"0,99 USD","mascara":"0,99 USD","tinta":"0,99 USD","capa":"1,49 USD"},"espera":45,"donar":"","adsense":""}};
+var ED = {"id":"original","ver":"1.1.1","core":"1.1.1","name":"Brazaletes del Poder","short":"Brazaletes","save":"","site":"https://juanfeliperico369-stack.github.io/RobloxPower/","lang":"es","canal":"web","neg":{"precio":"2,99 USD","propina":"0,99 USD","precios":{"rastro":"0,49 USD","golpe":"0,49 USD","marco":"0,49 USD","aura":"0,99 USD","gorro":"0,99 USD","mascara":"0,99 USD","tinta":"0,99 USD","capa":"1,49 USD"},"espera":45,"donar":"","adsense":""}};
 /* BRAZALETES DEL PODER · ruta.js — lo que comparten el juego 2D y la vista 3D:
    la Ruta de 100 niveles, tienda, «todo desbloqueado», anuncios por nivel, decisiones, tu novela y la partida en compañía.
    Se pega dentro del cierre de cada vista. La vista entrega un adaptador con RU.usar({...}); aquí no se dibuja el mundo. */
@@ -2513,7 +2513,16 @@ function malla(o) { /* 24 bytes por vértice: posición, normal, normal de conto
     for (k = 0; k < 3; k++) { f[i * 6 + k] = o.v[i * 3 + k]; s[i * 24 + 12 + k] = Math.round(Math.max(-1, Math.min(1, o.n[i * 3 + k])) * 127); s[i * 24 + 16 + k] = Math.round(Math.max(-1, Math.min(1, o.s[i * 3 + k])) * 127); u[i * 24 + 20 + k] = Math.round(Math.max(0, Math.min(1, o.c[i * 4 + k])) * 255); }
     u[i * 24 + 23] = o.c[i * 4 + 3]; mx = Math.max(mx, Math.hypot(o.v[i * 3], o.v[i * 3 + 2]));
   }
-  var B = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, B); gl.bufferData(gl.ARRAY_BUFFER, b, gl.STATIC_DRAW); return { b: B, k: n, r: mx };
+  /* vértices repetidos: se guardan una sola vez y los triángulos los comparten por índice; la tarjeta los calcula una vez en color, tinta y sombra */
+  var w = new Uint32Array(b), tam = 1; while (tam < n * 2) tam *= 2; var tab = new Int32Array(tam).fill(-1), I = new Uint32Array(n), m = 0;
+  for (i = 0; i < n; i++) {
+    var j = i * 6, h = 0; for (k = 0; k < 6; k++) { h = Math.imul(h ^ w[j + k], 0x9E3779B1); h ^= h >>> 15; } h &= tam - 1;
+    for (;;) { var q = tab[h]; if (q < 0) { for (k = 0; k < 6; k++) w[m * 6 + k] = w[j + k]; tab[h] = m; I[i] = m++; break; } var z = q * 6; if (w[z] === w[j] && w[z + 1] === w[j + 1] && w[z + 2] === w[j + 2] && w[z + 3] === w[j + 3] && w[z + 4] === w[j + 4] && w[z + 5] === w[j + 5]) { I[i] = q; break; } h = h + 1 & tam - 1; }
+  }
+  var corto = m < 65536; if (!corto && !gl.getExtension('OES_element_index_uint')) { for (i = n - 1; i >= 0; i--) for (k = 0; k < 6; k++) w[i * 6 + k] = w[I[i] * 6 + k]; m = n; I = null; }
+  var B = gl.createBuffer(), E = null; gl.bindBuffer(gl.ARRAY_BUFFER, B); gl.bufferData(gl.ARRAY_BUFFER, w.subarray(0, m * 6), gl.STATIC_DRAW);
+  if (I) { E = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, E); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, corto ? new Uint16Array(I) : I, gl.STATIC_DRAW); VISTO = null; }
+  return { b: B, e: E, t: corto ? gl.UNSIGNED_SHORT : gl.UNSIGNED_INT, k: n, u: m, r: mx };
 }
 
 /* ---------------- sombreador ---------------- */
@@ -2559,8 +2568,9 @@ var FS = '#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprec
 
 var prog, A = {}, U = {}, UB = {}, STAT = [], SOM = [], CAJON = null, SKY = [0.99, 0.82, 0.58], CIE = [0.36, 0.66, 0.78], DRAWS = 0, VISTO = null;
 function sh(t, s) { var o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; }
+function pinta(m) { if (m.e) gl.drawElements(gl.TRIANGLES, m.k, m.t, 0); else gl.drawArrays(gl.TRIANGLES, 0, m.k); }
 function bind(m) {
-  if (VISTO === m) return; VISTO = m; gl.bindBuffer(gl.ARRAY_BUFFER, m.b);
+  if (VISTO === m) return; VISTO = m; gl.bindBuffer(gl.ARRAY_BUFFER, m.b); if (m.e) gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, m.e);
   gl.vertexAttribPointer(A.aP, 3, gl.FLOAT, false, 24, 0); gl.vertexAttribPointer(A.aN, 3, gl.BYTE, true, 24, 12); gl.vertexAttribPointer(A.aS, 3, gl.BYTE, true, 24, 16); gl.vertexAttribPointer(A.aC, 4, gl.UNSIGNED_BYTE, true, 24, 20);
 }
 /* una pieza del mundo → geometría */
@@ -2595,8 +2605,8 @@ function initGL() {
 /* cuadro: primero lo opaco con su tinta, al final sombras y cielo */
 function modo(m) { gl.uniform1f(U.uModo, m); }
 function dib(m, M, tint, glow, grow, sombra) {
-  bind(m); gl.uniformMatrix4fv(U.uM, false, M); gl.uniform3fv(U.uT, tint || BL); gl.uniform1f(U.uGlow, glow || 0); modo(0); gl.drawArrays(gl.TRIANGLES, 0, m.k); DRAWS++;
-  if (grow !== 0) { gl.uniform1f(U.uGrow, grow || 0.028); modo(1); gl.cullFace(gl.FRONT); gl.drawArrays(gl.TRIANGLES, 0, m.k); gl.cullFace(gl.BACK); DRAWS++; }
+  bind(m); gl.uniformMatrix4fv(U.uM, false, M); gl.uniform3fv(U.uT, tint || BL); gl.uniform1f(U.uGlow, glow || 0); modo(0); pinta(m); DRAWS++;
+  if (grow !== 0) { gl.uniform1f(U.uGrow, grow || 0.028); modo(1); gl.cullFace(gl.FRONT); pinta(m); gl.cullFace(gl.BACK); DRAWS++; }
   if (sombra !== 0 && (UD || (M !== MI && Math.hypot(M[12] - PL.x, M[14] - PL.z) < 7))) SOM.push(m, M);
 }
 var BL = [1, 1, 1], ID = MI, EYE = [0, 0, 0], MIRA = [0, 0, 1], CIERRE = 0.6;
@@ -2604,9 +2614,9 @@ function seVe(x, z, r) { var dx = x - EYE[0], dz = z - EYE[2], f = dx * MIRA[0] 
 function mundoFijo() { STAT.forEach(function (q) { q.v = q.r > 900 || EYE[1] > 14 || seVe(q.x, q.z, q.r); if (q.v) dib(q.m, MI, BL, 0, q.s || (QUAL < 0.6 && Math.hypot(q.x - PL.x, q.z - PL.z) > q.r + 14) ? 0 : 0.022, q.s ? 0 : 1); }); } /* en calidad ligera, lo lejano va sin tinta */
 function finDibujo() {
   if (SOM.length) { gl.enable(gl.BLEND); gl.enable(gl.STENCIL_TEST); gl.stencilFunc(gl.EQUAL, 0, 255); gl.stencilOp(gl.KEEP, gl.KEEP, gl.INCR); gl.depthMask(false); gl.disable(gl.CULL_FACE); modo(2);
-    for (var i = 0; i < SOM.length; i += 2) { bind(SOM[i]); gl.uniformMatrix4fv(U.uM, false, SOM[i + 1]); gl.drawArrays(gl.TRIANGLES, 0, SOM[i].k); DRAWS++; }
+    for (var i = 0; i < SOM.length; i += 2) { bind(SOM[i]); gl.uniformMatrix4fv(U.uM, false, SOM[i + 1]); pinta(SOM[i]); DRAWS++; }
     gl.disable(gl.BLEND); gl.disable(gl.STENCIL_TEST); gl.enable(gl.CULL_FACE); gl.depthMask(true); }
-  SOM.length = 0; bind(CAJON); gl.uniformMatrix4fv(U.uM, false, mt(EYE[0], EYE[1], EYE[2], 0, 0, 0)); modo(3); gl.cullFace(gl.FRONT); gl.drawArrays(gl.TRIANGLES, 0, CAJON.k); gl.cullFace(gl.BACK); DRAWS++;
+  SOM.length = 0; bind(CAJON); gl.uniformMatrix4fv(U.uM, false, mt(EYE[0], EYE[1], EYE[2], 0, 0, 0)); modo(3); gl.cullFace(gl.FRONT); pinta(CAJON); gl.cullFace(gl.BACK); DRAWS++;
 }
 var UD = 1;
 /* pieza suelta (efectos, marcas): cuerpo + contorno */
@@ -2684,7 +2694,7 @@ function cuerpo(L, el, lejos) {
 }
 function cuerpo2(L, el, lejos) {
   var key = [L.skin, L.shirt, L.pants, L.hair, L.pei, L.traje, L.ojo, L.g, L.gc, L.m, L.mc, L.bun, L.beard, L.cap, L.hood, L.crown, L.scarf, L.robe, L.cinta, L.s, el, lejos ? 1 : 0].join('|'); if (CUERPO[key]) return CUERPO[key];
-  if (++NCU > 130) { for (var z in CUERPO) { var v = CUERPO[z]; for (var q in v) if (v[q] && v[q].b) gl.deleteBuffer(v[q].b); } CUERPO = {}; NCU = 1; VISTO = null; }
+  if (++NCU > 130) { for (var z in CUERPO) { var v = CUERPO[z]; for (var q in v) if (v[q] && v[q].b) { gl.deleteBuffer(v[q].b); if (v[q].e) gl.deleteBuffer(v[q].e); } } CUERPO = {}; NCU = 1; VISTO = null; }
   var sk = hexR(L.skin), sh2 = hexR(L.shirt), sd = os(sh2, 0.66), pa = hexR(L.pants), ha = hexR(L.hair), T = L.traje, pap = hexRGB('#f2e8d5'), ink = [0.07, 0.07, 0.1], oro = hexRGB('#f0b429'), claro = sh2[0] + sh2[1] + sh2[2] > 2.2;
   var ac = claro ? hexRGB('#e0262f') : T === 'deporte' ? pap : oro, o, B = {}, toga = !!L.robe;
   /* ---- cabeza ---- */
