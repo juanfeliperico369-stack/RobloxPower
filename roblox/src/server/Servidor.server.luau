@@ -40,6 +40,9 @@ local rng = Random.new()
 -- Las gemas compradas no pagan los brazaletes de Plata y Oro (Gemas.luau): en Roblox, el poder no se compra.
 local PRODUCTOS_GEMAS = {} -- [productId] = gemas
 local PRODUCTOS_COSM = {} -- [productId] = id del cosmético (p. ej. [123456] = "aura")
+-- «Colección completa»: todos los cosméticos que se venden (los de hoy y los que vengan), sin poder. 0 = sin vender todavía.
+local PRODUCTO_COLECCION = 0
+local PRODUCTO_PROPINA = 0 -- apoyar al autor: no da nada a cambio, solo las gracias
 -- =============================================================
 
 local COSMI, HILOI, NPCDE, COFRE = {}, {}, {}, {}
@@ -47,6 +50,8 @@ for _, c in D.COSM do COSMI[c.id] = c end
 for _, h in D.HILOS do HILOI[h.id] = h end
 for _, e in Mundo.ESTACIONES do if e.npc then NPCDE[e.id] = e.npc end end
 for _, c in Mundo.COFRES or {} do COFRE[c.i] = c end
+-- la colección completa también incluye los cosméticos que se agreguen en el futuro (se revisa al entrar)
+local function darColeccion(s) for _, c in D.COSM do if (c.rbx or 0) > 0 then s.cos[c.id] = 1 end end end
 local productoDe = {}
 for pid, id in PRODUCTOS_COSM do productoDe[id] = pid end
 
@@ -135,6 +140,20 @@ local function hablar(p, lineas, titulo)
 	for _, x in ipairs(lineas) do table.insert(l, { nombreDe(x[1]), x[2] }) end
 	Dialogo:FireClient(p, { titulo = titulo, lineas = l })
 end
+-- la decisión que espera al jugador (12 en toda la historia): el cliente la muestra y responde con «decidir»
+local function decision(s)
+	local id = Reglas.decPend(s); if id == "" then return nil end
+	local d, op = D.DEC[id], {}
+	for i, o in ipairs(d.op) do table.insert(op, { t = o.t, m = o.m, v = i - 1 }) end
+	return { id = id, q = d.q, quien = nombreDe(Reglas.who(s, d.w)), op = op }
+end
+-- retos del servidor: toda la gente que esté conectada suma a la misma meta (la versión Roblox de «En compañía»)
+local reto = nil -- { i, n, de, fin, ayuda = { [Player] = aporte } }
+local function verReto()
+	if not reto then return nil end
+	local r = D.RETOS[reto.i + 1]
+	return { t = r.t, d = r.d, ic = r.ic, n = math.min(reto.n, reto.de), de = reto.de, s = math.max(0, math.ceil(reto.fin - os.clock())) }
+end
 local function resumen(p, s)
 	local st = D.STORY[s.story.i + 1]
 	local u = s.cron.cur
@@ -147,6 +166,8 @@ local function resumen(p, s)
 	return { poder = Reglas.poder(s), oro = s.oro, gemas = s.gemas, gemasGanadas = Gemas.ganadas(s), chispas = s.chispas, en = s.en, enMax = Reglas.enMax(s),
 		rango = D.RANKS[Reglas.rankOf(Reglas.poder(s)) + 1][2], mision = st.t, pista = Reglas.stepHint(s),
 		prog = Reglas.stepProg(s), prod = Reglas.prod(s), granja = s.farm.p, vida = Combate.vida(p), cron = cron,
+		niv = { l = s.niv.l, x = s.niv.x, de = s.niv.l < D.NIVMAX and Reglas.nivNeed(s.niv.l) or 0, n = Reglas.seasOf(s.niv.l).n, c = Reglas.seasOf(s.niv.l).c },
+		decide = decision(s), acto = st.act, vis = { tinta = s.vis.tinta, marco = s.vis.marco, golpe = s.vis.golpe }, reto = verReto(), titulo = s.title,
 		eleccion = st.id == "c6" and s.ending == "", nuevo = nuevo[p] or false, bolsa = b and b.n or 0, torneo = Torneo.activo(p) }
 end
 local function avisar(p) local s = estados[p]; if s then Estado:FireClient(p, resumen(p, s)) end end
@@ -158,6 +179,43 @@ local function colorCosm(s, cat)
 	if c == "el" then c = D.EL[Reglas.eqB(s).el].c end
 	return Color3.fromHex(string.sub(c, 2))
 end
+-- gorros y máscaras: las mismas formas de la vista 3D web, en bloques pegados a la cabeza
+local function vestirCabeza(s, ch)
+	local cab = ch:FindFirstChild("Head"); if not cab then return end
+	local function pieza(forma, tam, pos, color, neon, giro)
+		local x = Instance.new(forma == "cuna" and "WedgePart" or "Part")
+		if forma == "bola" then x.Shape = Enum.PartType.Ball elseif forma == "cil" then x.Shape = Enum.PartType.Cylinder end
+		x.Size = tam; x.Color = color; x.Material = neon and Enum.Material.Neon or Enum.Material.SmoothPlastic
+		x.CanCollide = false; x.CanQuery = false; x.Massless = true; x:SetAttribute("CosmBDP", 1)
+		x.CFrame = cab.CFrame * CFrame.new(pos) * (giro or CFrame.new())
+		local w = Instance.new("WeldConstraint"); w.Part0 = cab; w.Part1 = x; w.Parent = x
+		x.Parent = ch
+	end
+	local V, acostado = Vector3.new, CFrame.Angles(0, 0, math.rad(90))
+	local g, cg = s.vis.gorro, colorCosm(s, "gorro")
+	if cg then
+		if g == "g_cinta" then pieza("caja", V(1.3, 0.24, 1.3), V(0, 0.32, 0), cg); pieza("caja", V(0.6, 0.5, 0.14), V(0, 0.1, 0.75), cg)
+		elseif g == "g_paja" then pieza("cil", V(0.14, 2.7, 2.7), V(0, 0.5, 0), cg, false, acostado); pieza("cil", V(0.55, 1.3, 1.3), V(0, 0.8, 0), cg, false, acostado)
+		elseif g == "g_visera" then pieza("caja", V(1.3, 0.22, 1.3), V(0, 0.45, 0), Color3.fromHex("5a3825")); pieza("caja", V(1.15, 0.42, 0.1), V(0, 0.16, -0.68), cg)
+		elseif g == "g_capucha" then pieza("caja", V(1.4, 1.4, 1), V(0, 0.12, 0.26), cg); pieza("cuna", V(1.1, 0.5, 0.9), V(0, 1, 0.3), cg)
+		elseif g == "g_orejas" or g == "g_cuernos" then
+			local alto = g == "g_orejas" and 0.55 or 0.95
+			for _, d in ipairs({ -1, 1 }) do pieza("cuna", V(0.26, alto, 0.3), V(0.42 * d, 0.55 + alto / 2, 0), cg, false, CFrame.Angles(0, math.rad(90 * d), 0)) end
+		elseif g == "g_farol" then pieza("caja", V(1.3, 0.36, 1.3), V(0, 0.55, 0), Color3.fromHex("33333d")); pieza("bola", V(0.45, 0.45, 0.45), V(0, 0.55, -0.72), cg, true)
+		elseif g == "g_corona" then pieza("cil", V(0.3, 1.25, 1.25), V(0, 0.72, 0), cg, false, acostado); for i = -1, 1 do pieza("cuna", V(0.24, 0.42, 0.2), V(0.4 * i, 1.05, -0.45), cg) end
+		elseif g == "g_halo" then for i = 0, 7 do local a = i / 8 * math.pi * 2; pieza("caja", V(0.36, 0.12, 0.2), V(math.cos(a) * 0.8, 1.25, math.sin(a) * 0.8), cg, true, CFrame.Angles(0, -a + math.pi / 2, 0)) end end
+	end
+	local m, cm = s.vis.mascara, colorCosm(s, "mascara")
+	if cm then
+		if m == "m_vendas" then pieza("caja", V(1.22, 0.2, 0.1), V(0, 0.28, -0.62), cm); pieza("caja", V(1.22, 0.2, 0.1), V(0, -0.28, -0.62), cm)
+		elseif m == "m_panuelo" then pieza("caja", V(1.24, 0.45, 0.12), V(0, -0.3, -0.62), cm)
+		elseif m == "m_zorro" then pieza("caja", V(1.2, 0.45, 0.12), V(0, 0.2, -0.62), cm); pieza("caja", V(0.5, 0.34, 0.4), V(0, -0.15, -0.72), cm)
+		elseif m == "m_visor" then pieza("caja", V(1.24, 0.3, 0.12), V(0, 0.15, -0.62), cm, true)
+		elseif m == "m_luna" then pieza("caja", V(0.6, 1, 0.1), V(0.3, 0, -0.62), cm)
+		elseif m == "m_anfitrion" then pieza("caja", V(1.24, 0.42, 0.12), V(0, 0.2, -0.62), cm); pieza("caja", V(1.24, 0.08, 0.14), V(0, -0.04, -0.63), Color3.fromHex("f0b429"))
+		else pieza("caja", V(1.22, 1, 0.1), V(0, 0, -0.62), cm) end
+	end
+end
 local function vestir(p)
 	local s, ch = estados[p], p.Character
 	if not s or not ch then return end
@@ -165,6 +223,7 @@ local function vestir(p)
 	local raiz = ch:FindFirstChild("HumanoidRootPart")
 	if not torso or not raiz then return end
 	for _, x in ch:GetDescendants() do if x:GetAttribute("CosmBDP") then x:Destroy() end end
+	vestirCabeza(s, ch)
 	local cRastro, cAura, cCapa = colorCosm(s, "rastro"), colorCosm(s, "aura"), colorCosm(s, "capa")
 	if cRastro then
 		local a0 = Instance.new("Attachment"); a0.Position = Vector3.new(0, 0.8, 0); a0:SetAttribute("CosmBDP", 1); a0.Parent = raiz
@@ -206,12 +265,24 @@ local function revisar(p)
 			hablar(p, Reglas.stepDialog(s, "i"), st.t)
 		end
 		if not Reglas.stepDone(s) then break end
+		if Reglas.decPend(s) ~= "" then break end -- primero decide; la escena que sigue responde a su decisión
 		hablar(p, Reglas.stepDialog(s, "e"), st.t)
 		Reglas.advance(s)
 		Aviso:FireClient(p, "¡MISIÓN COMPLETA! " .. st.t, "oro")
 		Medicion.paso(p, 3); Medicion.evento(p, "Mision", s.story.i)
 		local sig = D.STORY[s.story.i + 1]
 		if sig.act and st.act and sig.act ~= st.act then Aviso:FireClient(p, ("ACTO %d · %s"):format(sig.act, sig.t), "oro") end
+	end
+	if s.niv.v < s.niv.l then -- subió de nivel: cada uno da algo
+		for l = s.niv.v + 1, s.niv.l do
+			local pr = Reglas.nivPrem(l)
+			local c = pr.cos and COSMI[pr.cos]
+			if s.niv.l - s.niv.v <= 3 or c then
+				Aviso:FireClient(p, ("⭐ NIVEL %d · +● %s +◆%d%s%s"):format(l, Reglas.fmt(pr.oro), pr.gemas, c and (" · " .. c.n .. " (ARMARIO)") or "", pr.title and (" · título: " .. pr.title) or ""), "oro")
+			end
+		end
+		s.niv.v = s.niv.l
+		Medicion.evento(p, "Nivel", s.niv.l)
 	end
 	local u = s.cron.cur
 	if not u then
@@ -227,6 +298,42 @@ local function revisar(p)
 	avisar(p)
 end
 
+---------------------------------------------------------------- retos del servidor
+-- Cada 5 minutos empieza uno al azar para TODO el servidor. La meta crece con la gente conectada. Cobra quien ayudó.
+local proximoReto = os.clock() + 90
+local CUENTA = { train = true, kill = true, fish = true, cook = true, harvest = true, chest = true, build = true, anvil = true, perf = true }
+Reglas.onEv = function(s, t, d)
+	if not reto or not CUENTA[t] or not Reglas.retoMatch(reto.i, t, d) then return end
+	for p, e in pairs(estados) do
+		if e == s then
+			local n = math.clamp(math.floor(tonumber(d and d.n) or 1), 1, 60)
+			reto.n += n; reto.ayuda[p] = (reto.ayuda[p] or 0) + n
+			return
+		end
+	end
+end
+local function pasoReto()
+	local t = os.clock()
+	if reto then
+		if reto.n >= reto.de then
+			local r = D.RETOS[reto.i + 1]
+			for p in pairs(reto.ayuda) do
+				local s = estados[p]
+				if s then Reglas.retoPrem(s, reto.i); Aviso:FireClient(p, ("🤝 ¡Reto cumplido entre todos! %s · +10 ◆"):format(r.t), "oro"); Medicion.evento(p, "Reto", reto.i) end
+			end
+			reto = nil; proximoReto = t + 300
+		elseif t >= reto.fin then
+			for p in pairs(estados) do Aviso:FireClient(p, "Se acabó el tiempo del reto. ¡El próximo sale!", "info") end
+			reto = nil; proximoReto = t + 300
+		end
+	elseif t >= proximoReto and next(estados) then
+		local i = rng:NextInteger(0, #D.RETOS - 1)
+		local r = D.RETOS[i + 1]
+		reto = { i = i, n = 0, de = math.ceil(r.n * (0.5 + 0.25 * math.min(20, #Players:GetPlayers()))), fin = t + 600, ayuda = {} }
+		for p in pairs(estados) do Aviso:FireClient(p, ("%s RETO DEL SERVIDOR · %s: %s"):format(r.ic, r.t, r.d), "oro") end
+	end
+end
+
 ---------------------------------------------------------------- entrar y salir
 Players.PlayerAdded:Connect(function(p)
 	local s, esNueva = cargar(p)
@@ -236,6 +343,7 @@ Players.PlayerAdded:Connect(function(p)
 	Reglas.offline(s, now)
 	if Reglas.dailyCheck(s, now) then task.delay(5, function() if p.Parent then Aviso:FireClient(p, "¡Regalo diario! +5 ◆ · Nuevas misiones en el tablón (MENÚ)", "oro") end end) end
 	if s.pend then Reglas.applyTour(s, s.pend.r) end -- abandonó un torneo: se aplica el puesto que ya tenía
+	if s.compras.coleccion then darColeccion(s) end
 	estados[p] = s; nuevo[p] = esNueva or nil; ritmo[p] = {}; respiro[p] = os.clock() + CRW; bolsa[p] = { o = 0, ch = 0, gem = 0, n = 0 }; cofreT[p] = {}
 	Combate.entrar(p)
 	Medicion.paso(p, 1); if not esNueva then Medicion.paso(p, 2) end
@@ -308,6 +416,7 @@ task.spawn(function()
 		calT += dt
 		local toca = calT >= 10
 		if toca then calT = 0 end
+		local okR, errR = pcall(pasoReto); if not okR then warn("Reto: " .. tostring(errR)) end
 		for p, s in pairs(estados) do
 			if toca and not nuevo[p] then local ok, err = pcall(calendario, p, s); if not ok then warn("Calendario: " .. tostring(err)) end end
 			local ok, err = pcall(function() -- un error con un jugador no detiene el reloj de los demás
@@ -390,11 +499,14 @@ local ACCIONES = {
 	-- F3: armario (las reglas comprueban que el cosmético sea tuyo) y la decisión final de la historia
 	cosmBuy = function(s, id) return Reglas.cosmBuy(s, tostring(id)) end,
 	visSet = function(s, cat, id) return Reglas.visSet(s, tostring(cat), tostring(id or "")) end,
+	-- 1.0: la Ruta, las decisiones y los títulos. «k» es la opción 0-2; decPend impide repetir o adelantar decisiones.
+	decidir = function(s, k) local id = Reglas.decPend(s); if id == "" then return false end return Reglas.decide(s, id, entero(k)) end,
+	titulo = function(s, i) i = tonumber(i); if not i or i ~= math.floor(i) or i < -1 or i > 50 then return false end return Reglas.titleSet(s, i) end,
 	elegir = function(s, c) if c ~= "compartir" and c ~= "corona" then return false end return Reglas.choose(s, c) end,
 	-- NO expuestas al cliente: killReward, applyTour, chestLoot, bankBag, fishCatch, cookRound, ev(...), cronStep.
 	-- Dan recursos: el servidor las llama solo cuando SU simulación confirma el combate, el cofre, la pesca o el torneo.
 }
-local LIMITE = { dojoGolpe = 5 }
+local LIMITE = { dojoGolpe = 5, ruta = 2, novela = 2 }
 local VISTE = { cosmBuy = true, visSet = true, equip = true, elegir = true, setPet = true }
 
 -- consultas de solo lectura para los paneles
@@ -403,10 +515,25 @@ local CONSULTAS = {
 		local l = {}
 		for _, c in D.COSM do
 			table.insert(l, { id = c.id, n = c.n, cat = c.cat, c = c.c, g = c.g or 0, rbx = c.rbx, ach = c.ach, t = c.t, s = c.s,
-				tiene = Reglas.cosmOwned(s, c.id), puesto = s.vis[c.cat] == c.id, prod = productoDe[c.id] or 0 })
+				lv = c.lv, h = c.h, tiene = Reglas.cosmOwned(s, c.id), puesto = s.vis[c.cat] == c.id, prod = productoDe[c.id] or 0 })
 		end
 		return l
 	end,
+	ruta = function(_, s)
+		local r = { l = s.niv.l, x = s.niv.x, de = s.niv.l < D.NIVMAX and Reglas.nivNeed(s.niv.l) or 0, titulos = Reglas.titles(s), titulo = s.title, temporadas = {} }
+		for i, t in ipairs(D.SEAS) do
+			local T = { n = t.n, a = t.a, b = t.b, c = t.c, ic = t.ic, d = t.d, niveles = {} }
+			if s.niv.l >= t.a - 20 then
+				for l = t.a, t.b do
+					local pr = Reglas.nivPrem(l); local c = pr.cos and COSMI[pr.cos]
+					table.insert(T.niveles, { l = l, t = c and c.n or pr.title and ("Título: " .. pr.title) or ("+◆" .. pr.gemas) })
+				end
+			end
+			r.temporadas[i] = T
+		end
+		return r
+	end,
+	novela = function(_, s) return { nombre = s.name, mem = s.cron.mem, paginas = Reglas.novela(s) } end,
 	menu = function(_, s)
 		local now = Reglas.nowMs()
 		local m = { oro = s.oro, gemas = s.gemas, chispas = s.chispas, ganadas = Gemas.ganadas(s), eq = s.eq }
@@ -454,6 +581,7 @@ local CONSULTAS = {
 		for i, b in ipairs(Reglas.board(s)) do if i <= 10 or b.me == 1 then table.insert(m.ranking, { pos = i, n = b.n, p = b.p, yo = b.me == 1 }) end end
 		return m
 	end,
+	tiendaRobux = function() return { coleccion = PRODUCTO_COLECCION, propina = PRODUCTO_PROPINA } end,
 	ligas = function(p, s)
 		local l = {}
 		for _, L in D.LEAGUES do table.insert(l, { id = L.id, n = L.n, req = L.req, abierta = Reglas.leagueOpen(s, L.id) }) end
@@ -672,12 +800,21 @@ PPS.PromptTriggered:Connect(function(prompt, p)
 	revisar(p)
 end)
 
----------------------------------------------------------------- compras con Robux (gemas y cosméticos)
+---------------------------------------------------------------- compras con Robux (gemas, cosméticos, colección completa y propina)
 MarketplaceService.ProcessReceipt = function(info)
 	local p = Players:GetPlayerByUserId(info.PlayerId); local s = p and estados[p]
 	if not s then return Enum.ProductPurchaseDecision.NotProcessedYet end
 	if info.PurchaseId == Gemas.CLAVE then return Enum.ProductPurchaseDecision.NotProcessedYet end
 	if s.compras[info.PurchaseId] then return Enum.ProductPurchaseDecision.PurchaseGranted end -- idempotente
+	if info.ProductId ~= 0 and (info.ProductId == PRODUCTO_COLECCION or info.ProductId == PRODUCTO_PROPINA) then
+		local col = info.ProductId == PRODUCTO_COLECCION
+		local antes = s.compras.coleccion
+		s.compras[info.PurchaseId] = 1; if col then s.compras.coleccion = 1; darColeccion(s) end
+		if not guardar(p) then s.compras[info.PurchaseId] = nil; s.compras.coleccion = antes; return Enum.ProductPurchaseDecision.NotProcessedYet end
+		avisar(p); Medicion.evento(p, col and "Coleccion" or "Propina")
+		Aviso:FireClient(p, col and "¡La colección completa es tuya para siempre!" or "¡Gracias de corazón! 💛", "oro")
+		return Enum.ProductPurchaseDecision.PurchaseGranted
+	end
 	local gemas, cid = PRODUCTOS_GEMAS[info.ProductId], PRODUCTOS_COSM[info.ProductId]
 	local c = cid and COSMI[cid]
 	local deshacer

@@ -279,7 +279,16 @@ function Torneo.iniciar(p, s, L)
 		for _, b in s.bots do if R() < 0.3 then b.p *= 1 - R() * 0.3 end end -- el mundo también se mueve (como en la web)
 		Torneo.api.aviso(p, ("Puesto %d · pierdes %d%% de poder · +● %s +◆%d"):format(r.rank, r.pct, Reglas.fmt(r.oro), r.gem), r.rank <= 10 and "oro" or "info")
 		-- Vant: solo si ganas en el capítulo c5
-		if r.rank == 1 and D.STORY[s.story.i + 1].id == "c5" then
+		local cap = D.STORY[s.story.i + 1].id
+		if r.rank == 1 and cap == "e7" then -- el Sin Nombre: solo si ganas en el capítulo e7
+			Torneo.api.hablar(p, { { "nar", "El estadio enmudece. Nadie recuerda quién era el campeón anterior. Nadie recuerda… nada." }, { "nadie", "Felicidades. En un rato tampoco se acordarán de ti." } }, "EL SIN NOMBRE")
+			task.wait(4)
+			TR.buf.atk, TR.buf.hp = 1.1, 1.1
+			local gano = duelo(p, TR, { t = "vant", eP = Reglas.poder(s) * 1.45, n = "¿¿¿???", el = "luz" }, 120)
+			if activos[p] ~= TR then return end
+			if gano then Reglas.ev(s, "boss", { who = "nadie" }); Torneo.api.aviso(p, "¡El Sin Nombre recordó quién era!", "oro")
+			else Torneo.api.aviso(p, "El Sin Nombre te venció. Gana otro torneo para volver a enfrentarlo.", "mal") end
+		elseif r.rank == 1 and cap == "c5" then
 			Torneo.api.hablar(p, { { "vant", "Felicidades, campeón. Sube a mi palco… y veamos cuánto vale tu poder contra el de miles." } }, "EL PALCO DEL ANFITRIÓN")
 			task.wait(4)
 			TR.buf.atk, TR.buf.hp = 1.1, 1.1

@@ -87,6 +87,28 @@ local tCron = texto(cronica, "", UDim2.new(1, -16, 0, 18), UDim2.fromOffset(8, 6
 local tCronP = texto(cronica, "", UDim2.new(1, -16, 0, 34), UDim2.fromOffset(8, 26), 13)
 local bCron = barra(cronica, UDim2.fromOffset(8, 66), 284, C.purpura)
 
+-- la Ruta: nivel, temporada y experiencia · reto del servidor
+local cajaNiv = caja(gui, UDim2.fromOffset(280, 34), UDim2.fromOffset(12, 138), C.papel)
+local tNiv = texto(cajaNiv, "NIVEL 1", UDim2.new(1, -16, 0, 18), UDim2.fromOffset(8, 3), 14, C.tinta, FUENTE)
+local bNiv = barra(cajaNiv, UDim2.fromOffset(8, 22), 264, C.rojo)
+local cajaReto = caja(gui, UDim2.fromOffset(280, 62), UDim2.fromOffset(12, 180), C.papel2); cajaReto.Visible = false
+local tReto = texto(cajaReto, "", UDim2.new(1, -16, 0, 36), UDim2.fromOffset(8, 4), 13, C.tinta, FUENTE)
+local bReto = barra(cajaReto, UDim2.fromOffset(8, 46), 264, C.verde)
+
+-- tintas: cada edición del cómic cambia cómo se imprime el mundo (solo lo ves tú)
+local Lighting = game:GetService("Lighting")
+local tintaFx = Instance.new("ColorCorrectionEffect"); tintaFx.Name = "TintaBDP"; tintaFx.Parent = Lighting
+local TINTAS = {
+	t_negra = { s = -1, c = 0.35 }, t_papel = { s = -0.55, c = 0.05, t = "ffe9c4" }, t_azul = { s = -0.9, c = 0.15, t = "9cc8ff" }, t_neon = { s = 0.8, c = 0.25 },
+	t_riso = { s = -0.2, c = 0.25, t = "ffb4c0" }, t_acuarela = { s = -0.25, c = -0.12, b = 0.06 }, t_eclipse = { s = -0.5, c = 0.5, b = -0.12, t = "c9b2ff" },
+}
+local ACTOS = { { s = 0, c = 0 }, { s = -0.12, c = 0.08, t = "f1e4ff" }, { s = 0.05, c = 0.1, t = "fff0cf" }, { s = -0.18, c = 0.04, t = "dcecff" }, { s = -0.1, c = 0.12, t = "e6fff2" }, { s = 0.12, c = 0.05 } }
+local function ponerTinta(id, acto)
+	local x = TINTAS[id or ""] or ACTOS[acto or 1] or ACTOS[1]
+	tintaFx.Saturation = x.s or 0; tintaFx.Contrast = x.c or 0; tintaFx.Brightness = x.b or 0
+	tintaFx.TintColor = x.t and Color3.fromHex(x.t) or Color3.new(1, 1, 1)
+end
+
 ---------------------------------------------------------------- avisos
 local pilaAvisos = Instance.new("Frame"); pilaAvisos.Size = UDim2.fromOffset(380, 200); pilaAvisos.Position = UDim2.new(0.5, -190, 0, 140)
 pilaAvisos.BackgroundTransparency = 1; pilaAvisos.Parent = gui
@@ -147,7 +169,7 @@ abrirArmario = function()
 		local muestra = Instance.new("Frame"); muestra.Size = UDim2.fromOffset(20, 44); muestra.BorderSizePixel = 0; muestra.Parent = f
 		muestra.BackgroundColor3 = (c.c and c.c ~= "") and Color3.fromHex(string.sub(c.c, 2)) or C.mostaza
 		texto(f, c.n, UDim2.new(1, -200, 0, 20), UDim2.fromOffset(28, 2), 15, C.tinta, FUENTE)
-		local como = c.tiene and (c.puesto and "Puesto" or "Tuyo") or (c.ach and "Trofeo: se gana con un logro") or (c.t and ("Temporada: " .. (c.s or 0) .. " crónicas")) or (c.g > 0 and ("◆ " .. c.g .. " gemas")) or ""
+		local como = c.tiene and (c.puesto and "Puesto" or "Tuyo") or (c.lv and ("Nivel " .. c.lv .. " de la Ruta")) or (c.ach and "Trofeo: se gana con un logro") or (c.t and ("Temporada: " .. (c.s or 0) .. " crónicas")) or (c.g > 0 and ("◆ " .. c.g .. " gemas")) or ""
 		texto(f, c.cat .. " · " .. como, UDim2.new(1, -200, 0, 18), UDim2.fromOffset(28, 24), 12, C.piedra2)
 		if c.tiene then
 			boton(f, c.puesto and "Quitar" or "Ponerse", UDim2.fromOffset(84, 44), UDim2.new(1, -176, 0, 2), c.puesto and C.papel2 or C.verde, function()
@@ -188,18 +210,55 @@ local function abrirTorneo()
 	end
 end
 
+local ultimo = nil -- último estado que mandó el servidor
 local function abrirDecision(titulo, intro, opciones, accion)
 	limpiar(titulo)
 	texto(fila(60), intro, UDim2.fromScale(1, 1), UDim2.new(), 14)
 	for i, o in ipairs(opciones) do
 		boton(fila(52), o.t, UDim2.new(1, -8, 0, 46), UDim2.new(), i == 1 and C.verde or C.mostaza, function()
-			panel.Visible = false; Accion:InvokeServer(accion, o.v)
+			panel.Visible = false; ultimo = nil; Accion:InvokeServer(accion, o.v)
 		end)
 	end
 end
 
 -- botones de la esquina
-local menu = Instance.new("Frame"); menu.Size = UDim2.fromOffset(130, 220); menu.Position = UDim2.new(1, -142, 0, 214)
+-- la Ruta de 100 niveles
+local function abrirRuta()
+	limpiar("LA RUTA")
+	local r = Accion:InvokeServer("ruta")
+	if type(r) ~= "table" then return end
+	texto(fila(40), ("Nivel %d · %s\nCada nivel da algo. Todo lo que haces suma: entrenar, pelear, pescar, cocinar, el torneo y la historia."):format(r.l, r.de > 0 and ("%d / %d de experiencia"):format(math.floor(r.x), r.de) or "¡Ruta completa!"), UDim2.fromScale(1, 1), UDim2.new(), 13)
+	if #r.titulos > 0 then
+		texto(fila(18), "TU TÍTULO", UDim2.fromScale(1, 1), UDim2.new(), 14, C.rojo, FUENTE)
+		for i, t in ipairs(r.titulos) do
+			boton(fila(50), t, UDim2.new(1, -8, 0, 44), UDim2.new(), r.titulo == t and C.mostaza or C.papel2, function() Accion:InvokeServer("titulo", r.titulo == t and -1 or i - 1); abrirRuta() end)
+		end
+	end
+	for i, T in ipairs(r.temporadas) do
+		local cab = fila(52)
+		local fondo = caja(cab, UDim2.new(1, -8, 0, 46), UDim2.fromOffset(3, 3), Color3.fromHex(string.sub(T.c, 2)))
+		texto(fondo, ("%s TEMPORADA %d · %s"):format(T.ic, i, T.n), UDim2.new(1, -12, 0, 20), UDim2.fromOffset(8, 3), 16, C.papel, FUENTE)
+		texto(fondo, #T.niveles > 0 and T.d or ("Se abre al acercarte al nivel " .. T.a), UDim2.new(1, -12, 0, 18), UDim2.fromOffset(8, 25), 11, C.papel)
+		for _, n in ipairs(T.niveles) do
+			texto(fila(18), ("%s %d · %s"):format(n.l <= r.l and "✔" or "▫", n.l, n.t), UDim2.fromScale(1, 1), UDim2.new(), 13, n.l == r.l and C.rojo or n.l < r.l and C.tinta or C.piedra2, n.l == r.l and FUENTE or FUENTE2)
+		end
+	end
+end
+-- tu novela: la historia que escribiste con tus decisiones
+local function abrirNovela()
+	limpiar("TU NOVELA")
+	local r = Accion:InvokeServer("novela")
+	if type(r) ~= "table" then return end
+	texto(fila(20), ("Ánima te conoce por: 💛 %d · 🔥 %d · 🧠 %d"):format(r.mem.b, r.mem.v, r.mem.i), UDim2.fromScale(1, 1), UDim2.new(), 14, C.rojo, FUENTE)
+	if #r.paginas == 0 then texto(fila(40), "Página en blanco. Tu primera decisión llega muy pronto: Pip tiene una pregunta para ti.", UDim2.fromScale(1, 1), UDim2.new(), 13) end
+	for _, x in ipairs(r.paginas) do
+		local f = fila(74)
+		local v = caja(f, UDim2.new(1, -12, 0, 68), UDim2.fromOffset(3, 3), C.papel2)
+		texto(v, x.t, UDim2.new(1, -12, 0, 18), UDim2.fromOffset(6, 3), 14, C.rojo, FUENTE)
+		texto(v, x.x, UDim2.new(1, -12, 0, 44), UDim2.fromOffset(6, 22), 13)
+	end
+end
+local menu = Instance.new("Frame"); menu.Size = UDim2.fromOffset(130, 330); menu.Position = UDim2.new(1, -142, 0, 214)
 menu.BackgroundTransparency = 1; menu.Parent = gui
 boton(menu, "ARMARIO", UDim2.fromOffset(122, 44), UDim2.fromOffset(0, 0), C.mostaza, abrirArmario)
 boton(menu, "TORNEO", UDim2.fromOffset(122, 44), UDim2.fromOffset(0, 54), C.rojo, abrirTorneo)
@@ -285,6 +344,15 @@ abrirMenu = function(tab)
 			for _, b in ipairs(m.brz) do if b.eq then el = b.el end end
 			accion(f, "◆ " .. x.g, C.neon, function() pedir(tab, "shopBuy", x.id, el) end)
 		end
+		local tr = Accion:InvokeServer("tiendaRobux")
+		if robuxOk and type(tr) == "table" and tr.coleccion > 0 then
+			local fc = linea("Colección completa", "Todos los cosméticos que se venden, los de hoy y los que vengan. No da poder.", 64)
+			accion(fc, "Comprar", C.mostaza, function() MarketplaceService:PromptProductPurchase(yo, tr.coleccion) end)
+		end
+		if robuxOk and type(tr) == "table" and tr.propina > 0 then
+			local fp = linea("Apoyar al autor 💛", "Una propina. No da nada a cambio, solo las gracias.", 52)
+			accion(fp, "Propina", C.verde, function() MarketplaceService:PromptProductPurchase(yo, tr.propina) end)
+		end
 		texto(fila(40), "Los cosméticos de pago están en el ARMARIO. Nada de pago da poder en Roblox.", UDim2.fromScale(1, 1), UDim2.new(), 12, C.piedra2)
 	elseif tab == "tablon" then
 		titulo("Misiones del día")
@@ -340,6 +408,8 @@ abrirMenu = function(tab)
 		end
 	end
 end
+boton(menu, "LA RUTA", UDim2.fromOffset(122, 44), UDim2.fromOffset(0, 216), C.neon, abrirRuta)
+boton(menu, "NOVELA", UDim2.fromOffset(122, 44), UDim2.fromOffset(0, 270), C.papel2, abrirNovela)
 boton(menu, "MENÚ", UDim2.fromOffset(122, 44), UDim2.fromOffset(0, 162), C.papel, function() abrirMenu("equipo") end)
 
 ---------------------------------------------------------------- torneo jugable: tablero y ventaja antes de cada duelo
@@ -428,7 +498,6 @@ end)
 CAS:BindAction("DojoBDP", function(_, e) if e == Enum.UserInputState.Begin then golpeDojo() end return Enum.ContextActionResult.Pass end, false, Enum.KeyCode.R, Enum.KeyCode.ButtonA)
 
 ---------------------------------------------------------------- estado del servidor
-local ultimo = nil
 -- tu huerto: el cultivo de cada parcela según s.farm.p (solo lo ves tú; cada jugador tiene el suyo)
 local brotes = {}
 local function verHuerto(g)
@@ -456,6 +525,16 @@ Estado.OnClientEvent:Connect(function(r)
 	tPoder.Text = ("⚡ %d"):format(r.poder)
 	tRango.Text = r.rango .. (r.bolsa > 0 and ("  ·  bolsa: %d cofre(s)"):format(r.bolsa) or "")
 	tRecursos.Text = ("● %d   ◆ %d   ✧ %d"):format(math.floor(r.oro), r.gemas, math.floor(r.chispas))
+	if r.niv then
+		tNiv.Text = ("⭐ NIVEL %d · %s"):format(r.niv.l, r.niv.n)
+		bNiv.Size = UDim2.fromScale(r.niv.de > 0 and math.clamp(r.niv.x / r.niv.de, 0, 1) or 1, 1); bNiv.BackgroundColor3 = Color3.fromHex(string.sub(r.niv.c, 2))
+	end
+	cajaReto.Visible = r.reto ~= nil
+	if r.reto then
+		tReto.Text = ("%s RETO: %s · %d/%d · %d min"):format(r.reto.ic, r.reto.d, r.reto.n, r.reto.de, math.ceil(r.reto.s / 60))
+		bReto.Size = UDim2.fromScale(math.clamp(r.reto.n / math.max(1, r.reto.de), 0, 1), 1)
+	end
+	ponerTinta(r.vis and r.vis.tinta, r.acto)
 	bEnergia.Size = UDim2.fromScale(math.clamp(r.en / math.max(1, r.enMax), 0, 1), 1)
 	bVida.Size = UDim2.fromScale(math.clamp(r.vida, 0, 1), 1)
 	tMision.Text = r.mision; tPista.Text = r.pista
@@ -474,7 +553,11 @@ task.spawn(function()
 		local r = ultimo
 		if r and r.nuevo then if not panel.Visible then abrirCreacion() end
 		elseif r and not hablando and not panel.Visible then
-			if r.eleccion then
+			if r.decide then
+				local op = {}
+				for _, o in ipairs(r.decide.op) do table.insert(op, { t = ({ b = "💛 ", v = "🔥 ", i = "🧠 " })[o.m] .. o.t, v = o.v }) end
+				abrirDecision("TÚ DECIDES", (r.decide.quien ~= "" and (r.decide.quien .. ": ") or "") .. r.decide.q, op, "decidir")
+			elseif r.eleccion then
 				abrirDecision("LA DECISIÓN", "El Brazalete del Origen está en tus manos. Lo que elijas cambia Ánima.",
 					{ { t = "Romperlo y devolver la luz a todos", v = "compartir" }, { t = "Quedártelo", v = "corona" } }, "elegir")
 			elseif r.cron and r.cron.fin then

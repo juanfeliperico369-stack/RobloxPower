@@ -386,8 +386,10 @@ function Reglas.stepObj(s, st)
 	if T(o.k) then return o end
 	return o[s.origin]
 end
+function Reglas.onEv(_s, _t, _d) end -- la reemplaza el servidor de Roblox para los retos en compañía
 function Reglas.ev(s, t, d)
 	d = d or {}
+	Reglas.onEv(s, t, d)
 	local st = D.STORY[s.story.i + 1]
 	if st then
 		local o = Reglas.stepObj(s, st)
