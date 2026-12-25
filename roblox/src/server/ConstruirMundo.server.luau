@@ -4,20 +4,24 @@
 	- Lee Shared.Mundo (generado desde src/mundo3d.js): zonas, piezas, estaciones e inicio.
 	- Estilo propio, no el genérico de Roblox: paleta de la marca, plástico liso (sin texturas de fábrica),
 	  contorno de tinta con Highlight (uno por zona: Roblox dibuja hasta 31 a la vez), luz de tarde, bruma de papel
-	  y corrección de color de cómic. Los techos son conos escalonados (el mismo cono de la web, en 3 pisos).
+	  y corrección de color de cómic. Las mismas 13 formas de la web, hechas con partes propias: los elipsoides usan
+	  SpecialMesh de esfera, los conos y tejados van por pisos y los aros son un anillo de bloques. El pasto suelto (mata) es solo de la web.
+	- Los personajes salen de Shared.Figuras con el mismo aspecto que en la web (Datos.MODA).
 	- Las estaciones son ProximityPrompt con atributos (Estacion, Tipo, Act). El servidor (Servidor.server.luau)
 	  es quien aplica las reglas cuando se activan; el cliente solo muestra los textos.
 	- Los enemigos y su combate viven en Combate.luau; los cofres del Bosque, en el servidor (bolsa que se cobra al salir vivo).
-	Pendiente en Studio: edificios del tycoon que crecen con s.tyc, NPC con avatar R15 y cultivo visible por jugador.
+	Pendiente en Studio: edificios del tycoon que crecen con s.tyc y cultivo visible por jugador.
 ]]
 local RS = game:GetService("ReplicatedStorage")
 local Lighting = game:GetService("Lighting")
 local M = require(RS:WaitForChild("Shared"):WaitForChild("Mundo"))
 local D = require(RS:WaitForChild("Shared"):WaitForChild("Datos"))
+local Figuras = require(RS:WaitForChild("Shared"):WaitForChild("Figuras"))
 local K = M.escalaRoblox -- metros → studs
 
 local TINTA = Color3.fromHex("0b0b0f")
-local BRILLA = { ["#39c8ff"] = true, ["#ff7a2e"] = true, ["#f0b429"] = false }
+local SIN_TINTA = { camino = true, deco = true, lejos = true } -- grupos sin contorno (hay un máximo de 31 a la vez)
+local MATERIAL = { neon = Enum.Material.Neon, lava = Enum.Material.Neon, agua = Enum.Material.Glass, metal = Enum.Material.Metal }
 
 local raiz = Instance.new("Model"); raiz.Name = "MundoBrazaletes"
 local grupos = {}
@@ -25,7 +29,7 @@ local function grupo(z)
 	local g = grupos[z]
 	if g then return g end
 	g = Instance.new("Model"); g.Name = z; g.Parent = raiz; grupos[z] = g
-	if z ~= "camino" then -- contorno de tinta: un Highlight por zona
+	if not SIN_TINTA[z] then -- contorno de tinta: un Highlight por zona
 		local h = Instance.new("Highlight"); h.FillTransparency = 1; h.OutlineColor = TINTA; h.OutlineTransparency = 0
 		h.DepthMode = Enum.HighlightDepthMode.Occluded; h.Parent = g
 	end
@@ -33,17 +37,24 @@ local function grupo(z)
 end
 
 local function color(hex) return Color3.fromHex(string.sub(hex, 2)) end
-local function parte(nombre, tam, cf, hex, solido, padre)
-	local p = Instance.new("Part"); p.Name = nombre; p.Anchored = true; p.Size = tam; p.CFrame = cf
-	p.Color = color(hex); p.Material = if BRILLA[hex] then Enum.Material.Neon else Enum.Material.SmoothPlastic
-	p.CanCollide = solido; p.CastShadow = solido; p.TopSurface = Enum.SurfaceType.Smooth; p.BottomSurface = Enum.SurfaceType.Smooth
+local function parte(nombre, tam, cf, hex, solido, padre, mat, clase)
+	local p = Instance.new(clase or "Part"); p.Name = nombre; p.Anchored = true; p.Size = tam; p.CFrame = cf
+	p.Color = color(hex); p.Material = MATERIAL[mat or ""] or Enum.Material.SmoothPlastic
+	if mat == "agua" then p.Transparency = 0.25; p.Reflectance = 0.1 elseif mat == "metal" then p.Reflectance = 0.06 end
+	p.CanCollide = solido; p.CastShadow = tam.X * tam.Z > 1.5 and tam.Y > 0.5; p.TopSurface = Enum.SurfaceType.Smooth; p.BottomSurface = Enum.SurfaceType.Smooth
 	p.Parent = padre
 	return p
 end
-local function cilindro(nombre, x, y, z, r, h, hex, solido, padre)
-	-- en Roblox el cilindro va a lo largo de X: se gira 90° para que quede de pie
-	local p = parte(nombre, Vector3.new(math.max(h * K, 0.2), r * 2 * K, r * 2 * K), CFrame.new(x * K, (y + h / 2) * K, z * K) * CFrame.Angles(0, 0, math.pi / 2), hex, solido, padre)
+-- cf0: base de la pieza (con su giro). En Roblox el cilindro va a lo largo de X: se gira 90° para que quede de pie
+local function tubo(nombre, cf0, y, r, h, hex, solido, padre, mat)
+	local p = parte(nombre, Vector3.new(math.max(h * K, 0.2), r * 2 * K, r * 2 * K), cf0 * CFrame.new(0, (y + h / 2) * K, 0) * CFrame.Angles(0, 0, math.pi / 2), hex, solido, padre, mat)
 	p.Shape = Enum.PartType.Cylinder
+	return p
+end
+local function cilindro(nombre, x, y, z, r, h, hex, solido, padre, mat) return tubo(nombre, CFrame.new(x * K, y * K, z * K), 0, r, h, hex, solido, padre, mat) end
+local function bola(nombre, cf, tam, hex, solido, padre, mat)
+	local p = parte(nombre, tam, cf, hex, solido, padre, mat)
+	local m = Instance.new("SpecialMesh"); m.MeshType = Enum.MeshType.Sphere; m.Parent = p
 	return p
 end
 
@@ -55,16 +66,38 @@ cilindro("IslaBase", 0, -3.2, 0, M.ISLA.r - 1, 2.6, "#6b4a3a", true, grupo("isla
 -- piezas
 for i, p in M.PIEZAS do
 	local g, x, y, z = grupo(p.z), p.p[1], p.p[2], p.p[3]
-	local solido = p.sol == 1 or p.s[2] <= 0.15 -- los pisos también sostienen
+	local cf, w, h, d, mt = CFrame.new(x * K, y * K, z * K) * CFrame.fromEulerAnglesYXZ(p.rx or 0, p.ry, p.rz or 0), p.s[1], p.s[2], p.s[3], p.m
+	local solido = p.sol == 1 or (h <= 0.15 and p.f ~= "aro" and not p.rx and not p.rz and w > 1) -- los pisos también sostienen
 	if p.f == "caja" then
-		local alto = math.max(p.s[2] * K, 0.2)
-		parte("Pieza" .. i, Vector3.new(p.s[1] * K, alto, p.s[3] * K), CFrame.new(x * K, y * K + alto / 2, z * K) * CFrame.Angles(0, p.ry, 0), p.c, solido, g)
+		local alto = math.max(h * K, 0.2)
+		parte("Pieza" .. i, Vector3.new(w * K, alto, d * K), cf * CFrame.new(0, alto / 2, 0), p.c, solido, g, mt)
+	elseif p.f == "cuna" then
+		parte("Pieza" .. i, Vector3.new(w * K, h * K, d * K), cf * CFrame.new(0, h * K / 2, 0), p.c, solido, g, mt, "WedgePart")
 	elseif p.f == "cil" then
-		cilindro("Pieza" .. i, x, y, z, p.s[1], p.s[2], p.c, solido, g)
-	else -- cono escalonado
-		for k = 0, 2 do
-			cilindro("Pieza" .. i .. "_" .. k, x, y + p.s[2] * k / 3, z, p.s[1] * (1 - k / 3), p.s[2] / 3, p.c, solido and k == 0, g)
+		tubo("Pieza" .. i, cf, 0, w, h, p.c, solido, g, mt)
+	elseif p.f == "esf" then
+		bola("Pieza" .. i, cf * CFrame.new(0, h * K / 2, 0), Vector3.new(d * K, h * K, d * K), p.c, solido, g, mt)
+	elseif p.f == "roca" then -- dos bloques cruzados: aristas de piedra, no una bola
+		for k = 0, 1 do
+			parte("Pieza" .. i .. "_" .. k, Vector3.new(w * (1.5 - k * 0.3) * K, h * (0.78 + k * 0.2) * K, w * (1.25 + k * 0.15) * K),
+				cf * CFrame.new(w * 0.12 * k * K, h * 0.42 * K, 0) * CFrame.Angles(0.12 - k * 0.3, i + k * 0.9, 0.14 * (1 - 2 * k)), p.c, solido and k == 0, g, mt)
 		end
+	elseif p.f == "pira" then -- tejado de cuatro aguas por pisos
+		local t, N = p.t or 0, 5
+		for k = 0, N - 1 do
+			local q = 1 - (1 - t) * (k + 0.35) / N
+			parte("Pieza" .. i .. "_" .. k, Vector3.new(w * q * K, h / N * K, d * q * K), cf * CFrame.new(0, h * (k + 0.5) / N * K, 0), p.c, solido and k == 0, g, mt)
+		end
+	elseif p.f == "aro" then -- anillo de bloques (w = radio, h = grosor)
+		local N = math.clamp(math.ceil(w * 3), 10, 30)
+		for k = 0, N - 1 do
+			local a = k / N * math.pi * 2
+			parte("Pieza" .. i .. "_" .. k, Vector3.new(math.max(w * 2 * math.tan(math.pi / N) + h * 0.6, 0.05) * K, math.max(h * 1.7 * K, 0.1), math.max(h * 1.7 * K, 0.1)),
+				cf * CFrame.new(math.sin(a) * w * K, 0, math.cos(a) * w * K) * CFrame.Angles(0, a, 0), p.c, false, g, mt)
+		end
+	elseif p.f == "cono" then
+		local N = if h * w > 1 then 5 else 3
+		for k = 0, N - 1 do tubo("Pieza" .. i .. "_" .. k, cf, h * k / N, w * (1 - (k + 0.3) / N), h / N, p.c, solido and k == 0, g, mt) end
 	end
 end
 
@@ -82,18 +115,18 @@ for _, e in M.ESTACIONES do
 	end
 end
 
--- personajes: figura de bloques con el color de cada uno (D.NPC[id].c) y su nombre encima
+-- personajes: el mismo aspecto que en la web, con su nombre encima. Cada uno es un modelo con su propio bloque invisible de choque
 for _, e in M.ESTACIONES do
 	local n = e.npc and D.NPC[e.npc]
 	if n then
-		local g, x, z = grupo(e.zona), e.x * K, e.z * K
-		local a = math.atan2(-x, -z) -- miran hacia el centro de la isla
-		local base = CFrame.new(x, 0, z) * CFrame.Angles(0, a, 0)
-		parte("NPC_" .. e.npc .. "_piernas", Vector3.new(0.5, 0.8, 0.28) * K, base * CFrame.new(0, 0.4 * K, 0), "#0b0b0f", true, g)
-		parte("NPC_" .. e.npc .. "_torso", Vector3.new(0.62, 0.72, 0.34) * K, base * CFrame.new(0, 1.16 * K, 0), n.c, true, g)
-		parte("NPC_" .. e.npc .. "_cabeza", Vector3.new(0.4, 0.4, 0.4) * K, base * CFrame.new(0, 1.74 * K, 0), "#e0ac69", true, g)
-		local cab = g:FindFirstChild("NPC_" .. e.npc .. "_cabeza")
-		local b = Instance.new("BillboardGui"); b.Size = UDim2.fromOffset(160, 26); b.StudsOffset = Vector3.new(0, 1.6 * K, 0)
+		local L = D.MODA[e.npc] or D.MODA.nar
+		local x, z, esc = e.x * K, e.z * K, L.sc or 1
+		local base = CFrame.new(x, 0, z) * CFrame.Angles(0, math.atan2(x, z), 0) -- el frente es −Z: miran hacia el centro de la isla
+		local mod = Instance.new("Model"); mod.Name = "NPC_" .. e.npc; mod.Parent = grupo(e.zona)
+		local cab = parte("Cuerpo", Vector3.new(0.7, 2.1, 0.6) * (K * esc), base * CFrame.new(0, 1.05 * K * esc, 0), "#0b0b0f", true, mod)
+		cab.Transparency = 1; cab.CastShadow = false; mod.PrimaryPart = cab
+		Figuras.montar(Figuras.persona(L, n.c), base, K * esc, mod)
+		local b = Instance.new("BillboardGui"); b.Size = UDim2.fromOffset(160, 26); b.StudsOffset = Vector3.new(0, 1.75 * K * esc, 0)
 		b.MaxDistance = 70; b.AlwaysOnTop = false; b.Parent = cab
 		local t = Instance.new("TextLabel"); t.Size = UDim2.fromScale(1, 1); t.BackgroundTransparency = 1; t.Font = Enum.Font.GothamBlack
 		t.TextSize = 15; t.TextColor3 = Color3.fromHex("f2e8d5"); t.TextStrokeTransparency = 0; t.Text = n.n; t.Parent = b
@@ -102,8 +135,9 @@ end
 
 -- cofres del Bosque de la Niebla: el servidor llena la bolsa del jugador; se cobra al salir vivo del Bosque
 for _, c in M.COFRES or {} do
-	local cofre = parte("Cofre" .. c.i, Vector3.new(1.2 * K, 0.9 * K, 0.9 * K), CFrame.new(c.x * K, 0.45 * K, c.z * K), "#8a5a34", true, grupo("bosque"))
-	parte("Cerradura" .. c.i, Vector3.new(0.3 * K, 0.3 * K, 0.1 * K), CFrame.new(c.x * K, 0.55 * K, c.z * K - 0.46 * K), "#f0b429", false, grupo("bosque"))
+	-- el cofre ya viene modelado en M.PIEZAS; aquí va solo el punto invisible donde se abre
+	local cofre = parte("Cofre" .. c.i, Vector3.new(1.3, 1, 0.9) * K, CFrame.new(c.x * K, 0.5 * K, c.z * K), "#8a5a34", false, grupo("bosque"))
+	cofre.Transparency = 1; cofre.CastShadow = false
 	local pp = Instance.new("ProximityPrompt"); pp.ActionText = "Abrir cofre"; pp.ObjectText = ({ "Cofre", "Cofre hondo", "Cofre del fondo" })[c.d + 1] or "Cofre"
 	pp.MaxActivationDistance = 3 * K; pp.RequiresLineOfSight = false; pp.HoldDuration = 0.6
 	pp:SetAttribute("Estacion", "cofre" .. c.i); pp:SetAttribute("Tipo", "cofre"); pp:SetAttribute("Cofre", c.i)
@@ -112,8 +146,9 @@ end
 
 -- Bigotes, el gato de Pip (secundaria «El gato de Pip»): escondido detrás de unos barriles de la Plaza
 do
-	local gato = parte("Bigotes", Vector3.new(0.5 * K, 0.4 * K, 0.8 * K), CFrame.new(11.5 * K, 0.2 * K, -9.5 * K), "#f0b429", true, grupo("plaza"))
-	parte("BigotesCola", Vector3.new(0.12 * K, 0.5 * K, 0.12 * K), CFrame.new(11.5 * K, 0.55 * K, -9.1 * K), "#f0b429", false, grupo("plaza"))
+	local gato = parte("Bigotes", Vector3.new(0.5, 0.6, 0.9) * K, CFrame.new(11.5 * K, 0.3 * K, -9.5 * K), "#f0b429", false, grupo("plaza"))
+	gato.Transparency = 1; gato.CastShadow = false
+	Figuras.montar(Figuras.gato(), CFrame.new(11.5 * K, 0, -9.5 * K) * CFrame.Angles(0, 2.4, 0), K, grupo("plaza"))
 	local pp = Instance.new("ProximityPrompt"); pp.ActionText = "Acariciar"; pp.ObjectText = "Gato"
 	pp.MaxActivationDistance = 2.5 * K; pp.RequiresLineOfSight = false; pp.HoldDuration = 0.4
 	pp:SetAttribute("Estacion", "gato"); pp:SetAttribute("Tipo", "buscar"); pp:SetAttribute("Busca", "gato")
@@ -126,7 +161,8 @@ sp.CFrame = CFrame.new(M.INICIO.plaza[1] * K, 0.4, M.INICIO.plaza[2] * K); sp.Ne
 
 -- parcelas de los Huertos: los 16 solares (el cultivo de cada jugador lo muestra su cliente según s.farm.p)
 for _, q in M.PARCELAS or {} do
-	local t = parte("Parcela" .. q.i, Vector3.new(2.2 * K, 0.3, 2.2 * K), CFrame.new(q.x * K, 0.25, q.z * K), "#5a3a22", false, grupo("huertos"))
+	local t = parte("Parcela" .. q.i, Vector3.new(2.2 * K, 0.3, 2.2 * K), CFrame.new(q.x * K, 0.7, q.z * K), "#5a3a22", false, grupo("huertos"))
+	t.Transparency = 1; t.CastShadow = false -- la tierra ya está en M.PIEZAS
 	t:SetAttribute("Parcela", q.i)
 end
 

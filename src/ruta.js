@@ -45,10 +45,28 @@ var RU = (function () {
     C.COSM.forEach(function (c) {
       if (c.cat !== cat) return; var ok = C.cosmOwned(S, c.id), on = S.vis[cat] === c.id;
       var how = c.lv ? 'Nivel ' + c.lv + ' de la Ruta' : c.ach ? 'Logro «' + C.ACHI[c.ach].t + '»' : c.t ? 'Temporada ' + C.TEMPI[c.t].n + ' · ' + c.s + ' sellos' : 'Se gana con gemas';
-      h += '<div class="ruC' + (on ? ' on' : '') + '" style="--ru:' + (c.c || '#f0b429') + '"><div class="ruS" style="background:' + (c.c || 'conic-gradient(#e0262f,#f0b429,#2fb8ff,#a42cff,#e0262f)') + '">' + IC[cat] + '</div><b>' + e(c.n) + '</b>' + (c.h ? '<span class="ruf">' + c.h + '</span>' : '') + '<span>' + how + '</span>' +
+      h += '<div class="ruC' + (on ? ' on' : '') + '" style="--ru:' + (c.c || '#f0b429') + '"><div class="ruS v-' + c.id + '"><canvas width="300" height="184" data-cos="' + c.id + '" aria-hidden="true"></canvas></div><b>' + e(c.n) + '</b>' + (c.h ? '<span class="ruf">' + c.h + '</span>' : '') + '<span>' + how + '</span>' +
         (on ? '<span class="tag">Puesto</span>' : ok ? b('ruPon', cat + ':' + c.id, 'Ponerme', 'tea') : (c.g ? b('ruGem', c.id, c.g + ' ◆', '', S.gemas < c.g || H.visita()) : '') + (APP ? b('ruUno', c.id, precio('cos_' + c.id, (N.precios || {})[cat]), 'pap') : '') || '<span class="tag">🔒</span>') + '</div>';
     });
+    setTimeout(probador, 0);
     return h + '</div><p>Sin cajas sorpresa ni ofertas con reloj. Lo que ves es lo que hay, y todo se gana jugando.</p></div>';
+  }
+
+  /* probador: tu personaje con cada prenda puesta, dibujado con el mismo arte del juego */
+  function probador() {
+    if (typeof DIB2 === 'undefined' || !st()) return; var q = document.querySelectorAll('canvas[data-cos]'), ec = C.EL[C.eqB(S).el].c;
+    for (var i = 0; i < q.length; i++) {
+      var c = C.COSMI[q[i].dataset.cos], g = q[i].getContext('2d'), k = c.cat, col = c.c || ec, j, a; g.setTransform(2, 0, 0, 2, 0, 0); g.clearRect(0, 0, 150, 92);
+      var f = k === 'capa' || k === 'aura' || k === 'rastro' ? '#33304a' : k === 'marco' ? '#f2e8d5' : k === 'tinta' ? '#7fb24a' : '#0f5c66'; g.fillStyle = f; g.fillRect(0, 0, 150, 92); g.save(); g.translate(75, 50); g.globalAlpha = .16; g.fillStyle = k === 'marco' ? '#0b0b0f' : '#fff'; for (j = 0; j < 14; j++) { a = j / 14 * 6.2832; g.beginPath(); g.moveTo(0, 0); g.lineTo(Math.cos(a) * 130, Math.sin(a) * 130); g.lineTo(Math.cos(a + .2) * 130, Math.sin(a + .2) * 130); g.fill(); } g.restore();
+      if (k === 'tinta') { g.fillStyle = '#5fd4ff'; g.fillRect(0, 0, 150, 40); g.fillStyle = '#f0b429'; g.beginPath(); g.arc(122, 20, 11, 0, 7); g.fill(); g.fillStyle = '#e0262f'; g.fillRect(16, 26, 32, 28); g.strokeStyle = '#0b0b0f'; g.lineWidth = 2; g.strokeRect(16, 26, 32, 28); }
+      var L = { skin: C.LOOK.skin[S.look.skin], shirt: C.LOOK.shirt[S.look.shirt], pants: '#1b1b22', hair: C.LOOK.hair[S.look.hair] }, o = { dir: 0, el: ec }, z = 1.35, x = 75, y = 86;
+      if (k === 'capa') { L.cape = col; o.dir = 1; } else if (k === 'aura') o.aura = col; else if (k === 'gorro') { L.gorro = c.id; L.gc = col; z = 2; y = 146; } else if (k === 'mascara') { L.masc = c.id; L.mc = col; z = 2.2; y = 140; }
+      else if (k === 'rastro') { o.dir = 3; o.mv = 1; o.walk = 1; x = 104; for (j = 0; j < 9; j++) { g.globalAlpha = .95 - j * .09; g.fillStyle = col; g.strokeStyle = '#0b0b0f'; g.lineWidth = 1.4; a = 7.5 - j * .6; g.save(); g.translate(88 - j * 10, 80 - (j % 3) * 8 - (j % 2) * 3); g.rotate(j); g.beginPath(); g.moveTo(0, -a); g.lineTo(a, 0); g.lineTo(0, a); g.lineTo(-a, 0); g.closePath(); g.fill(); g.stroke(); g.restore(); } g.globalAlpha = 1; }
+      else if (k === 'golpe') { o.dir = 3; o.atk = 1; x = 40; } else if (k === 'marco') { z = 1.1; y = 80; }
+      g.save(); g.translate(x, y); g.scale(z, z); DIB2(g, 0, 0, L, o); g.restore();
+      if (k === 'golpe') { g.save(); g.translate(103, 40); g.rotate(-.14); g.fillStyle = col; g.strokeStyle = '#0b0b0f'; g.lineWidth = 2.6; g.beginPath(); for (j = 0; j < 22; j++) { a = j / 22 * 6.2832; var r = j % 2 ? .76 : 1.06; g.lineTo(Math.cos(a) * 44 * r, Math.sin(a) * 27 * r); } g.closePath(); g.fill(); g.stroke(); var t = (ONO[c.id] || ['¡POW!'])[0], s = Math.min(19, 118 / t.length); g.font = s + 'px Titulos, Impact, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.lineWidth = 4; g.strokeText(t, 0, 0); g.fillStyle = '#fff'; g.fillText(t, 0, 0); g.restore(); }
+      if (k === 'marco') { g.lineWidth = 9; g.strokeStyle = '#0b0b0f'; g.strokeRect(9, 9, 132, 74); g.lineWidth = 5; g.strokeStyle = col; g.strokeRect(9, 9, 132, 74); [[9, 9], [141, 9], [9, 83], [141, 83]].forEach(function (p) { g.save(); g.translate(p[0], p[1]); g.rotate(.785); g.fillStyle = col; g.strokeStyle = '#0b0b0f'; g.lineWidth = 2; g.fillRect(-6, -6, 12, 12); g.strokeRect(-6, -6, 12, 12); g.restore(); }); }
+    }
   }
 
   /* ---------- tienda: todo desbloqueado, sin anuncios, donación ---------- */

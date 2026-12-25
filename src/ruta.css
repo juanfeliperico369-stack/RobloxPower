@@ -22,8 +22,8 @@
 .ruP{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:9px;margin:8px 0 14px}
 .ruC{border:3px solid #0b0b0f;background:#f2e8d5;color:#0b0b0f;padding:8px;display:flex;flex-direction:column;gap:4px;font-size:11.5px;line-height:1.3;position:relative}
 .ruC b{font-family:var(--fd);font-weight:400;font-size:17px;text-transform:uppercase;line-height:1}.ruC .btn{margin-top:auto;font-size:14px;min-height:40px;padding:4px 8px}
-.ruC .ruS{height:46px;border:3px solid #0b0b0f;display:flex;align-items:center;justify-content:center;font-size:25px}
-.ruC.on{box-shadow:0 0 0 3px var(--ru)}.ruC .ruK{position:absolute;right:-3px;top:-3px;background:#0b0b0f;color:#fff;font-weight:900;font-size:10px;padding:2px 5px}
+.ruC .ruS{height:92px;overflow:hidden;border:3px solid #0b0b0f;display:flex;align-items:center;justify-content:center;font-size:25px}
+.ruC .ruS canvas{width:100%;height:100%;object-fit:cover}.ruC.on{box-shadow:0 0 0 3px var(--ru)}.ruC .ruK{position:absolute;right:-3px;top:-3px;background:#0b0b0f;color:#fff;font-weight:900;font-size:10px;padding:2px 5px}
 .ruO{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:4px solid #0b0b0f;padding:12px 10px;margin:9px 0;font-weight:800;font-size:15.5px;line-height:1.25;color:#fff;background:#0f5c66;box-shadow:5px 5px 0 #0b0b0f;min-height:56px}
 .ruO.v{background:#8a1219}.ruO.i{background:#2a2060}.ruO span{font-size:25px}
 .ruO:nth-of-type(odd){clip-path:polygon(0 4%,99% 0,100% 95%,1% 100%)}.ruO:nth-of-type(even){clip-path:polygon(1% 0,100% 5%,98% 100%,0 96%)}
@@ -36,8 +36,8 @@
 #nivB{pointer-events:auto;position:relative;border:3px solid #0b0b0f;background:#0b0b0f;color:#fff;font-family:var(--fd);font-size:15px;min-width:58px;min-height:38px;padding:2px 7px 6px;box-shadow:3px 3px 0 #0b0b0f;overflow:hidden;text-transform:uppercase}
 #nivB i{position:absolute;left:0;bottom:0;height:5px;background:var(--ruN,#e0262f)}
 /* tintas: cada edición del cómic cambia cómo se imprime TODO el mundo */
-.tinta-t_negra #cv{filter:grayscale(1) contrast(1.35)}.tinta-t_papel #cv{filter:sepia(.75) contrast(1.05) brightness(1.03)}.tinta-t_azul #cv{filter:grayscale(1) sepia(1) hue-rotate(170deg) saturate(2.6) contrast(1.1)}
-.tinta-t_neon #cv{filter:saturate(2.1) contrast(1.22) brightness(.95)}.tinta-t_riso #cv{filter:grayscale(.75) sepia(.55) hue-rotate(-42deg) saturate(3) contrast(1.15)}.tinta-t_acuarela #cv{filter:saturate(.72) brightness(1.14) contrast(.88)}.tinta-t_eclipse #cv{filter:invert(1) hue-rotate(180deg) contrast(1.1)}
+.tinta-t_negra #cv,.v-t_negra canvas{filter:grayscale(1) contrast(1.35)}.tinta-t_papel #cv,.v-t_papel canvas{filter:sepia(.75) contrast(1.05) brightness(1.03)}.tinta-t_azul #cv,.v-t_azul canvas{filter:grayscale(1) sepia(1) hue-rotate(170deg) saturate(2.6) contrast(1.1)}
+.tinta-t_neon #cv,.v-t_neon canvas{filter:saturate(2.1) contrast(1.22) brightness(.95)}.tinta-t_riso #cv,.v-t_riso canvas{filter:grayscale(.75) sepia(.55) hue-rotate(-42deg) saturate(3) contrast(1.15)}.tinta-t_acuarela #cv,.v-t_acuarela canvas{filter:saturate(.72) brightness(1.14) contrast(.88)}.tinta-t_eclipse #cv,.v-t_eclipse canvas{filter:invert(1) hue-rotate(180deg) contrast(1.1)}
 /* cada acto cambia el papel: puntos → rayado → cruzado → lluvia → hoja gastada */
 .acto-2{--dots:repeating-linear-gradient(115deg,rgba(0,0,0,.2) 0 1px,transparent 1px 7px)}.acto-3{--dots:repeating-conic-gradient(rgba(0,0,0,.13) 0 25%,transparent 0 50%) 0 0/6px 6px}
 .acto-4{--dots:repeating-linear-gradient(98deg,rgba(15,60,110,.24) 0 2px,transparent 2px 11px)}.acto-5{--dots:radial-gradient(circle,rgba(0,0,0,.26) 1px,transparent 1.5px) 0 0/5px 5px}

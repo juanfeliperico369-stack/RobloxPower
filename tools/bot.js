@@ -93,7 +93,7 @@ async function run(b, i, port) {
           while (__bdp.dlg) { __bdp.dlgNext(); await new Promise(r => setTimeout(r, 15)); }
           const o = C.cronObj(S); if (!/\S/.test(document.getElementById('qH').textContent)) bad.push('pista vacía');
           C.ev(S, o.k, { st: o.st, type: o.type, z: o.z, rank: 3, n: o.n });
-          for (let w = 0; w < 30 && S.cron.cur && S.cron.cur.c === c && !__bdp.paused; w++) { __bdp.storyCheck(); await new Promise(r => setTimeout(r, 30)); }
+          for (let w = 0; w < 120 && S.cron.cur && S.cron.cur.c === c && !document.querySelector('[data-a="cronOpt"]'); w++) { if (__bdp.paused) { if (document.querySelector('[data-a="actoOk"]')) __bdp.act('actoOk'); else __bdp.close(); } while (__bdp.dlg) __bdp.dlgNext(); C.ev(S, o.k, { st: o.st, type: o.type, z: o.z, rank: 3, n: o.n }); __bdp.storyCheck(); await new Promise(r => setTimeout(r, 30)); }
         }
         // La decisión final puede tardar o quedar detrás de la viñeta del acto (Ánima): se espera por estado, hasta 4 s.
         let b = null; for (let w = 0; w < 100 && !(b = document.querySelector('[data-a="cronOpt"]')); w++) { if (__bdp.paused && document.querySelector('[data-a="actoOk"]')) __bdp.act('actoOk'); while (__bdp.dlg) __bdp.dlgNext(); __bdp.storyCheck(); await new Promise(r => setTimeout(r, 40)); }

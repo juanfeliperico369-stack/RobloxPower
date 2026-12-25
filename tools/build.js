@@ -19,6 +19,7 @@ if (['web', 'pc', 'android', 'ios', 'tienda'].indexOf(CANAL) < 0) throw new Erro
 const APP = CANAL === 'android' || CANAL === 'ios';
 const neg = { precio: NEG.precio, propina: NEG.propina, precios: NEG.precios, espera: NEG.espera, donar: APP || CANAL === 'tienda' ? '' : NEG.donar, adsense: CANAL === 'web' ? NEG.adsense : '' };
 if (APP) neg.admob = { prueba: NEG.admob.prueba, [CANAL]: NEG.admob[CANAL] };
+const personajes2d = () => { const a = rd('src/arte2d.js'), i = a.indexOf('/* ================= ENEMIGOS'); if (i < 0) throw new Error('arte2d.js: falta la marca ENEMIGOS'); return "var DIB2 = (function () { var INK = '#0b0b0f', PAP = '#f2e8d5', TAU = Math.PI * 2, S = null, Z = 1, DPR = 1, time = 1.2;\n" + a.slice(0, i) + '\nreturn drawAvatar; })();\n'; }; // personajes 2D para el Armario de la vista 3D
 const comun = () => T(rd('src/ruta.js')) + '\n' + T(rd('src/coop.js')) + '\n';
 // Idiomas: el español es la fuente; en/, pt/, fr/, ru/, ja/ y zh/ se traducen aquí, en el armado (tools/i18n.js). La partida es la misma.
 const LANGS = ['es'].concat(I18N.LANGS), DIC = { es: null }; for (const l of I18N.LANGS) DIC[l] = I18N.dic(l);
@@ -31,7 +32,7 @@ function build(e, lang) {
   const ver = e.ver || VER, outRel = e.out + (lang === 'es' ? '' : '/' + lang), out = R(outRel), site = e.site + (lang === 'es' ? '' : lang + '/');
   const edition = { id: e.id, ver: ver, core: VER, name: e.name, short: e.short, save: e.saveSuffix, site: site, lang: lang, langs: langLinks(lang), langN: I18N.NOMBRES, canal: CANAL, neg: neg };
   const coreJs = '\n' + core + '\n';
-  const gameJs = "\n(function(){'use strict';\nvar ED = " + JSON.stringify(edition) + ";\n" + comun() + T(rd('src/game.js')) + '\n' + T(rd('src/ui.js')) + '\n})();\n';
+  const gameJs = "\n(function(){'use strict';\nvar ED = " + JSON.stringify(edition) + ";\n" + comun() + T(rd('src/moda.js')) + '\n' + T(rd('src/arte2d.js')) + '\n' + T(rd('src/game.js')) + '\n' + T(rd('src/ui.js')) + '\n})();\n';
   // CSP: solo se ejecutan los dos scripts propios (por hash). Sin red externa, sin objetos, sin <base>, sin formularios.
   let csp = ["default-src 'none'", 'script-src ' + sha(coreJs) + ' ' + sha(gameJs), "style-src 'unsafe-inline'", "img-src 'self' data: blob:",
     'font-src data:', "connect-src 'self'", "manifest-src 'self'", "worker-src 'self'", "media-src 'self' data: blob:", "base-uri 'none'", "form-action 'none'", "object-src 'none'"].join('; ');
@@ -63,7 +64,7 @@ function build(e, lang) {
 function build3d(e, ver, lang, outRel) {
   const edition = { id: e.id, ver: ver, core: VER, name: e.name, short: e.short, save: e.saveSuffix, site: e.site + (lang === 'es' ? '' : lang + '/'), lang: lang, canal: CANAL, neg: neg };
   const coreJs = '\n' + core + '\n', mundoJs = '\n' + T(rd('src/mundo3d.js')) + '\n';
-  const juegoJs = "\n(function(){'use strict';\nvar ED = " + JSON.stringify(edition) + ";\n" + comun() + T(rd('src/3d/juego3d.js')) + '\n' + T(rd('src/3d/vida3d.js')) + '\n})();\n';
+  const juegoJs = "\n(function(){'use strict';\nvar ED = " + JSON.stringify(edition) + ";\n" + comun() + T(rd('src/moda.js')) + '\n' + T(personajes2d()) + T(rd('src/3d/malla3d.js')) + '\n' + T(rd('src/3d/juego3d.js')) + '\n' + T(rd('src/3d/vida3d.js')) + '\n})();\n';
   const csp = ["default-src 'none'", 'script-src ' + sha(coreJs) + ' ' + sha(mundoJs) + ' ' + sha(juegoJs), "style-src 'unsafe-inline'", "img-src 'self' data:",
     "font-src data:", "connect-src 'none'", "base-uri 'none'", "form-action 'none'", "object-src 'none'"].join('; ');
   const html = TH(rd('src/3d/shell.html')).replace('{{FONT_TITULOS}}', () => fs.readFileSync(R('src/fonts/titulos.woff')).toString('base64')).replace('<html lang="es">', '<html lang="' + lang + '">').split('{{NAME}}').join(e.name).replace('{{THEME}}', e.theme).replace('{{ACCENT}}', e.accent).replace('{{ED}}', e.id).replace('{{RUTACSS}}', () => rd('src/ruta.css'))

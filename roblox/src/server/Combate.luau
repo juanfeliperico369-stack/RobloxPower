@@ -23,23 +23,22 @@ local function R() return rng:NextNumber() end
 local ZONA = {}
 for _, z in Mundo.ZONAS do ZONA[z.id] = z end
 
--- Aspecto: bloques lisos con la paleta de la marca (sin modelos de fábrica)
-local ASPECTO = {
-	eco = { tam = 1.2, c = "a42cff", forma = Enum.PartType.Ball },
-	lobo = { tam = 1.3, c = "6b4a3a", forma = Enum.PartType.Block },
-	bandido = { tam = 1.6, c = "8a1219", forma = Enum.PartType.Block },
-	golem = { tam = 3.6, c = "2b2b33", forma = Enum.PartType.Block },
-	reyeco = { tam = 2.6, c = "a42cff", forma = Enum.PartType.Ball },
-	alfa = { tam = 2.2, c = "6b4a3a", forma = Enum.PartType.Block },
-	vant = { tam = 1.9, c = "0b0b0f", forma = Enum.PartType.Block },
-	duelo = { tam = 1.7, c = "e0262f", forma = Enum.PartType.Block },
-}
+-- Tamaño (metros) del bloque invisible que recibe los golpes; el modelo que se ve sale de Shared.Figuras
+local Figuras = require(RS:WaitForChild("Shared"):WaitForChild("Figuras"))
+local TAM = { eco = 1.2, lobo = 1.3, bandido = 1.6, golem = 3.6, reyeco = 2.6, alfa = 2.2, vant = 1.9, duelo = 1.7 }
+local function aspectoAlAzar() -- los rivales del torneo se visten como los jugadores: cada color trae su peinado y su traje
+	local h, c = math.random(#D.LOOK.hair), math.random(#D.LOOK.shirt)
+	return { skin = D.LOOK.skin[math.random(#D.LOOK.skin)], shirt = D.LOOK.shirt[c], hair = D.LOOK.hair[h], pei = D.PEI[h] or "corto", traje = D.TRAJE[c] or "chaqueta" }
+end
 local ANILLO = { eco = 0, lobo = 1, bandido = 2, golem = 2, reyeco = 2, alfa = 2, vant = 2, duelo = 2 }
 local EXTRA = { golem = 1.1, reyeco = 1.05, alfa = 1.05 } -- los jefes pegan un poco más que su anillo (como en la web)
 local CUPO = { tierras = { eco = 6, lobo = 4, bandido = 3 }, bosque = { lobo = 2 } }
 local JEFE = { golem = 60, reyeco = 90, alfa = 90 } -- segundos hasta que vuelve a aparecer
 local ALCANCE, AURA, AGRO, GOLPE_ENEMIGO = 2.8 * K, 5 * K, 11 * K, 2.2 * K
-local carpeta = Instance.new("Folder"); carpeta.Name = "Enemigos"; carpeta.Parent = workspace
+local carpeta = Instance.new("Model"); carpeta.Name = "Enemigos"; carpeta.Parent = workspace
+do -- un solo contorno de tinta para todos los enemigos
+	local h = Instance.new("Highlight"); h.FillTransparency = 1; h.OutlineColor = Color3.fromHex("0b0b0f"); h.DepthMode = Enum.HighlightDepthMode.Occluded; h.Parent = carpeta
+end
 
 local enemigos = {} -- [Part] = enemigo
 local vida = {} -- [Player] = fracción
@@ -51,7 +50,7 @@ Combate.alGanar = nil -- function(p, tipo, recompensa)
 
 local function hrp(p) local c = p.Character; return c and c:FindFirstChild("HumanoidRootPart") end
 local function etiqueta(parte, nombre)
-	local b = Instance.new("BillboardGui"); b.Size = UDim2.fromOffset(120, 34); b.StudsOffset = Vector3.new(0, parte.Size.Y / 2 + 1.6, 0)
+	local b = Instance.new("BillboardGui"); b.Size = UDim2.fromOffset(120, 34); b.StudsOffset = Vector3.new(0, parte.Size.Y / 2 + 2.6, 0)
 	b.AlwaysOnTop = true; b.MaxDistance = 90; b.Parent = parte
 	local t = Instance.new("TextLabel"); t.Size = UDim2.new(1, 0, 0, 18); t.BackgroundTransparency = 1; t.Font = Enum.Font.GothamBlack
 	t.TextSize = 13; t.TextColor3 = Color3.fromHex("f2e8d5"); t.TextStrokeTransparency = 0; t.Text = nombre; t.Parent = b
@@ -64,14 +63,15 @@ end
 
 -- op (opcional): { el = elemento, nombre = texto, alCaer = function(e) (sin premio normal), quieto = os.clock() hasta el que no se mueve }
 local function crear(tipo, zona, pos, dueno, eP, op)
-	local a = ASPECTO[tipo]
-	local parte = Instance.new("Part"); parte.Name = tipo; parte.Shape = a.forma; parte.Anchored = true; parte.CanCollide = false
-	parte.Size = Vector3.new(a.tam, a.tam, a.tam) * K; parte.Color = Color3.fromHex(a.c); parte.Material = Enum.Material.SmoothPlastic
-	parte.CFrame = CFrame.new(pos + Vector3.new(0, parte.Size.Y / 2, 0))
-	if tipo == "eco" or tipo == "reyeco" then parte.Material = Enum.Material.Neon; parte.Transparency = 0.15 end
+	local tam = TAM[tipo] * K
+	local parte = Instance.new("Part"); parte.Name = tipo; parte.Anchored = true; parte.CanCollide = false; parte.Transparency = 1
+	parte.Size = Vector3.new(tam, tam, tam); parte.CastShadow = false
+	parte.CFrame = CFrame.new(pos + Vector3.new(0, tam / 2, 0))
 	op = op or {}
 	local e = { tipo = tipo, zona = zona, casa = pos, f = 1, t = 0, golpes = {}, dueno = dueno, eP = eP, parte = parte,
 		el = op.el or (D.FOE_EL and D.FOE_EL[tipo]) or "sombra", alCaer = op.alCaer, quieto = op.quieto or 0 }
+	local elem = D.EL[e.el]
+	Figuras.montar(Figuras.enemigo(tipo, D.MODA, tipo == "duelo" and aspectoAlAzar() or nil, elem and elem.c), parte.CFrame * CFrame.new(0, -tam / 2, 0), K * (Figuras.ESCALA[tipo] or 1), parte, parte)
 	e.barra = etiqueta(parte, op.nombre or D.FOES[tipo].n)
 	parte:SetAttribute("Enemigo", tipo)
 	parte.Parent = carpeta

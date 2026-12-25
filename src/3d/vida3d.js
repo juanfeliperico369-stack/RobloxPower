@@ -146,40 +146,28 @@
   var GESTO = { t: 0, k: '' };
 
   /* ---------- dibujo: los enemigos nuevos con su forma y los fragmentos ---------- */
-  function lobo(f, s, k) {
-    var a = f.a, fx = Math.sin(a), fz = Math.cos(a), c = hexRGB(f.t === 'alfa' ? '#4a3a36' : '#6e6a66'), b = Math.sin(time * 9 + f.x) * 0.05, baja = f.wd > 0 ? -0.15 : 0;
-    part('caja', f.x, (0.35 + b) * s, f.z, 0.5 * s * k, 0.45 * s * k, 1.1 * s * k, a, c);
-    part('caja', f.x + fx * 0.65 * s, (0.6 + b + baja) * s, f.z + fz * 0.65 * s, 0.38 * s * k, 0.36 * s * k, 0.42 * s * k, a, c);
-    part('caja', f.x + fx * 0.86 * s, (0.66 + b + baja) * s, f.z + fz * 0.86 * s, 0.3 * s * k, 0.06, 0.06, a, hexRGB('#ff4d2e'), 1);
-    for (var i = 0; i < 4; i++) part('caja', f.x + fx * (i < 2 ? 0.35 : -0.35) * s + Math.cos(a) * (i % 2 ? 0.18 : -0.18) * s, 0, f.z + fz * (i < 2 ? 0.35 : -0.35) * s - Math.sin(a) * (i % 2 ? 0.18 : -0.18) * s, 0.14 * s, 0.38 * s, 0.14 * s, a, c);
-    if (f.t === 'alfa') part('caja', f.x + fx * 0.3 * s, 0.85 * s, f.z + fz * 0.3 * s, 0.7 * s, 0.3 * s, 0.5 * s, a, hexRGB('#e0262f'), 1);
-  }
+  var BANDIDO = { skin: '#c68642', shirt: '#4a3a52', pants: '#2a1f26', hair: '#1b1b22', pei: 'puas', traje: 'chaleco', ojo: '#e0262f', mad: 1, cinta: '#e0262f', m: 'm_panuelo', mc: '#e0262f' };
   function enemigo(f) {
     var k = f.hp > 0 ? 1 : Math.max(0.01, f.die / 0.6), s = f.t === 'golem' ? 2.2 : f.t === 'reyeco' ? 2 : f.t === 'alfa' ? 1.6 : 1, top = 1.7;
-    if (f.t === 'lobo' || f.t === 'alfa') { lobo(f, s, k); top = 1.4 * s; }
-    else if (f.t === 'bandido') { person(f.x, f.z, f.a, { skin: 2, shirt: 3, hair: 1 }, null, time * 6, f.wd > 0 ? 0.2 : 0, k); part('caja', f.x, 1.92 * k, f.z, 0.66, 0.12, 0.6, f.a, hexRGB('#e0262f')); top = 2.5; }
+    if (f.t === 'lobo' || f.t === 'alfa') { lobo3(f, s, k, f.t === 'alfa'); top = 1.75 * s; }
+    else if (f.t === 'bandido') { person(f.x, f.z, f.a, BANDIDO, null, time * 9, f.wd > 0 ? 0.2 : 0, k); top = 2.85; }
     else if (f.t === 'golem') {
-      var g = hexRGB('#2a2630'), gl2 = hexRGB('#a42cff'), fx = Math.sin(f.a), fz = Math.cos(f.a), up = f.wd > 0 ? 0.6 : 0;
-      part('caja', f.x, 0, f.z, 1.6 * k, 1.4 * k, 1.1 * k, f.a, g); part('caja', f.x, 1.4 * k, f.z, 2.2 * k, 1.5 * k, 1.4 * k, f.a, g); part('caja', f.x + fx * 0.2, 2.9 * k, f.z + fz * 0.2, 1 * k, 0.8 * k, 0.9 * k, f.a, g);
-      part('caja', f.x + fx * 0.66, 3.2 * k, f.z + fz * 0.66, 0.6 * k, 0.12, 0.05, f.a, gl2, 1); part('caja', f.x + fx * 0.72, 2 * k, f.z + fz * 0.72, 0.1, 0.9 * k, 0.05, f.a + 0.3, gl2, 1);
-      [1, -1].forEach(function (sd) { part('caja', f.x + Math.cos(f.a) * 1.4 * sd, 1.1 * k + up, f.z - Math.sin(f.a) * 1.4 * sd, 0.6 * k, 1.8 * k, 0.6 * k, f.a, g); });
+      golem3(f, 1.05 * k, f.wd > 0);
       if (f.wd > 0) part('cil', f.x, 0.04, f.z, 3.2 * (1 - f.wd / C.FOES.golem.wind), 0.03, 3.2 * (1 - f.wd / C.FOES.golem.wind), 0, hexRGB('#e0262f'), 1);
-      top = 4;
+      top = 4.6;
     } else if (f.t === 'reyeco') {
-      var bob = Math.sin(time * 6 + f.x) * 0.1;
-      part('cil', f.x, bob, f.z, 1.1 * k, 2.4 * k, 1.1 * k, 0, hexRGB('#2a1f3a')); part('caja', f.x + Math.sin(f.a) * 0.9, 1.6 * k + bob, f.z + Math.cos(f.a) * 0.9, 1 * k, 0.2, 0.1, f.a, hexRGB('#ff2fb3'), 1);
-      for (var i = 0; i < 5; i++) { var aa = i / 5 * 6.283 + time * 0.5; part('cono', f.x + Math.cos(aa) * 0.75, 2.4 * k + bob, f.z + Math.sin(aa) * 0.75, 0.22, 0.5, 0.22, 0, hexRGB('#f0b429'), 1); }
+      eco3(f, 1.9, k, true);
       if (f.wd > 0) part('cil', f.x, 0.04, f.z, 2.6, 0.03, 2.6, 0, hexRGB('#a42cff'), 1);
-      top = 3.2;
+      top = 4.4;
     }
     if (f.t === 'alfa' && (f.wd > 0 || f.st === 'carga')) part('caja', f.x + f.dx * 4.5, 0.05, f.z + f.dz * 4.5, 1.4, 0.03, 9, Math.atan2(f.dx, f.dz), hexRGB('#e0262f'), 1);
-    if (f.hp > 0) part('caja', f.x, top, f.z, (f.boss ? 2.2 : 1.1) * C.clamp(f.hp / f.max, 0.02, 1), 0.12, 0.12, CAM.yaw + 1.5708, hexRGB(f.boss ? '#ff2fb3' : '#e0262f'), 1);
+    if (f.hp > 0) part('caja', f.x, top, f.z, (f.boss ? 2.2 : 1.1) * C.clamp(f.hp / f.max, 0.02, 1), 0.12, 0.12, CAM.yaw, hexRGB(f.boss ? '#ff2fb3' : '#e0262f'), 1);
   }
   draw = function () {
     var todo = FOE; FOE = todo.filter(function (f) { return !MIOS[f.t]; }); draw0(); FOE = todo;
     todo.forEach(function (f) { if (MIOS[f.t]) enemigo(f); });
     EXTRA.forEach(function (e) {
-      part('caja', e.x, 1.1 + Math.sin(time * 2.5 + e.x) * 0.15, e.z, 0.5, 0.65, 0.06, time * 1.2, hexRGB('#f2e8d5'), 1);
+      gema3(e.x, 1.3 + Math.sin(time * 2.5 + e.x) * 0.15, e.z, hexRGB('#39c8ff'), 1.5);
     });
     dibujaGente();
     if (!VISITA && !TR) NPCPOS.forEach(function (e) { var sq = C.sideFor(S, e.npc); if (sq && (!sq.st || C.sideReady(S, sq.q.id))) part('caja', e.x, 3.3 + Math.sin(time * 4) * 0.15, e.z, 0.18, 0.55, 0.18, time, hexRGB(sq.st ? '#2dffb3' : '#f0b429'), 1); });

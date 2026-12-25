@@ -48,10 +48,11 @@ function parseLua(src) {
 const norm = v => JSON.parse(JSON.stringify(v, (k, x) => (x && typeof x === 'object' && !Array.isArray(x) && !Object.keys(x).length) ? {} : x));
 
 /* ---------- 1. Datos.luau ---------- */
+const MODA = require('../src/moda.js');
 const DATA = { VERSION: C.VERSION, SAVE_KEY: C.SAVE_KEY, M: C.M, EL: C.EL, ELK5: C.ELK5, TIERS: C.TIERS, RANKS: C.RANKS, ORIG: C.ORIG, NPC: C.NPC, ZONES: C.ZONES, FOES: C.FOES, RINGS: C.RINGS,
   BLD: C.BLD, ACT: C.ACT, GEAR: C.GEAR, SHOP: C.SHOPL, TOUR: C.TOUR, LOOK: C.LOOK, CHAT: C.CHAT, BOTCHAT: C.BOTCHAT, REPLY: C.REPLY, STORY: C.STORY, SIDE: C.SIDE, DQ: C.DQ,
   FORGE: C.FORGE.slice(1), NEWB: C.NEWB, NA: C.NA, NB: C.NB, BAD: C.BAD, CYCLE: C.CYCLE, FOE_EL: C.FOE_EL, FRAG: C.FRAG, CLANS: C.CLANS, CLANPTS: C.CLANPTS, EVENTS: C.EVENTS, ACH: C.ACH, FISH: C.FISH, LEAGUES: C.LEAGUES, FURN: C.FURN, PETS: C.PETS, STYLES: C.STYLES,
-  TEMPS: C.TEMPS, TEMPSEL: C.TEMPSEL, ZOBJ: C.ZOBJ, COSAS: C.COSAS, FALL: C.FALL, HILOS: C.HILOS, CRONLV: C.CRONLV, COSM: C.COSM, VISK: C.VISK, KPL: C.KPL, NIVMAX: C.NIVMAX, SEAS: C.SEAS, XPT: C.XPT, XPE: C.XPE, DEC: C.DEC, DECK: C.DECK, RETOS: C.RETOS };
+  TEMPS: C.TEMPS, TEMPSEL: C.TEMPSEL, ZOBJ: C.ZOBJ, COSAS: C.COSAS, FALL: C.FALL, HILOS: C.HILOS, CRONLV: C.CRONLV, COSM: C.COSM, VISK: C.VISK, KPL: C.KPL, NIVMAX: C.NIVMAX, SEAS: C.SEAS, XPT: C.XPT, XPE: C.XPE, DEC: C.DEC, DECK: C.DECK, RETOS: C.RETOS, MODA: MODA.NPCL, PEI: MODA.PEI, TRAJE: MODA.TRAJE };
 const datosSrc = '--!nonstrict\n-- ARCHIVO GENERADO por tools/gen-roblox.js desde src/core.js — NO EDITAR A MANO.\n-- Índices: BLD[i].i y STI son base 0 (igual que en la versión HTML) para que las partidas sean compatibles.\nreturn ' + lua(DATA) + '\n';
 const back = parseLua(datosSrc.slice(datosSrc.indexOf('return ') + 7));
 if (JSON.stringify(norm(back)) !== JSON.stringify(norm(DATA))) { console.error('✖ Datos.luau no coincide al releerlo'); process.exit(1); }

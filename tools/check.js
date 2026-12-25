@@ -18,7 +18,7 @@ if (/\son[a-z]+="/i.test(html.replace(/<script>[\s\S]*?<\/script>/g, ''))) { bad
 const GLOBALS = new Set(('window RTCPeerConnection escape unescape encodeURIComponent decodeURIComponent btoa atob document navigator location console Math Date JSON Array Object String Number Boolean Promise Set Map Blob URL FileReader ' +
   'setTimeout clearTimeout setInterval clearInterval requestAnimationFrame performance localStorage confirm alert isFinite parseInt parseFloat isNaN ' +
   'matchMedia innerWidth innerHeight devicePixelRatio AudioContext caches self fetch module globalThis Uint8Array Error undefined NaN Infinity arguments ' +
-  'addEventListener getComputedStyle structuredClone Float32Array').split(' '));
+  'addEventListener getComputedStyle structuredClone Float32Array ArrayBuffer Int8Array').split(' '));
 scripts.forEach((src, i) => {
   let ast;
   try { ast = acorn.parse(src, { ecmaVersion: 2020, locations: true }); } catch (e) { bad++; console.error('SINTAXIS script', i, e.message); return; }

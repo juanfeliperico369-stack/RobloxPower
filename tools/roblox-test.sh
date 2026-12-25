@@ -16,5 +16,7 @@ node tools/luacheck.js
 "$BIN/luau" roblox/tests/run.luau
 "$BIN/luau" roblox/tests/gemas.luau
 "$BIN/luau" roblox/tests/sala.luau
-"$BIN/luau-analyze" roblox/src/shared/*.luau roblox/src/server/*.luau roblox/src/client/*.luau roblox/tests/*.luau
+node tools/roblox-mundo.js > "$BIN/mundo.luau"
+"$BIN/luau" "$BIN/mundo.luau"
+"$BIN/luau-analyze" roblox/src/shared/*.luau roblox/src/server/*.luau roblox/src/client/*.luau roblox/tests/run.luau roblox/tests/gemas.luau roblox/tests/sala.luau
 echo "ANÁLISIS LUAU OK"
