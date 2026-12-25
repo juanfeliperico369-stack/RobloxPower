@@ -1,26 +1,26 @@
 # Evidencia de autoría · Brazaletes del Poder
 
-Generado: 2026-12-25T07:40:05.440Z · reglas 1.0.0 · Ánima 2.0.0
+Generado: 2026-12-25T08:31:05.029Z · reglas 1.0.1 · Ánima 2.0.1
 
 Cada línea es la huella SHA-256 de un archivo. Cualquier cambio en el archivo cambia la huella: sirve para demostrar qué versión existía en esta fecha.
 
 ## Archivos publicados (APK/AAB/web)
 ```
-e7bd5614b0ee9e8defd6192f10797ad845087a2b0f24a062e41c159f1534b919  brazaletes-del-poder-v1.0.0.apk
-d37d81a8d907552a404fc4652dbc35d0913ad6ea207d1c99cdebd82a6024b3c0  brazaletes-del-poder-v1.0.0.aab
-f7d1f415aea3ebaf84a47ca1accb652d9d6b052246f02128d218fb848afd950d  brazalete-del-poder-anima-v2.0.0.apk
-0932a0cbfe0c59cf71e4ae31f9b0be017b768d73379d3e252d73f4e6013100c4  brazalete-del-poder-anima-v2.0.0.aab
+fe870195147417dd65bc0d732493e4633f8c19fa843c56b119f8d39272ce4688  brazaletes-del-poder-v1.0.1.apk
+5125f213be7005099ac7c624f3cc096d2c7c168d11744cc154e925425a78d037  brazaletes-del-poder-v1.0.1.aab
+bfc2426b565a5fd1ad08cf5439f5e03578b1a7518b6d76fea45818b71b4c103a  brazalete-del-poder-anima-v2.0.1.apk
+4a66825213ffcdc76a452f4a26ec30d7ed0eb85b6b4c9c48c2fed0cc93e90ecd  brazalete-del-poder-anima-v2.0.1.aab
 ```
 
 ## Archivos del proyecto
 ```
-ad736480166a77c66bb0798681d823ac1b83d3b70da8acf565fce4e68a8c51ca  src/3d/juego3d.js
-a0d9d3b27fd48f633a7b2320ed6a27eca8e1f1c1434ac6dbcbf10b28f79982b5  src/3d/malla3d.js
+9cd11fdba597a83627541724d63f12f2e86e091ab5da38435e0f3a5450836732  src/3d/juego3d.js
+aecf265816591e369b7d82227c10b64009ff10df601c80913c80d13982f45b01  src/3d/malla3d.js
 052c53b636f8032f774418f6eccb99c037fcf3cda4c5132647103070d9d8bb7d  src/3d/shell.html
 79367dcc65e6c0df6914781e22b8d828c082f20edfa414d18cfc5084ae5c2f31  src/3d/vida3d.js
 700666c03c0c471635134108e735e9d7abd3886b22cbef3cf30c5164b6168e48  src/arte2d.js
 e4ea8fceafdcad86433076811a18749ae35f454cdeedd6a91883285e075d4901  src/coop.js
-61248a31bbbd3408cce7e6b78b7c7be38acefd793d03b54e8406b57d5f966ef5  src/core.js
+c2f8a80725cbdb3ff49f9dd6b0d7413036c0ff3f05c40564e62f403a9e2957d3  src/core.js
 3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62  src/fonts/cuerpo.woff2
 1b04064ccb99b501826aab4a38f9fdf69f8b13b95010ace9b8fd44edb80514f4  src/fonts/titulos.woff
 3fc6abbd97a98e8042a2fc9f0a29f89e15927fda3cc0b1884aff94b0ebd29092  src/game.js
@@ -40,11 +40,11 @@ a5794f95923b50b0fcf35d9f4f472d0767b3869de028fc3a34c7a053c4b41aa8  tools/android.
 71dcc252fe0555cae387567e20674be32f8e8f1497c4a89bbac6d777d8c00e16  tools/bot-idiomas.js
 fac44fbcc8c5b78b766a0d13dc14c5266d09cf5cc72199eb2221bc5e86868355  tools/bot-ruta.js
 e2f1b4069b40be619db66ba7dfd459c7977b1074f7811665c572cf15ad54cbc0  tools/bot.js
-9c01fde4fd2cb485262a2a8666f61746184e684597196f4c6a32638d4145d159  tools/bot3d.js
+2c5c1d9904d56f5b55f59a7e2de930ea4fff0857c9298554c4d085d8f13c0c55  tools/bot3d.js
 47e5e1aaf3a0829c80686e2ae4e5eb5124687148bb0145c37d6111c7ce69c50f  tools/build.js
-954e84c39e1717dc66d36d493ec76a154690d6695ef64d1cac4b8803a1bfbf80  tools/capturas.js
+5025610d2fda68c762f48b5945da3cea748875d7a5ca9c21eb47c0768a93c674  tools/capturas.js
 d1da12beb36c653f7f0dbc7a28cd6f70dc1f9521f4b0de0335ed97cf9dfb5a48  tools/check.js
-875e4ac353194474818e07523b3e7177f3f47dec09b89206448b2e295170e42b  tools/editions.js
+b2abff0c21b16cd97405fe3b6a72cc2647308e113a3145e37675d054d4d425d5  tools/editions.js
 e57c7bdd9d6ed5f62492265a90b1579fd0cce4faf8c0a6086b0ac31e93b4736a  tools/evidencia.js
 598b376d495bdc001deb08e97d318b63fb47f6136597ad06a0fed67b732448eb  tools/firmar.sh
 c28ec8d68908f510e4987fa733a28e095b630fd51e3eb4373d14b5d2f0c7ce1a  tools/ganancias.js
@@ -67,14 +67,14 @@ c9a352dd03f63752c95226279a32752297831387070a555d5ca4cb979e002426  tools/sim.js
 2a2f224edddbe29d2e9ed866c3a8c40a892f587a2ce525c502d9bbc30dce095c  roblox/src/server/Combate.luau
 786a81e21891019ad4db911c5105ec345e48b666cd97b9a540fc574dd802fbef  roblox/src/server/ConstruirMundo.server.luau
 5dba180946061ed901613c898eabb97d17808a6488c9d0f33c693ab88da57dac  roblox/src/server/Gemas.luau
-b5ebf6640cd661a7c2ce1bd2ed470e16f07c654d57b5e1ac482a04350bc1f4ce  roblox/src/server/Golden.luau
+3d404ef616146002e5fcc755874847f74f4ad65335eb7bacdcf22e80b003ad26  roblox/src/server/Golden.luau
 3db1e80febeccee381e8ca96c4ec5f518baf55d762ff3b2c9be2bb443790436d  roblox/src/server/Medicion.luau
 7e0f472198c6e13ed6fd186e0aeb7dc990b9f8304d6af317650ae463007bb9c6  roblox/src/server/Pruebas.server.luau
 0aeed574a48d171677335a824d7c9f57191397fbeb5b03194ef3a666d89f9e9c  roblox/src/server/PruebasNucleo.luau
 c60028a0695ba592b0f34862fcadd0c9947f89ef1d82f1a62d6372d39b860327  roblox/src/server/Sala.luau
 9a046b025a5693d2b441016313648316ac5980f77a61334077e5980bacbd4971  roblox/src/server/Servidor.server.luau
 a85a3b9f09725acab4d4ee4f138bdcfac39547f14d39fb6daa4b484af59c920d  roblox/src/server/Torneo.luau
-a4a7ec85623405162e46eaa49bfad04616764faa89c0f21aa952964f0637b932  roblox/src/shared/Datos.luau
+d88d5aa0b158058b973f3e64dfe52cda956c3af115e5dd4a3b6040f0a1c4a208  roblox/src/shared/Datos.luau
 286230597a3734a108af8d85cf925f5c905a981fbf5df5c6d89b09f16b462e9f  roblox/src/shared/Figuras.luau
 7d6a25a271bb529787a282d108be69c4b064dd23e5757a746fc87ddc7d86b3fd  roblox/src/shared/Mundo.luau
 a5ccd779b8ad27e594f9ec36297fabd5b884f645b42eff3150de2743bf8aa4f2  roblox/src/shared/Reglas.luau
@@ -136,14 +136,14 @@ ae5610824a5c79eeb155ea0cd76d9c129279ae962a07a2f47697aedf99205de7  pwa-anima/favi
 17f65a4d75f89190f4eff0a07cb4f1aaa05f5bbd5e09669699ac080d5fda4395  pwa-anima/icon-192.png
 14091bf26b5d4d653304a842e41476a9be1f0b3fda8518f5e22081bc21ef2fc3  pwa-anima/icon-512.png
 e9b15127bee2591f83d9150a621543b2abb13ee428ed5e351e1b8007b5ebf47a  pwa-anima/icon-maskable-512.png
-f14a1d12dc62f5572afe36dae7bd0425c6dc6065369627ed6e87620415c5ae7d  dist/index.html
-f95e11f77b0a53eae502e1f5153c28650c617a7c475c6e327b2c0f2ce707ec7b  dist/anima/index.html
-2145af8023eb85a0ce0de058675f7b0f5b587f9f69c63652d55a916aa9c12afc  dist/3d/index.html
-d6717bb570efff778be20e125e1ef634591caf5f5cb1d0f7787f222af467c83f  dist/anima/3d/index.html
-bd0676e2c79e6c618c975f9031562fb8519aff0847e275e0d24cc570f9dfad7b  docs/BIBLIA.md
-154cf9bc8a4472e30ef8474a2534d113f6edeb54670a773ad2a838b2fa6a3a8a  docs/BIBLIA.pdf
+9bce06c6e027229d888e0f350d78a40e380b56b2376fe03938a11cbd97aed967  dist/index.html
+049063792ce756efc3028f31ebc2dd59e56eadff37f0b8fd1a6aa16726763737  dist/anima/index.html
+4fcc2054cabb0b9c45e53fd8f98e15ad3f730b5c80b91380ee7ecca5ebdfb338  dist/3d/index.html
+7c4fbd0c2adb729e0cb0b4c5c15775534ac3bc06ebee8bd5dd644751491098cc  dist/anima/3d/index.html
+6d934c5aceac9cb76f54508bb3e2bf37418ee6cd3b8aa24abb7fdea79795467d  docs/BIBLIA.md
+faec4d212a4996cd59e75fd41a39f869928c9e0c708e66741ea1d212bffecee7  docs/BIBLIA.pdf
 1bd40f99a137f666432e59aa5c32a0eeeca17255c39036b6edbdd73b9e5f5ceb  LICENSE
-41139f93d2387d2226b0839bb974695354860d0719587f6218021e97367a7f36  README.md
+705a19ccffc3e8bbaa75c442261472e233b615ec7b318136ea69f0ad4c7e0252  README.md
 ```
 
 ## Historial (commits)
@@ -228,6 +228,12 @@ abe9fab 2026-12-25T06:25:04+00:00 Versión 1.0.0 / Ánima 2.0.0: página oficial
 a22830b 2026-12-25T07:20:02+00:00 Gráficos nuevos: 3D modelado, 2D de cómic y estilo píxel
 d6c9d3c 2026-12-25T07:34:37+00:00 Página oficial con los tres estilos, imágenes nuevas y documentos al día
 5721a4f 2026-12-25T07:40:05+00:00 Android: reintenta si el servidor de librerías se satura; relevo y bitácora
+b651da8 2026-12-25T07:40:09+00:00 Evidencia de autoría de la 1.0.0
+d7fac58 2026-12-25T07:49:28+00:00 _headers completo y el robot 3D espera los capítulos en equipos lentos
+51238a4 2026-12-25T07:55:36+00:00 El robot 3D cuenta en qué estado se queda si las Crónicas no terminan
+9633ecb 2026-12-25T08:09:43+00:00 1.0.1 / Ánima 2.0.1: el 3D mide bien su velocidad y tiene un nivel ligero
+7f675c6 2026-12-25T08:09:57+00:00 Las pruebas de GitHub corren también en las ramas de trabajo ccr-
+5ecbd4c 2026-12-25T08:23:37+00:00 Historia completa 1.0.1 y las dos ediciones 3D se prueban a la vez en GitHub
 ```
 
-Huella de este listado (sin esta línea): d9a5ef8cdb678926edb2eb6c0aa96fe690bf93970aa52aadffe3d5e2504a4beb
+Huella de este listado (sin esta línea): 4cab4f7dad8dc4bf8d67f064d9ae34199f3626b2f110bb279e7e1cee25185c28
