@@ -475,7 +475,7 @@ function drawTour() {
   if (!TR || !TR.ph) return;
   TR.ll.forEach(function (l, i) { part('cono', l.x, 0, l.z, 0.35, 0.9 + Math.sin(time * 8 + i) * 0.15, 0.35, time, hexRGB(TR.ph === 'cerco' ? '#2dffb3' : '#ffb02e'), 1); });
   TR.sh.forEach(function (e) { var k = e.lit ? 0.85 : 1; sombra3(e.x, e.z, e.a, k, e.lit); });
-  TR.bots.forEach(function (b) { var B = TR.field[b.fi]; person(b.x, b.z, b.a, { skin: B.h % 5, shirt: B.h % 8, hair: B.h % 6 }, hexRGB(C.EL[B.el].c), b.w, 0, 1); });
+  TR.bots.forEach(function (b) { var B = TR.field[b.fi]; person(b.x, b.z, b.a, { skin: B.h % 5, shirt: B.h % 8, hair: B.h % 6, s: MODA.SENAS[B.h % 11] }, hexRGB(C.EL[B.el].c), b.w, 0, 1); });
   if (TR.ph === 'cerco') { var r = cercoR(); for (var i = 0; i < 28; i++) { var a = i / 28 * 6.283 + time * 0.2; part('caja', COL.x + Math.cos(a) * r, 0.6 + Math.sin(time * 3 + i) * 0.2, COL.z + Math.sin(a) * r, 0.5, 1.2, 0.18, -a, hexRGB('#c77dff'), 1); } }
   if (TR.ph === 'duel' && TR.opp && TR.opp.hp > 0) { var f = TR.opp, vt = f.t === 'vant'; if (f.wd > 0) part('cil', f.x, 0.05, f.z, 1.7, 0.03, 1.7, 0, hexRGB('#e0262f'), 1); person(f.x, f.z, f.a, vt ? MODA.NPCL.vant : { skin: f.h % 5, shirt: f.h % 8, hair: f.h % 6 }, hexRGB(C.EL[f.el] ? C.EL[f.el].c : '#a42cff'), time * (f.kb ? 0 : 9), f.cd > (C.FOES[f.t].cd - 0.2) ? 0.2 : 0, vt ? 1.1 : 1); part('caja', f.x, vt ? 3.4 : 2.6, f.z, 1.4 * C.clamp(f.hp / f.max, 0.02, 1), 0.14, 0.14, CAM.yaw, hexRGB('#e0262f'), 1); }
 }

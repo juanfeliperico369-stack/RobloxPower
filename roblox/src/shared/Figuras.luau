@@ -119,6 +119,16 @@ function Figuras.persona(L, elem, pose)
 	if not L.beard and not L.masc then P(l, "b", 0, 1.615, -0.3, 0.12, 0.022, 0.03, "#7a2a2a") end
 	if L.masc then P(l, "e", 0, 1.63, -0.1, 0.62, 0.32, 0.54, L.masc); P(l, "w", 0, 1.44, -0.26, 0.26, 0.2, 0.06, L.masc, 0, 0, math.pi) end
 	if L.beard then P(l, "e", 0, 1.56, -0.18, 0.52, 0.42, 0.34, ha); P(l, "e", 0, 1.4, -0.2, 0.3, 0.32, 0.22, ha); par(function(s) P(l, "e", 0.09 * s, 1.67, -0.33, 0.2, 0.08, 0.1, tono(ha, 1.4), 0, 0, 0.25 * s) end) end
+	if L.s then -- señas de cada cara (MODA.NPCL[x].s), las mismas de la web
+		local function hay(n) return string.find(L.s, n, 1, true) ~= nil end
+		if hay("cicatriz") then P(l, "b", 0.19, 1.78, -0.31, 0.03, 0.3, 0.05, "#9a3b34", 0.45, 0, 0.1) end
+		if hay("pecas") then par(function(s) P(l, "e", 0.13 * s, 1.67, -0.31, 0.025, 0.025, 0.03, "#8a4f34"); P(l, "e", 0.18 * s, 1.655, -0.28, 0.025, 0.025, 0.03, "#8a4f34") end) end
+		if hay("pintura") then par(function(s) P(l, "b", 0.2 * s, 1.665, -0.27, 0.1, 0.022, 0.04, L.pc or "#2dffb3", 0.6 * s); P(l, "b", 0.2 * s, 1.62, -0.25, 0.08, 0.022, 0.04, L.pc or "#2dffb3", 0.6 * s) end) end
+		if hay("bigote") then par(function(s) P(l, "e", 0.08 * s, 1.64, -0.32, 0.18, 0.06, 0.07, ha, 0, 0, 0.3 * s) end) end
+		if hay("gafas") then par(function(s) P(l, "e", 0.14 * s, 1.78, -0.352, 0.21, 0.23, 0.015, "#c9f1ff") end); P(l, "b", 0, 1.79, -0.35, 0.09, 0.025, 0.03, TINTA) end
+		if hay("sol") then P(l, "b", 0, 1.98, -0.32, 0.07, 0.07, 0.03, MOSTAZA, 0, 0, math.pi / 4) end
+		if hay("arete") then par(function(s) P(l, "e", 0.37 * s, 1.67, 0.02, 0.06, 0.07, 0.06, MOSTAZA) end) end
+	end
 	if not L.hood then pelo(l, L.pei or "corto", ha, elem) end
 	if L.bun then P(l, "e", 0, 2.24, 0.1, 0.34, 0.32, 0.34, ha); P(l, "b", 0, 2.24, 0.1, 0.62, 0.035, 0.035, MOSTAZA, 0, 0, 0.35) end
 	if L.hood then

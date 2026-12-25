@@ -8,9 +8,9 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon.png">
 <title>{{NAME}} · 3D</title>
 <style>
-@font-face{font-family:"Titulos";src:url(data:font/woff;base64,{{FONT_TITULOS}}) format("woff");font-display:swap}
+{{LETRAS}}
 :root{--ink:#0b0b0f;--pap:#f2e8d5;--red:#e0262f;--mus:#f0b429;--tea:#0f5c66;--neo:#39c8ff;--pur:#a42cff;--grn:#2dffb3;--acc:{{ACCENT}};
---fd:Titulos,Impact,"Arial Narrow","Arial Black",sans-serif;--fb:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+--fd:Titulos,Iconos,Impact,"Arial Narrow","Arial Black",sans-serif;--fb:Cuerpo,Iconos,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 --sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
@@ -88,7 +88,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--mus);outline-offset
 #nivB{position:fixed;left:calc(186px + var(--sal));top:calc(70px + var(--sat))}
 [class*="acto-"] #tone{background:var(--dots,radial-gradient(circle,rgba(0,0,0,.18) 1.1px,transparent 1.6px) 0 0/7px 7px)}
 .dp{clip-path:polygon(0 0,100% 0,100% 92%,62% 92%,59% 100%,55% 92%,0 92%);padding-bottom:20px}
-#cv.px{image-rendering:pixelated}</style></head><body class="ed-{{ED}}"><noscript>La vista 3D necesita JavaScript y WebGL.</noscript>
+#cv.px{image-rendering:pixelated}
+{{OFICIO}}</style></head><body class="ed-{{ED}}"><noscript>La vista 3D necesita JavaScript y WebGL.</noscript>
 <canvas id="cv" aria-label="Mundo 3D"></canvas><div id="tone"></div><div id="fl"></div>
 <div class="top"><div class="zb"><small>ÁNIMA EN 3D</small><b id="zN">Plaza Ágora</b></div>
   <span class="chip pw">⚡ <b id="cP">0</b></span><span class="chip">● <b id="cO">0</b></span><span class="chip" id="cB" hidden></span></div>

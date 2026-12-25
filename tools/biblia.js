@@ -106,6 +106,7 @@ fs.writeFileSync(R('docs/BIBLIA.md'), md);
 console.log('docs/BIBLIA.md', (md.length / 1024).toFixed(0) + ' KB');
 module.exports.mdToHtml = mdToHtml;
 function inline(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\*([^*]+)\*/g, '<i>$1</i>').replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>'); }
+function letrasPdf() { const f = n => fs.readFileSync(R('src/fonts/' + n + '.woff2')).toString('base64'); return '@font-face{font-family:T;src:url(data:font/woff2;base64,' + f('titulos') + ')}@font-face{font-family:C;font-weight:400 800;src:url(data:font/woff2;base64,' + f('cuerpo') + ')}'; }
 function mdToHtml(src, title) {
   const L = src.split('\n'), o = []; let i = 0;
   while (i < L.length) {
@@ -118,7 +119,7 @@ function mdToHtml(src, title) {
     else if (l.trim() === '') i++;
     else { const p = []; while (i < L.length && L[i].trim() && !/^(#|\||>|```|\s*([-*]|\d+\.) )/.test(L[i])) p.push(inline(L[i++])); o.push('<p>' + p.join(' ') + '</p>'); }
   }
-  return '<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>' + title + '</title><style>body{font:11pt/1.45 Georgia,serif;color:#111;margin:0 8mm}h1{font:bold 26pt Arial Narrow,Arial,sans-serif;text-transform:uppercase;border-bottom:6px solid #e0262f;padding-bottom:4px}h2{font:bold 16pt Arial Narrow,Arial,sans-serif;text-transform:uppercase;background:#0b0b0f;color:#f0b429;padding:4px 8px;margin-top:22px}h3{font:bold 13pt Arial,sans-serif;color:#8a1219}table{border-collapse:collapse;width:100%;margin:8px 0;font:9pt Arial,sans-serif}th{background:#f0b429;text-align:left}th,td{border:1px solid #333;padding:3px 5px;vertical-align:top}code{font:9pt monospace;background:#eee;padding:0 2px}blockquote{border-left:5px solid #f0b429;margin:8px 0;padding:4px 10px;background:#f7f0e0}pre{background:#f4f4f4;padding:6px;font-size:8.5pt;white-space:pre-wrap}</style></head><body>' + o.join('\n') + '</body></html>';
+  return '<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>' + title + '</title><style>' + letrasPdf() + 'body{font:10.5pt/1.45 C,sans-serif;color:#111;margin:0 8mm}h1{font:30pt/1 T,sans-serif;text-transform:uppercase;border-bottom:6px solid #e0262f;padding-bottom:4px}h2{font:18pt/1.1 T,sans-serif;text-transform:uppercase;background:#0b0b0f;color:#f0b429;padding:4px 8px;margin-top:22px}h3{font:14pt/1.1 T,sans-serif;color:#8a1219}table{border-collapse:collapse;width:100%;margin:8px 0;font:9pt C,sans-serif}th{background:#f0b429;text-align:left}th,td{border:1px solid #333;padding:3px 5px;vertical-align:top}code{font:9pt monospace;background:#eee;padding:0 2px}blockquote{border-left:5px solid #f0b429;margin:8px 0;padding:4px 10px;background:#f7f0e0}pre{background:#f4f4f4;padding:6px;font-size:8.5pt;white-space:pre-wrap}</style></head><body>' + o.join('\n') + '</body></html>';
 }
 async function pdf(mdFile, pdfFile, title) {
   const { chromium } = require('playwright'), b = await chromium.launch(), p = await b.newPage();

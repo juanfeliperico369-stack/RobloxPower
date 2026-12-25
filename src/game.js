@@ -85,7 +85,7 @@ function colDe(q, cat) { var c = C.COSMI[q.v[cat]]; return c ? c.c || C.EL[q.el]
 function amigoLook(q) { return { skin: C.LOOK.skin[q.l[0]], shirt: C.LOOK.shirt[q.l[1]], pants: '#1b1b22', hair: C.LOOK.hair[q.l[2]], cape: colDe(q, 'capa'), gorro: q.v.gorro, gc: colDe(q, 'gorro'), masc: q.v.mascara, mc: colDe(q, 'mascara') }; }
 function visC(cat) { var c = C.visColor(S, cat); return c === 'el' ? brzColor() : c || 0; }
 function auraC() { return visC('aura'); }
-function botLook(h) { return { skin: C.LOOK.skin[h % 5], shirt: hsl(h, 70, 50), pants: hsl((h + 180) % 360, 25, 22), hair: C.LOOK.hair[h % 6], cap: h % 4 === 0 ? hsl((h + 90) % 360, 70, 45) : 0, pei: MODA.PEI[(h >> 2) % 6], traje: MODA.TRAJE[(h >> 4) % 8] }; }
+function botLook(h) { return { skin: C.LOOK.skin[h % 5], shirt: hsl(h, 70, 50), pants: hsl((h + 180) % 360, 25, 22), hair: C.LOOK.hair[h % 6], cap: h % 4 === 0 ? hsl((h + 90) % 360, 70, 45) : 0, pei: MODA.PEI[(h >> 2) % 6], traje: MODA.TRAJE[(h >> 4) % 8], s: MODA.SENAS[(h >> 1) % 11], pc: hsl((h + 150) % 360, 80, 60) }; }
 function brzColor() { return C.EL[C.eqB(S).el].c; }
 
 /* ---------- construcción de mapas ---------- */
@@ -267,7 +267,7 @@ function ctext(g, t, x, y, size, fill, rot, font) {
   g.lineWidth = Math.max(3, size / 4.5); g.strokeStyle = INK; g.strokeText(t, 0, 0); g.fillStyle = fill; g.fillText(t, 0, 0); g.restore();
 }
 function star(g, x, y, r1, r2, n, fill) {
-  g.beginPath(); for (var i = 0; i < n * 2; i++) { var a = i * Math.PI / n, r = i & 1 ? r2 : r1; g.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r); }
+  g.beginPath(); for (var i = 0; i < n * 2; i++) { var a = i * Math.PI / n + Math.sin(i * 3.7) * .09, r = (i & 1 ? r2 : r1) * (1 + Math.sin(i * 2.3 + n) * .13); g.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r); }
   g.closePath(); g.fillStyle = fill; g.fill(); g.stroke();
 }
 /* ---------- entidades ---------- */

@@ -24,7 +24,7 @@ El autor no quiere lucrar con el descuido de los niños. Reglas de diseño que s
 - Mezcla con **Doc Element** (HTML previo del autor): negro total + neón (azul `#39c8ff`, morado `#a42cff`, magenta `#ff2fb3`).
 - Evolución propia: **cómic/anime crudo**: contornos de tinta 2 px, sombreado plano (cel), tramas de puntos (halftone), estallidos de estrella, onomatopeyas (¡PAM! ¡ZAS! ¡POW!), sacudidas y “hit-stop”.
 - Paleta (`src/style.css :root`): ink `#0b0b0f`, papel `#f2e8d5`, rojo `#e0262f`, mostaza `#f0b429`, teal `#0f5c66`, neón azul/morado/magenta, verde `#2dffb3`.
-- Tipografías embebidas (las mismas del HTML del autor): **Titulos** = TeX Gyre Heros Condensed Bold (licencia GUST, libre) y **Cuerpo** = Inter (OFL). Archivos en `src/fonts/`.
+- Tipografías embebidas (todas OFL 1.1, créditos en `src/fonts/LICENCIAS.txt`): **Titulos**, **Cuerpo** e **Iconos**. Las prepara `tools/fuentes.py`; ver `docs/ESTILO.md` §3.
 - Personajes: avatares de bloques (estilo genérico tipo Roblox, no copia de ninguna marca), brazalete brillante en la muñeca con el color del elemento.
 
 ## 4. Mundo e historia
@@ -95,10 +95,10 @@ El autor no quiere lucrar con el descuido de los niños. Reglas de diseño que s
 src/core.js     Reglas puras (sin DOM): datos, fórmulas, estado, guardado, historia, torneo. Se usa en Node y en el navegador (window.BDP).
 src/game.js     Motor: mapas por zona, suelo pre-renderizado, dibujo cómic, entidades, IA, combate, la Noche, duelos.
 src/ui.js       Interfaz: portada, creación, HUD, diálogos, paneles, minijuegos, guardado/exportar, entrada táctil/teclado, bucle.
-src/style.css   Estilo revista-cómic (placeholders {{FONT_*}} se rellenan al construir).
+src/style.css   Estilo base. src/oficio.css (rótulo, zócalos y papel cortado) va encima en 2D y 3D.
 src/shell.html  Esqueleto HTML con metadatos PWA/Open Graph y CSP ({{CSP}}, {{NAME}}… los rellena build.js por edición).
 pwa/            sw.js (plantilla: caché "bdp-<edición>-v{versión}"), íconos y compartir.png de la Original (el manifest lo genera build.js).
-pwa-anima/      Íconos e imagen para compartir de Ánima (tools/assets-anima.js los deriva de pwa/).
+pwa-anima/      Íconos e imagen para compartir de Ánima (tools/assets.js los dibuja para las dos ediciones).
 tools/editions.js Definición de las 2 ediciones (nombre, appId, colores, caché, sufijo de guardado, versión).
 tools/build.js  Construye dist/ (Original) y dist/anima/ (Ánima): un solo HTML offline cada una + CSP con hashes SHA-256 + manifest + sw + _headers.
 tools/check.js  Verificador estático (acorn) de ambas ediciones: sintaxis, identificadores sin declarar, CSP con el hash de cada script, sin manejadores en línea.
@@ -142,7 +142,7 @@ node tools/bot.js 3 original   # 3 partidas reales en Chromium + sin conexión +
 node tools/bot.js 3 anima      # ídem para Ánima + dificultad, zonas guiadas, viñetas y pausa
 node tools/bot3d.js original   # vista 3D (19 comprobaciones)  ·  node tools/bot3d.js anima (20, con zonas guiadas)
 sh tools/roblox-test.sh        # paridad Luau = JS
-node tools/assets.js && node tools/assets-anima.js   # (si cambia el arte) íconos → luego build otra vez
+node tools/assets.js   # (si cambia el arte) íconos → luego build otra vez
 ```
 **Publicar:** copiar `dist/` (incluye `anima/` y `.nojekyll`) a la rama `gh-pages` y subir; `main` recibe el mismo commit (fast-forward) y dispara los APK/AAB. Subir `VERSION` en `src/core.js` en cada publicación (cambia el nombre de la caché del service worker).
 

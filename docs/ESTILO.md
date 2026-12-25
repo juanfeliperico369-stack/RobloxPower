@@ -35,9 +35,10 @@
 8. **Un acento por pantalla:** el neón de la edición marca lo importante (botón principal, brazalete, misión). Si todo brilla, nada brilla.
 
 ## 3. Tipografía y textos
-- **Titulares:** «Titulos» (TeX Gyre Heros Condensed Bold, GUST), en mayúsculas, condensados y enormes.
-- **Cuerpo:** «Cuerpo» (Inter, OFL).
-- **Kicker:** serif itálica (Georgia).
+- **Titulares:** «Titulos», letra de rótulo pintado (Londrina Solid; en ruso Yanone Kaffeesatz, en japonés Reggae One, en chino ZCOOL KuaiLe).
+- **Cuerpo:** «Cuerpo», letra de marcador (Shantell Sans).
+- **Iconos:** «Iconos» (Noto Emoji de una sola tinta) en lugar de los emojis del sistema: se ven igual en todos los teléfonos.
+- Todas son OFL 1.1, recortadas y renombradas por `tools/fuentes.py`; créditos en `src/fonts/LICENCIAS.txt`. Si se añaden textos en ja/zh o emojis nuevos, volver a correr ese programa.
 - **Datos:** monoespaciada en las tiras de película.
 - Español de Colombia, para todo público. Frases cortas: una idea por línea de diálogo.
 
@@ -76,3 +77,18 @@
 | Roblox | `roblox/src/shared/Figuras.luau` | Los mismos personajes, los 8 enemigos y el gato, hechos con piezas |
 
 Reglas al añadir arte: usar los colores de la paleta; pasar por `guarda`/`estampa` lo que no se mueva; mirar el resultado en cómic **y** en píxel.
+
+## 8. El oficio: lo que hace que no parezca de plantilla (1.1.0)
+La idea es una sola: **rótulo popular pintado a mano y tejido**, como los zócalos de las casas de pueblo y los brazaletes de hilo.
+
+| Pieza | Dónde | Regla |
+|---|---|---|
+| Zócalos | `src/oficio.css` (`--zo1` a `--zo5`), `zocalo2` en `arte2d.js` | Cinco dibujos propios. Cada acto de la historia trae el suyo a los menús; cada casa tiene el suyo en la fachada (2D, 3D y Roblox) |
+| Brazalete tejido | `aroTejido` en `arte2d.js` | Es el halo de la portada y el emblema de las capas |
+| Costuras | `greca` (2D), `grecaA` (3D) | Zigzag o rombos en capas, togas, delantales y chaquetas |
+| Tinta de pincel | `realza` | La línea engorda abajo a la derecha: la luz viene de arriba a la izquierda |
+| Rayitas de plumilla | `trama` y `--dots` | Sustituyen los puntos de imprenta. En píxel no se usan |
+| Señas de la cara | `s` en `MODA.NPCL`, `senas` | Cicatriz, pecas, gafas, bigote, diente, curita… Cada personaje de la historia tiene las suyas, y los demás jugadores también |
+| Botones | `src/oficio.css` | Tabla pintada: filete claro, canto grueso abajo y esquinas cortadas a mano, distintas en pares e impares |
+
+**No volver a usar:** rayos de sol de fondo, tramas de puntos, letras muy separadas encima de los títulos, cajas con sombra dura en diagonal, emojis de colores del sistema ni Georgia en itálica.

@@ -38,7 +38,9 @@ function gCaja(w, h, d, b) { /* caja con bisel, base en y = 0 */
   if (b) for (i = -1; i < 2; i += 2) for (j = -1; j < 2; j += 2) for (k = -1; k < 2; k += 2) tri(g, p(i * H[0], j * (H[1] - b), k * (H[2] - b)), p(i * (H[0] - b), j * H[1], k * (H[2] - b)), p(i * (H[0] - b), j * (H[1] - b), k * H[2]), [i * 0.577, j * 0.577, k * 0.577]);
   return g;
 }
+var DET = 1; /* detalle de las curvas: 1 cerca, 0.55 para la gente lejana (cuerpo) */
 function gTorno(pr, seg, suave) { /* perfil [radio, altura] de abajo hacia arriba, girado alrededor de y */
+  if (DET < 1 && seg > 6) seg = Math.max(6, Math.round(seg * DET));
   var g = geo(), n = pr.length, e = [], i, j;
   for (i = 0; i < n - 1; i++) { var dr = pr[i + 1][0] - pr[i][0], dy = pr[i + 1][1] - pr[i][1], l = Math.hypot(dr, dy) || 1; e.push([dy / l, -dr / l]); }
   function vn(i, k) { var o = e[k - i === 0 ? k - 1 : k + 1], me = e[k]; if (!o || o[0] * me[0] + o[1] * me[1] < (suave || 0.6)) return me; var x = o[0] + me[0], y = o[1] + me[1], l = Math.hypot(x, y) || 1; return [x / l, y / l]; }
@@ -57,7 +59,7 @@ function segs(r) { return Math.max(7, Math.min(28, Math.round(7 + r * 7))); }
 function gCil(r, h, r2, seg) { if (r2 === undefined) r2 = r; var b = Math.min(0.06, r * 0.2, h * 0.3); return gTorno([[0, 0], [r, 0], [r2, h - b], [Math.max(0, r2 - b), h], [0, h]], seg || segs(r)); }
 function gCono(r, h, seg) { return gTorno([[0, 0], [r, 0], [r * 0.52, h * 0.46], [0, h]], seg || segs(r), 0.9); }
 function gEsf(r, h, seg, an) { /* elipsoide con la base en y = 0 */
-  var n = an || Math.max(4, Math.min(9, Math.round(4 + r * 5))), p = []; for (var i = 0; i <= n; i++) { var a = i / n * Math.PI; p.push([i === 0 || i === n ? 0 : Math.sin(a) * r, h / 2 - Math.cos(a) * h / 2]); }
+  var n = an || Math.max(4, Math.min(9, Math.round(4 + r * 5))), p = []; if (DET < 1) n = Math.max(3, Math.round(n * DET)); for (var i = 0; i <= n; i++) { var a = i / n * Math.PI; p.push([i === 0 || i === n ? 0 : Math.sin(a) * r, h / 2 - Math.cos(a) * h / 2]); }
   return gTorno(p, seg || Math.max(7, Math.min(16, Math.round(7 + r * 7))), -1);
 }
 function gPira(w, h, d, t) { /* tejado de cuatro aguas o tronco de pirámide; t = parte de arriba (0 a 1) */
@@ -76,7 +78,7 @@ function plana(g) { for (var i = 0; i < g.P.length; i += 9) { var P = g.P, n = n
 function gRoca(r, h, sem) { var g = gEsf(r, h, 7, 4); defo(g, function (p) { var q = 1 + (az01(Math.round(p[0] * 50) * 3.1 + Math.round(p[1] * 50) * 7.7 + Math.round(p[2] * 50) * 1.3 + (sem || 0)) - 0.5) * 0.45; return [p[0] * q, Math.max(0, p[1] * (0.75 + q * 0.25)), p[2] * q]; }); return plana(g); }
 function gHoja(r, h, sem) { var g = gEsf(r, h, 11, 7); return defo(g, function (p) { var a = Math.atan2(p[0], p[2]), q = 1 + 0.1 * Math.sin(a * 5 + (sem || 0)) * Math.sin(p[1] / h * 9 + (sem || 0)); return [p[0] * q, p[1], p[2] * q]; }); }
 function gTubo(pts, rs, seg, pl) { /* tubo por una lista de puntos con radio propio; pl aplana una dirección */
-  var g = geo(), an = [], i, j, up = [0.13, 0.98, 0.17]; seg = seg || 6; pl = pl || 1;
+  var g = geo(), an = [], i, j, up = [0.13, 0.98, 0.17]; seg = seg || 6; if (DET < 1) seg = Math.max(4, Math.round(seg * DET)); pl = pl || 1;
   for (i = 0; i < pts.length; i++) {
     var a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)], t = nor([b[0] - a[0], b[1] - a[1], b[2] - a[2]]); if (Math.abs(t[1]) > 0.9) up = [0.1, 0.1, 0.99];
     var u = nor(cruz(up, t)), v = cruz(t, u), r = rs[i], ring = [];
@@ -87,7 +89,7 @@ function gTubo(pts, rs, seg, pl) { /* tubo por una lista de puntos con radio pro
   [0, an.length - 1].forEach(function (e) { if (rs[e] < 0.004) return; var q = pts[e], o = pts[e ? e - 1 : 1], n = nor([q[0] - o[0], q[1] - o[1], q[2] - o[2]]); for (j = 0; j < seg; j++) tri(g, q, an[e][j][0], an[e][(j + 1) % seg][0], n); });
   return g;
 }
-function gAro(r, g2, seg, pl) { var p = [], q = [], n = seg || 16; for (var i = 0; i <= n; i++) { p.push([Math.sin(i / n * 6.28319) * r, 0, Math.cos(i / n * 6.28319) * r]); q.push(g2); } var g = geo(), an = [], k = 6, j; pl = pl || 1;
+function gAro(r, g2, seg, pl) { var p = [], q = [], n = DET < 1 ? 8 : seg || 16; for (var i = 0; i <= n; i++) { p.push([Math.sin(i / n * 6.28319) * r, 0, Math.cos(i / n * 6.28319) * r]); q.push(g2); } var g = geo(), an = [], k = DET < 1 ? 4 : 6, j; pl = pl || 1;
   for (i = 0; i <= n; i++) { an.push([]); for (j = 0; j < k; j++) { var a = i / n * 6.28319, b = j / k * 6.28319, c = Math.cos(b), s = Math.sin(b); an[i].push([[Math.sin(a) * (r + c * g2), s * g2 * pl, Math.cos(a) * (r + c * g2)], nor([Math.sin(a) * c, s / pl, Math.cos(a) * c])]); } }
   for (i = 0; i < n; i++) for (j = 0; j < k; j++) { var m = (j + 1) % k, A = an[i][j], B = an[i][m], C1 = an[i + 1][m], D = an[i + 1][j]; tri(g, A[0], B[0], C1[0], A[1], B[1], C1[1]); tri(g, A[0], C1[0], D[0], A[1], C1[1], D[1]); } return g; }
 function gMata(h, sem) { var g = geo(); for (var i = 0; i < 6; i++) { var a = az01(i + (sem || 0)) * 6.28, d = 0.05 + az01(i * 3 + (sem || 0)) * 0.12, hh = h * (0.6 + az01(i * 7 + (sem || 0)) * 0.5), x = Math.cos(a) * d, z = Math.sin(a) * d, w = 0.035, px = -Math.sin(a) * w, pz = Math.cos(a) * w, t = [x * 2.6, hh, z * 2.6]; tri(g, [x - px, 0, z - pz], [x + px, 0, z + pz], t, nor([x * 4, 0.8, z * 4])); tri(g, [x - px, 0, z - pz], [x * 1.6, 0, z * 1.6], t, nor([-pz, 0.4, px])); tri(g, [x + px, 0, z + pz], [x * 1.6, 0, z * 1.6], t, nor([pz, 0.4, -px])); } return g; }
@@ -279,11 +281,15 @@ function mascaras(o, k, c) {
 }
 function lookDe3(lk) { /* acepta índices (jugador, gente) o un aspecto con colores (MODA.NPCL) */
   if (typeof lk.skin === 'string') return lk;
-  var si = lk.shirt | 0, hi = lk.hair | 0; return { skin: C.LOOK.skin[lk.skin] || C.LOOK.skin[0], shirt: C.LOOK.shirt[si] || C.LOOK.shirt[0], hair: C.LOOK.hair[hi] || C.LOOK.hair[0], pants: si === 7 ? '#33333d' : '#1b1b22', pei: MODA.PEI[hi % 6], traje: MODA.TRAJE[si % 8], ojo: C.LOOK.shirt[(si + 3) % 7], g: lk.g, gc: lk.gc, m: lk.m, mc: lk.mc, cinta: lk.cinta };
+  var si = lk.shirt | 0, hi = lk.hair | 0; return { skin: C.LOOK.skin[lk.skin] || C.LOOK.skin[0], shirt: C.LOOK.shirt[si] || C.LOOK.shirt[0], hair: C.LOOK.hair[hi] || C.LOOK.hair[0], pants: si === 7 ? '#33333d' : '#1b1b22', pei: MODA.PEI[hi % 6], traje: MODA.TRAJE[si % 8], ojo: C.LOOK.shirt[(si + 3) % 7], g: lk.g, gc: lk.gc, m: lk.m, mc: lk.mc, cinta: lk.cinta, s: lk.s };
 }
-function cuerpo(L, el) {
-  var key = [L.skin, L.shirt, L.pants, L.hair, L.pei, L.traje, L.ojo, L.g, L.gc, L.m, L.mc, L.bun, L.beard, L.cap, L.hood, L.crown, L.scarf, L.robe, L.cinta, el].join('|'); if (CUERPO[key]) return CUERPO[key];
-  if (++NCU > 90) { for (var z in CUERPO) { var v = CUERPO[z]; for (var q in v) if (v[q] && v[q].b) gl.deleteBuffer(v[q].b); } CUERPO = {}; NCU = 1; VISTO = null; }
+function grecaA(o, rx, rz, y, n, t, col) { /* rombos tejidos alrededor de la ropa */ if (DET < 1) return; for (var i = 0; i < n; i++) { var a = (i + 0.5) / n * 6.28319; pon(o, esc3(gTorno([[0, -t], [t * 0.8, 0], [0, t]], 4), 1, 1, 0.3), mt(Math.sin(a) * rx, y, Math.cos(a) * rz, 0, a), col, 0, 0); } }
+function cuerpo(L, el, lejos) {
+  DET = lejos ? 0.55 : 1; try { return cuerpo2(L, el, lejos); } finally { DET = 1; }
+}
+function cuerpo2(L, el, lejos) {
+  var key = [L.skin, L.shirt, L.pants, L.hair, L.pei, L.traje, L.ojo, L.g, L.gc, L.m, L.mc, L.bun, L.beard, L.cap, L.hood, L.crown, L.scarf, L.robe, L.cinta, L.s, el, lejos ? 1 : 0].join('|'); if (CUERPO[key]) return CUERPO[key];
+  if (++NCU > 130) { for (var z in CUERPO) { var v = CUERPO[z]; for (var q in v) if (v[q] && v[q].b) gl.deleteBuffer(v[q].b); } CUERPO = {}; NCU = 1; VISTO = null; }
   var sk = hexR(L.skin), sh2 = hexR(L.shirt), sd = os(sh2, 0.66), pa = hexR(L.pants), ha = hexR(L.hair), T = L.traje, pap = hexRGB('#f2e8d5'), ink = [0.07, 0.07, 0.1], oro = hexRGB('#f0b429'), claro = sh2[0] + sh2[1] + sh2[2] > 2.2;
   var ac = claro ? hexRGB('#e0262f') : T === 'deporte' ? pap : oro, o, B = {}, toga = !!L.robe;
   /* ---- cabeza ---- */
@@ -299,6 +305,19 @@ function cuerpo(L, el) {
   pon(o, gCono(0.03, 0.07, 5), mt(0, 1.755, 0.31, 0.5), os(sk, 0.9), MAT.piel, 0);
   if (!L.beard) pon(o, gTubo([[-0.05, 0.004, -0.008], [0, -0.008, 0], [0.055, 0.012, -0.008]], [0.004, 0.012, 0.004], 5), mt(0, 1.68, 0.302), hexRGB('#7a2a2a'), 0, 0);
   else { pon(o, gTorno([[0.02, -0.3], [0.19, -0.16], [0.3, 0.02], [0.3, 0.1]], 14, -1), mt(0, 1.68, 0.06), ha, MAT.tela); [1, -1].forEach(function (s) { pon(o, gTubo([[0, 1.72, 0.33], [0.1 * s, 1.71, 0.35], [0.2 * s, 1.63, 0.31]], [0.045, 0.045, 0.004], 6), null, cl(ha, 0.2)); }); }
+  if (L.s && !lejos) { /* señas de cada cara (MODA.NPCL[x].s) */
+    var hay = function (n) { return L.s.indexOf(n) >= 0; }, dos = function (f) { [1, -1].forEach(f); }, roj = '#9a3b34';
+    if (hay('cicatriz')) { pon(o, gTubo([[0.02, 0.15, -0.02], [-0.012, 0.02, 0.012], [0.012, -0.13, -0.012]], [0.005, 0.014, 0.005], 5), mt(0.185, 1.87, 0.3, 0, 0.5), roj, 0, 0); pon(o, gTubo([[-0.035, 0, -0.01], [0, 0, 0], [0.035, 0.008, -0.012]], [0.004, 0.01, 0.004], 5), mt(0.185, 1.76, 0.292, 0, 0.5), roj, 0, 0); }
+    if (hay('pecas')) dos(function (s) { [[0.12, 1.752, 0.298], [0.16, 1.732, 0.282], [0.195, 1.755, 0.268]].forEach(function (q) { pon(o, gEsf(0.011, 0.022, 5, 3), mt(q[0] * s, q[1], q[2]), os(sk, 0.55), 0, 0); }); });
+    if (hay('pintura')) dos(function (s) { [0, -0.045].forEach(function (d) { pon(o, gTubo([[-0.045, 0, 0], [0, 0, 0.006], [0.045, 0, -0.012]], [0.012, 0.014, 0.01], 5), mt(0.185 * s, 1.745 + d, 0.27 + d * 0.2, 0, 0.6 * s), hexR(L.pc || '#2dffb3'), 0, 0); }); });
+    if (hay('bigote')) dos(function (s) { pon(o, gTubo([[0, 1.712, 0.318], [0.07 * s, 1.715, 0.322], [0.15 * s, 1.665, 0.285]], [0.03, 0.034, 0.004], 6), null, ha); });
+    if (hay('gafas')) { dos(function (s) { pon(o, gAro(0.1, 0.014, 16), mt(0.135 * s, 1.855, 0.335, 1.5708), ink, MAT.metal, 0); }); pon(o, gCaja(0.07, 0.02, 0.02), mt(0, 1.86, 0.34), ink, 0, 0); }
+    if (hay('lunar')) pon(o, gEsf(0.016, 0.03, 5, 3), mt(0.11, 1.65, 0.288), ink, 0, 0);
+    if (hay('ojeras') || hay('arrugas')) dos(function (s) { pon(o, gTubo([[-0.055, 0.008, 0], [0, -0.008, 0.006], [0.055, 0.008, -0.004]], [0.003, 0.008, 0.003], 4), mt(0.135 * s, 1.752, 0.302, 0, 0.4 * s), hay('ojeras') ? '#7a5a9a' : os(sk, 0.66), 0, 0); });
+    if (hay('curita')) pon(o, gCaja(0.11, 0.045, 0.02), mt(0.19, 1.755, 0.255, 0, 0.6, 0.45), '#f3c79a');
+    if (hay('sol')) pon(o, esc3(gTorno([[0, -0.055], [0.04, 0], [0, 0.055]], 4), 1, 1, 0.4), mt(0, 2.02, 0.31), oro, MAT.metal);
+    if (hay('arete')) dos(function (s) { pon(o, gEsf(0.028, 0.055, 7, 4), mt(0.345 * s, 1.71, 0), oro, MAT.metal); });
+  }
   if (!L.hood) pelo(o, L.pei || 'corto', ha, { bun: L.bun, lazo: ac, tinte: el ? cl(el, 0.1) : ac }); else { gorros(o, 'capucha', hexR(L.hood)); pon(o, gTubo([[-0.1, 2.16, 0.24], [0.02, 2.08, 0.34], [0.12, 1.98, 0.34]], [0.08, 0.07, 0.004], 6, 0.6), null, ha); }
   if (L.cap) gorros(o, 'gorra', L.cap); if (L.crown) gorros(o, 'corona', '#f0b429'); if (L.g) gorros(o, L.g, L.gc || oro); if (L.m) mascaras(o, L.m, L.mc || oro);
   if (L.cinta) { pon(o, gAro(0.355, 0.045, 20, 1.6), mt(0, 2.03, 0), L.cinta); [0.2, -0.1].forEach(function (d) { pon(o, gTubo([[0, 2.02, -0.36], [d, 1.9, -0.52], [d * 1.5, 1.72, -0.56]], [0.05, 0.06, 0.02], 5, 0.3), null, L.cinta); }); }
@@ -322,7 +341,8 @@ function cuerpo(L, el) {
     pon(o, gTubo([[-0.2, 1.5, 0.1], [-0.17, 1.56, -0.12], [0, 1.52, -0.25], [0.17, 1.56, -0.12], [0.2, 1.5, 0.1]], [0.05, 0.09, 0.12, 0.09, 0.05], 7), null, sd, MAT.tela); panio(-0.55, 0.55, 0.92, 1.1, 0.025, sd); [1, -1].forEach(function (s) { pon(o, gTubo([[0.06 * s, 1.5, 0.19], [0.07 * s, 1.4, 0.235], [0.065 * s, 1.27, 0.23]], [0.014, 0.014, 0.018], 5), null, pap); }); panio(-0.35, 0.35, 1.18, 1.32, 0.012, ac, 0);
   } else if (T === 'deporte') { panio(-0.9, 0.9, 1.2, 1.27, 0.01, ac, 0); panio(2.2, 4.08, 1.2, 1.27, 0.01, ac, 0); panio(-0.14, 0.14, 0.98, 1.16, 0.012, ac, 0); pon(o, gAro(0.16, 0.035, 14, 0.9), mt(0, 1.53, 0), ac); }
   else if (T === 'delantal') { panio(-0.8, 0.8, 0.55, 1.36, 0.03, L.beard ? '#8a5a34' : pap, MAT.tela, function (y) { return y < 0.9 ? 0.05 : 0; }); panio(-0.4, 0.4, 0.85, 1.0, 0.045, L.beard ? '#5a3825' : '#ff8fb8', 0); [1, -1].forEach(function (s) { pon(o, gTubo([[0.13 * s, 1.36, 0.24], [0.17 * s, 1.54, 0.05], [0.12 * s, 1.35, -0.24]], [0.022, 0.028, 0.022], 5), null, sd); }); }
-  if (toga) { var fa = gTorno([[0.44, 0.1], [0.45, 0.16], [0.33, 0.6], [0.262, 0.95]], 18, 0.2); defo(fa, function (p) { var a = Math.atan2(p[0], p[2]), k = 1 + 0.05 * Math.sin(a * 9) * (0.95 - p[1]); return [p[0] * k, p[1], p[2] * k * 0.82]; }); pon(o, fa, null, sh2, MAT.tela); pon(o, esc3(gAro(0.45, 0.03, 20, 1.6), 1, 1, 0.82), mt(0, 0.14, 0), ac); }
+  if (toga) { var fa = gTorno([[0.44, 0.1], [0.45, 0.16], [0.33, 0.6], [0.262, 0.95]], 18, 0.2); defo(fa, function (p) { var a = Math.atan2(p[0], p[2]), k = 1 + 0.05 * Math.sin(a * 9) * (0.95 - p[1]); return [p[0] * k, p[1], p[2] * k * 0.82]; }); pon(o, fa, null, sh2, MAT.tela); pon(o, esc3(gAro(0.45, 0.03, 20, 1.6), 1, 1, 0.82), mt(0, 0.14, 0), ac); grecaA(o, 0.425, 0.36, 0.25, 14, 0.055, ac); }
+  else if (T === 'abrigo') grecaA(o, 0.5, 0.345, 0.42, 14, 0.045, ac); else if (T === 'chaqueta' || T === 'sudadera') grecaA(o, 0.305, 0.215, 1.0, 12, 0.036, ac);
   /* cinturón con hebilla y bolsa */
   pon(o, esc3(gTorno([[0.262, 0], [0.285, 0.02], [0.285, 0.1], [0.262, 0.12]], 18), 1, 1, 0.7), mt(0, 0.85, 0), T === 'gi' ? (claro ? ink : oro) : ink); pon(o, gCaja(0.12, 0.11, 0.04), mt(0, 0.855, 0.2), oro, MAT.metal);
   if (T === 'gi') [1, -1].forEach(function (s) { pon(o, gTubo([[0.02 * s, 0.88, 0.22], [0.08 * s, 0.76, 0.25], [0.1 * s, 0.6, 0.23]], [0.03, 0.035, 0.035], 5, 0.4), null, claro ? ink : oro); }); else if (!toga) pon(o, gCaja(0.12, 0.14, 0.12), mt(0.25, 0.78, 0.04, 0, 0.2), '#5a3825');
@@ -357,7 +377,7 @@ function capa3(x, z, a, col, mov, s, y) { /* capa ondulada con broches; col es [
   dib(CAPAS[k], mul(mt(x, (y || 0), z, 0, a, 0, s || 1), mt(0, 1.46, -0.17, 0.12 + mov)));
 }
 function person(x, z, a, lk, el, walk, hitT, sc, op) {
-  var L = lookDe3(lk), s = (sc || 1) * (L.sc || 1), B = cuerpo(L, el), an = op && op.quieto ? 0 : 1, w = Math.sin(walk), w2 = Math.cos(walk), lejos = Math.hypot(x - EYE[0], z - EYE[2]) > 30, rs = Math.sin(time * 2.2 + x * 3) * 0.02;
+  var L = lookDe3(lk), s = (sc || 1) * (L.sc || 1), dE = Math.hypot(x - EYE[0], z - EYE[2]), B = cuerpo(L, el, dE > 12), an = op && op.quieto ? 0 : 1, w = Math.sin(walk), w2 = Math.cos(walk), lejos = dE > 30, rs = Math.sin(time * 2.2 + x * 3) * 0.02;
   var mv = person.mv(x, z, walk), g = hitT > 0 ? 1 : 0, bot = Math.abs(w2) * 0.05 * mv, base = mul(mt(x, bot * s, z, 0, a, 0, s), mt(0, 0, 0, mv * 0.09 + g * 0.12, g * -0.35)), sm = lejos ? 0 : 1, gr = 0.021;
   function ex(m, M) { dib(m, M, BL, 0, gr, sm); }
   ex(B.tor, base); ex(B.cab, mul(base, mt(0, rs, 0, 0, g * 0.3)));
@@ -439,6 +459,7 @@ function edificio(i, pisos) {
       if (i === 2) pon(o, gCil(1.45 - k * 0.12, hh, 1.38 - k * 0.12, 8), mt(0, y, 0, 0, 0.39), '#4d2a75', MAT.ladrillo); else pon(o, gCaja(ww, hh, ww), mt(0, y, 0), i === 1 ? '#6f6a63' : i === 4 ? '#e9e2d0' : i === 5 ? '#8a3a30' : cr, i === 1 || i === 5 ? MAT.ladrillo : i === 4 ? MAT.losa : MAT.liso);
       if (i === 0 || i === 3) { [1, -1].forEach(function (a) { [1, -1].forEach(function (b) { pon(o, gCaja(0.2, hh, 0.2), mt(ww / 2 * a, y, ww / 2 * b), md, MAT.tabla); }); }); pon(o, gCaja(ww + 0.12, 0.14, ww + 0.12), mt(0, y + hh - 0.1, 0), md, MAT.tabla); }
       if (i === 4) [-1.2, -0.42, 0.42, 1.2].forEach(function (x) { pon(o, gTorno([[0.2, 0], [0.2, 0.1], [0.13, 0.16], [0.12, hh - 0.2], [0.2, hh - 0.08], [0.2, hh]], 10), mt(x, y, ww / 2 + 0.22), '#fff8e6'); });
+      if (!k && i !== 2) { var zc = ['#8a3a30', '#33333d', 0, '#0f5c66', '#0f5c66', '#5a1a1a'][i], zd = ['#ffe39a', '#ff7a2e', 0, cr, '#2dffb3', '#f0b429'][i]; pon(o, gCaja(ww + 0.1, 0.44, ww + 0.1), mt(0, y, 0), zc); for (var zl = 0; zl < 4; zl++) for (var zi = -3; zi < 4; zi++) { var za = zl * 1.5708, zx = zi * 0.44, zr = ww / 2 + 0.06; pon(o, esc3(gTorno(i % 2 ? [[0, -0.15], [0.17, 0], [0, 0.15]] : [[0.19, -0.14], [0, 0.15]], 4), 1, 1, 0.14), mt(Math.cos(za) * zx + Math.sin(za) * zr, y + 0.22, Math.cos(za) * zr - Math.sin(za) * zx, 0, za), zd, 0, 0); } }
       if (k) [-0.75, 0.75].forEach(function (x) { vent(x, y + 0.4, (i === 2 ? 1.28 - k * 0.12 : ww / 2) + 0.03, 0, 0.5, 0.62); });
       [1, -1].forEach(function (q) { if (i !== 2) vent((ww / 2 + 0.03) * q, y + 0.55, 0.3, 1.5708 * q, 0.6, 0.65); });
       y += hh; pon(o, gCaja(ww + 0.3, 0.12, ww + 0.3), mt(0, y, 0), i === 4 ? '#f0b429' : pd); y += 0.12;

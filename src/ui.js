@@ -668,13 +668,13 @@ var CR = null, coverAnim = 0;
 function coverHTML(st) {
   return '<div class="cband"><div>' + (ANIMA ? 'Edición Ánima · v' + ED.ver : 'Edición Nº 1 · Ánima') + '</div><div>Funciona sin internet</div></div><div class="cbody">' +
     '<div class="srf">RPG de acción · Cómic & anime · Tycoon · Torneo de supervivencia</div>' +
-    '<h1 class="mega t1">' + (ANIMA ? 'Brazalete' : 'Brazaletes') + '</h1><canvas id="coverCv" width="560" height="560"></canvas><div class="mega t2">del Poder</div>' + (ANIMA ? '<div class="mega t3">Ánima</div>' : '') +
+    '<h1 class="mega t1">' + ED.name.split(' ')[0] + '</h1><canvas id="coverCv" width="560" height="560"></canvas><div class="mega t2">del Poder</div>' + (ANIMA ? '<div class="mega t3">Ánima</div>' : '') +
     '<p class="kick" style="font-size:19px;color:#ff2fb3;margin:6px 0">¿Cuánto vale tu poder?</p>' +
     '<div class="ctag">Entrena. Forja.<br>Sobrevive a la Noche.</div><div class="cbtns">' +
     (st ? '<button class="btn red" id="cvCont">Continuar · ' + esc(st.name) + ' · ⚡' + C.fmt(C.poder(st)) + '</button>' : '') +
     '<button class="btn" id="cvNew">' + (st ? 'Nueva partida' : '¡Jugar!') + '</button><button class="btn pap" id="cvImp">Importar partida</button><a class="btn tea" id="cv3d" href="3d/index.html">Probar en 3D</a>' +
     '<button class="btn blk" id="cvInst" hidden>Instalar app</button></div>' + idiomas() + '</div>' +
-    '<div class="cfoot"><div class="mega">Revista de aventuras de Ánima</div><div class="adv">Para<b>7 a 25</b>años</div></div>';
+    '<div class="cfoot"><div class="mega">Revista de aventuras de Ánima</div><div class="adv">Para<b>7–25</b>años</div></div>';
 }
 function showCover(st) {
   mode = 'off'; var c = $('cover'); c.hidden = false; c.innerHTML = coverHTML(st); coverAnim = 1;
@@ -686,8 +686,8 @@ function showCover(st) {
 function drawCover() {
   var c = $('coverCv'); if (!c) { coverAnim = 0; return; } var g = c.getContext('2d'), L = CR ? lookOf(CR) : { skin: '#e0ac69', shirt: '#e0262f', pants: '#1b1b22', hair: '#1b1b22' }, el = CR ? C.EL[CR.el].c : '#39c8ff';
   g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height);
-  g.save(); g.translate(c.width / 2, c.height / 2); g.rotate(time * .2); g.lineWidth = 3; g.strokeStyle = INK; star(g, 0, 0, 250, 150, 14, '#e0262f'); g.restore();
-  g.save(); g.translate(c.width / 2, c.height / 2); g.rotate(-time * .3); star(g, 0, 0, 170, 120, 10, '#f0b429'); g.restore();
+  g.save(); g.translate(c.width / 2, c.height / 2); g.rotate(time * .12); g.lineWidth = 4; g.strokeStyle = INK; aroTejido(g, 262, 196, ANIMA ? '#6a2bd9' : '#e0262f', PAP, 18); g.restore();
+  g.save(); g.translate(c.width / 2, c.height / 2); g.rotate(-time * .16); g.lineWidth = 4; g.strokeStyle = INK; aroTejido(g, 190, 146, ANIMA ? '#2de0c2' : '#f0b429', ANIMA ? '#1b1238' : '#0f5c66', 16); g.beginPath(); g.arc(0, 0, 142, 0, TAU); g.fillStyle = ANIMA ? '#1f3a8a' : '#0f5c66'; g.fill(); g.stroke(); g.restore();
   g.save(); g.translate(c.width / 2, c.height - 60); g.scale(6.2, 6.2); drawAvatar(g, 0, 0, L, { dir: 0, atk: Math.sin(time * 2) > .3 ? 1 : 0, el: el, aura: el }); g.restore();
 }
 function lookOf(o) { return { skin: C.LOOK.skin[o.skin], shirt: C.LOOK.shirt[o.shirt], pants: o.shirt === 7 ? '#33333d' : '#1b1b22', hair: C.LOOK.hair[o.hair] }; }
@@ -696,7 +696,7 @@ function showCreate() {
   var c = $('cover'), sw = function (k, arr) { return '<div class="sw">' + arr.map(function (col, i) { return '<button style="background:' + col + '" class="' + (CR[k] === i ? 'on' : '') + '" data-k="' + k + '" data-i="' + i + '" aria-label="color"></button>'; }).join('') + '</div>'; };
   var h = '<div class="cband"><div>Crea tu personaje</div><div>Pág. 2</div></div><div class="cbody" style="text-align:left;align-items:stretch;max-width:640px">';
   h += '<canvas id="coverCv" width="560" height="560" style="width:min(48vw,200px);height:min(48vw,200px);margin:0 auto"></canvas>';
-  h += '<div class="spaced gold">Tu nombre</div><input class="inp" id="crName" maxlength="14" placeholder="Ej: Nova" value="' + esc(CR.name) + '" autocomplete="off">';
+  h += '<div class="spaced gold">Tu nombre</div><input class="inp" id="crName" maxlength="14" placeholder="Nova" value="' + esc(CR.name) + '" autocomplete="off">';
   h += '<div class="spaced gold" style="margin-top:14px">¿Dónde empieza tu historia?</div><div class="opts">' + Object.keys(C.ORIG).map(function (k) { var o = C.ORIG[k]; return '<button class="card' + (CR.origin === k ? ' on' : '') + '" data-o="' + k + '"><div class="nm">' + o.ic + ' ' + o.n + '</div><div class="ds">' + o.d + '</div><div class="ds gold">Empiezas en: ' + C.ZONES[o.z].n + '</div></button>'; }).join('') + '</div>';
   h += '<div class="spaced gold" style="margin-top:14px">Tu primer brazalete</div><div class="opts">' + C.ELK5.map(function (k) { var e = C.EL[k]; return '<button class="card' + (CR.el === k ? ' on' : '') + '" data-e="' + k + '"><div class="nm" style="color:' + e.c + '">' + e.ic + ' ' + e.n + '</div><div class="ds">' + e.sk + ': ' + e.d + afTxt(k) + '</div></button>'; }).join('') + '</div>';
   h += '<div class="spaced gold" style="margin-top:14px">Piel</div>' + sw('skin', C.LOOK.skin) + '<div class="spaced gold" style="margin-top:10px">Ropa</div>' + sw('shirt', C.LOOK.shirt) + '<div class="spaced gold" style="margin-top:10px">Cabello</div>' + sw('hair', C.LOOK.hair);
@@ -798,7 +798,7 @@ if (/[?&]qa=1(&|$)/.test(location.search)) window.__bdp = {
   loadDuelTest: function (pw) { TR = { buf: { atk: 1, hp: 1, au: 1 }, br: [] }; loadDuel({ type: 'duelo', eP: pw, name: 'Prueba', el: 'rayo', look: botLook(120) }); TR.cd = 0; TR.opp.frozen = 0; TR.duelTest = 1; },
   set rscale(v) { RSCALE = v; resize(); }, set ts(v) { TSCALE = Math.max(1, Math.min(8, v | 0)); }, chat: function (t) { quickChat(t); }, dlgNext: dlgNext, get dlg() { return !!DLG.q; }, interact: interact, storyCheck: storyCheck, start: startGame, inp: inp, keys: keys, save: save,
   RU: RU, COOP: COOP, zoneOpen: zoneOpen, sess: SESS, set crw(v) { CRW = v; }, storyCheck: storyCheck, ED: ED,
-  draw: { avatar: drawAvatar, star: star, ctext: ctext, NPCL: NPCL },
+  draw: { avatar: drawAvatar, aro: aroTejido, zocalo: zocalo2, ctext: ctext, NPCL: NPCL },
   nightSkip: function () { if (mode === 'night') TR.t = TR.L.night - .1; }, cercoSkip: function () { if (mode === 'cerco') TR.ct = C.TOUR.cercoT - .1; }, killOpp: function () { if (mode === 'duel' && TR.opp) { TR.opp.hp = 0; TR.cd = 0; } }, hurtMe: function () { if (P) { P.iT = 0; hurtP(1e9); } }
 };
 resize(); boot2(); requestAnimationFrame(frame);

@@ -2,7 +2,7 @@
 -- ARCHIVO GENERADO por tools/gen-roblox.js desde src/core.js — NO EDITAR A MANO.
 -- Índices: BLD[i].i y STI son base 0 (igual que en la versión HTML) para que las partidas sean compatibles.
 return {
-	VERSION = "1.0.1",
+	VERSION = "1.1.0",
 	SAVE_KEY = "bdp.save.v1",
 	M = "@m",
 	EL = {
@@ -3187,6 +3187,7 @@ return {
 		}},
 	MODA = {
 		ren = {
+			s = "cicatriz arrugas",
 			skin = "#f5d0a9",
 			shirt = "#e0262f",
 			pants = "#1b1b22",
@@ -3197,6 +3198,7 @@ return {
 			ojo = "#8a1219"
 		},
 		tobias = {
+			s = "gafas arrugas",
 			skin = "#c68642",
 			shirt = "#7a4a2a",
 			pants = "#33333d",
@@ -3207,6 +3209,8 @@ return {
 			ojo = "#5a3825"
 		},
 		kira = {
+			s = "pintura arete",
+			pc = "#2dffb3",
 			skin = "#e0ac69",
 			shirt = "#0f5c66",
 			pants = "#43372c",
@@ -3217,6 +3221,7 @@ return {
 			ojo = "#2dffb3"
 		},
 		pip = {
+			s = "pecas diente curita",
 			skin = "#ffdbac",
 			shirt = "#39c8ff",
 			pants = "#f0b429",
@@ -3228,6 +3233,7 @@ return {
 			ojo = "#0f5c66"
 		},
 		heraldo = {
+			s = "sol arete",
 			skin = "#f5d0a9",
 			shirt = "#f2e8d5",
 			pants = "#d6c9a8",
@@ -3238,6 +3244,7 @@ return {
 			ojo = "#39c8ff"
 		},
 		vant = {
+			s = "cicatriz ojeras",
 			skin = "#e8dcff",
 			shirt = "#1b1b22",
 			pants = "#1b1b22",
@@ -3250,6 +3257,7 @@ return {
 			ojo = "#a42cff"
 		},
 		dax = {
+			s = "bigote arete",
 			skin = "#8d5524",
 			shirt = "#ff2fb3",
 			pants = "#1b1b22",
@@ -3260,6 +3268,8 @@ return {
 			ojo = "#f0b429"
 		},
 		nima = {
+			s = "pintura lunar",
+			pc = "#fff1a8",
 			skin = "#c68642",
 			shirt = "#fff1a8",
 			pants = "#e8d98a",
@@ -3271,6 +3281,7 @@ return {
 			ojo = "#39c8ff"
 		},
 		sol = {
+			s = "pecas cicatriz",
 			skin = "#e0ac69",
 			shirt = "#f0b429",
 			pants = "#0f5c66",
@@ -3282,6 +3293,7 @@ return {
 			ojo = "#0f5c66"
 		},
 		elio = {
+			s = "pecas bigote",
 			skin = "#c68642",
 			shirt = "#25693b",
 			pants = "#43372c",
@@ -3293,6 +3305,7 @@ return {
 			ojo = "#3f9a5a"
 		},
 		rosa = {
+			s = "gafas arrugas lunar",
 			skin = "#f5d0a9",
 			shirt = "#ff8fb8",
 			pants = "#7a4a2a",
@@ -3304,6 +3317,7 @@ return {
 			ojo = "#5a3825"
 		},
 		nadie = {
+			s = "sol ojeras",
 			skin = "#c9d2dc",
 			shirt = "#e9eef4",
 			pants = "#aab4c0",

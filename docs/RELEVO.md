@@ -1,6 +1,6 @@
 # RELEVO · estado del proyecto para quien continúe (persona o IA)
 
-**Fecha:** 2026-12-25 · **Rama de trabajo:** `ccr-c09a962e-axs1lp` (unida a `main`) · **Versiones:** Original 1.0.1 · Ánima 2.0.1 · reglas 1.0.1.
+**Fecha:** 2026-12-25 · **Rama de trabajo:** `ccr-c09a962e-axs1lp` (unida a `main`) · **Versiones:** Original 1.1.0 · Ánima 2.1.0 · reglas 1.1.0.
 
 > **Plan vigente entre las IA:** `docs/PLAN-UNICO.md` (una fase por IA, partición de archivos, buzón en `docs/buzon/`). Historia, cosméticos y enganches: `docs/HISTORIA-VIVA.md`. Estilo: `docs/ESTILO.md`.
 
@@ -53,7 +53,7 @@
 - **F4 · Beta con jugadores:** medir retención 2D frente a 3D; idiomas EN/PT.
 - **F5 · Auditoría y lanzamiento:** prueba completa, tiendas, DNDA y SIC, campaña.
 
-## 0·1. Lo último (25-dic-2026) · Original 1.0.1 / Ánima 2.0.1 · el juego completo
+## 0·1. Lo último (25-dic-2026) · Original 1.1.0 / Ánima 2.1.0 · el juego completo con estilo propio
 **Qué cambió:** el juego gratis con 100 niveles, un anuncio por nivel, armario de 74 piezas, 12 decisiones y novela, Acto V, juego en compañía, siete idiomas, página oficial, programas de escritorio, app de Android con compras y Roblox a la par.
 
 | Pedido del 24-dic | Estado |
@@ -69,6 +69,7 @@
 | Historia interactiva, procedural y con decisiones | Completado (`docs/HISTORIA-COMPLETA.md` y PDF) |
 | Campaña con amigos | Completado por internet y red local. Bluetooth, solo compartiendo la conexión del teléfono. Los enemigos no se comparten: sí las misiones, los retos y los saludos |
 | **Mejorar los gráficos básicos: 3D, 2D vectorial y píxel (25-dic)** | Completado: arte nuevo en las tres caras, estilo píxel en Ajustes y Armario con vista previa (`docs/ESTILO.md` §7). En Roblox, falta verlo en Studio |
+| **Que no parezca hecho por IA: letras nuevas, dibujos con detalles únicos y optimización (25-dic, noche)** | Completado en 1.1.0 (`docs/ESTILO.md` §8) |
 | Roblox completo | En proceso (código completo; falta jugarlo en Studio). `docs/PLAN-ROBLOX.md` |
 | Simulación de ganancias, lanzamiento y comunidad | Completado (`docs/MERCADO-Y-LANZAMIENTO.md`) |
 | Publicar en tiendas | No completado (solo el autor: `docs/PUBLICAR.md`) |
@@ -218,7 +219,7 @@ Lee en este orden: este archivo → `docs/GUIA.md` (manual técnico) → `docs/B
 | APK/AAB | Releases `v0.8.1` y `anima-v1.0.0` (CI: APK/AAB sin firmar + APK de prueba debug + web.zip). Los **firmados** se entregaron al autor; súbelos a esas Releases a mano o crea los secretos para que CI firme solo. Anterior: `apk-v0.8.0-13` |
 | Código | `src/` (core.js reglas · game.js motor · ui.js interfaz · style.css · shell.html) |
 | Roblox | `roblox/` (Rojo): Reglas.luau a mano; Datos/Golden generados; 3745 casos Luau = JS |
-| Herramientas | `tools/` (build, check, sim, bot, verify, assets, assets-anima, gen-roblox, luacheck, roblox-test.sh, mercado, biblia, evidencia, firmar.sh) |
+| Herramientas | `tools/` (build, check, sim, bot, verify, assets, fuentes.py, capturas, gen-roblox, luacheck, roblox-test.sh, mercado, biblia, evidencia, firmar.sh) |
 | Documentos | `docs/` (GUIA, BITACORA, BIBLIA .md/.pdf, PATENTES, DERECHOS-DE-AUTOR, EVIDENCIA, MERCADO-Y-LANZAMIENTO, SEGUNDA-VERSION, RELEVO) · `SECURITY.md` · `LICENSE` · `NOTICE` |
 
 ## 2. Rutina de trabajo

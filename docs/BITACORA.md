@@ -2,6 +2,14 @@
 
 Formato: una entrada por sesión, la más reciente arriba. Máximo ~10 líneas: qué cambió, qué se probó, qué falta.
 
+## 2026-12-25 (d) · v1.1.0 + Ánima 2.1.0 · un estilo propio
+- Pedido del autor: que no parezca hecho por IA, letras nuevas, dibujos más originales sin rehacerlo todo, y optimizar.
+- Letras nuevas en los siete idiomas e iconos de una sola tinta en lugar de los emojis del sistema (`tools/fuentes.py`).
+- «Oficio» (`src/oficio.css`): zócalos, papel cortado y botones de tabla pintada en 2D, 3D y página oficial. Fuera rayos de sol, puntos y sombras en diagonal.
+- Dibujos: tinta de pincel, rayitas de plumilla, costuras en la ropa, zócalo en las casas (también 3D y Roblox) y señas propias en cada cara.
+- Corregido: la marca salía a medias traducida en la portada («Bracelets del Poder»); ahora no se traduce.
+- 3D: la gente lejana usa menos geometría. En la misma máquina sin tarjeta gráfica, de 31-35 a 37-40 fps en tres zonas y de 16 a 18 en la fuente. Cada página pesa entre 60 y 140 KB más (comprimida) por las letras.
+
 ## 2026-12-25 (c) · v1.0.1 + Ánima 2.0.1 · el 3D va mejor en equipos modestos
 - El medidor de fps del 3D recortaba los cuadros lentos y nunca bajaba de 20: las cifras de fps en 3D anteriores a esta fecha no son fiables. Ya mide de verdad.
 - Calidad automática de tres niveles: completa, con menos puntos y ligera (sin texturas, tinta y sombra solo de lo cercano). Sin tarjeta gráfica: de 11-18 a unos 19-30 fps según la zona. Falta medirlo en teléfonos reales.

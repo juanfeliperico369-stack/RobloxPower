@@ -10,9 +10,15 @@ const SAL = process.env.BDP_SALIDA; if (SAL) for (const k in ED) ED[k].out = ED[
 const R = p => path.join(__dirname, '..', p), rd = p => fs.readFileSync(R(p), 'utf8');
 const core0 = rd('src/core.js'), VER = (core0.match(/VERSION = '([^']+)'/) || [])[1];
 const sha = t => "'sha256-" + crypto.createHash('sha256').update(t, 'utf8').digest('base64') + "'";
-const fonts = s => s.replace('{{FONT_TITULOS}}', fs.readFileSync(R('src/fonts/titulos.woff')).toString('base64'))
-  .replace('{{FONT_CUERPO}}', fs.readFileSync(R('src/fonts/cuerpo.woff2')).toString('base64'));
-const css = fonts(rd('src/style.css')) + '\n' + rd('src/ruta.css');
+// Letras (tools/fuentes.py): títulos de rótulo y texto de marcador. Cada idioma lleva solo las suyas; los iconos sustituyen a los emojis del sistema.
+const f64 = f => 'url(data:font/woff2;base64,' + fs.readFileSync(R('src/fonts/' + f + '.woff2')).toString('base64') + ') format("woff2")';
+const cara = (n, f, x) => '@font-face{font-family:"' + n + '";font-display:swap;' + (x || '') + 'src:' + f64(f) + '}\n';
+const CIR = 'unicode-range:U+400-45F;';
+const OFL = '/* Letras: versiones modificadas de Londrina Solid (2011 The Londrina Solid Authors), Shantell Sans (2022 The Shantell Sans Project Authors), Noto Emoji (2013 Google LLC), Yanone Kaffeesatz (2010), Reggae One (2020) y ZCOOL KuaiLe (2018, The … Project Authors). SIL Open Font License 1.1: https://openfontlicense.org */\n';
+const letras = lang => OFL + cara('Titulos', 'titulos') + cara('Cuerpo', 'cuerpo', 'font-weight:400 800;') + cara('Iconos', 'iconos') +
+  (lang === 'ru' ? cara('Titulos', 'titulos-ru', CIR) + cara('Cuerpo', 'cuerpo-ru', 'font-weight:400 800;' + CIR) : lang === 'ja' || lang === 'zh' ? cara('Titulos', 'titulos-' + lang, 'unicode-range:U+2E80-9FFF,U+FF00-FFEF;') : '');
+const sinVS = t => t.replace(/\uFE0F/g, ''); // el selector de variante obligaría a usar el emoji del sistema
+const css = rd('src/style.css') + '\n' + rd('src/ruta.css') + '\n' + rd('src/oficio.css');
 // Canal de publicación (tools/negocio.js explica cada uno): web, pc, android, ios (gratis con anuncios) o tienda (Versión de Pago, todo desbloqueado).
 const CANAL = process.env.BDP_CANAL || 'web', NEG = require('./negocio');
 if (['web', 'pc', 'android', 'ios', 'tienda'].indexOf(CANAL) < 0) throw new Error('BDP_CANAL desconocido: ' + CANAL);
@@ -31,8 +37,8 @@ function build(e, lang) {
   lang = lang || 'es'; D = DIC[lang]; core = T(core0);
   const ver = e.ver || VER, outRel = e.out + (lang === 'es' ? '' : '/' + lang), out = R(outRel), site = e.site + (lang === 'es' ? '' : lang + '/');
   const edition = { id: e.id, ver: ver, core: VER, name: e.name, short: e.short, save: e.saveSuffix, site: site, lang: lang, langs: langLinks(lang), langN: I18N.NOMBRES, canal: CANAL, neg: neg };
-  const coreJs = '\n' + core + '\n';
-  const gameJs = "\n(function(){'use strict';\nvar ED = " + JSON.stringify(edition) + ";\n" + comun() + T(rd('src/moda.js')) + '\n' + T(rd('src/arte2d.js')) + '\n' + T(rd('src/game.js')) + '\n' + T(rd('src/ui.js')) + '\n})();\n';
+  const coreJs = sinVS('\n' + core + '\n');
+  const gameJs = sinVS("\n(function(){'use strict';\nvar ED = " + JSON.stringify(edition) + ";\n" + comun() + T(rd('src/moda.js')) + '\n' + T(rd('src/arte2d.js')) + '\n' + T(rd('src/game.js')) + '\n' + T(rd('src/ui.js')) + '\n})();\n');
   // CSP: solo se ejecutan los dos scripts propios (por hash). Sin red externa, sin objetos, sin <base>, sin formularios.
   let csp = ["default-src 'none'", 'script-src ' + sha(coreJs) + ' ' + sha(gameJs), "style-src 'unsafe-inline'", "img-src 'self' data: blob:",
     'font-src data:', "connect-src 'self'", "manifest-src 'self'", "worker-src 'self'", "media-src 'self' data: blob:", "base-uri 'none'", "form-action 'none'", "object-src 'none'"].join('; ');
@@ -43,7 +49,7 @@ function build(e, lang) {
     .split('{{SITE}}').join(site).split('{{NAME}}').join(e.name).split('{{SHORT}}').join(e.short)
     .split('{{DESC}}').join(TT(e.desc)).split('{{OG}}').join(TT(e.og)).split('{{THEME}}').join(e.theme)
     .replace('{{CSP}}', csp).replace('{{EDCLASS}}', 'ed-' + e.id)
-    .replace('{{CSS}}', () => css).replace('{{CORE}}', () => coreJs).replace('{{GAME}}', () => gameJs);
+    .replace('{{CSS}}', () => letras(lang) + css).replace('{{CORE}}', () => coreJs).replace('{{GAME}}', () => gameJs);
   fs.mkdirSync(out, { recursive: true });
   fs.writeFileSync(path.join(out, 'index.html'), html);
   fs.writeFileSync(path.join(out, 'sw.js'), rd('pwa/sw.js').replace('{{CACHE}}', e.cache + (lang === 'es' ? '' : lang + '-')).replace('{{VER}}', ver)
@@ -63,11 +69,11 @@ function build(e, lang) {
 // Vista 3D (beta): mismo núcleo de reglas + mundo compartido (src/mundo3d.js) + motor WebGL propio. Sale en <edición>/3d/.
 function build3d(e, ver, lang, outRel) {
   const edition = { id: e.id, ver: ver, core: VER, name: e.name, short: e.short, save: e.saveSuffix, site: e.site + (lang === 'es' ? '' : lang + '/'), lang: lang, canal: CANAL, neg: neg };
-  const coreJs = '\n' + core + '\n', mundoJs = '\n' + T(rd('src/mundo3d.js')) + '\n';
-  const juegoJs = "\n(function(){'use strict';\nvar ED = " + JSON.stringify(edition) + ";\n" + comun() + T(rd('src/moda.js')) + '\n' + T(personajes2d()) + T(rd('src/3d/malla3d.js')) + '\n' + T(rd('src/3d/juego3d.js')) + '\n' + T(rd('src/3d/vida3d.js')) + '\n})();\n';
+  const coreJs = sinVS('\n' + core + '\n'), mundoJs = '\n' + T(rd('src/mundo3d.js')) + '\n';
+  const juegoJs = sinVS("\n(function(){'use strict';\nvar ED = " + JSON.stringify(edition) + ";\n" + comun() + T(rd('src/moda.js')) + '\n' + T(personajes2d()) + T(rd('src/3d/malla3d.js')) + '\n' + T(rd('src/3d/juego3d.js')) + '\n' + T(rd('src/3d/vida3d.js')) + '\n})();\n');
   const csp = ["default-src 'none'", 'script-src ' + sha(coreJs) + ' ' + sha(mundoJs) + ' ' + sha(juegoJs), "style-src 'unsafe-inline'", "img-src 'self' data:",
     "font-src data:", "connect-src 'none'", "base-uri 'none'", "form-action 'none'", "object-src 'none'"].join('; ');
-  const html = TH(rd('src/3d/shell.html')).replace('{{FONT_TITULOS}}', () => fs.readFileSync(R('src/fonts/titulos.woff')).toString('base64')).replace('<html lang="es">', '<html lang="' + lang + '">').split('{{NAME}}').join(e.name).replace('{{THEME}}', e.theme).replace('{{ACCENT}}', e.accent).replace('{{ED}}', e.id).replace('{{RUTACSS}}', () => rd('src/ruta.css'))
+  const html = TH(rd('src/3d/shell.html')).replace('{{LETRAS}}', () => letras(lang)).replace('{{OFICIO}}', () => rd('src/oficio.css')).replace('<html lang="es">', '<html lang="' + lang + '">').split('{{NAME}}').join(e.name).replace('{{THEME}}', e.theme).replace('{{ACCENT}}', e.accent).replace('{{ED}}', e.id).replace('{{RUTACSS}}', () => rd('src/ruta.css'))
     .replace('{{CSP}}', csp).replace('{{CORE}}', () => coreJs).replace('{{MUNDO}}', () => mundoJs).replace('{{JUEGO}}', () => juegoJs);
   const out = R(outRel + '/3d'); fs.mkdirSync(out, { recursive: true }); fs.writeFileSync(path.join(out, 'index.html'), html);
   console.log(path.relative(R('.'), path.join(out, 'index.html')), (html.length / 1024).toFixed(0) + ' KB · ' + e.name + ' 3D' + (lang === 'es' ? '' : ' · ' + lang));
@@ -85,10 +91,10 @@ const CSPS = [];
 // Página oficial (dist/oficial/ y una carpeta por idioma): jugar, tiendas, descargas, donación y privacidad. Todo sale de tools/negocio.js.
 function oficial(lang) {
   D = DIC[lang]; const es = lang === 'es', raiz = es ? '../' : '../../', js = rd('src/oficial.js'), url = ED.original.site + 'oficial/' + (es ? '' : lang + '/');
-  const csp = ["default-src 'none'", 'script-src ' + sha(js), "style-src 'unsafe-inline'", "img-src 'self'", 'font-src data:', "frame-src 'self'", "base-uri 'none'", "form-action 'none'", "object-src 'none'"].join('; ');
+  const csp = ["default-src 'none'", 'script-src ' + sha(js), "style-src 'unsafe-inline'", "img-src 'self' data:", 'font-src data:', "frame-src 'self'", "base-uri 'none'", "form-action 'none'", "object-src 'none'"].join('; ');
   const li = (n, u) => '<li>' + n + (u ? '<a href="' + u + '">' + TT('Abrir') + '</a>' : '<span>' + TT('Próximamente') + '</span>') + '</li>', t = NEG.tiendas, g = lang === 'es' ? '' : lang + '/';
   const baja = (e) => '<h3>' + e.name + '</h3><div class="fila" style="margin-bottom:28px">' + [['Windows', 'windows-x64.zip'], ['Mac · Apple Silicon', 'mac-arm64.zip'], ['Mac · Intel', 'mac-x64.zip'], ['Linux', 'linux-x64.tar.gz']].map(x => '<a class="b" href="' + NEG.descargas + '/download/' + e.apk + '-' + x[1] + '">' + x[0] + '</a>').join('') + '</div>';
-  const html = fonts(TH(rd('src/oficial.html').replace(/<template>.*<\/template>\n/, ''))).replace('<html lang="es">', '<html lang="' + lang + '">')
+  const html = TH(rd('src/oficial.html').replace(/<template>.*<\/template>\n/, '')).replace('{{LETRAS}}', () => letras(lang)).replace('{{MOTIVOS}}', () => ':root{' + rd('src/oficio.css').split('\n').filter(l => /^--zo\d/.test(l)).join('') + '}').replace('<html lang="es">', '<html lang="' + lang + '">')
     .replace('{{ALT}}', () => LANGS.map(l => '<link rel="alternate" hreflang="' + (l === 'zh' ? 'zh-Hans' : l) + '" href="' + ED.original.site + 'oficial/' + (l === 'es' ? '' : l + '/') + '">').join(''))
     .replace('{{IDIOMAS}}', () => LANGS.map(l => '<option lang="' + l + '" value="' + (l === lang ? './' : (es ? '' : '../') + (l === 'es' ? '' : l + '/')) + '"' + (l === lang ? ' selected' : '') + '>' + I18N.NOMBRES[l] + '</option>').join(''))
     .replace('{{TNORMAL}}', () => li('Google Play', t.play) + li('App Store', t.ios) + li('Roblox', t.roblox)).replace('{{TPAGO}}', () => li('Steam', t.steam) + li('Epic Games Store', t.epic) + li('Microsoft Store', t.microsoft) + li('Amazon', t.amazon))
