@@ -2,6 +2,11 @@
 
 Formato: una entrada por sesión, la más reciente arriba. Máximo ~10 líneas: qué cambió, qué se probó, qué falta.
 
+## 2026-12-25 (e) · v1.1.1 + Ánima 2.1.1 · vértices compartidos en el 3D
+- El autor propuso diez repositorios (JoltPhysics, Terrain3D, Effekseer, godot_voxel, recastnavigation, material-maker, ozz-animation, meshoptimizer, FastNoise2 y The-Forge). No se copió nada: son para motores nativos o Godot, y este juego va en un solo HTML sin librerías.
+- De meshoptimizer se tomó la idea, con código propio (`malla` en `malla3d.js`): cada vértice repetido se guarda una sola vez. De 469.716 a 172.119 vértices al empezar, y entre 8 y 27 % más fps en la misma máquina sin tarjeta gráfica.
+- Si algún día hay una versión en Godot o Unreal, sí convendrían: Terrain3D, recastnavigation y JoltPhysics.
+
 ## 2026-12-25 (d) · v1.1.0 + Ánima 2.1.0 · un estilo propio
 - Pedido del autor: que no parezca hecho por IA, letras nuevas, dibujos más originales sin rehacerlo todo, y optimizar.
 - Letras nuevas en los siete idiomas e iconos de una sola tinta en lugar de los emojis del sistema (`tools/fuentes.py`).

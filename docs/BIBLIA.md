@@ -1,7 +1,7 @@
 # Biblia del proyecto · Brazaletes del Poder
 
 > Documento maestro del videojuego: visión, mundo, historia, personajes, sistemas, economía, ética, estética, tecnología y ediciones.
-> Las tablas de datos se generan del código real (`src/core.js`, versión de reglas **1.1.0**) con `node tools/biblia.js`, así que no se desactualizan.
+> Las tablas de datos se generan del código real (`src/core.js`, versión de reglas **1.1.1**) con `node tools/biblia.js`, así que no se desactualizan.
 > Autor y titular: el creador del proyecto (GitHub `juanfeliperico369-stack`). Desarrollo asistido por IA bajo su dirección (ver `docs/DERECHOS-DE-AUTOR.md`).
 
 ## 1. Identidad
@@ -195,7 +195,7 @@ Daño ×1,25 si eres fuerte contra el rival, ×0,8 si eres débil.
 |  | Original | Ánima |
 |---|---|---|
 | Nombre | Brazaletes del Poder | Brazalete del Poder: Ánima |
-| Versión | 1.1.0 | 2.1.0 (reglas 1.1.0) |
+| Versión | 1.1.1 | 2.1.1 (reglas 1.1.1) |
 | Web | https://juanfeliperico369-stack.github.io/RobloxPower/ | https://juanfeliperico369-stack.github.io/RobloxPower/anima/ |
 | Android | com.juanfeliperico.brazaletes | com.juanfeliperico.brazalete.anima |
 | Firma | Llave «bdp-original» | Llave «bdp-anima» |

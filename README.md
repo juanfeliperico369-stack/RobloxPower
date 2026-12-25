@@ -6,8 +6,8 @@
 
 | Edición | Jugar en 2D | Jugar en 3D |
 |---|---|---|
-| **Original** · v1.1.0 | https://juanfeliperico369-stack.github.io/RobloxPower/ | [/3d/](https://juanfeliperico369-stack.github.io/RobloxPower/3d/) |
-| **Ánima** · v2.1.0 (segunda edición) | https://juanfeliperico369-stack.github.io/RobloxPower/anima/ | [/anima/3d/](https://juanfeliperico369-stack.github.io/RobloxPower/anima/3d/) |
+| **Original** · v1.1.1 | https://juanfeliperico369-stack.github.io/RobloxPower/ | [/3d/](https://juanfeliperico369-stack.github.io/RobloxPower/3d/) |
+| **Ánima** · v2.1.1 (segunda edición) | https://juanfeliperico369-stack.github.io/RobloxPower/anima/ | [/anima/3d/](https://juanfeliperico369-stack.github.io/RobloxPower/anima/3d/) |
 
 **Idiomas:** español, [English](https://juanfeliperico369-stack.github.io/RobloxPower/en/), [Português](https://juanfeliperico369-stack.github.io/RobloxPower/pt/), [Français](https://juanfeliperico369-stack.github.io/RobloxPower/fr/), [Русский](https://juanfeliperico369-stack.github.io/RobloxPower/ru/), [日本語](https://juanfeliperico369-stack.github.io/RobloxPower/ja/) y [简体中文](https://juanfeliperico369-stack.github.io/RobloxPower/zh/), en las dos ediciones, en 2D y en 3D.
 
