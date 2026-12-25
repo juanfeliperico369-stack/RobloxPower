@@ -1282,7 +1282,7 @@ return {
 	},
 	NA = {"Neo", "Kai", "Luna", "Dragon", "Sofi", "Mati", "Zero", "Nova", "Pixel", "Rex", "Mia", "Leo", "Vale", "Juli", "Thiago", "Emi", "Lucas", "Sami", "Ghost", "Blaze", "Storm", "Frost", "Ninja", "Crystal", "Moon", "Star", "Turbo", "Mega", "Cami", "Nico", "Isa", "Bruno", "Ari", "Dani", "Ozzy", "Kira", "Yuki", "Toto", "Pau", "Gabo"},
 	NB = {"", "Pro", "YT", "_x", "XD", "Gamer", "777", "_RBX", "Kun", "Chan", "Master", "99", "Crack", "Real", "Sama", "2014", "_Oficial", "Dark", "Kid", "Max"},
-	BAD = {"puta", "mierda", "idiota", "estupid", "fuck", "shit", "pendej", "marica", "culo", "verga", "nazi", "sex"},
+	BAD = {"puta", "mierda", "idiota", "estupid", "fuck", "shit", "pendej", "marica", "culo", "verga", "nazi", "sex", "caralho", "porra", "putain", "merde", "хуй", "пизд", "бляд", "操你", "傻逼", "死ね"},
 	CYCLE = {"fuego", "viento", "tierra", "rayo", "agua"},
 	FOE_EL = {
 		eco = "sombra",

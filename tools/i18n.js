@@ -8,6 +8,8 @@
 const fs = require('fs'), path = require('path'), acorn = require('acorn'), walk = require('acorn-walk');
 const R = p => path.join(__dirname, '..', p);
 const FUENTES = ['src/core.js', 'src/game.js', 'src/ui.js', 'src/ruta.js', 'src/coop.js', 'src/mundo3d.js', 'src/3d/juego3d.js', 'src/3d/vida3d.js'], HTMLS = ['src/shell.html', 'src/3d/shell.html'];
+// Orden del selector. El español es la fuente y vive en la raíz; cada idioma nuevo es una línea aquí y un i18n/<código>.json.
+const NOMBRES = { es: 'Español', en: 'English', pt: 'Português', fr: 'Français', ru: 'Русский', ja: '日本語', zh: '简体中文' }, LANGS = Object.keys(NOMBRES).filter(l => l !== 'es');
 const LETRAS = /[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]{2}/;
 // Partes de un texto: etiquetas HTML y entidades se conservan; el resto se traduce por trozos.
 function trozos(s) { return s.split(/(<[^>]*>|&[a-z#0-9]+;|\{\{[A-Z0-9_]+\}\})/); }
@@ -61,13 +63,13 @@ function todas() {
   for (const f of HTMLS) for (const x of htmlFrases(fs.readFileSync(R(f), 'utf8'))) if (!set.has(x)) set.set(x, f);
   return set;
 }
-module.exports = { traducirJS, traducirHTML, tradTexto, dic, todas, LANGS: ['en', 'pt'] };
+module.exports = { traducirJS, traducirHTML, tradTexto, dic, todas, LANGS, NOMBRES };
 if (require.main === module) {
   const all = todas(), arr = [...all.keys()];
   fs.writeFileSync(R('i18n/frases.json'), JSON.stringify(arr, null, 1) + '\n');
   // i18n/igual.json: frases que se dejan igual a propósito (nombres propios, marcas, fragmentos de código).
   const IG = new Set(fs.existsSync(R('i18n/igual.json')) ? JSON.parse(fs.readFileSync(R('i18n/igual.json'), 'utf8')) : []); let falta = 0;
-  for (const l of ['en', 'pt']) { const D = dic(l), miss = arr.filter(x => D[x] === undefined && !IG.has(x)); falta += miss.length; console.log(l + ': ' + (arr.length - miss.length) + '/' + arr.length + ' listas (' + IG.size + ' iguales a propósito)' + (miss.length ? ' · FALTAN ' + miss.length + ': ' + miss.slice(0, 8).map(x => JSON.stringify(x)).join(', ') : '')); }
-  if (process.argv[2] === '--comprobar' && falta) { console.error('I18N: hay frases nuevas sin traducir. Tradúcelas en i18n/en.json y i18n/pt.json (o añádelas a i18n/igual.json si no se traducen).'); process.exit(1); }
+  for (const l of LANGS) { const D = dic(l), miss = arr.filter(x => D[x] === undefined && !IG.has(x)); falta += miss.length; console.log(l + ': ' + (arr.length - miss.length) + '/' + arr.length + ' listas (' + IG.size + ' iguales a propósito)' + (miss.length ? ' · FALTAN ' + miss.length + ': ' + miss.slice(0, 8).map(x => JSON.stringify(x)).join(', ') : '')); }
+  if (process.argv[2] === '--comprobar' && falta) { console.error('I18N: hay frases nuevas sin traducir. Tradúcelas en i18n/<idioma>.json (todos los idiomas) (o añádelas a i18n/igual.json si no se traducen).'); process.exit(1); }
   if (process.argv[2] === 'faltan') { const D = dic(process.argv[3] || 'en'), IG2 = new Set(fs.existsSync(R('i18n/igual.json')) ? JSON.parse(fs.readFileSync(R('i18n/igual.json'), 'utf8')) : []); process.stdout.write(arr.filter(x => D[x] === undefined && !IG2.has(x)).map(x => JSON.stringify(x)).join('\n') + '\n'); }
 }

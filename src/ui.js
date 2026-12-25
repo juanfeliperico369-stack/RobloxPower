@@ -446,7 +446,7 @@ function cinematic(t, s, cb) { openPanel('cine', { t: t, s: s, cb: cb }); }
 
 /* ---------- guardado ---------- */
 /* Idiomas: cada idioma es su propia página (/, /en/, /pt/) con la misma partida. */
-function idiomas() { var L = ED.langs || {}, n = { es: 'Español', en: 'English', pt: 'Português' }; return '<nav class="langs" aria-label="Idioma · Language">' + ['es', 'en', 'pt'].map(function (k) { return k === ED.lang ? '<b>' + n[k] + '</b>' : L[k] ? '<a href="' + L[k] + '" hreflang="' + k + '" lang="' + k + '">' + n[k] + '</a>' : ''; }).join(' · ') + '</nav>'; }
+function idiomas() { var L = ED.langs || {}, n = ED.langN || {}; return '<nav class="langs" aria-label="Idioma · Language">' + Object.keys(n).map(function (k) { return k === ED.lang ? '<b>' + n[k] + '</b>' : L[k] ? '<a href="' + L[k] + '" hreflang="' + k + '" lang="' + k + '">' + n[k] + '</a>' : ''; }).join('') + '</nav>'; }
 var MKEY = 'bdp.med' + (ED.save || '');
 function med(s) { try { var m = null; try { m = JSON.parse(localStorage.getItem(MKEY)); } catch (e) { } m = C.medNote(m, s, Date.now(), '2d'); localStorage.setItem(MKEY, JSON.stringify(m)); return m; } catch (e) { return null; } }
 function save() { if (!S) return; med(S); S.last = Date.now(); if (P && mode === 'world') S.hp = P.hp; try { localStorage.setItem(SKEY, C.serialize(S)); } catch (e) { } }
@@ -673,7 +673,7 @@ function coverHTML(st) {
     '<p class="kick" style="font-size:19px;color:#ff2fb3;margin:6px 0">¿Cuánto vale tu poder?</p>' +
     '<div class="ctag">Entrena. Forja.<br>Sobrevive a la Noche.</div><div class="cbtns">' +
     (st ? '<button class="btn red" id="cvCont">Continuar · ' + esc(st.name) + ' · ⚡' + C.fmt(C.poder(st)) + '</button>' : '') +
-    '<button class="btn" id="cvNew">' + (st ? 'Nueva partida' : '¡Jugar!') + '</button><button class="btn pap" id="cvImp">Importar partida</button><a class="btn tea" id="cv3d" href="3d/index.html">Probar en 3D (beta)</a>' +
+    '<button class="btn" id="cvNew">' + (st ? 'Nueva partida' : '¡Jugar!') + '</button><button class="btn pap" id="cvImp">Importar partida</button><a class="btn tea" id="cv3d" href="3d/index.html">Probar en 3D</a>' +
     '<button class="btn blk" id="cvInst" hidden>Instalar app</button></div>' + idiomas() + '</div>' +
     '<div class="cfoot"><div class="mega">Revista de aventuras de Ánima</div><div class="adv">Para<b>7 a 25</b>años</div></div>';
 }
@@ -736,7 +736,17 @@ function startGame(st, isNew) {
   if (isNew) dialog([['nar', 'En Ánima cada persona nace con un brazalete. No responde a lo que deseas: responde a lo que haces.'], ['nar', 'Cada temporada, el Anfitrión organiza el Torneo Mundial. Cien entran. Uno gana. Los demás pierden poder según su puesto.'], ['nar', 'Hoy empieza tu historia, ' + S.name + '. ' + C.ORIG[S.origin].d]], function () { storyCheck(); });
   else setTimeout(storyCheck, 600);
 }
-function boot2() { var raw = null; try { raw = localStorage.getItem(SKEY); } catch (e) { } var st = raw ? C.deserialize(raw) : null; med(st); showCover(st); }
+/* Primera visita: si el navegador habla otro de nuestros idiomas, se abre en ese. Tocar un idioma lo deja elegido. */
+function idiomaAuto() {
+  if (!/^https?:$|^app:$/.test(location.protocol) || /[?&]qa=1/.test(location.search)) return false; var g = null, q = '';
+  try { g = localStorage.getItem('bdp_lang'); } catch (e) { }
+  if (ED.lang !== 'es') { if (g !== ED.lang) ponIdioma(ED.lang); return false; }
+  q = g || String(navigator.language || '').slice(0, 2).toLowerCase(); if (q === 'es' || !ED.langs[q] || navigator.onLine === false && !g) return false;
+  if (!g) ponIdioma(q); location.replace(ED.langs[q]); return true;
+}
+function ponIdioma(k) { try { localStorage.setItem('bdp_lang', k); } catch (e) { } }
+document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('.langs a'); if (a) ponIdioma(a.getAttribute('hreflang')); }, true);
+function boot2() { if (idiomaAuto()) return; var raw = null; try { raw = localStorage.getItem(SKEY); } catch (e) { } var st = raw ? C.deserialize(raw) : null; med(st); showCover(st); }
 
 /* ---------- bucle principal ---------- */
 var RSCALE = 1, TSCALE = 1, hudT = 0, scT = 0, saveT = 0, fpsE = 60, slowT = 0;

@@ -109,7 +109,7 @@ function Reglas.cleanName(n)
 	local out = {}
 	local ok = pcall(function()
 		for _, c in utf8.codes(n) do
-			if (c >= 48 and c <= 57) or (c >= 65 and c <= 90) or (c >= 97 and c <= 122) or OKCP[c] then table.insert(out, utf8.char(c)) end
+			if (c >= 48 and c <= 57) or (c >= 65 and c <= 90) or (c >= 97 and c <= 122) or OKCP[c] or (c >= 0x400 and c <= 0x52F) or (c >= 0x3040 and c <= 0x30FF) or (c >= 0x4E00 and c <= 0x9FFF) or (c >= 0xAC00 and c <= 0xD7A3) then table.insert(out, utf8.char(c)) end
 		end
 	end)
 	if not ok then out = {} for c in string.gmatch(n, "[%w _%-]") do table.insert(out, c) end end

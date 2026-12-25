@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2aPmdA+ciK7HIaOI8qdyeQ70kDkDCvYgVKLB/HCbofU=' 'sha256-pFxMbq0eDLiqVU/JgY6B61Oq3e+sBeVsQ1qTmOCMgjo='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; media-src 'self' data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NtV7IHjxQT1KLmtYprv6oApNpaBR6IGNWWXc4bBNfZw=' 'sha256-kWT7jjmlChssCPZ+ueZOPNnDQpXKV9l/+z2HmMUTi6E='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; media-src 'self' data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#0b0b0f"><meta name="color-scheme" content="dark">
+<link rel="alternate" hreflang="es" href="https://juanfeliperico369-stack.github.io/RobloxPower/"><link rel="alternate" hreflang="en" href="https://juanfeliperico369-stack.github.io/RobloxPower/en/"><link rel="alternate" hreflang="pt" href="https://juanfeliperico369-stack.github.io/RobloxPower/pt/"><link rel="alternate" hreflang="fr" href="https://juanfeliperico369-stack.github.io/RobloxPower/fr/"><link rel="alternate" hreflang="ru" href="https://juanfeliperico369-stack.github.io/RobloxPower/ru/"><link rel="alternate" hreflang="ja" href="https://juanfeliperico369-stack.github.io/RobloxPower/ja/"><link rel="alternate" hreflang="zh-Hans" href="https://juanfeliperico369-stack.github.io/RobloxPower/zh/"><link rel="alternate" hreflang="x-default" href="https://juanfeliperico369-stack.github.io/RobloxPower/">
 <meta name="description" content="Brazaletes del Poder: RPG de acción estilo cómic y anime. Entrena, forja tu negocio, sobrevive a la Noche y gana el Torneo Mundial. Funciona sin internet.">
 <meta name="application-name" content="Brazaletes del Poder">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
@@ -210,6 +211,13 @@ body.ed-anima .t1{text-shadow:5px 5px 0 var(--red),10px 10px 0 #000}
 @media (max-width:420px){.vins{grid-template-columns:1fr}.vin{min-height:96px;flex-direction:row}.vic{font-size:34px;min-width:70px}.vcap{border-top:0;border-left:3px solid var(--ink);display:flex;align-items:center}}
 
 .langs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0;font-weight:700}.langs a{color:inherit;min-height:44px;display:inline-flex;align-items:center;padding:0 6px;text-decoration:underline}.langs b{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
+
+/* Idiomas sin letras en nuestras fuentes: títulos con la gruesa del sistema, sin perder el peso de cómic */
+:lang(ru){--fd:"Titulos","Roboto Condensed","Arial Narrow",Impact,sans-serif}
+:lang(ja){--fd:"Titulos","Hiragino Kaku Gothic StdN","Yu Gothic UI","Noto Sans CJK JP","Noto Sans JP",sans-serif;--fb:"Cuerpo","Hiragino Sans","Yu Gothic UI","Noto Sans CJK JP",system-ui,sans-serif}
+:lang(zh){--fd:"Titulos","PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC",sans-serif;--fb:"Cuerpo","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif}
+:is(html:lang(ja),html:lang(zh),html:lang(ru)) :is(.mega,.btn,.chip,.nm,.ab,.qt,#bAct,#tbar,#nivB,h1,h2,h3,.ruT b,.ruN u,.ruV b,.ruC b){font-weight:900!important}
+:is(html:lang(ja),html:lang(zh)) :is(.mega,h1,h2,.ruT b){line-height:1.08!important;letter-spacing:0;line-break:strict}
 
 /* La Ruta, tienda, decisiones, anuncios y compañía: mismas piezas en 2D y 3D (estilo «Tinta Viva») */
 .ru{--ru:var(--mus);color:#0b0b0f}
@@ -426,9 +434,9 @@ function botName(R, used) {
   }
   var m = 'Jugador' + Math.floor(R() * 99999); used[m] = 1; return m;
 }
-var BAD = ['puta', 'mierda', 'idiota', 'estupid', 'fuck', 'shit', 'pendej', 'marica', 'culo', 'verga', 'nazi', 'sex'];
+var BAD = ['puta', 'mierda', 'idiota', 'estupid', 'fuck', 'shit', 'pendej', 'marica', 'culo', 'verga', 'nazi', 'sex', 'caralho', 'porra', 'putain', 'merde', 'хуй', 'пизд', 'бляд', '操你', '傻逼', '死ね'];
 function cleanName(n) {
-  n = String(n || '').replace(/[^A-Za-z0-9ÁÉÍÓÚÑÜáéíóúñü _-]/g, '').replace(/\s+/g, ' ').trim().slice(0, 14);
+  n = String(n || '').replace(/[^\p{L}\p{M}\p{N} _-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 14);
   var l = n.toLowerCase(); for (var i = 0; i < BAD.length; i++) if (l.indexOf(BAD[i]) >= 0) return '';
   return n;
 }
@@ -1635,7 +1643,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = API;
 </script>
 <script>
 (function(){'use strict';
-var ED = {"id":"original","ver":"1.0.0","core":"1.0.0","name":"Brazaletes del Poder","short":"Brazaletes","save":"","site":"https://juanfeliperico369-stack.github.io/RobloxPower/","lang":"es","langs":{"es":"./","en":"./en/","pt":"./pt/"},"canal":"web","neg":{"precio":"2,99 USD","propina":"0,99 USD","precios":{"rastro":"0,49 USD","golpe":"0,49 USD","marco":"0,49 USD","aura":"0,99 USD","gorro":"0,99 USD","mascara":"0,99 USD","tinta":"0,99 USD","capa":"1,49 USD"},"donar":"","adsense":""}};
+var ED = {"id":"original","ver":"1.0.0","core":"1.0.0","name":"Brazaletes del Poder","short":"Brazaletes","save":"","site":"https://juanfeliperico369-stack.github.io/RobloxPower/","lang":"es","langs":{"es":"./","en":"./en/","pt":"./pt/","fr":"./fr/","ru":"./ru/","ja":"./ja/","zh":"./zh/"},"langN":{"es":"Español","en":"English","pt":"Português","fr":"Français","ru":"Русский","ja":"日本語","zh":"简体中文"},"canal":"web","neg":{"precio":"2,99 USD","propina":"0,99 USD","precios":{"rastro":"0,49 USD","golpe":"0,49 USD","marco":"0,49 USD","aura":"0,99 USD","gorro":"0,99 USD","mascara":"0,99 USD","tinta":"0,99 USD","capa":"1,49 USD"},"donar":"","adsense":""}};
 /* BRAZALETES DEL PODER · ruta.js — lo que comparten el juego 2D y la vista 3D:
    la Ruta de 100 niveles, tienda, «todo desbloqueado», anuncios por nivel, decisiones, tu novela y la partida en compañía.
    Se pega dentro del cierre de cada vista. La vista entrega un adaptador con RU.usar({...}); aquí no se dibuja el mundo. */
@@ -3695,7 +3703,7 @@ function cinematic(t, s, cb) { openPanel('cine', { t: t, s: s, cb: cb }); }
 
 /* ---------- guardado ---------- */
 /* Idiomas: cada idioma es su propia página (/, /en/, /pt/) con la misma partida. */
-function idiomas() { var L = ED.langs || {}, n = { es: 'Español', en: 'English', pt: 'Português' }; return '<nav class="langs" aria-label="Idioma · Language">' + ['es', 'en', 'pt'].map(function (k) { return k === ED.lang ? '<b>' + n[k] + '</b>' : L[k] ? '<a href="' + L[k] + '" hreflang="' + k + '" lang="' + k + '">' + n[k] + '</a>' : ''; }).join(' · ') + '</nav>'; }
+function idiomas() { var L = ED.langs || {}, n = ED.langN || {}; return '<nav class="langs" aria-label="Idioma · Language">' + Object.keys(n).map(function (k) { return k === ED.lang ? '<b>' + n[k] + '</b>' : L[k] ? '<a href="' + L[k] + '" hreflang="' + k + '" lang="' + k + '">' + n[k] + '</a>' : ''; }).join('') + '</nav>'; }
 var MKEY = 'bdp.med' + (ED.save || '');
 function med(s) { try { var m = null; try { m = JSON.parse(localStorage.getItem(MKEY)); } catch (e) { } m = C.medNote(m, s, Date.now(), '2d'); localStorage.setItem(MKEY, JSON.stringify(m)); return m; } catch (e) { return null; } }
 function save() { if (!S) return; med(S); S.last = Date.now(); if (P && mode === 'world') S.hp = P.hp; try { localStorage.setItem(SKEY, C.serialize(S)); } catch (e) { } }
@@ -3922,7 +3930,7 @@ function coverHTML(st) {
     '<p class="kick" style="font-size:19px;color:#ff2fb3;margin:6px 0">¿Cuánto vale tu poder?</p>' +
     '<div class="ctag">Entrena. Forja.<br>Sobrevive a la Noche.</div><div class="cbtns">' +
     (st ? '<button class="btn red" id="cvCont">Continuar · ' + esc(st.name) + ' · ⚡' + C.fmt(C.poder(st)) + '</button>' : '') +
-    '<button class="btn" id="cvNew">' + (st ? 'Nueva partida' : '¡Jugar!') + '</button><button class="btn pap" id="cvImp">Importar partida</button><a class="btn tea" id="cv3d" href="3d/index.html">Probar en 3D (beta)</a>' +
+    '<button class="btn" id="cvNew">' + (st ? 'Nueva partida' : '¡Jugar!') + '</button><button class="btn pap" id="cvImp">Importar partida</button><a class="btn tea" id="cv3d" href="3d/index.html">Probar en 3D</a>' +
     '<button class="btn blk" id="cvInst" hidden>Instalar app</button></div>' + idiomas() + '</div>' +
     '<div class="cfoot"><div class="mega">Revista de aventuras de Ánima</div><div class="adv">Para<b>7 a 25</b>años</div></div>';
 }
@@ -3985,7 +3993,17 @@ function startGame(st, isNew) {
   if (isNew) dialog([['nar', 'En Ánima cada persona nace con un brazalete. No responde a lo que deseas: responde a lo que haces.'], ['nar', 'Cada temporada, el Anfitrión organiza el Torneo Mundial. Cien entran. Uno gana. Los demás pierden poder según su puesto.'], ['nar', 'Hoy empieza tu historia, ' + S.name + '. ' + C.ORIG[S.origin].d]], function () { storyCheck(); });
   else setTimeout(storyCheck, 600);
 }
-function boot2() { var raw = null; try { raw = localStorage.getItem(SKEY); } catch (e) { } var st = raw ? C.deserialize(raw) : null; med(st); showCover(st); }
+/* Primera visita: si el navegador habla otro de nuestros idiomas, se abre en ese. Tocar un idioma lo deja elegido. */
+function idiomaAuto() {
+  if (!/^https?:$|^app:$/.test(location.protocol) || /[?&]qa=1/.test(location.search)) return false; var g = null, q = '';
+  try { g = localStorage.getItem('bdp_lang'); } catch (e) { }
+  if (ED.lang !== 'es') { if (g !== ED.lang) ponIdioma(ED.lang); return false; }
+  q = g || String(navigator.language || '').slice(0, 2).toLowerCase(); if (q === 'es' || !ED.langs[q] || navigator.onLine === false && !g) return false;
+  if (!g) ponIdioma(q); location.replace(ED.langs[q]); return true;
+}
+function ponIdioma(k) { try { localStorage.setItem('bdp_lang', k); } catch (e) { } }
+document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('.langs a'); if (a) ponIdioma(a.getAttribute('hreflang')); }, true);
+function boot2() { if (idiomaAuto()) return; var raw = null; try { raw = localStorage.getItem(SKEY); } catch (e) { } var st = raw ? C.deserialize(raw) : null; med(st); showCover(st); }
 
 /* ---------- bucle principal ---------- */
 var RSCALE = 1, TSCALE = 1, hudT = 0, scT = 0, saveT = 0, fpsE = 60, slowT = 0;

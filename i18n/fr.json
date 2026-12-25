@@ -1285,7 +1285,6 @@
  "Nueva partida": "Nouvelle partie",
  "¡Jugar!": "Jouer !",
  "Importar partida": "Importer une partie",
- "Probar en 3D (beta)": "Essayer en 3D (bêta)",
  "Instalar app": "Installer l'app",
  "Revista de aventuras de Ánima": "Magazine d'aventures d'Ánima",
  "Para": "Pour",
@@ -2062,5 +2061,11 @@
  "Juega conmigo a": "Joue avec moi à",
  "La Ruta: tu nivel": "La Route : ton niveau",
  "ÁNIMA EN 3D": "ÁNIMA EN 3D",
- "{{NAME}} en 3D: el mismo juego, las mismas reglas y tu misma partida, ahora en un mundo 3D con trazo de cómic.": "{{NAME}} en 3D : le même jeu, les mêmes règles et ta même partie, maintenant dans un monde 3D au trait de BD."
+ "{{NAME}} en 3D: el mismo juego, las mismas reglas y tu misma partida, ahora en un mundo 3D con trazo de cómic.": "{{NAME}} en 3D : le même jeu, les mêmes règles et ta même partie, maintenant dans un monde 3D au trait de BD.",
+ "Brazaletes del Poder: RPG de acción estilo cómic y anime. Entrena, forja tu negocio, sobrevive a la Noche y gana el Torneo Mundial. Funciona sin internet.": "Brazaletes del Poder : RPG d'action façon BD et anime. Entraîne-toi, forge ton commerce, survis à la Nuit et gagne le Tournoi Mondial. Fonctionne sans internet.",
+ "¿Cuánto vale tu poder? Entrena, forja, sobrevive a la Noche y conquista el Torneo Mundial.": "Que vaut ton pouvoir ? Entraîne-toi, forge, survis à la Nuit et conquiers le Tournoi Mondial.",
+ "Brazalete del Poder: Ánima. El mismo mundo de Brazaletes con dificultad a tu medida, zonas que se abren con la historia, viñetas de cómic y pausas saludables. Funciona sin internet.": "Brazalete del Poder: Ánima. Le même monde avec une difficulté à ta mesure, des zones qui s'ouvrent avec l'histoire, des cases de BD et des pauses santé. Fonctionne sans internet.",
+ "Ánima te espera: elige tu dificultad, sigue la historia viñeta a viñeta y conquista el Torneo Mundial.": "Ánima t'attend : choisis ta difficulté, suis l'histoire case après case et conquiers le Tournoi Mondial.",
+ "Vant": "Vant",
+ "Probar en 3D": "Essayer en 3D"
 }

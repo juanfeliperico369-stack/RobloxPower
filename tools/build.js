@@ -18,7 +18,7 @@ const APP = CANAL === 'android' || CANAL === 'ios';
 const neg = { precio: NEG.precio, propina: NEG.propina, precios: NEG.precios, donar: APP || CANAL === 'tienda' ? '' : NEG.donar, adsense: CANAL === 'web' ? NEG.adsense : '' };
 if (APP) neg.admob = { prueba: NEG.admob.prueba, [CANAL]: NEG.admob[CANAL] };
 const comun = () => T(rd('src/ruta.js')) + '\n' + T(rd('src/coop.js')) + '\n';
-// Idiomas: el español es la fuente; en/ y pt/ se traducen aquí, en el armado (tools/i18n.js). La partida es la misma.
+// Idiomas: el español es la fuente; en/, pt/, fr/, ru/, ja/ y zh/ se traducen aquí, en el armado (tools/i18n.js). La partida es la misma.
 const LANGS = ['es'].concat(I18N.LANGS), DIC = { es: null }; for (const l of I18N.LANGS) DIC[l] = I18N.dic(l);
 let core = core0, D = null;
 const T = (src) => I18N.traducirJS(src, D), TH = (h) => I18N.traducirHTML(h, D), TT = (t) => D ? I18N.tradTexto(t, D) : t;
@@ -27,7 +27,7 @@ function langLinks(lang) { const o = {}; for (const l of LANGS) o[l] = lang === 
 function build(e, lang) {
   lang = lang || 'es'; D = DIC[lang]; core = T(core0);
   const ver = e.ver || VER, outRel = e.out + (lang === 'es' ? '' : '/' + lang), out = R(outRel), site = e.site + (lang === 'es' ? '' : lang + '/');
-  const edition = { id: e.id, ver: ver, core: VER, name: e.name, short: e.short, save: e.saveSuffix, site: site, lang: lang, langs: langLinks(lang), canal: CANAL, neg: neg };
+  const edition = { id: e.id, ver: ver, core: VER, name: e.name, short: e.short, save: e.saveSuffix, site: site, lang: lang, langs: langLinks(lang), langN: I18N.NOMBRES, canal: CANAL, neg: neg };
   const coreJs = '\n' + core + '\n';
   const gameJs = "\n(function(){'use strict';\nvar ED = " + JSON.stringify(edition) + ";\n" + comun() + T(rd('src/game.js')) + '\n' + T(rd('src/ui.js')) + '\n})();\n';
   // CSP: solo se ejecutan los dos scripts propios (por hash). Sin red externa, sin objetos, sin <base>, sin formularios.
@@ -36,6 +36,7 @@ function build(e, lang) {
   // Solo si el autor puso su cuenta de anuncios web: la CSP se abre a los servidores de Google (nada más cambia).
   if (neg.adsense) csp = csp.replace("style-src", "'strict-dynamic' https:; style-src").replace("script-src ", "script-src 'unsafe-inline' ").replace("img-src 'self'", "img-src 'self' https:").replace("connect-src 'self'", "connect-src 'self' https:") + '; frame-src https:';
   const html = TH(rd('src/shell.html')).replace('<html lang="es">', '<html lang="' + lang + '">')
+    .replace('{{ALT}}', () => LANGS.map(l => '<link rel="alternate" hreflang="' + (l === 'zh' ? 'zh-Hans' : l) + '" href="' + e.site + (l === 'es' ? '' : l + '/') + '">').join('') + '<link rel="alternate" hreflang="x-default" href="' + e.site + '">')
     .split('{{SITE}}').join(site).split('{{NAME}}').join(e.name).split('{{SHORT}}').join(e.short)
     .split('{{DESC}}').join(TT(e.desc)).split('{{OG}}').join(TT(e.og)).split('{{THEME}}').join(e.theme)
     .replace('{{CSP}}', csp).replace('{{EDCLASS}}', 'ed-' + e.id)
@@ -66,7 +67,7 @@ function build3d(e, ver, lang, outRel) {
   const html = TH(rd('src/3d/shell.html')).replace('{{FONT_TITULOS}}', () => fs.readFileSync(R('src/fonts/titulos.woff')).toString('base64')).replace('<html lang="es">', '<html lang="' + lang + '">').split('{{NAME}}').join(e.name).replace('{{THEME}}', e.theme).replace('{{ACCENT}}', e.accent).replace('{{ED}}', e.id).replace('{{RUTACSS}}', () => rd('src/ruta.css'))
     .replace('{{CSP}}', csp).replace('{{CORE}}', () => coreJs).replace('{{MUNDO}}', () => mundoJs).replace('{{JUEGO}}', () => juegoJs);
   const out = R(outRel + '/3d'); fs.mkdirSync(out, { recursive: true }); fs.writeFileSync(path.join(out, 'index.html'), html);
-  console.log(path.relative(R('.'), path.join(out, 'index.html')), (html.length / 1024).toFixed(0) + ' KB · ' + e.name + ' 3D (beta)' + (lang === 'es' ? '' : ' · ' + lang));
+  console.log(path.relative(R('.'), path.join(out, 'index.html')), (html.length / 1024).toFixed(0) + ' KB · ' + e.name + ' 3D' + (lang === 'es' ? '' : ' · ' + lang));
   return csp;
 }
 // Encabezados de seguridad para hostings que los soporten (Netlify/Cloudflare Pages). GitHub Pages los ignora; la CSP va también en <meta>.

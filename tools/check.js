@@ -3,7 +3,7 @@
 const fs = require('fs'), path = require('path'), crypto = require('crypto'), acorn = require('acorn'), walk = require('acorn-walk');
 let bad = 0, nScripts = 0;
 const D = path.join(__dirname, '../dist');
-const DIRS = []; for (const ed of ['', 'anima']) for (const l of ['', 'en', 'pt']) for (const v of ['', '3d']) { const d = path.join(D, ed, l, v); if (fs.existsSync(path.join(d, 'index.html'))) DIRS.push(d); }
+const DIRS = []; for (const ed of ['', 'anima']) for (const l of [''].concat(require('./i18n').LANGS)) for (const v of ['', '3d']) { const d = path.join(D, ed, l, v); if (fs.existsSync(path.join(d, 'index.html'))) DIRS.push(d); }
 for (const dir of DIRS) {
 const es3d = /3d$/.test(dir);
 const html = fs.readFileSync(path.join(dir, 'index.html'), 'utf8');
@@ -43,5 +43,5 @@ if (es3d) { if (!/connect-src 'none'/.test(csp)) { bad++; console.error('la vist
 try { acorn.parse(fs.readFileSync(path.join(dir, 'sw.js'), 'utf8'), { ecmaVersion: 2020 }); } catch (e) { bad++; console.error('sw.js', dir, e.message); }
 try { JSON.parse(fs.readFileSync(path.join(dir, 'manifest.webmanifest'), 'utf8')); } catch (e) { bad++; console.error('manifest inválido', dir, e.message); }
 }
-console.log(bad ? 'CHECK: ' + bad + ' problema(s)' : 'CHECK OK · ' + DIRS.length + ' páginas (2 ediciones × es/en/pt × 2D y 3D), ' + nScripts + ' scripts con hash CSP, sin identificadores sin declarar');
+console.log(bad ? 'CHECK: ' + bad + ' problema(s)' : 'CHECK OK · ' + DIRS.length + ' páginas (2 ediciones × ' + (1 + require('./i18n').LANGS.length) + ' idiomas × 2D y 3D), ' + nScripts + ' scripts con hash CSP, sin identificadores sin declarar');
 process.exit(bad ? 1 : 0);
