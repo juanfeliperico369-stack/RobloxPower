@@ -32,7 +32,8 @@ node -e "
   const g = 'android/variables.gradle'; if (fs.existsSync(g)) { let v = fs.readFileSync(g, 'utf8').replace(/minSdkVersion = \d+/, 'minSdkVersion = 26'); fs.writeFileSync(g, v); }"
 npx cap sync android | tail -4
 cd android; chmod +x gradlew
-./gradlew assembleRelease bundleRelease assembleDebug --no-daemon -q
+# El repositorio de librerías a veces responde «demasiadas peticiones» (429): se reintenta hasta tres veces.
+n=1; until ./gradlew assembleRelease bundleRelease assembleDebug --no-daemon -q; do [ $n -lt 3 ] || exit 1; echo "Reintento $n…"; sleep $((n * 45)); n=$((n + 1)); done
 [ "$CANAL" = android ] || APK="$APK-$CANAL"
 N="$ROOT/build/android/salida/$APK-v$VER"
 cp app/build/outputs/apk/release/app-release-unsigned.apk "$N-sin-firmar.apk"

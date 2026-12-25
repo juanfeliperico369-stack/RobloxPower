@@ -26,7 +26,7 @@
 | 3D propio + el mismo mundo en Roblox (v0.9 / Ánima 1.1) | Completado |
 | F2 · 3D completo: historia, Crónicas, Armario, Torneo, Bosque, Huertos, pesca, cocina y sin conexión (20-dic) | Completado (0.11.0 / Ánima 1.3.0) |
 | APK y web de las dos ediciones (19-dic) | Completado (las de prueba se instalan ya; las oficiales esperan las llaves del autor) |
-| Estabilizar el proyecto para los siguientes pasos (20-dic) | En proceso |
+| Estabilizar el proyecto para los siguientes pasos (20-dic) | Completado (1.0.0 publicada el 25-dic) |
 | Plan único con la otra IA, una fase cada una (20-dic) | Completado (`docs/PLAN-UNICO.md`) |
 | Todo el 2D jugable en 3D: secundarias, ranking, clanes, granja y casa (21-dic) | Completado (0.13.0 / Ánima 1.5.0) |
 | F4 web · medición local de la beta (21-dic) | Completado (0.13.1 / Ánima 1.5.1) |

@@ -9,6 +9,8 @@ Formato: una entrada por sesión, la más reciente arriba. Máximo ~10 líneas: 
 - Estilo píxel nuevo (Ajustes → 👾) y Armario que muestra a tu personaje con cada una de las 74 prendas.
 - Roblox: `Figuras.luau`, formas nuevas en `ConstruirMundo` y una prueba que levanta el mundo y los enemigos en un Roblox simulado (`roblox/tests/mundo.luau`).
 - El robot 2D fallaba a veces en las Crónicas por no esperar al capítulo; ya espera. Falta: verlo en Studio.
+- **Publicado:** `main` y `gh-pages` con la 1.0.0 / Ánima 2.0.0 en 7 idiomas y la página oficial (`/oficial/`). `verify` OK en las dos ediciones; robots 2D, 3D, Ruta e idiomas en verde. APK y AAB firmados fuera del repositorio.
+- `tools/android.sh` reintenta si el servidor de librerías responde 429.
 
 ## 2026-12-25 · v1.0.0 + Ánima 2.0.0 · el juego completo
 - Siete idiomas (2.288 frases cada uno), página oficial, programas de Windows, Mac y Linux (Electron), Android con compras y anuncios (Capacitor 9) y una sola publicación automática (`paquetes.yml`).
