@@ -9,6 +9,8 @@
 > - De esta IA se tomó la historia procedural, el núcleo de reglas compartido y la vista 3D.
 > - Todo quedó en un solo plan, y **cada IA trabaja en una fase distinta al mismo tiempo**.
 
+> **25-dic-2026:** F1, F2, F3 (código) y F4 (herramientas) terminadas; F5 en marcha. El estado vivo está en `docs/RELEVO.md` §0·1 y las etapas de lanzamiento en `docs/MERCADO-Y-LANZAMIENTO.md` §4.
+
 ## 1. La propuesta principal del autor, recopilada
 De la Guía, §1 a §4, y de su lista de control §9 bis:
 

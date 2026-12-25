@@ -1,15 +1,17 @@
 # Biblia del proyecto · Brazaletes del Poder
 
 > Documento maestro del videojuego: visión, mundo, historia, personajes, sistemas, economía, ética, estética, tecnología y ediciones.
-> Las tablas de datos se generan del código real (`src/core.js`, versión de reglas **0.15.1**) con `node tools/biblia.js`, así que no se desactualizan.
+> Las tablas de datos se generan del código real (`src/core.js`, versión de reglas **1.0.0**) con `node tools/biblia.js`, así que no se desactualizan.
 > Autor y titular: el creador del proyecto (GitHub `juanfeliperico369-stack`). Desarrollo asistido por IA bajo su dirección (ver `docs/DERECHOS-DE-AUTOR.md`).
 
 ## 1. Identidad
 - **Título:** Brazaletes del Poder (Edición Original) · **Brazalete del Poder: Ánima** (segunda edición).
 - **Lema:** «¿Cuánto vale tu poder?» · «Entrena. Forja. Sobrevive a la Noche.»
 - **Géneros:** RPG de acción, artes marciales, superpoderes, aventura, fantasía, terror ligero, peleas, supervivencia, anime/cómic, roleplay, tycoon, simulación y *clicker*.
-- **Público:** 7 a 25 años. La historia madura con el jugador: Acto I (descubrir), II (competir), III (el precio del poder), IV (perdón y reparación).
-- **Plataformas:** web offline (un solo HTML, PWA), Android (APK/AAB) y Roblox (núcleo de reglas ya portado a Luau y verificado).
+- **Público:** 7 a 25 años. La historia madura con el jugador: Acto I (descubrir), II (competir), III (el precio del poder), IV (perdón y reparación), V (la memoria y quién escribe la historia).
+- **Plataformas:** web sin conexión (PWA), Windows, macOS, Linux, Android (y iOS cuando haya cuenta de Apple) y Roblox. **Idiomas:** español, inglés, portugués, francés, ruso, japonés y chino simplificado.
+- **Modelo:** Versión Normal gratis (un anuncio por nivel, todo se gana jugando) y Versión de Pago de 2,99 USD (todo abierto, sin anuncios). Ver `docs/MERCADO-Y-LANZAMIENTO.md`.
+- **La historia entera para leer:** `docs/HISTORIA-COMPLETA.md` y su PDF.
 - **Misión:** un juego donde crecer depende de lo que haces, no de lo que pagas. **Visión:** que niñas, niños y jóvenes aprendan disciplina, amistad y perdón jugando, sin trucos que exploten su atención o su dinero.
 
 ## 2. Pilares de diseño
@@ -48,6 +50,7 @@
 | **Capitana Sol** | Capitana de los clanes: «en Ánima nadie llega lejos solo». |
 | **Guardabosques Elio** | Guardabosques del Bosque de la Niebla (terror/supervivencia). |
 | **Abuela Rosa** | Abuela de los Huertos del Valle (tycoon de granja). |
+| **El Sin Nombre** |  |
 | **Narración** | Narración en cajas de cómic. |
 
 ### 3.3 Orígenes del jugador
@@ -57,7 +60,7 @@
 | Mercader | Creciste entre yunques y monedas. Sabes que la magia también se trabaja. | Ciudad Forja |
 | Superviviente | Creciste en las Tierras Rotas. Nadie te regaló nada. | Tierras Rotas |
 
-## 4. Historia (31 misiones en 4 actos + epílogo)
+## 4. Historia (39 misiones en 4 actos + epílogo)
 | # | Acto | Misión | Objetivo |
 |---|---|---|---|
 | 1 | I | Despertar | Habla con tu mentor |
@@ -90,7 +93,15 @@
 | 28 | IV | Maestría | Alcanza 40.000 de Poder (rango Maestro) |
 | 29 | IV | El Festival del Origen | Queda en el Top 3 del torneo (Festival del Origen) |
 | 30 | IV | Un nombre nuevo | Habla con Vant después del Festival |
-| 31 | Epílogo | Epílogo: Ánima libre | Juego libre: sigue mejorando, el torneo continúa |
+| 31 | Epílogo | La página que falta | Habla con el Oráculo Nima (Plaza) |
+| 32 | Epílogo | Voces que se apagan | Termina 2 Crónicas de Ánima |
+| 33 | Epílogo | El Eco que dice tu nombre | Saca 3 cofres del Bosque de la Niebla |
+| 34 | Epílogo | Un taller lleno | Visita a Dax en las Tierras Rotas |
+| 35 | Epílogo | El peso de una historia | Alcanza el nivel 80 de tu Ruta |
+| 36 | Epílogo | El primer Anfitrión | Pregúntale a Vant quién hubo antes que él (Coliseo) |
+| 37 | Epílogo | El Sin Nombre | Gana el torneo y enfrenta al Sin Nombre |
+| 38 | Epílogo | La centésima página | Alcanza el nivel 100 de tu Ruta |
+| 39 | Epílogo | Epílogo: Ánima libre | Juego libre: sigue mejorando, el torneo continúa |
 
 **Final del Acto III (decisión):** *Compartir* el Brazalete del Origen (título «Corazón de Ánima», todos los rivales se fortalecen) o *Coronarse* (brazalete Origen, título «Nuevo Anfitrión»). El Acto IV cambia sus diálogos según la decisión.
 
@@ -157,7 +168,7 @@ Daño ×1,25 si eres fuerte contra el rival, ×0,8 si eres débil.
 - **Eventos semanales:** Semana del Dojo (Entrenar rinde +25%.) · Feria de la Forja (Tu negocio produce +25% de oro.) · Luna de los Ecos (Derrotar enemigos da +25% de poder y chispas dobles.) · Semana de la Amistad (La amistad crece el doble y los puntos de clan valen doble.).
 - **Casa (Villa Serena):** Planta feliz, Cama mullida, Lámpara cálida, Mesa de té, Alfombra de cómic, Estante de trofeos, Sofá para amigos, Acuario. **Mascotas:** Bigotes Jr., Zorrito del Valle, Luciérnaga (se ganan con secundarias, no se compran).
 - **Estilos marciales:** Estilo Tigre: Golpes pesados: el tercer golpe del combo hace ×2.2 (normal ×1.7). · Estilo Grulla: Golpes veloces: 12% menos de espera entre golpes y +5% de crítico. · Estilo Dragón: El aura fluye: +50% de aura por golpe y poder especial +10%.
-- **Pesca:** Pez Linterna, Carpa de Tinta, Trucha Arcoíris, Pez Brazalete, Anguila Rayo, Koi del Eclipse, Pez Fantasma, Leviatán Bebé. **Cocina**, **logros** (27), **misiones diarias** (3 al día) y **amistad** con los 99 jugadores-bot.
+- **Pesca:** Pez Linterna, Carpa de Tinta, Trucha Arcoíris, Pez Brazalete, Anguila Rayo, Koi del Eclipse, Pez Fantasma, Leviatán Bebé. **Cocina**, **logros** (30), **misiones diarias** (3 al día) y **amistad** con los 99 jugadores-bot.
 
 ## 6. Ética y bienestar (no negociables)
 - Sin cajas de botín pagadas, sin «gacha», sin presión de tiempo para pagar, sin castigo por no entrar un día.
@@ -174,7 +185,7 @@ Daño ×1,25 si eres fuerte contra el rival, ×0,8 si eres débil.
 ## 8. Tecnología
 - **Un solo núcleo de reglas** (`src/core.js`, sin DOM) usado por el juego, el simulador, el bot y la generación de datos para Roblox.
 - **Juego web:** `src/game.js` (motor, mapas, combate, torneo) + `src/ui.js` (interfaz) + `src/style.css` → un solo HTML offline por edición (`tools/build.js`), PWA con service worker y CSP por hash.
-- **Crónicas de Ánima (v0.10):** historia procedural de 3 capítulos armada con fragmentos escritos a mano (6 hilos, 6 temporadas narrativas, rival que recuerda, Anales con tu nombre) y armario de 24 cosméticos que nunca dan poder. Detalle: `docs/HISTORIA-VIVA.md`; estilo: `docs/ESTILO.md`; reparto entre IA: `docs/PLAN-UNICO.md`.
+- **Crónicas de Ánima (v0.10):** historia procedural de 3 capítulos armada con fragmentos escritos a mano (6 hilos, 6 temporadas narrativas, rival que recuerda, Anales con tu nombre) y armario de 74 cosméticos que nunca dan poder. Detalle: `docs/HISTORIA-VIVA.md`; estilo: `docs/ESTILO.md`; reparto entre IA: `docs/PLAN-UNICO.md`.
 - **Vista 3D (v0.9; completa en 0.11):** `src/3d/juego3d.js`, un motor WebGL 1 propio y sin librerías (tonos de cómic + contorno de tinta), sobre el MISMO `core.js` y la MISMA partida. Desde la 0.11 trae las 8 zonas, la historia con diálogos, las Crónicas, el Armario visible, el Torneo completo, la pesca, la cocina y funciona sin conexión. El mundo 3D se describe una sola vez en `src/mundo3d.js` (287 piezas, 26 estaciones) y se traduce a Roblox (`Mundo.luau` + `ConstruirMundo`). Detalle: `docs/3D-Y-ROBLOX.md`.
 - **Roblox:** `roblox/` (Rojo). `Reglas.luau` es la traducción del núcleo; `Datos.luau` y `Golden.luau` se generan desde JS; 3745 casos verifican que Luau = JS.
 - **Calidad:** verificador estático, simulador (120 partidas), bot de navegador (todas las zonas y modos, sin conexión, celular modesto con CPU 4× más lenta), verificación del sitio publicado.
@@ -184,7 +195,7 @@ Daño ×1,25 si eres fuerte contra el rival, ×0,8 si eres débil.
 |  | Original | Ánima |
 |---|---|---|
 | Nombre | Brazaletes del Poder | Brazalete del Poder: Ánima |
-| Versión | 0.15.1 | 1.7.1 (reglas 0.15.1) |
+| Versión | 1.0.0 | 2.0.0 (reglas 1.0.0) |
 | Web | https://juanfeliperico369-stack.github.io/RobloxPower/ | https://juanfeliperico369-stack.github.io/RobloxPower/anima/ |
 | Android | com.juanfeliperico.brazaletes | com.juanfeliperico.brazalete.anima |
 | Firma | Llave «bdp-original» | Llave «bdp-anima» |

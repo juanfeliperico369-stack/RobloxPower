@@ -573,6 +573,23 @@ local function atacar(nombre, estado)
 	if estado == Enum.UserInputState.Begin then Golpe:FireServer(nombre) end
 	return Enum.ContextActionResult.Sink
 end
+-- VISTA SUPERIOR: el mismo mundo visto desde arriba, como en el 2D. V, clic en el stick derecho o el botón VISTA; la cámara normal vuelve igual.
+local desdeArriba = false
+RunService:BindToRenderStep("VistaBDP", Enum.RenderPriority.Camera.Value + 1, function()
+	if not desdeArriba then return end
+	local cam, ch = workspace.CurrentCamera, yo.Character
+	local h = ch and ch:FindFirstChild("HumanoidRootPart")
+	if cam and h then cam.CFrame = CFrame.lookAt(h.Position + Vector3.new(0, 62, 26), h.Position); cam.Focus = h.CFrame end
+end)
+local function cambiarVista(_, e)
+	if e ~= Enum.UserInputState.Begin then return Enum.ContextActionResult.Pass end
+	desdeArriba = not desdeArriba
+	workspace.CurrentCamera.CameraType = desdeArriba and Enum.CameraType.Scriptable or Enum.CameraType.Custom
+	return Enum.ContextActionResult.Sink
+end
+yo.CharacterAdded:Connect(function() if desdeArriba then task.wait(); workspace.CurrentCamera.CameraType = Enum.CameraType.Scriptable end end)
+CAS:BindAction("VistaBDP", cambiarVista, true, Enum.KeyCode.V, Enum.KeyCode.ButtonR3)
+CAS:SetTitle("VistaBDP", "VISTA"); CAS:SetPosition("VistaBDP", UDim2.new(1, -230, 1, -190))
 CAS:BindAction("GolpeBDP", function(_, e) return atacar("golpe", e) end, true, Enum.KeyCode.F, Enum.KeyCode.ButtonX)
 CAS:BindAction("AuraBDP", function(_, e) return atacar("aura", e) end, true, Enum.KeyCode.Q, Enum.KeyCode.ButtonY)
 CAS:SetTitle("GolpeBDP", "GOLPE"); CAS:SetTitle("AuraBDP", "AURA")

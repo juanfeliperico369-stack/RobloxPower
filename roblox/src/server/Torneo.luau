@@ -8,16 +8,21 @@
 	3. LOS DUELOS: antes de cada uno eliges una ventaja (daño +12 % o vida +15 %, se acumulan); 3 s de cuenta regresiva y
 	   60 s de pelea. Si se acaba el tiempo, gana quien tenga más vida. Los otros cruces se resuelven con Reglas.duelP.
 	Al terminar: Reglas.applyTour (el puesto ya estaba en s.pend por si te ibas). Si ganas en el capítulo c5, Vant te reta.
-	Todo es personal: tus Sombras y tus rivales solo te buscan a ti.
+	Tus Sombras y tus rivales solo te buscan a ti, pero la salida es de todos: quien abre el torneo espera a los demás
+	(SALA s) y los jugadores reales ocupan cupos de los 100 (Sala.luau).
 ]]
 local RS = game:GetService("ReplicatedStorage")
 local Reglas = require(RS:WaitForChild("Shared"):WaitForChild("Reglas"))
 local Mundo = require(RS:WaitForChild("Shared"):WaitForChild("Mundo"))
 local Combate = require(script.Parent:WaitForChild("Combate"))
+local Sala = require(script.Parent:WaitForChild("Sala"))
 local D, K = Reglas.D, Mundo.escalaRoblox
 
 local Torneo = {}
 local activos = {} -- [Player] = TR
+local salas = {}   -- [id de liga] = { L, gente = { { p, s } }, t }
+local esperando = {} -- [Player] = true mientras la sala está abierta
+local ESPERA = 15
 local rng = Random.new()
 local function R() return rng:NextNumber() end
 local COL = nil
@@ -55,6 +60,12 @@ local function caer(TR, n)
 	while 99 - TR.out > n and TR.out < #TR.order do
 		local fi = TR.order[TR.out + 1]; TR.out += 1
 		TR.feed = "✖ " .. TR.field[fi + 1].n .. (TR.ph == "night" and " cayó en la oscuridad" or " quedó fuera del cerco")
+	end
+end
+-- un jugador real quedó fuera: sus compañeros de sala lo ven caer en su propio cuadro
+local function avisarCaida(p, TR)
+	for q, T2 in activos do
+		if q ~= p and T2.sala == TR.sala and Sala.cae(T2, p.UserId) then Torneo.api.aviso(q, "✖ " .. p.DisplayName .. " quedó fuera", "info") end
 	end
 end
 local function vivo(p, TR) return activos[p] == TR and p.Parent ~= nil and Combate.vida(p) > 0 end
@@ -223,7 +234,7 @@ local function duelos(p, s, TR)
 		TR.vs = { p = o.p }
 		esperarVentaja(p, TR, b)
 		if activos[p] ~= TR then return nil end
-		local gano, frac = duelo(p, TR, { t = "duelo", eP = o.p, n = b.n, el = b.el }, 60)
+		local gano, frac = duelo(p, TR, { t = "duelo", eP = o.p, n = b.real and ("Reflejo de " .. b.n) or b.n, el = b.el }, 60)
 		if not gano then return Reglas.rankLoss(TR.round, frac) end
 		Torneo.api.aviso(p, "¡VICTORIA!", "oro")
 		local nb = {}
@@ -240,7 +251,7 @@ local function duelos(p, s, TR)
 end
 
 ---------------------------------------------------------------- el torneo entero
-function Torneo.activo(p) return activos[p] ~= nil end
+function Torneo.activo(p) return activos[p] ~= nil or esperando[p] == true end
 function Torneo.ventaja(p, v)
 	local TR = activos[p]
 	if TR and (v == "atk" or v == "hp") then TR.ventaja = v return true end
@@ -248,16 +259,52 @@ function Torneo.ventaja(p, v)
 end
 function Torneo.salir(p)
 	local TR = activos[p]
-	if TR then activos[p] = nil; limpiar(TR) end
+	esperando[p] = nil
+	if TR then if TR.ph ~= "duel" then avisarCaida(p, TR) end activos[p] = nil; limpiar(TR) end
 	Combate.buf[p] = nil
 end
 
-function Torneo.iniciar(p, s, L)
+-- Abre la sala de tu liga o entra a la que ya está abierta. Con una sola persona en el servidor empieza de inmediato.
+-- Mientras se espera no hay castigo por irse: el puesto solo se guarda cuando el torneo empieza.
+function Torneo.convocar(p, s, L)
+	if activos[p] or esperando[p] then return false end
+	local Players = game:GetService("Players")
+	if #Players:GetPlayers() <= 1 then return Torneo.iniciar(p, s, L) end
+	esperando[p] = true
+	local sala = salas[L.id]
+	if sala then table.insert(sala.gente, { p = p, s = s }) return true end
+	sala = { L = L, gente = { { p = p, s = s } } }; salas[L.id] = sala
+	for _, q in Players:GetPlayers() do
+		if q ~= p and not Torneo.activo(q) then Torneo.api.aviso(q, ("⚔ %s abrió el Torneo · %s. Entra por el Coliseo: empieza en %d s"):format(p.DisplayName, L.n, ESPERA), "oro") end
+	end
+	task.spawn(function()
+		for t = ESPERA, 1, -1 do
+			local n = 0
+			for _, g in sala.gente do if esperando[g.p] then n += 1 end end
+			for _, g in sala.gente do if esperando[g.p] and g.p.Parent then Torneo.api.evento:FireClient(g.p, { fase = "sala", txt = ("SALA · empieza en %d s · %d de 100 son jugadores reales"):format(t, n) }) end end
+			task.wait(1)
+		end
+		salas[L.id] = nil
+		local van = {}
+		for _, g in sala.gente do if esperando[g.p] and g.p.Parent then table.insert(van, g) end esperando[g.p] = nil end
+		for _, g in van do
+			local reales = {}
+			for _, o in van do if o.p ~= g.p then table.insert(reales, { id = o.p.UserId, n = o.p.DisplayName, p = Reglas.poder(o.s) * L.pw, el = Reglas.eqB(o.s).el }) end end
+			local ok, err = pcall(Torneo.iniciar, g.p, g.s, L, sala, reales)
+			if not ok then warn("No empezó el torneo de " .. g.p.Name .. ": " .. tostring(err)) end
+		end
+	end)
+	return true
+end
+
+function Torneo.iniciar(p, s, L, sala, reales)
 	if activos[p] then return false end
 	local TR = { L = L, s = s, ph = "night", out = 0, round = 0, buf = { atk = 1, hp = 1 }, feed = "", piezas = {}, foes = {} }
 	TR.field = Reglas.makeField(s, R, L.id)
 	TR.P = math.max(Reglas.poder(s), D.TOUR.req) * L.pw
 	TR.order = Reglas.nightOrder(TR.field, TR.P, R)
+	TR.sala, TR.reales = sala or {}, {}
+	Sala.poner(TR, reales or {})
 	activos[p] = TR; Combate.buf[p] = TR.buf
 	Reglas.setPend(s, 100)
 	local function correr()
@@ -274,6 +321,7 @@ function Torneo.iniciar(p, s, L)
 			if not cerco(p, s, TR) then rk = 99 - TR.out + 1 else rk = duelos(p, s, TR) end
 		end
 		if activos[p] ~= TR or not rk then return end -- se fue: el servidor aplica s.pend al volver
+		if rk > 16 then avisarCaida(p, TR) end
 		limpiar(TR)
 		local r = Reglas.applyTour(s, rk, L.id)
 		for _, b in s.bots do if R() < 0.3 then b.p *= 1 - R() * 0.3 end end -- el mundo también se mueve (como en la web)

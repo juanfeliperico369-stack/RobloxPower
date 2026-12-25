@@ -1,5 +1,7 @@
 # HISTORIA VIVA · el final escrito, las Crónicas, los cosméticos y los enganches (v0.10.0 · Ánima 1.2.0)
 
+> **1.0.0:** se sumó el **Acto V · La Página** (el Sin Nombre, primer Anfitrión) y **12 decisiones** que vuelven más adelante y quedan en tu novela. Para leer todo: `docs/HISTORIA-COMPLETA.md`.
+
 ## 1. La historia escrita: terminada
 La historia escrita a mano cierra su arco completo: Prólogo, Actos I a IV y Epílogo (`STORY` en `src/core.js`).
 - **Acto I · La Chispa:** llegar, crecer y el primer torneo.

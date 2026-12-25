@@ -4,6 +4,7 @@ const fs = require('fs'), path = require('path'), crypto = require('crypto'), ac
 let bad = 0, nScripts = 0;
 const D = path.join(__dirname, '../dist');
 const DIRS = []; for (const ed of ['', 'anima']) for (const l of [''].concat(require('./i18n').LANGS)) for (const v of ['', '3d']) { const d = path.join(D, ed, l, v); if (fs.existsSync(path.join(d, 'index.html'))) DIRS.push(d); }
+const NJ = DIRS.length, OF = path.join(D, 'oficial'); for (const l of [''].concat(require('./i18n').LANGS)) DIRS.push(path.join(OF, l));
 for (const dir of DIRS) {
 const es3d = /3d$/.test(dir);
 const html = fs.readFileSync(path.join(dir, 'index.html'), 'utf8');
@@ -39,9 +40,10 @@ scripts.forEach((src, i) => {
   } });
   if (miss.size) { bad++; console.error('NO DECLARADOS en script', i, [...miss].map(([k, l]) => k + '@' + l).join(', ')); }
 });
+if (dir.indexOf(OF) === 0) { if (/\{\{/.test(html)) { bad++; console.error('hueco sin llenar', dir); } for (const m of html.matchAll(/(?:href|src)="([^"#:]+)"/g)) { const f = path.join(dir, m[1]); if (!fs.existsSync(f)) { bad++; console.error('enlace roto', dir, m[1]); } } continue; }
 if (es3d) { if (!/connect-src 'none'/.test(csp)) { bad++; console.error('la vista 3D no debe conectarse a nada', dir); } continue; }
 try { acorn.parse(fs.readFileSync(path.join(dir, 'sw.js'), 'utf8'), { ecmaVersion: 2020 }); } catch (e) { bad++; console.error('sw.js', dir, e.message); }
 try { JSON.parse(fs.readFileSync(path.join(dir, 'manifest.webmanifest'), 'utf8')); } catch (e) { bad++; console.error('manifest inválido', dir, e.message); }
 }
-console.log(bad ? 'CHECK: ' + bad + ' problema(s)' : 'CHECK OK · ' + DIRS.length + ' páginas (2 ediciones × ' + (1 + require('./i18n').LANGS.length) + ' idiomas × 2D y 3D), ' + nScripts + ' scripts con hash CSP, sin identificadores sin declarar');
+console.log(bad ? 'CHECK: ' + bad + ' problema(s)' : 'CHECK OK · ' + NJ + ' páginas (2 ediciones × ' + (1 + require('./i18n').LANGS.length) + ' idiomas × 2D y 3D) + página oficial, ' + nScripts + ' scripts con hash CSP, sin identificadores sin declarar');
 process.exit(bad ? 1 : 0);

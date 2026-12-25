@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="{{CSP}}">
+<meta name="referrer" content="no-referrer">
+<title>Brazaletes del Poder · Página oficial</title>
+<meta name="description" content="Un cómic de acción que se juega. Empiezas sin nada: entrenas, forjas tu negocio, sobrevives a la Noche y decides cómo termina la historia.">
+<meta name="theme-color" content="#0b0b0f">
+<meta property="og:type" content="website"><meta property="og:title" content="Brazaletes del Poder"><meta property="og:description" content="¿Cuánto vale tu poder?"><meta property="og:url" content="{{URL}}"><meta property="og:image" content="{{JUEGO0}}compartir.png">
+<link rel="canonical" href="{{URL}}">{{ALT}}
+<link rel="icon" href="{{RAIZ}}favicon.png">
+<style>
+@font-face{font-family:Titulos;src:url(data:font/woff;base64,{{FONT_TITULOS}}) format('woff');font-weight:700;font-display:swap}
+@font-face{font-family:Cuerpo;src:url(data:font/woff2;base64,{{FONT_CUERPO}}) format('woff2');font-weight:100 900;font-display:swap}
+:root{--t:#0b0b0f;--p:#f2e8d5;--r:#e0262f;--m:#f0b429;--g:#0f5c66;--v:#a42cff;--tt:Titulos,'Noto Sans CJK SC','Hiragino Sans','Yu Gothic','Microsoft YaHei',Impact,sans-serif;--tc:Cuerpo,system-ui,'Noto Sans CJK SC','Hiragino Sans','Yu Gothic','Microsoft YaHei',sans-serif}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{background:var(--p);color:var(--t);font:17px/1.55 var(--tc);overflow-x:hidden}
+h1,h2,h3{font-family:var(--tt);text-transform:uppercase;line-height:.92;text-wrap:balance;font-weight:700}
+a{color:inherit}img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:4px solid var(--m);outline-offset:3px}
+.an{max-width:1160px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+nav{position:sticky;top:0;z-index:9;background:var(--t);color:var(--p)}
+nav .an{display:flex;gap:22px;align-items:center;min-height:56px}
+nav b{font-family:var(--tt);text-transform:uppercase;font-size:20px;margin-right:auto;white-space:nowrap}
+nav a{font-weight:700;font-size:15px;text-decoration:none;padding:12px 0;border-bottom:3px solid transparent}nav a:hover{border-color:var(--r)}
+select{font:700 15px var(--tc);background:var(--p);color:var(--t);border:0;padding:9px 8px;min-height:40px;max-width:130px}
+.b{display:inline-block;font:700 19px/1.1 var(--tt);text-transform:uppercase;text-decoration:none;cursor:pointer;padding:15px 22px;border:3px solid var(--t);background:var(--p);color:var(--t);box-shadow:5px 5px 0 var(--t);transition:transform .12s,box-shadow .12s}
+.b:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--t)}.b:active{transform:translate(5px,5px);box-shadow:0 0 0 var(--t)}
+.b.r{background:var(--r);color:#fff}.b.m{background:var(--m)}.b.v{background:var(--v);color:#fff}
+.fila{display:flex;flex-wrap:wrap;gap:16px}
+header{background:var(--r);color:#fff;position:relative;overflow:hidden;border-bottom:6px solid var(--t)}
+header::before{content:"";position:absolute;inset:0;background:repeating-conic-gradient(from 8deg at 78% 45%,rgba(11,11,15,.2) 0 5deg,transparent 5deg 13deg)}
+header .an{position:relative;display:grid;grid-template-columns:1.25fr 1fr;gap:36px;align-items:center;padding-top:clamp(36px,6vw,72px);padding-bottom:clamp(48px,7vw,88px)}
+h1{font-size:clamp(60px,10.4vw,138px);line-height:.84;transform:rotate(-3deg);transform-origin:0 50%;text-shadow:5px 5px 0 var(--t);margin-bottom:26px;overflow-wrap:break-word}
+:is([lang=ru],[lang=ja],[lang=zh]) h1{font-size:clamp(46px,7.4vw,100px);line-height:1}
+header p{font-size:clamp(18px,1.7vw,21px);max-width:34em;margin-bottom:26px}header small{display:block;margin-top:24px;font-size:15px;font-weight:600;max-width:32em}
+.vin{display:grid;grid-template-columns:1.1fr 1fr;gap:12px;transform:rotate(2deg)}
+.vin img,.tira img{border:5px solid var(--t);background:var(--t);width:100%;object-fit:cover}
+.vin img{height:100%}.vin img:first-child{grid-row:span 2;aspect-ratio:9/17}.vin img+img{aspect-ratio:1;object-position:50% 55%}
+section{padding:clamp(52px,8vw,96px) 0}h2{font-size:clamp(38px,5.6vw,72px);margin-bottom:28px;max-width:16em}
+.osc{background:var(--t);color:var(--p)}.osc .b{border-color:var(--p);box-shadow:5px 5px 0 var(--r)}
+.tira{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.tira figure:nth-child(even){margin-top:44px}
+.tira img{aspect-ratio:3/4;object-position:50% 40%}figcaption{padding-top:14px}h3{font-size:27px;line-height:1.04;margin-bottom:8px}
+.ed{display:grid;grid-template-columns:1fr 1fr}.ed>div{padding:clamp(30px,5vw,64px) clamp(18px,4vw,56px);background:var(--m)}.ed>div+div{background:#2a1050;color:#fff;border-left:6px solid var(--t)}
+.ed h3{font-size:clamp(34px,4.4vw,58px)}.ed p{max-width:32em;margin:12px 0 24px}
+#aqui{display:none;height:min(860px,88vh);background:var(--t);border-top:6px solid var(--t)}#aqui.on{display:block}#aqui iframe{border:0;width:100%;height:100%;display:block}
+.op{display:grid;grid-template-columns:1fr 1fr;gap:0;border:4px solid var(--t)}.op>div{padding:28px;background:#fffaf0}.op>div+div{border-left:4px solid var(--t);background:var(--m)}
+.op p{margin:6px 0 20px}.op ul{list-style:none;padding:0}.op li{display:flex;justify-content:space-between;gap:12px;border-top:2px solid var(--t);padding:12px 0;font-weight:700}.op li span{font-weight:500}.op li a{color:#a3121b}
+.osc p{max-width:42em;margin-bottom:22px}.osc .fila+p{margin-top:28px}.priv h2{font-size:clamp(27px,3.6vw,46px)}h2,h3{overflow-wrap:break-word}.priv p{max-width:44em;margin-bottom:14px}
+footer{background:var(--t);color:var(--p);padding:30px 0 44px;font-size:15px}
+@media(max-width:820px){nav .an{gap:14px}nav a{display:none}header .an,.ed,.op{grid-template-columns:1fr}.ed>div+div{border-left:0;border-top:6px solid var(--t)}.op>div+div{border-left:0;border-top:4px solid var(--t)}.tira{grid-template-columns:1fr 1fr}.vin{max-width:430px}h1{font-size:clamp(56px,18.5vw,120px)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.b{transition:none}}
+</style>
+</head>
+<body>
+<nav><div class="an"><b>Brazaletes del Poder</b><a href="#versiones">Dónde conseguirlo</a><a href="#descargas">Descargas</a><a href="#privacidad">Privacidad</a><select id="idi" aria-label="Idioma">{{IDIOMAS}}</select></div></nav>
+<header><div class="an"><div><h1>¿Cuánto vale tu poder?</h1><p>Un cómic de acción que se juega. Empiezas sin nada: entrenas, forjas tu negocio, sobrevives a la Noche y decides cómo termina la historia.</p><div class="fila"><a class="b m" href="{{JUEGO}}">Jugar ahora</a><a class="b" href="#descargas">Descargar</a></div><small>Gratis, sin cuenta y sin conexión. Tu partida es tuya y vive en tu equipo.</small></div>
+<div class="vin"><img src="{{IMG}}noche.webp" width="412" height="860" alt="La Noche en el Coliseo del Eclipse"><img src="{{IMG}}tierras.webp" width="412" height="860" alt="Combate en las Tierras Rotas"><img src="{{IMG}}bosque.webp" width="412" height="860" alt="El Bosque de la Niebla"></div></div></header>
+<div class="ed" id="ediciones"><div><h3>Brazaletes del Poder</h3><p>La edición original: tinta roja, trazo grueso y ritmo de arcade.</p><div class="fila"><a class="b r" href="{{JUEGO}}">Jugar en 2D</a><a class="b" href="{{JUEGO}}3d/">Jugar en 3D</a><button class="b" id="ya" type="button">Jugar aquí mismo</button></div></div>
+<div><h3>Brazalete del Poder: Ánima</h3><p>La segunda edición: viñetas, dificultad a tu medida y zonas que se abren con la historia.</p><div class="fila"><a class="b v" href="{{ANIMA}}">Jugar en 2D</a><a class="b" href="{{ANIMA}}3d/">Jugar en 3D</a></div></div></div>
+<div id="aqui"></div>
+<section><div class="an"><h2>Todo se gana jugando</h2><div class="tira">
+<figure><img loading="lazy" src="{{IMG}}decision.webp" width="390" height="844" alt="Una decisión de la historia"><figcaption><h3>Decide tu historia</h3>Cinco actos. Cada decisión queda escrita en una novela que nadie más tiene.</figcaption></figure>
+<figure><img loading="lazy" src="{{IMG}}forja.webp" width="412" height="860" alt="Ciudad Forja"><figcaption><h3>Levanta tu ciudad</h3>Golpea el yunque, abre puestos y mira crecer Ciudad Forja.</figcaption></figure>
+<figure><img loading="lazy" style="object-position:50% 100%" src="{{IMG}}ruta.webp" width="390" height="844" alt="La Ruta de 100 niveles"><figcaption><h3>Sube 100 niveles</h3>Cinco temporadas de premios. Nada de lo que se vende te hace más fuerte.</figcaption></figure>
+<figure><img loading="lazy" src="{{IMG}}sala.webp" width="390" height="844" alt="Una partida en compañía"><figcaption><h3>Juega en compañía</h3>Hasta cuatro personas comparten misiones y retos, por la red de la casa o por internet.</figcaption></figure>
+</div></div></section>
+<section id="versiones" style="padding-top:0"><div class="an"><h2>Dónde conseguirlo</h2><div class="op">
+<div><h3>Versión Normal · gratis</h3><p>Un anuncio por cada nivel que subes, nunca en medio de una pelea. Se quitan con la versión completa.</p><ul>{{TNORMAL}}</ul></div>
+<div><h3><span>Versión de Pago</span> · {{PRECIO}}</h3><p>Un solo pago: sin anuncios y con todo desbloqueado para siempre.</p><ul>{{TPAGO}}</ul></div></div></div></section>
+<section class="osc" id="descargas"><div class="an"><h2>Descargas directas</h2><p>Gratis y con todo disponible. Descomprime la carpeta y abre el juego. La primera vez, Windows o macOS pueden pedirte confirmación, porque el programa no viene de una tienda.</p>{{DESCARGAS}}<p>¿Prefieres no descargar nada? Abre el juego en el navegador y elige «Instalar» o «Añadir a pantalla de inicio»: funciona sin conexión.</p>{{DONAR}}</div></section>
+<section class="priv" id="privacidad"><div class="an"><h2>Privacidad</h2>
+<p>El juego no pide cuenta, nombre real, correo ni ubicación. Tu partida se guarda solo en tu equipo y la puedes exportar o borrar desde Ajustes.</p>
+<p>La página web y los programas de escritorio no rastrean a nadie. Los anuncios que ves ahí son del propio juego.</p>
+<p>Las apps de Android y iOS muestran anuncios de Google AdMob, configurados como contenido para menores y sin personalizar. Para mostrarlos, Google puede recibir datos técnicos del equipo, como la dirección IP. Los pagos los hace la tienda: el juego nunca ve tus datos bancarios.</p>
+<p>Al jugar en compañía por internet, los equipos se conectan entre sí: quien está en tu sala puede conocer tu dirección IP, y un servidor público de Google ayuda a que se encuentren. No hay chat libre, solo frases seguras.</p>
+<p><a href="https://github.com/juanfeliperico369-stack/RobloxPower/issues">Preguntas y solicitudes sobre privacidad</a></p></div></section>
+<template><i>Abrir</i><i>Próximamente</i><i>Apoyar al autor</i></template>
+<footer><div class="an">© 2026 Juan Felipe Rico</div></footer>
+<script>{{JS}}</script>
+</body>
+</html>

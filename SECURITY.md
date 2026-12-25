@@ -19,8 +19,16 @@ No publiques datos de jugadores ni pruebas contra cuentas reales.
 | Firmas del APK | Dos llaves RSA-4096 distintas (Original y Ánima), **fuera del repositorio**. `.gitignore` bloquea `*.p12`, `*.jks`, `*.keystore`, `.env`. |
 | Roblox (servidor) | El servidor es la autoridad: las estaciones del mundo 3D (`ProximityPrompt`) las aplica el servidor, que comprueba la distancia y el mismo tope de ritmo; acciones remotas solo con números/textos cortos, tope 25 acciones/s + tope por acción, nada que dé recursos se acepta del cliente (combate, cofres, pesca, torneo), compras idempotentes por `PurchaseId`, partidas cargadas pasan por `Reglas.migrate`. |
 
+## Añadido en 1.0.0
+| Riesgo | Defensa |
+|---|---|
+| Programa de escritorio | Ventana sin acceso a Node, aislada y en caja de arena; protocolo propio que no sale de su carpeta; los enlaces externos se abren en el navegador; todo permiso se niega salvo copiar texto y pantalla completa |
+| Juego en compañía | Conexión directa con código de invitación; solo frases seguras; cada mensaje se valida. Quien está en tu sala puede conocer tu dirección IP: se avisa en el juego y en la página oficial |
+| Compras y anuncios en la app | Las confirma la tienda; la compra pendiente no entrega nada. Anuncios como contenido infantil, sin personalizar y sin identificador de publicidad del teléfono |
+| Límite conocido | Sin servidor propio, alguien con un teléfono modificado podría desbloquearse la versión completa. No afecta a los demás |
+
 ## Pendiente conocido
-- Roblox: bloqueo de sesión en DataStore (evitar que dos servidores escriban la misma partida) y combate con *hitboxes* en el servidor.
+- Roblox: probar en Studio (el bloqueo de sesión y el combate en el servidor ya están en código).
 - GitHub Pages no permite encabezados HTTP propios; `dist/_headers` los deja listos para Netlify/Cloudflare Pages (incluye `frame-ancestors 'none'`).
 - El juego web es 100 % local: quien controla su navegador puede editar su propia partida (no afecta a nadie más). El ranking global solo será confiable en Roblox (servidor).
 

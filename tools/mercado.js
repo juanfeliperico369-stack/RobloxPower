@@ -3,7 +3,7 @@
 // pagadores × gasto medio (Robux) → 70 % para el creador → DevEx a 0,0038 USD/Robux (tasa desde sep-2025).
 // Los parámetros son SUPUESTOS explícitos (ver docs/MERCADO-Y-LANZAMIENTO.md), no promesas.
 'use strict';
-const RUNS = +process.argv[2] || 4000, MESES = 24, DEVEX = 0.0038, CORTE = 0.70;
+const RUNS = (require.main === module && +process.argv[2]) || 4000, MESES = 24, DEVEX = 0.0038, CORTE = 0.70;
 const ESC = {
   conservador: { nuevos: 400, crece: 0.06, d1: 0.18, d30: 0.025, pago: 0.006, arppu: 250, ads: 0, nota: 'solo descubrimiento orgánico, sin comunidad previa' },
   base: { nuevos: 4000, crece: 0.12, d1: 0.26, d30: 0.05, pago: 0.015, arppu: 380, ads: 60, nota: 'TikTok/Shorts constantes + anuncios patrocinados pequeños + actualizaciones cada 2 semanas' },
@@ -28,6 +28,7 @@ function corrida(p, R) {
 }
 const pct = (a, x) => a.slice().sort((u, v) => u - v)[Math.floor(x * (a.length - 1))];
 const f = n => Math.round(n).toLocaleString('es-CO');
+if (require.main === module) {
 const out = {};
 console.log('Simulación de mercado · ' + RUNS + ' corridas × ' + MESES + ' meses · DevEx ' + DEVEX + ' USD/Robux · creador recibe ' + CORTE * 100 + '%\n');
 console.log('| Escenario | Ingreso neto 24 m (P10 · P50 · P90, USD) | MAU pico (P50) | Robux al creador (P50) | Mes en que supera 1.000 USD/mes (P50) |');
@@ -39,5 +40,6 @@ for (const [k, p] of Object.entries(ESC)) {
   console.log('| ' + k + ' | ' + f(out[k].p10) + ' · **' + f(out[k].p50) + '** · ' + f(out[k].p90) + ' | ' + f(out[k].mau) + ' | ' + f(out[k].robux) + ' | ' + (out[k].mes1k > MESES ? 'no llega' : out[k].mes1k) + ' |');
 }
 console.log('\nSupuestos: ' + Object.entries(ESC).map(([k, p]) => k + ' = ' + p.nuevos + ' nuevos/mes, +' + p.crece * 100 + '%/mes, D1 ' + +(p.d1 * 100).toFixed(1) + '%, D30 ' + +(p.d30 * 100).toFixed(1) + '%, pagan ' + +(p.pago * 100).toFixed(1) + '%, gasto medio ' + p.arppu + ' R$, anuncios ' + p.ads + ' USD/mes (' + p.nota + ')').join('; '));
-if (require.main === module && process.argv.includes('--json')) console.log(JSON.stringify(out));
+if (process.argv.includes('--json')) console.log(JSON.stringify(out));
+}
 module.exports = { ESC, corrida, rng };

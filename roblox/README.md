@@ -1,5 +1,7 @@
 # Brazaletes del Poder · versión Roblox (Rojo + Luau)
 
+> Qué se copia, qué se adapta, fases y precios: `docs/PLAN-ROBLOX.md`.
+
 Aquí vive el juego para **Roblox**. Las reglas (fórmulas, economía, historia, torneo) son un port **fiel** de `src/core.js` de la versión HTML: mismos números y el mismo formato de partida.
 
 ```
@@ -11,8 +13,9 @@ roblox/
   src/shared/Reglas.luau          reglas en Luau (escrito a mano, función por función)
   src/server/Servidor.server.luau DataStore, acciones validadas en el servidor, compras con Robux
   src/server/Pruebas.server.luau  pruebas que corren en Studio al dar Play
-  src/server/Golden.luau          918 casos “de oro” calculados con el núcleo JS (GENERADO)
-  src/client/Cliente.client.luau  HUD mínimo de prueba
+  src/server/Golden.luau          7.148 casos “de oro” calculados con el núcleo JS (GENERADO)
+  src/server/Sala.luau             jugadores reales dentro de los 100 cupos del torneo (lógica pura, probada)
+  src/client/Cliente.client.luau  interfaz completa y vista superior (V)
 ```
 
 ## Conectar con Roblox Studio (en tu PC)
@@ -20,7 +23,7 @@ roblox/
 2. Instala **Rojo**: descarga `rojo` desde https://rojo.space (o con Aftman/Rokit) y el **plugin de Rojo** en Studio (Plugins → Manage Plugins, o desde la página de Rojo).
 3. Clona este repositorio y en una terminal: `cd roblox` → `rojo serve`.
 4. En Studio abre un lugar vacío (Baseplate) → pestaña **Plugins → Rojo → Connect**.
-5. Dale **Play**. En la ventana *Output* debe aparecer: `✅ PRUEBAS REGLAS: N/N OK (Luau = JS)`. Si sale ❌, copia las líneas y pásamelas.
+5. Dale **Play**. En la ventana *Output* debe aparecer: `✅ PRUEBAS REGLAS: 7148/7148 OK (Luau = JS)`. Si sale ❌, copia las líneas y pásamelas.
 6. En Play prueba el HUD: **F** golpea el saco, **G** golpea el yunque, **B** compra el Puesto de Pan.
 7. Para guardar partidas en Studio activa *Game Settings → Security → Enable Studio Access to API Services*.
 
@@ -28,7 +31,7 @@ roblox/
 ```
 sh tools/roblox-test.sh   # regenera Datos/Golden, corre las pruebas con Luau oficial y luau-analyze
 ```
-Estado actual (v0.11.0 + F3): **5573/5573 casos idénticos a la versión HTML**, análisis de Luau sin errores. Al dar Play debe salir también `🌍 Mundo 3D construido: 287 piezas, 25 estaciones`. Camina a las estaciones y usa el aviso (E); pelea en las Tierras Rotas con [F] o GOLPE y [Q] o AURA.
+Estado actual (1.0.0): **7148/7148 casos idénticos a la versión HTML**, sala del torneo 109/109, análisis de Luau sin errores. Al dar Play debe salir también `🌍 Mundo 3D construido: 287 piezas, 25 estaciones`. Camina a las estaciones y usa el aviso (E); pelea en las Tierras Rotas con [F] o GOLPE y [Q] o AURA.
 Si cambias una fórmula en `core.js`, cámbiala igual en `Reglas.luau`: las pruebas de Studio te dirán si quedó distinta.
 
 ## Qué ya está y qué falta
@@ -38,6 +41,7 @@ Si cambias una fórmula en `core.js`, cámbiala igual en `Reglas.luau`: las prue
 - ✅ F3 (21-dic): **torneo jugable** (`Torneo.luau`), igual que la vista 3D web: la Noche (luz que se gasta, llamas, Sombras que se congelan si las miras), el Cerco (niebla que se cierra, Ecos y Lobos, llamas de vida) y los duelos (ventaja antes de cada uno, afinidades de elemento, 60 s), y Vant en el palco si ganas en el capítulo c5. Si te vas a mitad, se aplica el puesto que llevabas.
 - ✅ 21-dic: **MENÚ** en el cliente con pestañas (equipo y forja, negocios, tienda, tablón con diarias, secundarias y ranking, y vida: huertos, estilos, mascotas, clanes y casa); **secundarias** al hablar con cada personaje (incluido Bigotes, escondido en la Plaza) y el **Alfa de Ceniza** como jefe; **medición** (F4) con AnalyticsService: embudo de 6 pasos y eventos, sin datos personales (`Medicion.luau`).
 - ✅ 21-dic (c): logros, evento de la semana, semana de clan y regalo diario cada 10 s; Anales y logros en el tablón; aviso de cambio de acto; **personajes visibles** (figura con su color y nombre), **mascota** junto al hombro y **tu huerto** creciendo en las parcelas (lo ve cada jugador con el suyo).
+- ✅ 25-dic (1.0.0): **torneo con jugadores reales** (sala de 15 s por liga, los demás ocupan cupos y se pelea contra su Reflejo), **vista superior** (V, stick derecho o botón VISTA), Ruta de 100 niveles, 12 decisiones, novela, Acto V, tintas, retos del servidor, colección y propina.
 - ⏳ Lo que falta: probar en Studio (escala, luz y ritmo del combate y del torneo).
 
 ## Idiomas (F4)

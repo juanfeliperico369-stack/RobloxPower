@@ -647,7 +647,7 @@ local ESPECIALES = {
 		for _, x in D.LEAGUES do if x.id == lg then L = x end end
 		if not Reglas.leagueOpen(s, L.id) then return "falta" end
 		if Torneo.activo(p) or (torneoT[p] or 0) > os.clock() then return "espera" end
-		if not Torneo.iniciar(p, s, L) then return "espera" end
+		if not Torneo.convocar(p, s, L) then return "espera" end
 		return "ok"
 	end,
 	estrategia = function(p, _, v) return Torneo.ventaja(p, v) end,

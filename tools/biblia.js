@@ -16,8 +16,10 @@ let md = `# Biblia del proyecto · Brazaletes del Poder
 - **Título:** Brazaletes del Poder (Edición Original) · **Brazalete del Poder: Ánima** (segunda edición).
 - **Lema:** «¿Cuánto vale tu poder?» · «Entrena. Forja. Sobrevive a la Noche.»
 - **Géneros:** RPG de acción, artes marciales, superpoderes, aventura, fantasía, terror ligero, peleas, supervivencia, anime/cómic, roleplay, tycoon, simulación y *clicker*.
-- **Público:** 7 a 25 años. La historia madura con el jugador: Acto I (descubrir), II (competir), III (el precio del poder), IV (perdón y reparación).
-- **Plataformas:** web offline (un solo HTML, PWA), Android (APK/AAB) y Roblox (núcleo de reglas ya portado a Luau y verificado).
+- **Público:** 7 a 25 años. La historia madura con el jugador: Acto I (descubrir), II (competir), III (el precio del poder), IV (perdón y reparación), V (la memoria y quién escribe la historia).
+- **Plataformas:** web sin conexión (PWA), Windows, macOS, Linux, Android (y iOS cuando haya cuenta de Apple) y Roblox. **Idiomas:** español, inglés, portugués, francés, ruso, japonés y chino simplificado.
+- **Modelo:** Versión Normal gratis (un anuncio por nivel, todo se gana jugando) y Versión de Pago de 2,99 USD (todo abierto, sin anuncios). Ver \`docs/MERCADO-Y-LANZAMIENTO.md\`.
+- **La historia entera para leer:** \`docs/HISTORIA-COMPLETA.md\` y su PDF.
 - **Misión:** un juego donde crecer depende de lo que haces, no de lo que pagas. **Visión:** que niñas, niños y jóvenes aprendan disciplina, amistad y perdón jugando, sin trucos que exploten su atención o su dinero.
 
 ## 2. Pilares de diseño

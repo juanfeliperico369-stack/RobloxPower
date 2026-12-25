@@ -113,7 +113,14 @@ tools/luacheck.js Revisión estática de los .luau (bloques, paréntesis, JS col
 tools/verify.js Verifica el sitio publicado (carga, service worker, sin conexión, instalabilidad en Chrome, metas y archivos PWA). Uso: node tools/verify.js [url].
 tools/mercado.js Simulación Monte Carlo de mercado (3 escenarios × 24 meses). tools/biblia.js genera docs/BIBLIA.md/.pdf desde core.js.
 tools/evidencia.js Huellas SHA-256 para derechos de autor (docs/EVIDENCIA.md). tools/firmar.sh firma APK/AAB con apksigner/jarsigner.
-.github/workflows/apk.yml  APK + AAB de las 2 ediciones (Capacitor, matriz), firma si hay secretos, Release con web.zip y SHA256SUMS.
+.github/workflows/paquetes.yml  Android, Windows, macOS y Linux de las 2 ediciones en una sola Release; firma Android si hay secretos.
+tools/negocio.js Precios, cuentas de anuncios, donación y enlaces de tiendas. Es lo único que cambia el autor.
+src/ruta.js      La Ruta: 100 niveles, anuncios, tienda, decisiones, novela y armario. src/coop.js: juego en compañía (WebRTC con código).
+src/oficial.html Página oficial (build.js la escribe en dist/oficial/ en 7 idiomas).
+tools/i18n.js    Idiomas: añadir uno = una línea en NOMBRES + i18n/<código>.json. tools/bot-idiomas.js los recorre todos.
+tools/pc.js      Programas de escritorio (canal pc = gratis, canal tienda = Versión de Pago). Ventana: pc/main.js.
+tools/android.sh Proyecto Android completo. BDP_CANAL=tienda para Amazon.
+tools/historia.js · ganancias.js · productos.js  Documentos generados: historia completa, simulación y lista de productos.
 .github/workflows/pruebas.yml · codeql.yml · dependabot.yml  CI de pruebas, análisis de seguridad y actualizaciones. Acciones fijadas por SHA.
 ```
 - game.js y ui.js se concatenan dentro de un mismo IIFE (comparten variables) que recibe `ED` (la edición). `window.__bdp` (ganchos de prueba) **solo existe con `?qa=1`**.

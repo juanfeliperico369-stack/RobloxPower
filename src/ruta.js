@@ -73,6 +73,12 @@ var RU = (function () {
     H.save(); aplicar(); return true;
   }
   function plug(n) { var K = window.Capacitor; return K && K.Plugins && K.Plugins[n]; }
+  /* guardar un archivo: en la web y en PC se descarga; dentro de la app se abre la hoja de «compartir o guardar» del teléfono */
+  function bajar(nombre, txt, tipo) {
+    var F = plug('Filesystem'), Q = plug('Share');
+    if (F && Q) { F.writeFile({ path: nombre, data: txt, directory: 'CACHE', encoding: 'utf8' }).then(function (r) { return Q.share({ title: nombre, files: [r.uri] }); }).catch(function () { }); return; }
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: tipo })); a.download = nombre; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
   function comprar(id) {
     var P = plug('NativePurchases'); if (!P) { H.toast('La tienda no está disponible en este momento', 1); return; }
     H.toast('Abriendo la tienda…');
@@ -97,7 +103,7 @@ var RU = (function () {
   function adId() { return N.admob && N.admob[CANAL] ? N.admob[CANAL].nivel : ''; }
   function cargar() { var A = plug('AdMob'); if (!A || !AD.listo || AD.carg || !adId()) return; A.prepareInterstitial({ adId: adId(), isTesting: !!N.admob.prueba, npa: true }).then(function () { AD.carg = 1; }).catch(function () { }); }
   function anuncio(cb) {
-    st(); if (sinAnuncios() || Date.now() - AD.ult < 45000) { cb(); return; }
+    st(); if (sinAnuncios() || Date.now() - AD.ult < (N.espera || 45) * 1000) { cb(); return; }
     AD.ult = Date.now(); AD.n++;
     var A = APP && plug('AdMob');
     if (APP) { if (!A || !AD.carg) { cargar(); cb(); return; } AD.carg = 0; var fin = 0, hs = [], ok = function () { if (fin) return; fin = 1; hs.forEach(function (p) { Promise.resolve(p).then(function (x) { if (x && x.remove) x.remove(); }).catch(function () { }); }); cargar(); cb(); };
@@ -174,11 +180,11 @@ var RU = (function () {
     A.ruComp = function () { compartir(ED.site || location.href.split('?')[0]); };
     A.ruCat = function (v) { h.arg(v); h.re(); }; A.ruVer = function (v) { h.ver(v); };
     A.ruDec = function (v) { var id = h.arg(); st(); if (!C.decide(S, id, +v)) return; if (sk) { sk = 0; C.skipStep(S); } var o = C.DEC[id].op[+v]; h.sfx('up'); h.save(); h.close(); h.toast({ b: '💛 Ánima recordará tu bondad', v: '🔥 Ánima recordará tu valor', i: '🧠 Ánima recordará tu ingenio' }[o.m]); h.luego(); };
-    A.ruNov = function () { st(); var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([novelaTxt()], { type: 'text/plain' })); a.download = 'novela-' + S.name.replace(/\W+/g, '') + '.txt'; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500); };
+    A.ruNov = function () { st(); bajar('novela-' + S.name.replace(/[^\p{L}\p{N}]+/gu, '') + '.txt', novelaTxt(), 'text/plain'); };
     A.ruSalta = function () { var id = C.STORY[st().story.i].id; if (C.DEC[id] && S.dec[id] === undefined) { sk = 1; h.close(); h.open('ruDec', id); return; } if (!C.skipStep(S)) return; h.save(); h.close(); h.luego(); };
     if (typeof COOP !== 'undefined') COOP.usar(h, { cinta: cinta, b: b, compartir: compartir, copiar: copiar });
   }
   function empezar() { if (!st()) return; if (PAGO && !S.tod) { S.compras.completo = 1; C.unlockAll(S); H.save(); } act0 = 0; aplicar(); iniciarTienda(); web(); }
   function salta() { st(); if (!S.tod) return ''; var id = C.STORY[S.story.i].id; return id === 'ep' || id === 'c6' ? '' : '<div class="ruR">' + b('ruSalta', '', '⏭ Saltar esta misión', 'pap') + '</div>'; }
-  return { usar: usar, empezar: empezar, tic: tic, hud: hud, aplicar: aplicar, golpe: golpe, salta: salta, canal: CANAL, abierto: sinAnuncios, entregar: entregar, ad: AD, panel: { ruta: 'ruta', novela: 'novela', armario: 'armario', tiendaR: 'tiendaR', coop: 'coop' } };
+  return { bajar: bajar, usar: usar, empezar: empezar, tic: tic, hud: hud, aplicar: aplicar, golpe: golpe, salta: salta, canal: CANAL, abierto: sinAnuncios, entregar: entregar, ad: AD, panel: { ruta: 'ruta', novela: 'novela', armario: 'armario', tiendaR: 'tiendaR', coop: 'coop' } };
 })();

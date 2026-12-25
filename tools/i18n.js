@@ -7,7 +7,7 @@
 'use strict';
 const fs = require('fs'), path = require('path'), acorn = require('acorn'), walk = require('acorn-walk');
 const R = p => path.join(__dirname, '..', p);
-const FUENTES = ['src/core.js', 'src/game.js', 'src/ui.js', 'src/ruta.js', 'src/coop.js', 'src/mundo3d.js', 'src/3d/juego3d.js', 'src/3d/vida3d.js'], HTMLS = ['src/shell.html', 'src/3d/shell.html'];
+const FUENTES = ['src/core.js', 'src/game.js', 'src/ui.js', 'src/ruta.js', 'src/coop.js', 'src/mundo3d.js', 'src/3d/juego3d.js', 'src/3d/vida3d.js'], HTMLS = ['src/shell.html', 'src/3d/shell.html', 'src/oficial.html'];
 // Orden del selector. El español es la fuente y vive en la raíz; cada idioma nuevo es una línea aquí y un i18n/<código>.json.
 const NOMBRES = { es: 'Español', en: 'English', pt: 'Português', fr: 'Français', ru: 'Русский', ja: '日本語', zh: '简体中文' }, LANGS = Object.keys(NOMBRES).filter(l => l !== 'es');
 const LETRAS = /[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]{2}/;

@@ -2,6 +2,13 @@
 
 Formato: una entrada por sesión, la más reciente arriba. Máximo ~10 líneas: qué cambió, qué se probó, qué falta.
 
+## 2026-12-25 · v1.0.0 + Ánima 2.0.0 · el juego completo
+- Siete idiomas (2.288 frases cada uno), página oficial, programas de Windows, Mac y Linux (Electron), Android con compras y anuncios (Capacitor 9) y una sola publicación automática (`paquetes.yml`).
+- Roblox: torneo de 100 cupos con jugadores reales (`Sala.luau`) y vista superior.
+- En Android, exportar la partida y guardar la novela no descargaban nada: ahora abren «compartir o guardar».
+- Documentos nuevos: historia completa (con PDF), ganancias, lanzamiento y comunidad, plan de Roblox, guía para publicar y lista de productos.
+- Probado: ver RELEVO §0·1. Falta: Studio, compras reales en Play, iOS y abrir los programas en Windows y Mac reales.
+
 ## 2026-12-22 · v0.15.1 + Ánima 1.7.1 · el robot del 3D, en verde y en la CI (Claude B)
 - `bot3d` encontró dos fallos tras la 0.15.0: las viñetas de acto se abrían aunque la prueba silencia la historia (`QUIET`), y el robot pegaba al primer enemigo que veía (ahora puede ser el Gólem). Las viñetas y la pausa ya respetan `QUIET`, como en el 2D, y el robot elige un Eco.
 - `bot3d` comprueba además que las viñetas del acto se abren en Ánima (71 comprobaciones; Original 69; Ánima en inglés 71).

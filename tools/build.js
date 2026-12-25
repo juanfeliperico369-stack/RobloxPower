@@ -5,6 +5,8 @@
 'use strict';
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const ED = require('./editions'), I18N = require('./i18n');
+// BDP_SALIDA=carpeta arma en otra parte (los paquetes de Android y PC no pisan dist/, que es la web publicada).
+const SAL = process.env.BDP_SALIDA; if (SAL) for (const k in ED) ED[k].out = ED[k].out.replace(/^dist/, SAL);
 const R = p => path.join(__dirname, '..', p), rd = p => fs.readFileSync(R(p), 'utf8');
 const core0 = rd('src/core.js'), VER = (core0.match(/VERSION = '([^']+)'/) || [])[1];
 const sha = t => "'sha256-" + crypto.createHash('sha256').update(t, 'utf8').digest('base64') + "'";
@@ -15,7 +17,7 @@ const css = fonts(rd('src/style.css')) + '\n' + rd('src/ruta.css');
 const CANAL = process.env.BDP_CANAL || 'web', NEG = require('./negocio');
 if (['web', 'pc', 'android', 'ios', 'tienda'].indexOf(CANAL) < 0) throw new Error('BDP_CANAL desconocido: ' + CANAL);
 const APP = CANAL === 'android' || CANAL === 'ios';
-const neg = { precio: NEG.precio, propina: NEG.propina, precios: NEG.precios, donar: APP || CANAL === 'tienda' ? '' : NEG.donar, adsense: CANAL === 'web' ? NEG.adsense : '' };
+const neg = { precio: NEG.precio, propina: NEG.propina, precios: NEG.precios, espera: NEG.espera, donar: APP || CANAL === 'tienda' ? '' : NEG.donar, adsense: CANAL === 'web' ? NEG.adsense : '' };
 if (APP) neg.admob = { prueba: NEG.admob.prueba, [CANAL]: NEG.admob[CANAL] };
 const comun = () => T(rd('src/ruta.js')) + '\n' + T(rd('src/coop.js')) + '\n';
 // Idiomas: el español es la fuente; en/, pt/, fr/, ru/, ja/ y zh/ se traducen aquí, en el armado (tools/i18n.js). La partida es la misma.
@@ -72,18 +74,38 @@ function build3d(e, ver, lang, outRel) {
 }
 // Encabezados de seguridad para hostings que los soporten (Netlify/Cloudflare Pages). GitHub Pages los ignora; la CSP va también en <meta>.
 // Cada página lleva SU CSP (la del 2D bloquearía los scripts del 3D, y una regla /* se suma a las demás). El _headers de la raíz cubre también /anima/.
-const COMUN = '/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: no-referrer\n  X-Frame-Options: DENY\n  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), bluetooth=()\n  Cross-Origin-Opener-Policy: same-origin\n';
+const COMUN = '/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: no-referrer\n  X-Frame-Options: SAMEORIGIN\n  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), bluetooth=()\n  Cross-Origin-Opener-Policy: same-origin\n';
 function paginas(pre, c) {
-  const fa = "; frame-ancestors 'none'";
+  const fa = "; frame-ancestors 'self'";
   return [pre, pre + 'index.html'].map(u => u + '\n  Content-Security-Policy: ' + c.csp + fa + '\n').join('') +
     [pre + '3d/', pre + '3d/index.html'].map(u => u + '\n  Content-Security-Policy: ' + c.csp3d + fa + '\n').join('');
 }
 const CSPS = [];
+// Página oficial (dist/oficial/ y una carpeta por idioma): jugar, tiendas, descargas, donación y privacidad. Todo sale de tools/negocio.js.
+function oficial(lang) {
+  D = DIC[lang]; const es = lang === 'es', raiz = es ? '../' : '../../', js = rd('src/oficial.js'), url = ED.original.site + 'oficial/' + (es ? '' : lang + '/');
+  const csp = ["default-src 'none'", 'script-src ' + sha(js), "style-src 'unsafe-inline'", "img-src 'self'", 'font-src data:', "frame-src 'self'", "base-uri 'none'", "form-action 'none'", "object-src 'none'"].join('; ');
+  const li = (n, u) => '<li>' + n + (u ? '<a href="' + u + '">' + TT('Abrir') + '</a>' : '<span>' + TT('Próximamente') + '</span>') + '</li>', t = NEG.tiendas, g = lang === 'es' ? '' : lang + '/';
+  const baja = (e) => '<h3>' + e.name + '</h3><div class="fila" style="margin-bottom:28px">' + [['Windows', 'windows-x64.zip'], ['Mac · Apple Silicon', 'mac-arm64.zip'], ['Mac · Intel', 'mac-x64.zip'], ['Linux', 'linux-x64.tar.gz']].map(x => '<a class="b" href="' + NEG.descargas + '/download/' + e.apk + '-' + x[1] + '">' + x[0] + '</a>').join('') + '</div>';
+  const html = fonts(TH(rd('src/oficial.html').replace(/<template>.*<\/template>\n/, ''))).replace('<html lang="es">', '<html lang="' + lang + '">')
+    .replace('{{ALT}}', () => LANGS.map(l => '<link rel="alternate" hreflang="' + (l === 'zh' ? 'zh-Hans' : l) + '" href="' + ED.original.site + 'oficial/' + (l === 'es' ? '' : l + '/') + '">').join(''))
+    .replace('{{IDIOMAS}}', () => LANGS.map(l => '<option lang="' + l + '" value="' + (l === lang ? './' : (es ? '' : '../') + (l === 'es' ? '' : l + '/')) + '"' + (l === lang ? ' selected' : '') + '>' + I18N.NOMBRES[l] + '</option>').join(''))
+    .replace('{{TNORMAL}}', () => li('Google Play', t.play) + li('App Store', t.ios) + li('Roblox', t.roblox)).replace('{{TPAGO}}', () => li('Steam', t.steam) + li('Epic Games Store', t.epic) + li('Microsoft Store', t.microsoft) + li('Amazon', t.amazon))
+    .replace('{{DESCARGAS}}', () => baja(ED.original) + baja(ED.anima)).replace('{{DONAR}}', () => NEG.donar ? '<h3>' + TT('Apoyar al autor') + '</h3><p>' + TT('Si el juego te gustó, puedes donar lo que quieras. No da nada a cambio, solo las gracias.') + '</p><a class="b m" href="' + NEG.donar + '">' + TT('Donar') + '</a>' : '')
+    .split('{{PRECIO}}').join(NEG.precio).split('{{URL}}').join(url).split('{{JUEGO0}}').join(ED.original.site).split('{{JUEGO}}').join(raiz + g).split('{{ANIMA}}').join(raiz + 'anima/' + g).split('{{RAIZ}}').join(raiz).split('{{IMG}}').join((es ? '' : '../') + 'img/')
+    .replace('{{CSP}}', csp).replace('{{JS}}', () => js);
+  const out = R(ED.original.out + '/oficial/' + g); fs.mkdirSync(out, { recursive: true }); fs.writeFileSync(path.join(out, 'index.html'), html);
+  if (es) { fs.mkdirSync(path.join(out, 'img'), { recursive: true }); for (const f of fs.readdirSync(R('pwa/oficial'))) fs.copyFileSync(R('pwa/oficial/' + f), path.join(out, 'img', f)); }
+  OFI.push(['/oficial/' + g, csp]);
+}
+const OFI = [];
 const only = process.argv[2];
 for (const k of Object.keys(ED)) if (!only || only === k) for (const l of LANGS) build(ED[k], l);
+if (CANAL === 'web' && (!only || only === 'original')) { for (const l of LANGS) oficial(l); console.log('oficial/ · ' + LANGS.length + ' idiomas'); }
 // Cada carpeta lleva su _headers; el de la raíz cubre además todas las demás carpetas (otras ediciones e idiomas).
 for (const c of CSPS) {
   let h = COMUN + paginas('/', c);
   if (c.e.id === 'original' && c.lang === 'es') for (const o of CSPS) if (o !== c) h += paginas('/' + path.relative(R(c.out), R(o.out)).split(path.sep).join('/') + '/', o);
+  if (c.e.id === 'original' && c.lang === 'es') for (const o of OFI) h += [o[0], o[0] + 'index.html'].map(u => u + '\n  Content-Security-Policy: ' + o[1] + "; frame-ancestors 'none'\n").join('');
   fs.writeFileSync(path.join(R(c.out), '_headers'), h);
 }

@@ -6,6 +6,8 @@
 >
 > De otros juegos y cómics se toman **principios**, nunca imágenes, personajes ni recursos.
 
+> **1.0.0:** el estilo ahora **cambia**: cada acto imprime el mundo distinto (papel rojo, negro, dorado, azul, menta) y hay siete tintas para elegir. La página oficial usa las mismas reglas: un bloque de color por sección, trama de rayos y viñetas torcidas.
+
 ## 1. La idea en una frase
 **Un cómic de tinta que se mueve:**
 - papel cálido y tinta negra gruesa;

@@ -451,9 +451,8 @@ var MKEY = 'bdp.med' + (ED.save || '');
 function med(s) { try { var m = null; try { m = JSON.parse(localStorage.getItem(MKEY)); } catch (e) { } m = C.medNote(m, s, Date.now(), '2d'); localStorage.setItem(MKEY, JSON.stringify(m)); return m; } catch (e) { return null; } }
 function save() { if (!S) return; med(S); S.last = Date.now(); if (P && mode === 'world') S.hp = P.hp; try { localStorage.setItem(SKEY, C.serialize(S)); } catch (e) { } }
 function exportSave() {
-  save(); var d = new Date(), name = 'brazaletes-' + S.name.replace(/\W+/g, '') + '-' + d.getFullYear() + (d.getMonth() + 1) + d.getDate() + '.json';
-  var blob = new Blob([C.serialize(S)], { type: 'application/json' }), a = document.createElement('a');
-  a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  save(); var d = new Date(), name = 'brazaletes-' + S.name.replace(/[^\p{L}\p{N}]+/gu, '') + '-' + d.getFullYear() + (d.getMonth() + 1) + d.getDate() + '.json';
+  RU.bajar(name, C.serialize(S), 'application/json');
   toast('Partida exportada: ' + name, 'ok');
 }
 $('fileIn').addEventListener('change', function () {

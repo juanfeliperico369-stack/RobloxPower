@@ -1,6 +1,6 @@
 # RELEVO · estado del proyecto para quien continúe (persona o IA)
 
-**Fecha:** 2026-12-21 · **Rama de trabajo:** `claude/lucid-albattani-hnk0pk` (pendiente de unir a `main` con PR; ver §0) · **Versiones:** Original 0.14.0 · Ánima 1.6.0 · reglas 0.14.0.
+**Fecha:** 2026-12-25 · **Rama de trabajo:** `ccr-c09a962e-axs1lp` (unida a `main`) · **Versiones:** Original 1.0.0 · Ánima 2.0.0 · reglas 1.0.0.
 
 > **Plan vigente entre las IA:** `docs/PLAN-UNICO.md` (una fase por IA, partición de archivos, buzón en `docs/buzon/`). Historia, cosméticos y enganches: `docs/HISTORIA-VIVA.md`. Estilo: `docs/ESTILO.md`.
 
@@ -53,7 +53,32 @@
 - **F4 · Beta con jugadores:** medir retención 2D frente a 3D; idiomas EN/PT.
 - **F5 · Auditoría y lanzamiento:** prueba completa, tiendas, DNDA y SIC, campaña.
 
-## 0·0. Lo último (22-dic-2026) · v0.15.1 / Ánima 1.7.1, estabilizado (Claude B)
+## 0·1. Lo último (25-dic-2026) · Original 1.0.0 / Ánima 2.0.0 · el juego completo
+**Qué cambió:** el juego gratis con 100 niveles, un anuncio por nivel, armario de 74 piezas, 12 decisiones y novela, Acto V, juego en compañía, siete idiomas, página oficial, programas de escritorio, app de Android con compras y Roblox a la par.
+
+| Pedido del 24-dic | Estado |
+|---|---|
+| Gratis de verdad: todo se gana jugando, piezas sueltas, versión completa de 2,99 USD, donación | Completado |
+| Un anuncio por cada nivel (100 en total) | Completado (con anuncios de prueba hasta que el autor ponga su cuenta) |
+| Página oficial: tiendas, donación, juego y descargas | Completado (`dist/oficial/`; las tiendas dicen «Próximamente») |
+| Windows, Mac y Linux | Completado (Linux probado; Windows y Mac se arman, pero no se han abierto en un equipo real) |
+| Android con compras y anuncios (Capacitor 9) | Completado en código; falta probar compras reales en Play |
+| iOS | En proceso (preparado; necesita Mac y cuenta de Apple) |
+| Idiomas: español, inglés, portugués, francés, ruso, japonés y chino | Completado (siguen alemán, coreano, turco…; falta que los lea una persona nativa) |
+| Estética más ruda y cambiante | Completado (siete tintas, marcos y actos con color propio) |
+| Historia interactiva, procedural y con decisiones | Completado (`docs/HISTORIA-COMPLETA.md` y PDF) |
+| Campaña con amigos | Completado por internet y red local. Bluetooth, solo compartiendo la conexión del teléfono. Los enemigos no se comparten: sí las misiones, los retos y los saludos |
+| Roblox completo | En proceso (código completo; falta jugarlo en Studio). `docs/PLAN-ROBLOX.md` |
+| Simulación de ganancias, lanzamiento y comunidad | Completado (`docs/MERCADO-Y-LANZAMIENTO.md`) |
+| Publicar en tiendas | No completado (solo el autor: `docs/PUBLICAR.md`) |
+
+**Mapa rápido de lo nuevo:** `tools/negocio.js` (cuentas y precios) · `src/ruta.js` (niveles, anuncios, tienda, decisiones, novela, armario) · `src/coop.js` (compañía) · `src/oficial.html` (página) · `pc/main.js` y `tools/pc.js` (escritorio) · `tools/android.sh` (Android) · `tools/historia.js`, `tools/ganancias.js` y `tools/productos.js` (documentos) · `roblox/src/server/Sala.luau` (torneo con jugadores reales).
+
+**Reglas que no se rompen:** nada de lo que se vende da poder; `src/core.js` y `Reglas.luau` van juntos; cada frase nueva se traduce a los seis idiomas (`node tools/i18n.js --comprobar`); nunca se suben llaves ni paquetes del canal `tienda`.
+
+**Prompt para continuar:** «Lee docs/RELEVO.md §00 y §0·1. Responde en español, breve. Rama propia; pruebas: `node tools/check.js`, `node tools/i18n.js --comprobar`, `node tools/sim.js`, `sh tools/roblox-test.sh`. Sigue con lo que esté En proceso y con los fallos que reporte el autor.»
+
+## 0·0. Antes (22-dic-2026) · v0.15.1 / Ánima 1.7.1, estabilizado (Claude B)
 - **22-dic:** el robot del 3D (`bot3d`) corre ya en la CI con las dos ediciones; arreglados los dos fallos que encontró.
 - **En `main` y en línea:** todo lo de las dos IA. El 3D tiene ya todo lo del 2D, en español, inglés y portugués.
 - **Pruebas en verde:** check, i18n, sim, Luau 5669/5669, gemas y CI.

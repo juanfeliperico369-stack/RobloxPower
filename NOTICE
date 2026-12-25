@@ -8,7 +8,13 @@ Tipografías embebidas en el HTML (src/fonts/):
   https://github.com/rsms/inter/blob/master/LICENSE.txt
 
 Empaquetado Android (solo en el APK/AAB, se descarga al compilar):
-- Capacitor (@capacitor/core, @capacitor/cli, @capacitor/android) — © Ionic. Licencia MIT.
+- Capacitor (@capacitor/core, cli, android, filesystem, share) — © Ionic. Licencia MIT.
+- @capacitor-community/admob — MIT. Google Mobile Ads SDK y Google Play Billing — términos de Google.
+- @capgo/native-purchases — © Capgo. Mozilla Public License 2.0 (sin modificar).
+
+Programas de Windows, macOS y Linux:
+- Electron — © OpenJS Foundation y colaboradores. MIT. Incluye Chromium y sus avisos en LICENSES.chromium.html,
+  dentro de cada paquete. Se arma con @electron/packager — BSD-2-Clause.
 
 Herramientas de desarrollo (no se distribuyen con el juego):
 - acorn / acorn-walk — MIT. Playwright — Apache-2.0. Luau (luau-lang/luau) — MIT.

@@ -42,3 +42,4 @@ out/
 skills-lock.json
 .skill-lock.json
 .hallmark/
+build/

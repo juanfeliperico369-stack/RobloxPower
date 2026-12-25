@@ -2,12 +2,16 @@
 
 **RPG de acción estilo cómic y anime** para jugadores de 7 a 25 años: entrena en el Dojo, levanta tu negocio en Ciudad Forja, sobrevive a la Noche y conquista el **Torneo Mundial de 100**, donde perder cuesta poder pero nunca tus brazaletes. Hecho para Roblox, con una versión web que funciona **sin internet**.
 
-| Edición | Jugar en la web | 3D (beta) | Android |
-|---|---|---|---|
-| **Original** · v0.15.1 (la idea del autor) | https://juanfeliperico369-stack.github.io/RobloxPower/ | [/3d/](https://juanfeliperico369-stack.github.io/RobloxPower/3d/) | APK y AAB (ver abajo) |
-| **Ánima** · v1.7.1 (segunda versión mejorada) | https://juanfeliperico369-stack.github.io/RobloxPower/anima/ | [/anima/3d/](https://juanfeliperico369-stack.github.io/RobloxPower/anima/3d/) | APK y AAB (ver abajo) |
+**Página oficial:** https://juanfeliperico369-stack.github.io/RobloxPower/oficial/ (jugar, descargas para Windows, Mac y Linux, tiendas y privacidad)
 
-**Idiomas (0.14):** español, [English](https://juanfeliperico369-stack.github.io/RobloxPower/en/) y [Português](https://juanfeliperico369-stack.github.io/RobloxPower/pt/), también en Ánima ([/anima/en/](https://juanfeliperico369-stack.github.io/RobloxPower/anima/en/), [/anima/pt/](https://juanfeliperico369-stack.github.io/RobloxPower/anima/pt/)) y en 3D. La partida es la misma en los tres idiomas y el selector está en la portada y en Ajustes.
+| Edición | Jugar en 2D | Jugar en 3D |
+|---|---|---|
+| **Original** · v1.0.0 | https://juanfeliperico369-stack.github.io/RobloxPower/ | [/3d/](https://juanfeliperico369-stack.github.io/RobloxPower/3d/) |
+| **Ánima** · v2.0.0 (segunda edición) | https://juanfeliperico369-stack.github.io/RobloxPower/anima/ | [/anima/3d/](https://juanfeliperico369-stack.github.io/RobloxPower/anima/3d/) |
+
+**Idiomas:** español, [English](https://juanfeliperico369-stack.github.io/RobloxPower/en/), [Português](https://juanfeliperico369-stack.github.io/RobloxPower/pt/), [Français](https://juanfeliperico369-stack.github.io/RobloxPower/fr/), [Русский](https://juanfeliperico369-stack.github.io/RobloxPower/ru/), [日本語](https://juanfeliperico369-stack.github.io/RobloxPower/ja/) y [简体中文](https://juanfeliperico369-stack.github.io/RobloxPower/zh/), en las dos ediciones, en 2D y en 3D.
+
+**Gratis:** todo se gana jugando. En las apps hay un anuncio por nivel y una versión completa opcional de 2,99 USD.
 
 Las dos son el mismo juego (mismas reglas y mismo formato de partida) con distinta identidad y firma. Ánima suma dificultad ajustable, zonas que se abren con la historia, viñetas de cómic por acto y pausas saludables. Ver [`docs/SEGUNDA-VERSION.md`](docs/SEGUNDA-VERSION.md).
 
@@ -17,12 +21,15 @@ Las dos son el mismo juego (mismas reglas y mismo formato de partida) con distin
 
 ## Qué hay dentro
 - **8 zonas**: Plaza, Dojo, Forja, Tierras Rotas, Coliseo, Bosque de la Niebla, Huertos del Valle y Villa Serena.
-- **Historia en 4 actos y 2 finales**, 10 misiones secundarias, Códice de 7 fragmentos, 12 personajes.
+- **Historia en 5 actos con 12 decisiones, 2 finales y tu propia novela**, 10 misiones secundarias, Códice de 7 fragmentos, 12 personajes.
 - **7 elementos**, brazaletes por calidad y maestría, estilos marciales, ligas, clanes, eventos, logros, pesca, cocina, casa y mascotas.
-- **Ética:** sin cajas de botín pagadas, lo comprado no se pierde, chat seguro de frases fijas.
-- **Roblox:** el núcleo de reglas ya está traducido a Luau y verificado (3745 casos idénticos a la versión web) en [`roblox/`](roblox/), y el mundo 3D ya se construye allí con estilo propio.
+- **La Ruta:** 100 niveles, 5 temporadas y 74 piezas para vestirte. **En compañía:** hasta 4 personas, por internet o red local.
+- **Ética:** nada de lo que se vende da poder, sin cajas de botín pagadas, lo comprado no se pierde, chat seguro de frases fijas.
+- **Roblox:** el núcleo de reglas ya está traducido a Luau y verificado (7.148 casos idénticos a la versión web) en [`roblox/`](roblox/), y el mundo 3D ya se construye allí con estilo propio.
 
 ## Documentos
+[**La historia completa**](docs/HISTORIA-COMPLETA.md) ([PDF](docs/HISTORIA-COMPLETA.pdf)) · [**Negocio, lanzamiento y comunidad**](docs/MERCADO-Y-LANZAMIENTO.md) · [**Plan de Roblox**](docs/PLAN-ROBLOX.md) · [**Publicar paso a paso**](docs/PUBLICAR.md)
+
 [Plan único](docs/PLAN-UNICO.md) · [Historia viva](docs/HISTORIA-VIVA.md) · [Estilo](docs/ESTILO.md) · [Biblia del proyecto](docs/BIBLIA.md) · [3D y Roblox](docs/3D-Y-ROBLOX.md) ([PDF](docs/BIBLIA.pdf)) · [Guía técnica](docs/GUIA.md) · [Bitácora](docs/BITACORA.md) · [Relevo](docs/RELEVO.md) · [Mercado y lanzamiento](docs/MERCADO-Y-LANZAMIENTO.md) · [Derechos de autor](docs/DERECHOS-DE-AUTOR.md) · [Patentes](docs/PATENTES.md) · [Evidencia SHA-256](docs/EVIDENCIA.md) · [Seguridad](SECURITY.md)
 
 ## Desarrollo
