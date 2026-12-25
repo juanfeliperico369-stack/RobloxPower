@@ -27,7 +27,9 @@ async function run(b, i, port) {
   await step('crear', async () => {
     await p.click('#cvNew'); await p.fill('#crName', 'Bot' + (i + 1));
     await p.click('[data-o="' + origin + '"]'); await p.click('[data-e="' + el + '"]'); await p.click('[data-k="shirt"][data-i="' + (i % 8) + '"]');
-    await p.click('#crGo'); await sleep(400); await flush();
+    await p.click('#crGo'); await sleep(400);
+    await E(() => { const S = __bdp.S; S.niv.v = 100; __bdp.C.DECK.forEach(k => { S.dec[k] = 0; }); [2, 3, 4, 5, 6].forEach(n => { S.tips['acto' + n] = 1; }); }); /* niveles y decisiones: los prueba bot-ruta.js */
+    await flush();
   });
   await shot('bot-world.png');
   await step('mover y pelear', async () => {
@@ -100,7 +102,7 @@ async function run(b, i, port) {
         if (!document.querySelector('.cronfilm')) bad.push('sin anal'); document.querySelector('[data-a="cronOk"]').click();
       }
       __bdp.panel('menu', 'cron'); if (document.querySelectorAll('#ov .cronfilm').length < 2) bad.push('anales no se ven');
-      S.gemas += 200; __bdp.act('cosm', 'capa_tinta'); __bdp.act('vis', 'rastro:rastro_tinta'); __bdp.panel('menu', 'armario');
+      S.gemas += 200; __bdp.act('ruGem', 'capa_tinta'); __bdp.act('ruPon', 'rastro:rastro_tinta'); __bdp.panel('menu', 'armario');
       if (S.vis.capa !== 'capa_tinta') bad.push('capa no se pone'); __bdp.close();
       return { bad, an: S.cron.an.length };
     });

@@ -116,10 +116,11 @@
     2: { k: 'ACTO II', t: 'Fragmentos', f: [['🏟️', 'Tras tu primer torneo, algo cambió en el Coliseo.'], ['💎', 'Dax encontró una piedra que late como un corazón.'], ['🗿', 'El Gólem de Obsidiana guarda el resto del secreto.']] },
     3: { k: 'ACTO III', t: 'El precio del poder', f: [['🔮', 'Nima ve sombras donde otros solo ven luces.'], ['🎩', 'El Anfitrión colecciona algo más que trofeos.'], ['🏆', 'Para salvar Ánima tendrás que llegar a la cima.']] },
     4: { k: 'ACTO IV', t: 'Lo que no se olvida', f: [['🕯️', 'La final terminó, pero las luces robadas siguen perdidas.'], ['🌑', 'Vant espera solo en el Coliseo vacío.'], ['🤝', 'Perdonar no es olvidar: es decidir quién eres.']] },
-    5: { k: 'EPÍLOGO', t: 'Ánima libre', f: [['🎉', 'El Festival del Origen une a todo el pueblo.'], ['✨', 'Tu brazalete ya no mide lo que tienes, sino lo que haces.'], ['📖', 'La historia sigue. Tú también.']] }
+    5: { k: 'ACTO V', t: 'La centésima página', f: [['📖', 'Al Códice le falta una página. No la arrancaron: se borró sola.'], ['🌫️', 'Lo que estaba escrito ahí, la gente lo está olvidando.'], ['✒️', 'Alguien borra las historias. Alguien tiene que volver a contarlas.']] },
+    6: { k: 'EPÍLOGO', t: 'Ánima libre', f: [['🎉', 'El Festival del Origen une a todo el pueblo.'], ['✨', 'Tu brazalete ya no mide lo que tienes, sino lo que haces.'], ['📖', 'La historia sigue. Tú también.']] }
   };
   function actoCheck() {
-    if (ED.id !== 'anima' || VISITA) return true; if (busy() || TR || QUIET) return false; var a = C.STORY[S.story.i].act;
+    if (VISITA) return true; if (busy() || TR || QUIET) return false; var a = C.STORY[S.story.i].act;
     if (!ACTOS[a] || S.tips['acto' + a]) return true; S.tips['acto' + a] = 1; save(); openPan('acto', { n: a }); return true;
   }
   step = function (dt) {
@@ -188,7 +189,7 @@
   /* ---------- paneles nuevos: Logros, Códice, Amigos, Chat, las viñetas y la pausa (Clan y Ranking son de juego3d.js) ---------- */
   MENU.clan = MENU.logros = MENU.codice = MENU.rank = MENU.chat = 1;
   tabs = function (on) {
-    return '<div class="tabs">' + [['mision', 'Misión'], ['cron', 'Crónicas'], ['tablon', 'Tablón'], ['clan', 'Clan'], ['logros', 'Logros'], ['codice', 'Códice'], ['rank', 'Ranking'], ['armario', 'Armario'], ['tienda', 'Tienda'], ['amigos', 'Amigos'], ['chat', 'Chat']]
+    return '<div class="tabs">' + [['mision', 'Misión'], ['ruta', 'La Ruta'], ['novela', 'Novela'], ['coop', 'En compañía'], ['cron', 'Crónicas'], ['tablon', 'Tablón'], ['clan', 'Clan'], ['logros', 'Logros'], ['codice', 'Códice'], ['rank', 'Ranking'], ['armario', 'Armario'], ['tienda', 'Tienda'], ['amigos', 'Amigos'], ['chat', 'Chat']]
       .map(function (t) { return '<button data-a="tab" data-v="' + t[0] + '"' + (t[0] === on ? ' class="on"' : '') + '>' + t[1] + '</button>'; }).join('') + bt('close', '', 'Volver', 'red') + '</div>';
   };
   PANS.logros = function () {
@@ -273,7 +274,7 @@
     return h;
   };
   ACTS.party = function (v) { var bi = +v, on = S.party.indexOf(bi) < 0; if (C.setParty(S, bi, on)) { toast(on ? S.bots[bi].n + ' se une a tu grupo 🤝' : S.bots[bi].n + ' salió del grupo'); aliados(); gente(); save(); } renderPan(); };
-  ACTS.say = function (v) { closePan(); var t = C.CHAT[+v]; if (t) charla(t); };
+  ACTS.say = function (v) { closePan(); var t = C.CHAT[+v]; if (t) { charla(t); COOP.di(+v); } };
 
   /* ---------- arranque ---------- */
   if (S) { lugares(); gente(); aliados(); }

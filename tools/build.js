@@ -10,7 +10,14 @@ const core0 = rd('src/core.js'), VER = (core0.match(/VERSION = '([^']+)'/) || []
 const sha = t => "'sha256-" + crypto.createHash('sha256').update(t, 'utf8').digest('base64') + "'";
 const fonts = s => s.replace('{{FONT_TITULOS}}', fs.readFileSync(R('src/fonts/titulos.woff')).toString('base64'))
   .replace('{{FONT_CUERPO}}', fs.readFileSync(R('src/fonts/cuerpo.woff2')).toString('base64'));
-const css = fonts(rd('src/style.css'));
+const css = fonts(rd('src/style.css')) + '\n' + rd('src/ruta.css');
+// Canal de publicación (tools/negocio.js explica cada uno): web, pc, android, ios (gratis con anuncios) o tienda (Versión de Pago, todo desbloqueado).
+const CANAL = process.env.BDP_CANAL || 'web', NEG = require('./negocio');
+if (['web', 'pc', 'android', 'ios', 'tienda'].indexOf(CANAL) < 0) throw new Error('BDP_CANAL desconocido: ' + CANAL);
+const APP = CANAL === 'android' || CANAL === 'ios';
+const neg = { precio: NEG.precio, propina: NEG.propina, precios: NEG.precios, donar: APP || CANAL === 'tienda' ? '' : NEG.donar, adsense: CANAL === 'web' ? NEG.adsense : '' };
+if (APP) neg.admob = { prueba: NEG.admob.prueba, [CANAL]: NEG.admob[CANAL] };
+const comun = () => T(rd('src/ruta.js')) + '\n' + T(rd('src/coop.js')) + '\n';
 // Idiomas: el español es la fuente; en/ y pt/ se traducen aquí, en el armado (tools/i18n.js). La partida es la misma.
 const LANGS = ['es'].concat(I18N.LANGS), DIC = { es: null }; for (const l of I18N.LANGS) DIC[l] = I18N.dic(l);
 let core = core0, D = null;
@@ -20,12 +27,14 @@ function langLinks(lang) { const o = {}; for (const l of LANGS) o[l] = lang === 
 function build(e, lang) {
   lang = lang || 'es'; D = DIC[lang]; core = T(core0);
   const ver = e.ver || VER, outRel = e.out + (lang === 'es' ? '' : '/' + lang), out = R(outRel), site = e.site + (lang === 'es' ? '' : lang + '/');
-  const edition = { id: e.id, ver: ver, core: VER, name: e.name, short: e.short, save: e.saveSuffix, site: site, lang: lang, langs: langLinks(lang) };
+  const edition = { id: e.id, ver: ver, core: VER, name: e.name, short: e.short, save: e.saveSuffix, site: site, lang: lang, langs: langLinks(lang), canal: CANAL, neg: neg };
   const coreJs = '\n' + core + '\n';
-  const gameJs = "\n(function(){'use strict';\nvar ED = " + JSON.stringify(edition) + ";\n" + T(rd('src/game.js')) + '\n' + T(rd('src/ui.js')) + '\n})();\n';
+  const gameJs = "\n(function(){'use strict';\nvar ED = " + JSON.stringify(edition) + ";\n" + comun() + T(rd('src/game.js')) + '\n' + T(rd('src/ui.js')) + '\n})();\n';
   // CSP: solo se ejecutan los dos scripts propios (por hash). Sin red externa, sin objetos, sin <base>, sin formularios.
-  const csp = ["default-src 'none'", 'script-src ' + sha(coreJs) + ' ' + sha(gameJs), "style-src 'unsafe-inline'", "img-src 'self' data: blob:",
+  let csp = ["default-src 'none'", 'script-src ' + sha(coreJs) + ' ' + sha(gameJs), "style-src 'unsafe-inline'", "img-src 'self' data: blob:",
     'font-src data:', "connect-src 'self'", "manifest-src 'self'", "worker-src 'self'", "media-src 'self' data: blob:", "base-uri 'none'", "form-action 'none'", "object-src 'none'"].join('; ');
+  // Solo si el autor puso su cuenta de anuncios web: la CSP se abre a los servidores de Google (nada más cambia).
+  if (neg.adsense) csp = csp.replace("style-src", "'strict-dynamic' https:; style-src").replace("script-src ", "script-src 'unsafe-inline' ").replace("img-src 'self'", "img-src 'self' https:").replace("connect-src 'self'", "connect-src 'self' https:") + '; frame-src https:';
   const html = TH(rd('src/shell.html')).replace('<html lang="es">', '<html lang="' + lang + '">')
     .split('{{SITE}}').join(site).split('{{NAME}}').join(e.name).split('{{SHORT}}').join(e.short)
     .split('{{DESC}}').join(TT(e.desc)).split('{{OG}}').join(TT(e.og)).split('{{THEME}}').join(e.theme)
@@ -49,12 +58,12 @@ function build(e, lang) {
 }
 // Vista 3D (beta): mismo núcleo de reglas + mundo compartido (src/mundo3d.js) + motor WebGL propio. Sale en <edición>/3d/.
 function build3d(e, ver, lang, outRel) {
-  const edition = { id: e.id, ver: ver, core: VER, name: e.name, short: e.short, save: e.saveSuffix, lang: lang };
+  const edition = { id: e.id, ver: ver, core: VER, name: e.name, short: e.short, save: e.saveSuffix, site: e.site + (lang === 'es' ? '' : lang + '/'), lang: lang, canal: CANAL, neg: neg };
   const coreJs = '\n' + core + '\n', mundoJs = '\n' + T(rd('src/mundo3d.js')) + '\n';
-  const juegoJs = "\n(function(){'use strict';\nvar ED = " + JSON.stringify(edition) + ";\n" + T(rd('src/3d/juego3d.js')) + '\n' + T(rd('src/3d/vida3d.js')) + '\n})();\n';
+  const juegoJs = "\n(function(){'use strict';\nvar ED = " + JSON.stringify(edition) + ";\n" + comun() + T(rd('src/3d/juego3d.js')) + '\n' + T(rd('src/3d/vida3d.js')) + '\n})();\n';
   const csp = ["default-src 'none'", 'script-src ' + sha(coreJs) + ' ' + sha(mundoJs) + ' ' + sha(juegoJs), "style-src 'unsafe-inline'", "img-src 'self' data:",
-    "connect-src 'none'", "base-uri 'none'", "form-action 'none'", "object-src 'none'"].join('; ');
-  const html = TH(rd('src/3d/shell.html')).replace('<html lang="es">', '<html lang="' + lang + '">').split('{{NAME}}').join(e.name).replace('{{THEME}}', e.theme).replace('{{ACCENT}}', e.accent).replace('{{ED}}', e.id)
+    "font-src data:", "connect-src 'none'", "base-uri 'none'", "form-action 'none'", "object-src 'none'"].join('; ');
+  const html = TH(rd('src/3d/shell.html')).replace('{{FONT_TITULOS}}', () => fs.readFileSync(R('src/fonts/titulos.woff')).toString('base64')).replace('<html lang="es">', '<html lang="' + lang + '">').split('{{NAME}}').join(e.name).replace('{{THEME}}', e.theme).replace('{{ACCENT}}', e.accent).replace('{{ED}}', e.id).replace('{{RUTACSS}}', () => rd('src/ruta.css'))
     .replace('{{CSP}}', csp).replace('{{CORE}}', () => coreJs).replace('{{MUNDO}}', () => mundoJs).replace('{{JUEGO}}', () => juegoJs);
   const out = R(outRel + '/3d'); fs.mkdirSync(out, { recursive: true }); fs.writeFileSync(path.join(out, 'index.html'), html);
   console.log(path.relative(R('.'), path.join(out, 'index.html')), (html.length / 1024).toFixed(0) + ' KB · ' + e.name + ' 3D (beta)' + (lang === 'es' ? '' : ' · ' + lang));

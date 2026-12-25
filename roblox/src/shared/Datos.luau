@@ -1033,7 +1033,7 @@ return {
 			},
 			h = "Alcanza el nivel 100 de tu Ruta",
 			i = {{"nima", "La página volvió al Códice, pero sigue en blanco. Le toca a quien haya vivido cien."}},
-			e = {{"nima", "Cien páginas. Las leí todas. Ninguna habla de cuánto poder tenías."}, {"nima", "Todas hablan de lo que hiciste con él. Toma la pluma: la última es tuya."}}
+			e = {{"nima", "Queda escrito. Escucha… ¿Los oyes? Están contando tu historia en la Plaza."}, {"nadie", "Hoy ayudé a un niño a cargar agua. Creo que… me llamo Aurel."}, {"nar", "FIN DEL ACTO V · Un Códice nunca se termina. Se presta."}}
 		}, {
 			id = "ep",
 			act = 6,
@@ -2282,6 +2282,7 @@ return {
 			lv = 3,
 			h = "Maestra Ren se la da a quien vuelve al día siguiente. Nada más. Y nada menos.",
 			rbx = 99,
+			g = 30,
 			i = 24
 		}, {
 			id = "r_polvo",
@@ -2291,6 +2292,7 @@ return {
 			lv = 4,
 			h = "El polvo del camino que hiciste a pie, cuando nadie te conocía.",
 			rbx = 49,
+			g = 25,
 			i = 25
 		}, {
 			id = "k_tinta",
@@ -2300,6 +2302,7 @@ return {
 			lv = 5,
 			h = "Dicen que Ánima fue dibujada. Tus golpes dejan mancha.",
 			rbx = 49,
+			g = 25,
 			i = 26
 		}, {
 			id = "m_vendas",
@@ -2309,6 +2312,7 @@ return {
 			lv = 7,
 			h = "Un Eco se las quitó para verte mejor. Te las dejó de recuerdo.",
 			rbx = 99,
+			g = 30,
 			i = 27
 		}, {
 			id = "c_cumbre",
@@ -2318,6 +2322,7 @@ return {
 			lv = 9,
 			h = "La tejen en silencio los que suben la montaña del Dojo.",
 			rbx = 149,
+			g = 50,
 			i = 28
 		}, {
 			id = "t_negra",
@@ -2327,6 +2332,7 @@ return {
 			lv = 10,
 			h = "Así veía Ánima el primer cronista: en blanco, negro y dudas.",
 			rbx = 99,
+			g = 35,
 			i = 29
 		}, {
 			id = "a_calma",
@@ -2336,6 +2342,7 @@ return {
 			lv = 11,
 			h = "Inhala cuatro. Exhala cuatro. Un día empezó a verse.",
 			rbx = 99,
+			g = 35,
 			i = 30
 		}, {
 			id = "u_brasa",
@@ -2345,6 +2352,7 @@ return {
 			lv = 12,
 			h = "Don Tobías lo templó con el carbón de su primera fragua.",
 			rbx = 49,
+			g = 20,
 			i = 31
 		}, {
 			id = "g_paja",
@@ -2354,6 +2362,7 @@ return {
 			lv = 14,
 			h = "Abuela Rosa lo trenzó el verano en que volvieron las lluvias.",
 			rbx = 99,
+			g = 30,
 			i = 32
 		}, {
 			id = "k_brasa",
@@ -2363,6 +2372,7 @@ return {
 			lv = 16,
 			h = "Lo aprendiste en el yunque: el metal también se defiende.",
 			rbx = 49,
+			g = 25,
 			i = 33
 		}, {
 			id = "m_panuelo",
@@ -2372,6 +2382,7 @@ return {
 			lv = 18,
 			h = "Kira lo usaba cuando cruzó las Tierras Rotas con ocho años.",
 			rbx = 99,
+			g = 30,
 			i = 34
 		}, {
 			id = "t_papel",
@@ -2381,6 +2392,7 @@ return {
 			lv = 20,
 			h = "El color de los cuadernos que Pip guarda debajo de la cama.",
 			rbx = 99,
+			g = 35,
 			i = 35
 		}, {
 			id = "c_hollin",
@@ -2390,6 +2402,7 @@ return {
 			lv = 21,
 			h = "Nadie la lava. Cada mancha es un pedido entregado a tiempo.",
 			rbx = 149,
+			g = 50,
 			i = 36
 		}, {
 			id = "g_visera",
@@ -2399,6 +2412,7 @@ return {
 			lv = 23,
 			h = "Para mirar de frente lo que brilla demasiado.",
 			rbx = 99,
+			g = 30,
 			i = 37
 		}, {
 			id = "u_marea",
@@ -2408,6 +2422,7 @@ return {
 			lv = 25,
 			h = "La fuente de la Plaza lo dejó en la orilla una mañana.",
 			rbx = 49,
+			g = 20,
 			i = 38
 		}, {
 			id = "r_paginas",
@@ -2417,6 +2432,7 @@ return {
 			lv = 26,
 			h = "Páginas sueltas del Códice. Te siguen porque les caes bien.",
 			rbx = 49,
+			g = 25,
 			i = 39
 		}, {
 			id = "k_trueno",
@@ -2426,6 +2442,7 @@ return {
 			lv = 27,
 			h = "El primer trueno del año cayó en el Coliseo vacío. Tú estabas ahí.",
 			rbx = 49,
+			g = 25,
 			i = 40
 		}, {
 			id = "m_zorro",
@@ -2435,6 +2452,7 @@ return {
 			lv = 29,
 			h = "En el Bosque de la Niebla los zorros guían a quien no presume.",
 			rbx = 99,
+			g = 30,
 			i = 41
 		}, {
 			id = "t_azul",
@@ -2444,6 +2462,7 @@ return {
 			lv = 30,
 			h = "La primera edición del Códice salió azul por error. Fue la más querida.",
 			rbx = 99,
+			g = 35,
 			i = 42
 		}, {
 			id = "g_capucha",
@@ -2453,6 +2472,7 @@ return {
 			lv = 32,
 			h = "Te la prestó «hasta mañana». Ya no la va a pedir.",
 			rbx = 99,
+			g = 30,
 			i = 43
 		}, {
 			id = "a_furia",
@@ -2462,6 +2482,7 @@ return {
 			lv = 33,
 			h = "Sale cuando defiendes a alguien. Cuando no, se apaga sola.",
 			rbx = 99,
+			g = 35,
 			i = 44
 		}, {
 			id = "u_jade",
@@ -2471,6 +2492,7 @@ return {
 			lv = 35,
 			h = "Elio lo encontró creciendo en un árbol. No hace preguntas.",
 			rbx = 49,
+			g = 20,
 			i = 45
 		}, {
 			id = "c_rota",
@@ -2480,6 +2502,7 @@ return {
 			lv = 36,
 			h = "La de tu primer torneo. Remendada, pesa menos.",
 			rbx = 149,
+			g = 50,
 			i = 46
 		}, {
 			id = "k_petalo",
@@ -2489,6 +2512,7 @@ return {
 			lv = 38,
 			h = "Ren tiene un estilo que no enseña. Solo lo deja ver.",
 			rbx = 49,
+			g = 25,
 			i = 47
 		}, {
 			id = "g_orejas",
@@ -2498,6 +2522,7 @@ return {
 			lv = 41,
 			h = "El zorro del bosque insiste en que te quedan bien.",
 			rbx = 99,
+			g = 30,
 			i = 48
 		}, {
 			id = "t_neon",
@@ -2507,6 +2532,7 @@ return {
 			lv = 45,
 			h = "Así se ve la Plaza la noche del torneo, cuando nadie quiere irse a dormir.",
 			rbx = 99,
+			g = 35,
 			i = 49
 		}, {
 			id = "m_guardian",
@@ -2516,6 +2542,7 @@ return {
 			lv = 47,
 			h = "Los guardianes del Origen la usaban para dar miedo sin hacer daño.",
 			rbx = 99,
+			g = 30,
 			i = 50
 		}, {
 			id = "c_noche",
@@ -2525,6 +2552,7 @@ return {
 			lv = 49,
 			h = "Un retazo de la Noche del torneo. Ya no susurra.",
 			rbx = 149,
+			g = 50,
 			i = 51
 		}, {
 			id = "u_neon",
@@ -2534,6 +2562,7 @@ return {
 			lv = 50,
 			h = "La mitad del camino se celebra con ruido.",
 			rbx = 49,
+			g = 20,
 			i = 52
 		}, {
 			id = "g_cuernos",
@@ -2543,6 +2572,7 @@ return {
 			lv = 52,
 			h = "El Gólem los dejó caer. Le vuelven a crecer, no te preocupes.",
 			rbx = 99,
+			g = 30,
 			i = 53
 		}, {
 			id = "a_eco",
@@ -2552,6 +2582,7 @@ return {
 			lv = 54,
 			h = "Los Ecos que liberaste te acompañan un rato antes de descansar.",
 			rbx = 99,
+			g = 35,
 			i = 54
 		}, {
 			id = "k_vacio",
@@ -2561,6 +2592,7 @@ return {
 			lv = 55,
 			h = "Vant te enseñó cómo se hace. Tú decidiste para qué.",
 			rbx = 49,
+			g = 25,
 			i = 55
 		}, {
 			id = "m_luna",
@@ -2570,6 +2602,7 @@ return {
 			lv = 58,
 			h = "La otra mitad la tiene alguien que aún no conoces.",
 			rbx = 99,
+			g = 30,
 			i = 56
 		}, {
 			id = "t_riso",
@@ -2579,6 +2612,7 @@ return {
 			lv = 60,
 			h = "Los afiches del Festival del Origen se imprimen con dos tintas y mucho amor.",
 			rbx = 99,
+			g = 35,
 			i = 57
 		}, {
 			id = "g_farol",
@@ -2588,6 +2622,7 @@ return {
 			lv = 63,
 			h = "Elio lo encendió para buscar a un niño perdido. Lo encontró.",
 			rbx = 99,
+			g = 30,
 			i = 58
 		}, {
 			id = "u_luna",
@@ -2597,6 +2632,7 @@ return {
 			lv = 66,
 			h = "Solo se ve entero cuando dejas de mirar el marcador.",
 			rbx = 49,
+			g = 20,
 			i = 59
 		}, {
 			id = "c_capitana",
@@ -2606,6 +2642,7 @@ return {
 			lv = 68,
 			h = "Sol la regala una vez por generación. Esta vez no lo pensó mucho.",
 			rbx = 149,
+			g = 50,
 			i = 60
 		}, {
 			id = "r_luces",
@@ -2615,6 +2652,7 @@ return {
 			lv = 70,
 			h = "Las luces sin dueño ya saben a dónde ir. Algunas te eligieron a ti.",
 			rbx = 49,
+			g = 25,
 			i = 61
 		}, {
 			id = "m_visor",
@@ -2624,6 +2662,7 @@ return {
 			lv = 72,
 			h = "Dax lo construyó en su taller nuevo. Es el primero que firma.",
 			rbx = 99,
+			g = 30,
 			i = 62
 		}, {
 			id = "k_campana",
@@ -2633,6 +2672,7 @@ return {
 			lv = 74,
 			h = "La campana del Coliseo sonó sola la noche en que Vant dejó de llamarse Anfitrión.",
 			rbx = 49,
+			g = 25,
 			i = 63
 		}, {
 			id = "g_corona",
@@ -2642,6 +2682,7 @@ return {
 			lv = 77,
 			h = "La hicieron los aprendices de Dax. Vale más que la de verdad.",
 			rbx = 99,
+			g = 30,
 			i = 64
 		}, {
 			id = "t_acuarela",
@@ -2651,6 +2692,7 @@ return {
 			lv = 80,
 			h = "Nima pinta así los recuerdos que no quiere que duelan.",
 			rbx = 99,
+			g = 35,
 			i = 65
 		}, {
 			id = "u_origen",
@@ -2660,6 +2702,7 @@ return {
 			lv = 84,
 			h = "Hecho con lo que quedó del Brazalete del Origen.",
 			rbx = 49,
+			g = 20,
 			i = 66
 		}, {
 			id = "m_anfitrion",
@@ -2669,6 +2712,7 @@ return {
 			lv = 88,
 			h = "Vant te la dio en la mano. Dijo que ya no la necesita.",
 			rbx = 99,
+			g = 30,
 			i = 67
 		}, {
 			id = "a_libre",
@@ -2678,6 +2722,7 @@ return {
 			lv = 90,
 			h = "Cambia con tu brazalete, porque ya sabes que el poder no eres tú.",
 			rbx = 99,
+			g = 35,
 			i = 68
 		}, {
 			id = "k_origen",
@@ -2687,6 +2732,7 @@ return {
 			lv = 92,
 			h = "No suena fuerte. Suena cierto.",
 			rbx = 49,
+			g = 25,
 			i = 69
 		}, {
 			id = "r_origen",
@@ -2696,6 +2742,7 @@ return {
 			lv = 94,
 			h = "Por donde pasas, alguien recuerda algo bonito.",
 			rbx = 49,
+			g = 25,
 			i = 70
 		}, {
 			id = "g_halo",
@@ -2705,6 +2752,7 @@ return {
 			lv = 96,
 			h = "Nadie sabe quién lo puso ahí. Todos dicen que fue otro.",
 			rbx = 99,
+			g = 30,
 			i = 71
 		}, {
 			id = "c_origen",
@@ -2714,6 +2762,7 @@ return {
 			lv = 98,
 			h = "Tejida con un hilo de cada persona a la que ayudaste.",
 			rbx = 149,
+			g = 50,
 			i = 72
 		}, {
 			id = "t_eclipse",
@@ -2723,6 +2772,7 @@ return {
 			lv = 100,
 			h = "La última página, vista del otro lado.",
 			rbx = 99,
+			g = 35,
 			i = 73
 		}},
 	VISK = {"capa", "aura", "rastro", "gorro", "mascara", "golpe", "tinta", "marco"},
@@ -3053,7 +3103,7 @@ return {
 		},
 		e8 = {
 			w = "nima",
-			q = "La última página de tu historia. ¿Qué pones?",
+			q = "Cien páginas. Las leí todas. Ninguna habla de cuánto poder tenías: todas hablan de lo que hiciste con él. La última es tuya. ¿Qué pones?",
 			at = "",
 			en = "",
 			op = {{

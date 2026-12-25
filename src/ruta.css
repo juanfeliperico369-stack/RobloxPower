@@ -1,0 +1,46 @@
+/* La Ruta, tienda, decisiones, anuncios y compañía: mismas piezas en 2D y 3D (estilo «Tinta Viva») */
+.ru{--ru:var(--mus);color:#0b0b0f}
+.ru h2.ru{margin:0;font-family:var(--fd);text-transform:uppercase;font-weight:400;line-height:.88}
+#ov .sheet>.tabs:first-of-type{margin-right:46px}
+.ruT{position:relative;background:var(--ru,#e0262f);color:#fff;border:4px solid #0b0b0f;padding:10px 14px 14px;margin:0 0 12px;clip-path:polygon(0 0,100% 0,100% 86%,96% 100%,88% 89%,79% 99%,66% 88%,55% 100%,43% 90%,31% 99%,20% 88%,9% 100%,0 88%);overflow:hidden}
+.ruT:before{content:"";position:absolute;inset:-40%;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(0,0,0,.18) 0 4deg,transparent 4deg 11deg)}
+.ruT>*{position:relative}.ruT small{display:block;font-weight:900;letter-spacing:.26em;font-size:10px;text-transform:uppercase}
+.ruT b{display:block;font-family:var(--fd);font-weight:400;font-size:clamp(30px,9vw,50px);line-height:.9;text-transform:uppercase;text-shadow:3px 3px 0 #0b0b0f}
+.ruT i{font-family:Georgia,serif;font-size:14px}
+.ruG{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:7px;margin:8px 0 14px}
+.ruN{position:relative;min-height:70px;border:3px solid #0b0b0f;background:#cdbf9f;color:#0b0b0f;padding:3px 4px;text-align:center;font-size:10px;font-weight:800;line-height:1.1;overflow:hidden}
+.ruN u{display:block;text-decoration:none;font-family:var(--fd);font-weight:400;font-size:20px;line-height:1}
+.ruN em{display:block;font-style:normal;font-size:20px;line-height:1.25}
+.ruN.si{background:#f2e8d5;box-shadow:3px 3px 0 #0b0b0f}.ruN.ya{background:var(--ru);color:#fff;box-shadow:0 0 0 3px #fff,3px 3px 0 3px #0b0b0f}
+.ruN:not(.si):not(.ya) em{filter:grayscale(1) contrast(.6);opacity:.6}
+.ruN:nth-child(3n){transform:rotate(-1.2deg)}.ruN:nth-child(4n){transform:rotate(1deg)}
+.ruB{height:16px;border:3px solid #0b0b0f;background:#cdbf9f;position:relative;margin:8px 0;overflow:hidden}.ruB i{display:block;height:100%;background:repeating-linear-gradient(115deg,var(--ru) 0 10px,#0b0b0f 10px 12px)}
+.ruV{border:3px solid #0b0b0f;background:#f2e8d5 radial-gradient(#0b0b0f33 1px,transparent 1.4px) 0 0/7px 7px;color:#0b0b0f;padding:10px 12px;margin:8px 2px;font-size:14px;line-height:1.4;box-shadow:4px 4px 0 #0b0b0f}
+.ruV:nth-of-type(even){transform:rotate(.5deg)}.ruV:nth-of-type(odd){transform:rotate(-.4deg)}
+.ruV b{font-family:var(--fd);font-weight:400;font-size:19px;text-transform:uppercase;display:block;line-height:1;margin-bottom:3px}
+.ruV.osc{background:#0b0b0f;color:#f2e8d5;border-color:var(--ru)}.ruV .ruf{font-size:12px;font-style:italic;font-family:Georgia,serif;opacity:.85}
+.ruP{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:9px;margin:8px 0 14px}
+.ruC{border:3px solid #0b0b0f;background:#f2e8d5;color:#0b0b0f;padding:8px;display:flex;flex-direction:column;gap:4px;font-size:11.5px;line-height:1.3;position:relative}
+.ruC b{font-family:var(--fd);font-weight:400;font-size:17px;text-transform:uppercase;line-height:1}.ruC .btn{margin-top:auto;font-size:14px;min-height:40px;padding:4px 8px}
+.ruC .ruS{height:46px;border:3px solid #0b0b0f;display:flex;align-items:center;justify-content:center;font-size:25px}
+.ruC.on{box-shadow:0 0 0 3px var(--ru)}.ruC .ruK{position:absolute;right:-3px;top:-3px;background:#0b0b0f;color:#fff;font-weight:900;font-size:10px;padding:2px 5px}
+.ruO{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:4px solid #0b0b0f;padding:12px 10px;margin:9px 0;font-weight:800;font-size:15.5px;line-height:1.25;color:#fff;background:#0f5c66;box-shadow:5px 5px 0 #0b0b0f;min-height:56px}
+.ruO.v{background:#8a1219}.ruO.i{background:#2a2060}.ruO span{font-size:25px}
+.ruO:nth-of-type(odd){clip-path:polygon(0 4%,99% 0,100% 95%,1% 100%)}.ruO:nth-of-type(even){clip-path:polygon(1% 0,100% 5%,98% 100%,0 96%)}
+.ruX{font-family:var(--fd);font-size:clamp(70px,24vw,150px);line-height:.75;color:#fff;-webkit-text-stroke:4px #0b0b0f;text-shadow:7px 7px 0 #0b0b0f;transform:rotate(-5deg);margin:14px 0 8px;animation:ruX .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes ruX{from{transform:rotate(18deg) scale(2.6);opacity:0}}
+.ruR{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.ruTa{width:100%;min-height:74px;border:3px solid #0b0b0f;padding:8px;font:12px ui-monospace,Consolas,monospace;background:#fff;color:#0b0b0f;-webkit-user-select:text;user-select:text;resize:vertical}
+.ruAd{min-height:min(62vh,430px);display:flex;flex-direction:column;justify-content:center;text-align:center;align-items:center;gap:10px}
+.calm .ruX{animation:none}.calm .ruT:before{display:none}
+#nivB{pointer-events:auto;position:relative;border:3px solid #0b0b0f;background:#0b0b0f;color:#fff;font-family:var(--fd);font-size:15px;min-width:58px;min-height:38px;padding:2px 7px 6px;box-shadow:3px 3px 0 #0b0b0f;overflow:hidden;text-transform:uppercase}
+#nivB i{position:absolute;left:0;bottom:0;height:5px;background:var(--ruN,#e0262f)}
+/* tintas: cada edición del cómic cambia cómo se imprime TODO el mundo */
+.tinta-t_negra #cv{filter:grayscale(1) contrast(1.35)}.tinta-t_papel #cv{filter:sepia(.75) contrast(1.05) brightness(1.03)}.tinta-t_azul #cv{filter:grayscale(1) sepia(1) hue-rotate(170deg) saturate(2.6) contrast(1.1)}
+.tinta-t_neon #cv{filter:saturate(2.1) contrast(1.22) brightness(.95)}.tinta-t_riso #cv{filter:grayscale(.75) sepia(.55) hue-rotate(-42deg) saturate(3) contrast(1.15)}.tinta-t_acuarela #cv{filter:saturate(.72) brightness(1.14) contrast(.88)}.tinta-t_eclipse #cv{filter:invert(1) hue-rotate(180deg) contrast(1.1)}
+/* cada acto cambia el papel: puntos → rayado → cruzado → lluvia → hoja gastada */
+.acto-2{--dots:repeating-linear-gradient(115deg,rgba(0,0,0,.2) 0 1px,transparent 1px 7px)}.acto-3{--dots:repeating-conic-gradient(rgba(0,0,0,.13) 0 25%,transparent 0 50%) 0 0/6px 6px}
+.acto-4{--dots:repeating-linear-gradient(98deg,rgba(15,60,110,.24) 0 2px,transparent 2px 11px)}.acto-5{--dots:radial-gradient(circle,rgba(0,0,0,.26) 1px,transparent 1.5px) 0 0/5px 5px}
+.acto-2 .sheet,.acto-2 .pc{box-shadow:8px 8px 0 #a42cff}.acto-3 .sheet,.acto-3 .pc{box-shadow:8px 8px 0 #f0b429}.acto-4 .sheet,.acto-4 .pc{box-shadow:8px 8px 0 #39c8ff}.acto-5 .sheet,.acto-5 .pc{box-shadow:8px 8px 0 #2dffb3}
+body[data-marco] .sheet,body[data-marco] .pc,body[data-marco] #quest,body[data-marco] #qc{border-color:var(--marco)}
+body[data-marco] .panel,body[data-marco] .dp{border-color:var(--marco);outline:3px solid #0b0b0f}

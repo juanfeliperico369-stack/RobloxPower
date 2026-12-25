@@ -228,7 +228,7 @@ var STORY = [
     e: [['nadie', 'No… no puedes ganarme. Nadie puede ganarle a nadie.'], ['nar', 'Le tiendes la página vacía. Él la mira mucho rato. Le tiemblan las manos.'], ['nadie', '¿Y si no me acuerdo de cómo me llamaba?'], ['nar', 'Entonces empieza por lo que hiciste hoy. Los nombres vienen después.']] },
   { id: 'e8', act: 5, t: 'La centésima página', o: { k: 'nivel', n: 100 }, r: { gemas: 100 }, h: 'Alcanza el nivel 100 de tu Ruta',
     i: [['nima', 'La página volvió al Códice, pero sigue en blanco. Le toca a quien haya vivido cien.']],
-    e: [['nima', 'Cien páginas. Las leí todas. Ninguna habla de cuánto poder tenías.'], ['nima', 'Todas hablan de lo que hiciste con él. Toma la pluma: la última es tuya.']] },
+    e: [['nima', 'Queda escrito. Escucha… ¿Los oyes? Están contando tu historia en la Plaza.'], ['nadie', 'Hoy ayudé a un niño a cargar agua. Creo que… me llamo Aurel.'], ['nar', 'FIN DEL ACTO V · Un Códice nunca se termina. Se presta.']] },
   { id: 'ep', act: 6, t: 'Epílogo: Ánima libre', o: { k: 'none' }, r: {}, h: 'Juego libre: sigue mejorando, el torneo continúa' }
 ];
 var STI = {}; STORY.forEach(function (s, i) { STI[s.id] = i; });
@@ -993,6 +993,7 @@ var HILOS = [
 var HILOI = {}; HILOS.forEach(function (h, i) { HILOI[h.id] = h; h.i = i; });
 var RBX = { rastro: 49, golpe: 49, marco: 49, aura: 99, gorro: 99, mascara: 99, tinta: 99, capa: 149 }; /* Robux por tipo */
 /* cosméticos: nunca dan poder. Todos se ganan jugando; en Roblox, además, se pueden comprar (rbx = Robux sugeridos) */
+var GEM = { rastro: 25, golpe: 25, marco: 20, aura: 35, gorro: 30, mascara: 30, tinta: 35, capa: 50 };
 var COSM = [
   { id: 'aura', cat: 'aura', n: 'Aura de Tinta', c: '', g: 40, rbx: 99 }, { id: 'capa', cat: 'capa', n: 'Capa del Eclipse', c: '#a42cff', g: 60, rbx: 149 },
   { id: 'capa_tinta', cat: 'capa', n: 'Capa de Tinta Roja', c: '#e0262f', g: 120, rbx: 149 }, { id: 'rastro_tinta', cat: 'rastro', n: 'Rastro de Tinta', c: '#0b0b0f', g: 30, rbx: 49 },
@@ -1051,7 +1052,7 @@ TEMPS.forEach(function (t) { ['rastro', 'aura', 'capa'].forEach(function (cat, k
   ['g_halo', 'gorro', 'Halo del Origen', '#fff1a8', 96, 'Nadie sabe quién lo puso ahí. Todos dicen que fue otro.'],
   ['c_origen', 'capa', 'Capa del Origen', '#ffffff', 98, 'Tejida con un hilo de cada persona a la que ayudaste.'],
   ['t_eclipse', 'tinta', 'Eclipse', '', 100, 'La última página, vista del otro lado.']
-].forEach(function (x) { COSM.push({ id: x[0], cat: x[1], n: x[2], c: x[3], lv: x[4], h: x[5], rbx: RBX[x[1]] }); });
+].forEach(function (x) { COSM.push({ id: x[0], cat: x[1], n: x[2], c: x[3], lv: x[4], h: x[5], rbx: RBX[x[1]], g: GEM[x[1]] }); });
 var COSMI = {}; COSM.forEach(function (c, i) { COSMI[c.id] = c; c.i = i; });
 var VISK = ['capa', 'aura', 'rastro', 'gorro', 'mascara', 'golpe', 'tinta', 'marco'];
 function cosmOwned(s, id) { var c = COSMI[id]; return !!(c && (s.tod || s.cos[id] || (c.ach && s.ach[c.ach]) || (c.lv && s.niv.l >= c.lv))); }
@@ -1239,7 +1240,7 @@ var DEC = {
     { t: 'El nombre de alguien a quien quieres', m: 'b', a: 'escribió en la página el nombre de alguien a quien quiere', e: 'Escribiste un nombre que no era el tuyo. Contra eso, él no sabe pelear.', w: 'vant' },
     { t: 'El tuyo, bien grande', m: 'v', a: 'escribió su propio nombre bien grande en la página', e: 'Pusiste tu nombre en la página. Va a venir directo hacia ti. Eso querías, ¿no?', w: 'vant' },
     { t: 'Nada. Falta la pregunta', m: 'i', a: 'dejó la página en blanco hasta tener la pregunta', e: 'No escribiste nada. Él tampoco escribió nunca. Quizá seas quien mejor lo entienda.', w: 'vant' }] },
-  e8: { w: 'nima', q: 'La última página de tu historia. ¿Qué pones?', at: '', en: '', op: [
+  e8: { w: 'nima', q: 'Cien páginas. Las leí todas. Ninguna habla de cuánto poder tenías: todas hablan de lo que hiciste con él. La última es tuya. ¿Qué pones?', at: '', en: '', op: [
     { t: 'Dejarla en blanco para quien venga después', m: 'b', a: 'dejó la última página en blanco para quien viniera después', e: '' },
     { t: 'Firmarla con tu nombre', m: 'v', a: 'firmó la última página con su nombre', e: '' },
     { t: 'Escribir una pregunta', m: 'i', a: 'escribió una pregunta en la última página: «¿y tú, qué harías?»', e: '' }] }
@@ -1332,7 +1333,7 @@ var API = {
   FURN: FURN, FURNI: FURNI, comfort: comfort, furnBuy: furnBuy, setLook: setLook, PETS: PETS, PETI: PETI, petOwned: petOwned, setPet: setPet, STYLES: STYLES, styleBuy: styleBuy, styleSet: styleSet,
   MED: MED, medNote: medNote, medCode: medCode,
   NIVMAX: NIVMAX, SEAS: SEAS, XPT: XPT, XPE: XPE, RBX: RBX, nivNeed: nivNeed, nivPrem: nivPrem, nivCosm: nivCosm, seasOf: seasOf, xpAdd: xpAdd, titles: titles, titleSet: titleSet, unlockAll: unlockAll, skipStep: skipStep, pr: pr,
-  DEC: DEC, DECK: DECK, decPend: decPend, decide: decide, cleanDec: cleanDec, novela: novela, RETOS: RETOS, retoMatch: retoMatch, retoPrem: retoPrem, onEv: null
+  DEC: DEC, DECK: DECK, decPend: decPend, decide: decide, cleanDec: cleanDec, novela: novela, RETOS: RETOS, retoMatch: retoMatch, match: match, retoPrem: retoPrem, onEv: null
 };
 root.BDP = API;
 if (typeof module !== 'undefined' && module.exports) module.exports = API;

@@ -1279,6 +1279,7 @@ function Reglas.novela(s)
 	return out
 end
 --- retos en compañía: en Roblox la meta se reparte entre quienes estén en el servidor
+Reglas.match = match
 function Reglas.retoMatch(i, t, d) local r = D.RETOS[i + 1]; return (r ~= nil and match(r, t, d)) and true or false end
 function Reglas.retoPrem(s, i)
 	if not D.RETOS[i + 1] then return false end

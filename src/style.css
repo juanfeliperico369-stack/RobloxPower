@@ -40,6 +40,7 @@ input{font:inherit}
 .chip i{font-style:normal;font-size:12px;margin-right:2px}
 .chip.pw{background:var(--red);color:var(--wht)}
 #bMenu,#bChat{pointer-events:auto;width:42px;height:38px;background:var(--ink);border:3px solid var(--pap);font-size:19px;color:var(--pap);box-shadow:var(--sh);flex:none}
+.brow{display:flex;gap:8px;align-items:center}
 .bars{display:grid;gap:3px;width:min(46vw,210px)}
 .bar{height:11px;border:2px solid var(--ink);background:#2a2530;position:relative;box-shadow:2px 2px 0 var(--ink)}
 .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--red);transition:width .12s}
@@ -119,7 +120,7 @@ body.calm .cronfilm{transform:none}
 .tag{display:inline-block;border:2px solid currentColor;padding:0 5px;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
 /* ---------- diálogo cómic ---------- */
 #dlg{position:fixed;left:0;right:0;bottom:0;z-index:45;padding:0 10px calc(10px + var(--sab));display:flex;justify-content:center}
-.panel{width:min(100%,640px);background:var(--pap) var(--dots);color:var(--ink);border:4px solid var(--ink);box-shadow:6px 6px 0 var(--red);display:flex;gap:10px;padding:10px;position:relative;min-height:120px}
+.panel{clip-path:polygon(0 0,100% 0,100% 97%,60% 97%,58% 100%,55% 97%,0 97%);padding-bottom:16px!important;width:min(100%,640px);background:var(--pap) var(--dots);color:var(--ink);border:4px solid var(--ink);box-shadow:6px 6px 0 var(--red);display:flex;gap:10px;padding:10px;position:relative;min-height:120px}
 .panel canvas{flex:none;width:84px;height:100px;border:3px solid var(--ink);background:var(--tea)}
 .panel .who{font-family:var(--fd);font-size:22px;text-transform:uppercase;line-height:1}
 .panel .say{font-size:15.5px;line-height:1.4;margin-top:4px;min-height:44px}
@@ -161,8 +162,10 @@ body.calm .cronfilm{transform:none}
 #toast div{background:var(--pap);color:var(--ink);border:3px solid var(--ink);box-shadow:var(--sh);padding:7px 12px;font-size:14px;font-weight:700;animation:tin .25s ease-out;text-align:center}
 #toast div.bad{background:var(--red);color:var(--wht)}#toast div.ok{background:var(--grn)}#toast div.gold{background:var(--mus)}
 @keyframes tin{from{transform:translateY(10px) scale(.9);opacity:0}}
-#fade{position:fixed;inset:0;background:#000;z-index:80;pointer-events:none;opacity:0;transition:opacity .28s}
-#fade.on{opacity:1}
+/* el cambio de zona es una mancha de tinta que cruza la página */
+#fade{position:fixed;inset:0;background:#000;z-index:80;pointer-events:none;clip-path:polygon(0 0,0 0,-22% 25%,-8% 50%,-26% 75%,-10% 100%,0 100%);transition:clip-path .28s}
+#fade.on{clip-path:polygon(0 0,130% 0,108% 25%,122% 50%,104% 75%,120% 100%,0 100%)}
+#fade.fl{clip-path:none;opacity:0;transition:opacity .28s}#fade.fl.on{opacity:1}
 .res-big{font-family:var(--fd);font-size:clamp(80px,26vw,160px);line-height:.8;color:var(--mus);-webkit-text-stroke:3px var(--ink);text-shadow:6px 6px 0 var(--red)}
 .loss{font-family:var(--fd);font-size:clamp(30px,9vw,54px);color:var(--red);text-transform:uppercase;line-height:.9}
 table.tb{width:100%;border-collapse:collapse;font-size:13px}

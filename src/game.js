@@ -89,11 +89,14 @@ var NPCL = {
   sol: { skin: '#e0ac69', shirt: '#f0b429', pants: '#0f5c66', hair: '#e0262f', cape: '#e0262f', scarf: '#0f5c66' },
   elio: { skin: '#c68642', shirt: '#25693b', pants: '#43372c', hair: '#5a3825', cap: '#3f9a5a', scarf: '#f0b429' },
   rosa: { skin: '#f5d0a9', shirt: '#ff8fb8', pants: '#7a4a2a', hair: '#f2e8d5', bun: 1, robe: 1 },
+  nadie: { skin: '#c9d2dc', shirt: '#e9eef4', pants: '#aab4c0', hair: '#f4f7fa', cape: '#d6dee9', hood: '#d6dee9', sc: 1.1 },
   nar: { skin: '#f2e8d5', shirt: '#0b0b0f', pants: '#0b0b0f', hair: '#0b0b0f' }
 };
 function playerLook() {
-  return { skin: C.LOOK.skin[S.look.skin], shirt: C.LOOK.shirt[S.look.shirt], pants: S.look.shirt === 7 ? '#33333d' : '#1b1b22', hair: C.LOOK.hair[S.look.hair], cape: visC('capa') };
+  return { skin: C.LOOK.skin[S.look.skin], shirt: C.LOOK.shirt[S.look.shirt], pants: S.look.shirt === 7 ? '#33333d' : '#1b1b22', hair: C.LOOK.hair[S.look.hair], cape: visC('capa'), gorro: S.vis.gorro, gc: visC('gorro'), masc: S.vis.mascara, mc: visC('mascara') };
 }
+function colDe(q, cat) { var c = C.COSMI[q.v[cat]]; return c ? c.c || C.EL[q.el].c : 0; }
+function amigoLook(q) { return { skin: C.LOOK.skin[q.l[0]], shirt: C.LOOK.shirt[q.l[1]], pants: '#1b1b22', hair: C.LOOK.hair[q.l[2]], cape: colDe(q, 'capa'), gorro: q.v.gorro, gc: colDe(q, 'gorro'), masc: q.v.mascara, mc: colDe(q, 'mascara') }; }
 function visC(cat) { var c = C.visColor(S, cat); return c === 'el' ? brzColor() : c || 0; }
 function auraC() { return visC('aura'); }
 function botLook(h) { return { skin: C.LOOK.skin[h % 5], shirt: hsl(h, 70, 50), pants: hsl((h + 180) % 360, 25, 22), hair: C.LOOK.hair[h % 6], cap: h % 4 === 0 ? hsl((h + 90) % 360, 70, 45) : 0 }; }
@@ -284,6 +287,7 @@ function drawMini() {
   var ox = (c.width - mw * k) / 2, oy = (c.height - mh * k) / 2; g.imageSmoothingEnabled = false; g.drawImage(MAP.mini, ox, oy, mw * k, mh * k);
   var pt = function (x, y, col, r) { g.fillStyle = col; g.fillRect(ox + x / T * 3 * k - r, oy + y / T * 3 * k - r, r * 2, r * 2); };
   MAP.portals.forEach(function (p) { pt(p.x, p.y, '#a42cff', 3); });
+  if (mode === 'world') COOP.cerca(MAP.id, 2).forEach(function (q) { list.push({ k: 'coop', x: q.dib.x, y: q.dib.y, q: q, bub: q.bub }); });
   MAP.npcs.forEach(function (n) { if (!n.when || n.when()) pt(n.x, n.y, '#f0b429', 2.5); });
   if (mode === 'world') ents.forEach(function (e) { if (e.k === 'foe' && !e.dead) pt(e.x, e.y, e.boss ? '#ff2fb3' : '#e0262f', e.boss ? 3 : 1.5); else if (e.k === 'ally') pt(e.x, e.y, '#2dffb3', 2); });
   var ob = objTarget(); if (ob && Math.sin(time * 8) > 0) pt(ob.x, ob.y + 40, '#ffffff', 3.5);
@@ -337,9 +341,36 @@ function drawAvatar(g, x, y, L, o) {
     g.fillRect(-2, -33, 4, 1.5);
     if (L.beard) rr(g, -6, -34, 12, 6, ha);
   } else if (side) { g.fillStyle = INK; g.fillRect(3, -39, 2.5, 4); if (L.beard) rr(g, 0, -34, 7, 6, ha); }
+  if (L.masc) drawMask(g, L, d, side, hw, sk);
+  if (L.gorro) drawHat(g, L, d, side, hw);
   if (L.cape && d === 1) { g.fillStyle = L.cape; g.beginPath(); g.moveTo(-9, -29); g.lineTo(9, -29); g.lineTo(12, -3); g.lineTo(-12, -3); g.closePath(); g.fill(); g.stroke(); }
   if (o.flash > 0) { g.globalAlpha = Math.min(1, o.flash * 6); g.fillStyle = '#fff'; g.fillRect(-12, -48, 24, 48); g.globalAlpha = 1; }
   g.restore();
+}
+/* sombreros y máscaras de la Ruta: originales, dibujados con el mismo trazo de tinta */
+function pol(g, c, p) { g.fillStyle = c; g.beginPath(); g.moveTo(p[0], p[1]); for (var i = 2; i < p.length; i += 2) g.lineTo(p[i], p[i + 1]); g.closePath(); g.fill(); g.stroke(); }
+function drawHat(g, L, d, side, hw) {
+  var c = L.gc, k = L.gorro, h = hw / 2;
+  if (k === 'g_cinta') { rr(g, -h - 1, -43, hw + 2, 4, c); if (d !== 0) pol(g, c, [-h, -42, -h - 9, -39, -h - 7, -35, -h, -39]); }
+  else if (k === 'g_paja') { g.fillStyle = c; g.beginPath(); g.ellipse(0, -45, 18, 5, 0, 0, TAU); g.fill(); g.stroke(); pol(g, c, [-9, -46, -5, -55, 5, -55, 9, -46]); rr(g, -8, -48, 16, 3, '#8a1219'); }
+  else if (k === 'g_visera') { rr(g, -h - 1, -49, hw + 2, 5, '#5a3825'); if (d !== 1) { g.globalAlpha = .75; rr(g, side ? -1 : -h, -44, side ? h + 3 : hw, 7, c); g.globalAlpha = 1; } }
+  else if (k === 'g_capucha') { pol(g, c, [-h - 3, -33, -h - 3, -46, -3, -54, 4, -54, h + 3, -46, h + 3, -33, h, -33, h, -44, -h, -44, -h, -33]); if (d === 1) rr(g, -h - 2, -47, hw + 4, 17, c); }
+  else if (k === 'g_orejas') { pol(g, c, [-h, -46, -h + 1, -57, -1, -47]); pol(g, c, [h, -46, h - 1, -57, 1, -47]); g.fillStyle = '#f2e8d5'; g.fillRect(-h + 2, -51, 2, 3); g.fillRect(h - 4, -51, 2, 3); }
+  else if (k === 'g_cuernos') { pol(g, c, [-h + 1, -46, -h - 6, -52, -h - 4, -60, -h, -53, -h + 5, -47]); pol(g, c, [h - 1, -46, h + 6, -52, h + 4, -60, h, -53, h - 5, -47]); }
+  else if (k === 'g_farol') { pol(g, '#33333d', [-h - 1, -44, -h, -52, h, -52, h + 1, -44]); if (d !== 1) { g.fillStyle = c; g.beginPath(); g.arc(side ? 4 : 0, -49, 4, 0, TAU); g.fill(); g.stroke(); g.globalAlpha = .25; g.beginPath(); g.arc(side ? 4 : 0, -49, 13, 0, TAU); g.fill(); g.globalAlpha = 1; } }
+  else if (k === 'g_corona') { pol(g, c, [-h, -46, -h, -56, -h + 4, -50, 0, -58, h - 4, -50, h, -56, h, -46]); g.fillStyle = '#e0262f'; g.fillRect(-1.5, -51, 3, 3); }
+  else if (k === 'g_halo') { g.save(); g.strokeStyle = INK; g.lineWidth = 6; g.beginPath(); g.ellipse(0, -57 + Math.sin(time * 3) * 1.5, 11, 4, 0, 0, TAU); g.stroke(); g.strokeStyle = c; g.lineWidth = 3; g.stroke(); g.restore(); }
+}
+function drawMask(g, L, d, side, hw, sk) {
+  if (d === 1) return; var c = L.mc, k = L.masc, x = side ? -1 : -hw / 2, w = side ? hw / 2 + 1 : hw;
+  if (k === 'm_vendas') { rr(g, x, -41, w, 3, c); rr(g, x, -35, w, 3, c); g.fillStyle = c; g.fillRect(x + 1, -38, w - 2, 2); }
+  else if (k === 'm_panuelo') { rr(g, x, -36, w, 7, c); if (side) pol(g, c, [-hw / 2, -35, -hw / 2 - 7, -31, -hw / 2, -31]); }
+  else if (k === 'm_zorro') { pol(g, c, side ? [0, -43, 8, -42, 11, -34, 3, -31, 0, -34] : [-8, -43, 8, -43, 7, -36, 0, -30, -7, -36]); g.fillStyle = '#f2e8d5'; g.fillRect(side ? 6 : -2, -34, 4, 3); }
+  else if (k === 'm_guardian') { rr(g, x, -44, w, 14, c); g.fillStyle = '#f2e8d5'; g.fillRect(side ? 2 : -4, -32, 2, 4); g.fillRect(side ? 5 : 2, -32, 2, 4); }
+  else if (k === 'm_luna') { if (side) rr(g, 0, -44, hw / 2, 14, c); else rr(g, 0, -44, hw / 2, 14, c); }
+  else if (k === 'm_visor') { rr(g, x, -41, w, 6, c); g.fillStyle = '#fff'; g.fillRect(x + 2, -40, w / 2, 1.5); return; }
+  else if (k === 'm_anfitrion') { rr(g, x, -45, w, 9, c); g.fillStyle = '#f0b429'; g.fillRect(x + 1, -37, w - 2, 1.5); }
+  g.fillStyle = INK; if (side) g.fillRect(3, -40, 3, 3.5); else { g.fillRect(-5.5, -40, 3.5, 3.5); g.fillRect(2, -40, 3.5, 3.5); }
 }
 function drawFoe(g, e) {
   var t = e.type, x = e.x, y = e.y;
@@ -546,7 +577,7 @@ function dmgFoe(f, d, big, kx, ky, kb) {
   if (f.st === 'idle' || f.st === 'home') f.st = 'chase';
   txt(f.x, f.y - 50, C.fmt(d), big ? '#f0b429' : '#fff', big ? 24 : 17);
   burst(f.x + rnd(-6, 6), f.y - 22, big ? '#f0b429' : '#fff', big);
-  if (big) { txt(f.x, f.y - 76, ONO[Math.random() * ONO.length | 0], '#f0b429', 28, .7); sfx('crit'); } else sfx('hit');
+  if (big) { var go = RU.golpe(); txt(f.x, f.y - 76, go ? go.t : ONO[Math.random() * ONO.length | 0], go ? go.c : '#f0b429', 28, .7); sfx('crit'); } else sfx('hit');
   if (P.cs.steal) heal(d * P.cs.steal);
   if (f.hp <= 0) killFoe(f);
 }
@@ -879,7 +910,7 @@ var ZG = { plaza: ['coliseo', 'tierras', 'dojo', 'forja', 'villa'], dojo: ['plaz
 var DIFS = [{ n: 'Relajado', d: 'Recibes menos daño y golpeas más fuerte. Ideal para disfrutar la historia.', i: .6, o: 1.25 }, { n: 'Normal', d: 'La experiencia pensada para todos.', i: 1, o: 1 }, { n: 'Desafío', d: 'Los enemigos pegan más y resisten. Para expertos.', i: 1.35, o: .9 }];
 function difM() { return ED.id === 'anima' && S ? DIFS[S.cfg.dif] || DIFS[1] : DIFS[1]; }
 var ZREQ = { tierras: 3, huertos: 5, coliseo: 7, bosque: 7, villa: 8 }; /* índice de la misión de historia que abre cada zona */
-function zoneOpen(z) { if (ED.id !== 'anima' || !S || !(z in ZREQ)) return true; return S.story.i >= ZREQ[z] || C.ORIG[S.origin].z === z || S.zone === z; }
+function zoneOpen(z) { if (ED.id !== 'anima' || !S || S.tod || !(z in ZREQ)) return true; return S.story.i >= ZREQ[z] || C.ORIG[S.origin].z === z || S.zone === z; }
 var lockMsgT = -9;
 function zoneLockedMsg(z) { if (time - lockMsgT < 2.5) return; lockMsgT = time; toast('🔒 ' + C.ZONES[z].n + ' se abre con la misión «' + C.STORY[ZREQ[z]].t + '»', 'bad'); sfx('ui'); }
 function hop(a, z) { /* siguiente zona en el camino más corto de a → z */
@@ -962,6 +993,7 @@ function render() {
     var e = list[i];
     if (typeof e.k === 'number') drawObj(ctx, e);
     else if (e.k === 'pl') { if (!P.dead || Math.sin(time * 20) > 0) drawAvatar(ctx, e.x, e.y - emoY(e), playerLook(), { dir: e.emo && !e.mv ? 0 : e.dir, walk: e.walk, mv: e.mv, atk: emoA(e) || e.atkA, flash: e.flash, el: brzColor(), aura: auraC() }); if (e.shieldT > 0) { ctx.strokeStyle = '#d08a3c'; ctx.lineWidth = 3; ctx.globalAlpha = .7; ctx.beginPath(); ctx.ellipse(e.x, e.y - 22, 22, 30, 0, 0, TAU); ctx.stroke(); ctx.globalAlpha = 1; } }
+    else if (e.k === 'coop') drawAvatar(ctx, e.x, e.y, amigoLook(e.q), { dir: e.q.dib.d | 0, walk: e.q.dib.walk, mv: e.q.dib.mv, atk: e.q.dib.atk, el: C.EL[e.q.el].c, aura: colDe(e.q, 'aura') });
     else if (e.k === 'npc') drawAvatar(ctx, e.x, e.y, e.look, { dir: Math.hypot(P.x - e.x, P.y - e.y) < 120 ? (P.y < e.y - 20 ? 1 : P.x < e.x - 30 ? 2 : P.x > e.x + 30 ? 3 : 0) : 0, el: C.NPC[e.key].c });
     else if (e.k === 'bot' || e.k === 'cont' || e.k === 'ally') drawAvatar(ctx, e.x, e.y - emoY(e), e.look, { dir: e.dir, walk: e.walk, mv: e.mv, atk: emoA(e) || e.atkA, el: C.EL[e.el].c });
     else if (e.k === 'foe') drawFoe(ctx, e);
@@ -979,6 +1011,7 @@ function render() {
     if ((mode === 'night' || MAP.dark) && e !== P && dist(e, P) > lightR()) continue;
     if (e.k === 'npc') { nameTag(e.x, top - 6, C.NPC[e.key].n, C.NPC[e.key].c); var ob = objTarget(); if (ob && !ob.por && Math.abs(ob.x - e.x) < 2 && Math.abs(ob.y + 40 - e.y) < 2) ctext(ctx, '!', e.x, top - 30 + Math.sin(time * 6) * 4, 30, '#f0b429'); else { var sq = C.sideFor(S, e.key); if (sq) { var rd = sq.st && (C.sideReady(S, sq.q.id) || (sq.q.o.k === 'giveCh' && S.chispas >= sq.q.o.n)); if (!sq.st || rd) ctext(ctx, rd ? '✓' : '?', e.x, top - 30 + Math.sin(time * 5) * 3, 26, rd ? '#2dffb3' : '#f2e8d5'); } } }
     else if (e.k === 'bot' || e.k === 'cont') { var cl = C.CLANS[e.bi % 3]; nameTag(e.x, top - 6, (e.k === 'bot' ? cl.ic + ' ' : '') + e.name, e.k === 'bot' && S.clan.id === cl.id ? cl.c : '#f2e8d5'); }
+    else if (e.k === 'coop') nameTag(e.x, top - 6, '👥 ' + e.q.n + ' · ' + e.q.nv, '#39c8ff');
     else if (e.k === 'ally') nameTag(e.x, top - 6, '🤝 ' + e.name, '#2dffb3');
     else if (e.k === 'foe' && !e.dead && e.type !== 'sombra') { var bw = e.boss ? 70 : 40; ctx.fillStyle = INK; ctx.fillRect(e.x - bw / 2 - 2, top - 12, bw + 4, 8); ctx.fillStyle = '#e0262f'; ctx.fillRect(e.x - bw / 2, top - 10, bw * Math.max(0, e.hp / e.maxHp), 4); if (e.name || e.boss) nameTag(e.x, top - 20, e.name || C.FOES[e.type].n, e.pvp ? '#ff2fb3' : '#f0b429'); }
     if (e.bub) bubble(e.x, top - (e.k === 'foe' ? 34 : 22), e.bub.t);
@@ -1015,7 +1048,7 @@ function arrow(o) {
 
 function tourStart(lg) {
   var L = C.league(lg);
-  if (C.poder(S) < L.req) { toast('Necesitas ' + C.fmt(L.req) + ' de Poder para la ' + L.n + '.', 'bad'); return; }
+  if (!C.leagueOpen(S, L.id)) { toast('Necesitas ' + C.fmt(L.req) + ' de Poder para la ' + L.n + '.', 'bad'); return; }
   TR = { L: L, field: C.makeField(S, Math.random, L.id), P: Math.max(C.poder(S), C.TOUR.req) * L.pw, t: 0, out: 0, round: 0, buf: { atk: 1, hp: 1, au: 1 }, fuel: 100, whisp: 0, beatT: 0, pendT: 0 };
   TR.order = C.nightOrder(TR.field, TR.P, Math.random);
   C.setPend(S, 100); save();
@@ -1235,14 +1268,18 @@ function finishTour(rk) {
   showResults(res, function () {
     var go2 = function () { TR = null; P.buf = { atk: 1, hp: 1, au: 1 }; refreshCombat(); P.hp = P.cs.maxHp; loadZone('coliseo', 'arena'); storyCheck(true); };
     if (rk === 1 && C.STORY[S.story.i].id === 'c5') { dialog([['vant', 'Felicidades, campeón. Sube a mi palco… y veamos cuánto vale tu poder contra el de miles.']], function () { startVant(); }); }
+    else if (rk === 1 && C.STORY[S.story.i].id === 'e7') dialog([['nar', 'El estadio enmudece. Nadie recuerda quién era el campeón anterior. Nadie recuerda… nada.'], ['nadie', 'Felicidades. En un rato tampoco se acordarán de ti.']], function () { startVant('nadie'); });
     else go2();
   });
 }
-function startVant() {
+function startVant(q) {
   TR = TR || {}; TR.buf = { atk: 1.1, hp: 1.1, au: 1.2 };
+  TR.who = q || 'vant';
+  if (q) { cinematic('EL SIN NOMBRE', 'Ha borrado tantas historias que ya no recuerda la suya. No te detengas.', function () { loadDuel({ type: 'vant', eP: C.poder(S) * 1.45, name: '¿¿¿???', el: 'luz', look: NPCL.nadie }); }); return; }
   cinematic('EL PALCO DEL ANFITRIÓN', 'Vant pelea con el poder robado de miles. Esquiva sus eclipses.', function () { loadDuel({ type: 'vant', eP: C.poder(S) * 1.25, name: 'VANT', el: 'sombra', look: NPCL.vant }); });
 }
 function vantEnd(won) {
-  if (won) { C.ev(S, 'boss', { who: 'vant' }); save(); TR = null; loadZone('coliseo', 'arena'); storyCheck(true); }
-  else { TR = null; toast('Vant te venció. Gana otro torneo para volver a enfrentarlo.', 'bad'); loadZone('coliseo', 'arena'); }
+  var w = TR && TR.who === 'nadie' ? 'nadie' : 'vant';
+  if (won) { C.ev(S, 'boss', { who: w }); save(); TR = null; loadZone('coliseo', 'arena'); storyCheck(true); }
+  else { TR = null; toast(C.NPC[w].n + ' te venció. Gana otro torneo para volver a enfrentarlo.', 'bad'); loadZone('coliseo', 'arena'); }
 }

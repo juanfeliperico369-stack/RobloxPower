@@ -4,12 +4,13 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="{{THEME}}"><meta name="color-scheme" content="dark">
-<meta name="description" content="{{NAME}} en 3D (beta): el mismo juego, las mismas reglas y tu misma partida, ahora en un mundo 3D con trazo de cómic.">
+<meta name="description" content="{{NAME}} en 3D: el mismo juego, las mismas reglas y tu misma partida, ahora en un mundo 3D con trazo de cómic.">
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon.png">
-<title>{{NAME}} · 3D beta</title>
+<title>{{NAME}} · 3D</title>
 <style>
+@font-face{font-family:"Titulos";src:url(data:font/woff;base64,{{FONT_TITULOS}}) format("woff");font-display:swap}
 :root{--ink:#0b0b0f;--pap:#f2e8d5;--red:#e0262f;--mus:#f0b429;--tea:#0f5c66;--neo:#39c8ff;--pur:#a42cff;--grn:#2dffb3;--acc:{{ACCENT}};
---fd:Impact,"Arial Narrow","Arial Black",sans-serif;--fb:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+--fd:Titulos,Impact,"Arial Narrow","Arial Black",sans-serif;--fb:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 --sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
@@ -83,11 +84,16 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--mus);outline-offset
 .pc .btn{font-size:15px;min-height:44px;padding:4px 10px}.pc .btn:disabled{opacity:.45;filter:grayscale(1)}
 .tag{font-weight:900;font-size:12px;padding:2px 6px;border:2px solid var(--ink)}
 @media (prefers-reduced-motion:reduce){.t{animation:none}}
+{{RUTACSS}}
+#nivB{position:fixed;left:calc(186px + var(--sal));top:calc(70px + var(--sat))}
+[class*="acto-"] #tone{background:var(--dots,radial-gradient(circle,rgba(0,0,0,.18) 1.1px,transparent 1.6px) 0 0/7px 7px)}
+.dp{clip-path:polygon(0 0,100% 0,100% 92%,62% 92%,59% 100%,55% 92%,0 92%);padding-bottom:20px}
 </style></head><body class="ed-{{ED}}"><noscript>La vista 3D necesita JavaScript y WebGL.</noscript>
 <canvas id="cv" aria-label="Mundo 3D"></canvas><div id="tone"></div><div id="fl"></div>
-<div class="top"><div class="zb"><small>3D BETA</small><b id="zN">Plaza Ágora</b></div>
+<div class="top"><div class="zb"><small>ÁNIMA EN 3D</small><b id="zN">Plaza Ágora</b></div>
   <span class="chip pw">⚡ <b id="cP">0</b></span><span class="chip">● <b id="cO">0</b></span><span class="chip" id="cB" hidden></span></div>
 <div class="bars"><div class="bar"><i id="bHp"></i><span>VIDA</span></div><div class="bar en"><i id="bEn"></i><span>ENERGÍA</span></div></div>
+<button id="nivB" aria-label="La Ruta: tu nivel"></button>
 <div class="side"><button class="btn blk" id="bMenu" aria-label="Menú: misión, crónicas y armario">☰</button><a class="btn blk" id="b2d" href="../index.html" aria-label="Volver al juego 2D">2D</a>
   <button class="btn blk" id="bZin" aria-label="Acercar la cámara">＋</button><button class="btn blk" id="bZout" aria-label="Alejar la cámara">－</button></div>
 <div id="joy" aria-hidden="true"><i></i></div>

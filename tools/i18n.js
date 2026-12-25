@@ -7,7 +7,7 @@
 'use strict';
 const fs = require('fs'), path = require('path'), acorn = require('acorn'), walk = require('acorn-walk');
 const R = p => path.join(__dirname, '..', p);
-const FUENTES = ['src/core.js', 'src/game.js', 'src/ui.js', 'src/mundo3d.js', 'src/3d/juego3d.js', 'src/3d/vida3d.js'], HTMLS = ['src/shell.html', 'src/3d/shell.html'];
+const FUENTES = ['src/core.js', 'src/game.js', 'src/ui.js', 'src/ruta.js', 'src/coop.js', 'src/mundo3d.js', 'src/3d/juego3d.js', 'src/3d/vida3d.js'], HTMLS = ['src/shell.html', 'src/3d/shell.html'];
 const LETRAS = /[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]{2}/;
 // Partes de un texto: etiquetas HTML y entidades se conservan; el resto se traduce por trozos.
 function trozos(s) { return s.split(/(<[^>]*>|&[a-z#0-9]+;|\{\{[A-Z0-9_]+\}\})/); }

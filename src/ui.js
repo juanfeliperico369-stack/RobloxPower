@@ -9,7 +9,7 @@ function banner(big, small) { var b = $('banner'); b.textContent = ''; b.appendC
 function whisper(t) { var b = $('banner'); b.textContent = ''; b.appendChild(mk('span', 'kick', String(t), 'color:#c77dff;font-size:24px')); }
 function feed(h) { var f = $('feed'), d = document.createElement('div'); d.innerHTML = h; f.appendChild(d); while (f.children.length > 5) f.removeChild(f.firstChild); setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 7000); }
 function tbar(h) { $('tbar').innerHTML = h; }
-function flashScreen() { if (S && S.cfg.calm) return; var f = $('fade'); f.style.background = '#5a0010'; f.classList.add('on'); setTimeout(function () { f.classList.remove('on'); setTimeout(function () { f.style.background = '#000'; }, 300); }, 90); }
+function flashScreen() { if (S && S.cfg.calm) return; var f = $('fade'); f.style.background = '#5a0010'; f.classList.add('fl', 'on'); setTimeout(function () { f.classList.remove('on'); setTimeout(function () { f.classList.remove('fl'); f.style.background = '#000'; }, 300); }, 90); }
 var tipQ = [], tipT = 0;
 function tip(id, text, now) { if (!S || S.tips[id]) return; S.tips[id] = 1; if (now) { tipQ.unshift(text); nextTip(); return; } tipQ.push(text); if (!tipT) nextTip(); }
 function nextTip() {
@@ -38,14 +38,14 @@ function hud() {
   if (P) { $('skCd').style.height = Math.max(0, P.skCd / E.cd * 100) + '%'; $('bSk').classList.toggle('no', P.aura < E.cost); }
   var b = $('bAct'); if (curInter && !paused) { b.hidden = false; if (b.textContent !== curInter.label) b.textContent = curInter.label; } else b.hidden = true;
   var r = C.rankOf(p); if (lastRank >= 0 && r > lastRank) { banner('¡' + C.RANKS[r][1].toUpperCase() + '!', 'Nuevo rango alcanzado'); sfx('up'); vib([30, 30, 60]); }
-  lastRank = r; questBox();
+  lastRank = r; RU.hud($('nivB')); questBox();
   if (P && P.aura >= E.cost && mode === 'world') tip('poder', 'Tu AURA está lista: toca el botón morado de PODER (' + E.sk + ').');
   if (time - (hud.mt || 0) > .2) { hud.mt = time; drawMini(); }
 }
 function questBox() {
   var st = C.STORY[S.story.i], pr = C.stepProg(S), o0 = C.stepObj(S), u = S.cron.cur;
   if ((!o0 || o0.k === 'none') && u) { var cp = C.cronProg(S); $('qA').textContent = 'CRÓNICA Nº ' + (S.cron.n + 1) + ' · CAPÍTULO ' + (u.c + 1) + '/3'; $('qT').textContent = C.HILOI[u.h].t; $('qH').textContent = C.cronHint(S) + (cp[1] > 1 ? '  ·  ' + cp[0] + '/' + cp[1] : ''); $('qP').style.width = Math.min(100, cp[0] / cp[1] * 100) + '%'; return; }
-  $('qA').textContent = (st.act <= 4 ? 'ACTO ' + ['I', 'II', 'III', 'IV'][st.act - 1] : 'EPÍLOGO') + ' · MISIÓN ' + (S.story.i + 1);
+  $('qA').textContent = (st.act <= 5 ? 'ACTO ' + ['I', 'II', 'III', 'IV', 'V'][st.act - 1] : 'EPÍLOGO') + ' · MISIÓN ' + (S.story.i + 1);
   $('qT').textContent = st.t; $('qH').textContent = C.stepHint(S) + (pr[1] > 1 ? '  ·  ' + C.fmt(pr[0]) + '/' + C.fmt(pr[1]) : '');
   $('qP').style.width = Math.min(100, pr[0] / pr[1] * 100) + '%';
 }
@@ -110,15 +110,19 @@ function talkTo(key) {
   dialog([l], function () { if (key === 'ren') openPanel('gear'); else if (key === 'tobias') openPanel('forge'); else if (key === 'heraldo') openPanel('tour'); else if (key === 'sol') openPanel('clan'); else if (key === 'rosa') openPanel('granja'); });
 }
 function rewardText(r) { var a = []; if (r.oro) a.push('+' + C.fmt(r.oro) + ' oro'); if (r.gemas) a.push('+' + r.gemas + ' gemas'); if (r.chispas) a.push('+' + r.chispas + ' chispas'); return a.length ? 'Recompensa: ' + a.join(' · ') : 'Misión completada'; }
+function calma() { return !MAP || (!MAP.dark && !foes().some(function (f) { return dist(f, P) < 240; })); }
 function storyCheck(force) {
   if (!S || SC.busy || DLG.q || (mode !== 'world' && !force) || paused) return;
   for (var sid in S.side) { var sx = S.side[sid]; if (sx.s === 1 && !sx.nt && C.sideReady(S, sid)) { sx.nt = 1; toast('Secundaria lista: vuelve con ' + C.NPC[C.SIDEI[sid].who].n + ' ✓', 'gold'); sfx('up'); } }
   if (actoCheck()) return;
+  if (!force && !calma()) return;
+  if (!force && RU.tic()) return;
   var st = C.STORY[S.story.i];
   if (S.story.seen !== st.id) { S.story.seen = st.id; var i = C.stepDialog(S, 'i'); if (i) { SC.busy = 1; dialog(i, function () { SC.busy = 0; questBox(); }); return; } }
+  var dp = C.decPend(S); if (dp) { openPanel('ruDec', dp); return; }
   if (C.stepDone(S)) {
     SC.busy = 1; var e = C.stepDialog(S, 'e');
-    var fin = function () { var r = st.r; C.advance(S); sfx('up'); banner('¡MISIÓN COMPLETA!', st.t); toast(rewardText(r || {}), 'gold'); refreshCombat(); save(); hudFull(); SC.busy = 0; if (C.STORY[S.story.i].id === 'c6') setTimeout(showChoice, 1600); };
+    var fin = function () { var r = st.r; C.advance(S); sfx('up'); banner('¡MISIÓN COMPLETA!', st.t); toast(rewardText(r || {}), 'gold'); refreshCombat(); save(); hudFull(); SC.busy = 0; RU.aplicar(); if (C.STORY[S.story.i].id === 'c6') setTimeout(showChoice, 1600); };
     if (e) dialog(e, fin); else fin();
     return;
   }
@@ -161,27 +165,13 @@ function cronHTML() {
   c.an.forEach(function (e) { h += '<div class="film cronfilm"><b class="gold">Nº ' + e.t + '</b> · ' + esc(C.cronAnal(S, e)) + '</div>'; });
   return h;
 }
-function armarioHTML() {
-  var h = '<h2 class="mega">Armario</h2><p class="kick">Cosméticos: cambian cómo te ves, nunca tu poder. Todo se gana jugando.</p>', CAT = { capa: 'Capas', aura: 'Auras', rastro: 'Rastros' };
-  C.VISK.forEach(function (cat) {
-    h += '<div class="spaced gold" style="margin:12px 0 6px">' + CAT[cat] + (S.vis[cat] ? ' · ' + bt('vis', cat + ':', 'Quitar', undefined, '', 'pap') : '') + '</div><div class="list">';
-    C.COSM.forEach(function (c) {
-      if (c.cat !== cat) return; var own = C.cosmOwned(S, c.id), on = S.vis[cat] === c.id;
-      var how = c.g ? c.g + ' ◆ en esta tienda' : c.ach ? 'Logro «' + C.ACHI[c.ach].t + '»' : 'Temporada ' + C.TEMPI[c.t].n + ' · ' + c.s + ' sellos de crónica';
-      var sw = '<span style="display:inline-block;width:14px;height:14px;border:2px solid #0b0b0f;vertical-align:-2px;background:' + (c.c || 'conic-gradient(#e0262f,#f0b429,#2fb8ff,#a42cff,#e0262f)') + '"></span> ';
-      h += item(sw, c.n, how, on ? '<span class="tag ok">Puesto</span>' : own ? bt('vis', cat + ':' + c.id, 'Ponerme', undefined, '', 'tea') : c.g ? bt('cosm', c.id, c.g + ' ◆', c.g, 'gemas') : '<span class="tag">🔒</span>');
-    });
-    h += '</div>';
-  });
-  return h + '<p class="m">Sin cajas aleatorias ni ofertas con reloj. Los premios de temporada vuelven cada 24 semanas.</p>';
-}
 
 /* ---------- paneles ---------- */
 function openPanel(n, a) { if ($('ov').hidden) paused++; $('ov').hidden = false; PANEL = { n: n, a: a, tab: (PANEL && PANEL.n === n && PANEL.tab) || a || '' }; renderPanel(); }
 function closePanel() { if (!$('ov').hidden) { $('ov').hidden = true; paused = Math.max(0, paused - 1); } var p = PANEL; PANEL = null; if (S) hudFull(); return p; }
 function renderPanel() {
   if (!PANEL) return; var sh = $('ov').querySelector('.sheet'), sc = sh ? sh.scrollTop : 0, fn = PANELS[PANEL.n];
-  var h = fn(PANEL.a), pap = ['res', 'cine', 'choice', 'page', 'acto'].indexOf(PANEL.n) >= 0, nox = ['strat', 'res', 'cine', 'choice', 'page', 'acto', 'pausa'].indexOf(PANEL.n) >= 0;
+  var h = fn(PANEL.a), pap = ['res', 'cine', 'choice', 'page', 'acto', 'ruNiv', 'ruDec', 'ruAd'].indexOf(PANEL.n) >= 0, nox = ['strat', 'res', 'cine', 'choice', 'page', 'acto', 'pausa', 'ruNiv', 'ruDec', 'ruAd'].indexOf(PANEL.n) >= 0;
   $('ov').innerHTML = '<div class="sheet' + (pap ? ' pap' : '') + '">' + (nox ? '' : '<button class="x" data-a="close" aria-label="Cerrar">✕</button>') + h + '</div>';
   var s2 = $('ov').querySelector('.sheet'); s2.scrollTop = sc; afford();
   var pc = $('ov').querySelector('canvas[data-av]'); if (pc) { var g = pc.getContext('2d'); g.save(); g.translate(pc.width / 2, pc.height - 12); g.scale(2.4, 2.4); drawAvatar(g, 0, 0, playerLook(), { dir: 0, el: brzColor(), aura: auraC() }); g.restore(); }
@@ -206,7 +196,7 @@ var PANELS = {
     var h = head('DOJO · MAESTRA REN', 'Equipo', 'Multiplica todo lo que entrenas.') + '<div class="list">';
     ['fue', 'tec', 'esp'].forEach(function (k) { var lv = S.gear[k], c = C.gearCost(lv); h += item({ fue: '🥊', tec: '🥋', esp: '🧘' }[k], C.GEAR[k] + ' · NV ' + lv, 'Entrenamiento de ' + k.toUpperCase() + ' ×' + C.gearMul(lv).toFixed(1) + (lv < 20 ? ' → ×' + C.gearMul(lv + 1).toFixed(1) : ' (máximo)'), lv < 20 ? bt('gear', k, C.fmt(c) + ' ●', c) : ''); });
     h += '</div><div class="spaced gold" style="margin:14px 0 6px">Artes marciales · estilos de combate</div><div class="list">';
-    Object.keys(C.STYLES).forEach(function (k) { var t = C.STYLES[k], own = S.styles[k], on = S.style === k; h += '<div class="it' + (on ? ' on' : '') + '"><div class="ic">' + t.ic + '</div><div class="tx"><div class="nm">' + t.n + '</div><div class="ds">' + t.d + '</div></div>' + (on ? '<span class="tag gold">Activo</span>' : own ? bt('style', k, 'Usar') : bt('styleBuy', k, C.fmt(t.c) + ' ●', t.c, 'oro', 'red')) + '</div>'; });
+    Object.keys(C.STYLES).forEach(function (k) { var t = C.STYLES[k], own = S.styles[k], on = S.style === k; h += '<div class="it' + (on ? ' on' : '') + '"><div class="ic">' + t.ic + '</div><div class="tx"><div class="nm">' + t.n + '</div><div class="ds">' + t.d + '</div></div>' + (on ? '<span class="tag gold">Activo</span>' : own ? bt('style', k, 'Usar') : bt('styleBuy', k, C.fmt(C.pr(S, t.c)) + ' ●', C.pr(S, t.c), 'oro', 'red')) + '</div>'; });
     return h + '</div>';
   },
   alq: function () {
@@ -224,19 +214,19 @@ var PANELS = {
     h += '<p class="m">Chispas: <b class="ok">' + S.chispas + ' ✧</b> · Oro: <b class="gold" data-live="oro"></b></p><div class="list">';
     S.brz.forEach(function (b) {
       var E = C.EL[b.el], Tr = C.TIERS[b.t], nx = C.FORGE[b.t + 1], on = b.id === S.eq;
-      h += '<div class="it' + (on ? ' on' : '') + '"><div class="ic">' + E.ic + '</div><div class="tx"><div class="nm" style="color:' + Tr.c + '">' + E.n + ' · ' + Tr.n + ' ×' + Tr.m + '</div><div class="ds">' + E.sk + ': ' + E.d + afTxt(b.el) + '<br><span class="gold">Maestría ' + C.mastLv(b.m) + '/10</span> · poder especial +' + C.mastLv(b.m) * 4 + '% (sube al derrotar enemigos con él)</div></div><div style="display:grid;gap:4px">' + (on ? '<span class="tag gold">Equipado</span>' : bt('equip', b.id, 'Equipar')) + (b.t < 3 ? bt('up', b.id, '↑ ' + C.fmt(nx.o) + '● ' + nx.ch + '✧', nx.o, 'oro', 'red', S.chispas < nx.ch) : '') + '</div></div>';
+      h += '<div class="it' + (on ? ' on' : '') + '"><div class="ic">' + E.ic + '</div><div class="tx"><div class="nm" style="color:' + Tr.c + '">' + E.n + ' · ' + Tr.n + ' ×' + Tr.m + '</div><div class="ds">' + E.sk + ': ' + E.d + afTxt(b.el) + '<br><span class="gold">Maestría ' + C.mastLv(b.m) + '/10</span> · poder especial +' + C.mastLv(b.m) * 4 + '% (sube al derrotar enemigos con él)</div></div><div style="display:grid;gap:4px">' + (on ? '<span class="tag gold">Equipado</span>' : bt('equip', b.id, 'Equipar')) + (b.t < 3 ? bt('up', b.id, '↑ ' + C.fmt(C.pr(S, nx.o)) + '● ' + C.pr(S, nx.ch) + '✧', C.pr(S, nx.o), 'oro', 'red', S.chispas < C.pr(S, nx.ch)) : '') + '</div></div>';
     });
-    h += '</div><div class="spaced gold" style="margin:14px 0 6px">Forjar nuevo elemento · ' + C.NEWB.o + ' ● + ' + C.NEWB.ch + ' ✧</div><div class="row">';
-    Object.keys(C.EL).forEach(function (k) { if (C.brzOf(S, k)) return; var lk = C.elLocked(S, k); h += bt('newb', k, C.EL[k].ic + ' ' + C.EL[k].n + (lk ? ' 🔒' : ''), C.NEWB.o, 'oro', 'pap', lk || S.chispas < C.NEWB.ch); });
+    h += '</div><div class="spaced gold" style="margin:14px 0 6px">Forjar nuevo elemento · ' + C.pr(S, C.NEWB.o) + ' ● + ' + C.pr(S, C.NEWB.ch) + ' ✧</div><div class="row">';
+    Object.keys(C.EL).forEach(function (k) { if (C.brzOf(S, k)) return; var lk = C.elLocked(S, k); h += bt('newb', k, C.EL[k].ic + ' ' + C.EL[k].n + (lk ? ' 🔒' : ''), C.pr(S, C.NEWB.o), 'oro', 'pap', lk || S.chispas < C.pr(S, C.NEWB.ch)); });
     return h + '</div>';
   },
   shop: function () {
-    var h = '<div class="band"><span class="spaced">TIENDA · SIMULACIÓN</span><span class="spaced">' + S.gemas + ' ◆</span></div><h2 class="mega">Gemas</h2><p class="kick">En Roblox serían Robux. Aquí las gemas se ganan jugando: misiones, torneo y tablón diario.</p><div class="list">';
+    var h = '<div class="band"><span class="spaced">TIENDA DE GEMAS</span><span class="spaced">' + S.gemas + ' ◆</span></div><h2 class="mega">Gemas</h2><p class="kick">Las gemas no se venden: se ganan jugando, en misiones, niveles, el torneo y el tablón diario.</p><div class="list">';
     C.SHOP.forEach(function (it) {
       if (it.id === 'plata' || it.id === 'oro') {
-        var row = '<div class="row" style="margin-top:6px">'; C.ELK5.concat(['sombra', 'luz']).forEach(function (k) { var b = C.brzOf(S, k), t = it.id === 'plata' ? 1 : 2; if (b && b.t >= t) return; row += bt('shop', it.id + ':' + k, C.EL[k].ic, it.g, 'gemas', 'pap', C.elLocked(S, k)); }); row += '</div>';
+        var row = '<div class="row" style="margin-top:6px">'; C.ELK5.concat(['sombra', 'luz']).forEach(function (k) { var b = C.brzOf(S, k), t = it.id === 'plata' ? 1 : 2; if (b && b.t >= t) return; row += bt('shop', it.id + ':' + k, C.EL[k].ic, C.pr(S, it.g), 'gemas', 'pap', C.elLocked(S, k)); }); row += '</div>';
         h += '<div class="it"><div class="ic">' + (it.id === 'plata' ? '🥈' : '🥇') + '</div><div class="tx"><div class="nm">' + it.n + ' · ' + it.g + ' ◆</div><div class="ds">' + it.d + '</div>' + row + '</div></div>';
-      } else h += item(it.id === 'aura' ? '🖋️' : it.id === 'capa' ? '🦇' : '🧰', it.n, it.d, S.cos[it.id] ? '<span class="tag ok">Tuyo</span>' : bt('shop', it.id, it.g + ' ◆', it.g, 'gemas'));
+      } else h += item(it.id === 'aura' ? '🖋️' : it.id === 'capa' ? '🦇' : '🧰', it.n, it.d, S.cos[it.id] ? '<span class="tag ok">Tuyo</span>' : bt('shop', it.id, C.pr(S, it.g) + ' ◆', C.pr(S, it.g), 'gemas'));
     });
     return h + '</div><p class="m">Promesa: sin cajas aleatorias pagadas, sin temporizadores de presión. Todo lo que se compra se puede ganar jugando.</p>';
   },
@@ -257,7 +247,7 @@ var PANELS = {
     h += '<div class="film">FASE 1 · LA NOCHE: sobrevive a las sombras con tu luz (100 → 32).<br>FASE 2 · EL CERCO: la niebla se cierra; quédate dentro (32 → 16).<br>FASE 3 · DUELOS: octavos → final. Antes de cada duelo eliges estrategia y brazalete.<br>REGLA: pierdes el % de tu poder igual a tu puesto. Puesto 50 = −50%. Puesto 2 = −2%. Campeón = 0%.</div>';
     h += '<p>El <b class="gold">25%</b> de lo que pierdas vuelve a ti como <b class="ok">Legado</b>. Tus brazaletes, equipo, casa y negocios <b>nunca</b> se pierden.' + (first ? ' <b class="ok">Primer torneo: el amuleto de Pip limita la pérdida al 25%.</b>' : '') + '</p>';
     h += '<p class="m">Tu poder: <b class="w">' + C.fmt(p) + '</b> · Elige liga (más alta = rivales más fuertes, Noche más larga y más premio):</p><div class="list">';
-    C.LEAGUES.forEach(function (L) { var ok = p >= L.req, tr = S.trof[L.id]; h += '<div class="it' + (ok ? '' : ' lock') + '"><div class="ic">' + L.ic + '</div><div class="tx"><div class="nm">' + L.n + '</div><div class="ds">Requiere ' + C.fmt(L.req) + ' ⚡ · premios ×' + L.rw + ' · rivales ×' + L.pw + ' · Noche ' + L.night + ' s' + (tr ? ' · tu mejor puesto: #' + tr : '') + '</div></div>' + (ok ? '<button class="btn sm red" data-a="tourGo" data-v="' + L.id + '">Inscribirme</button>' : '<span class="tag">🔒</span>') + '</div>'; });
+    C.LEAGUES.forEach(function (L) { var ok = C.leagueOpen(S, L.id), tr = S.trof[L.id]; h += '<div class="it' + (ok ? '' : ' lock') + '"><div class="ic">' + L.ic + '</div><div class="tx"><div class="nm">' + L.n + '</div><div class="ds">Requiere ' + C.fmt(L.req) + ' ⚡ · premios ×' + L.rw + ' · rivales ×' + L.pw + ' · Noche ' + L.night + ' s' + (tr ? ' · tu mejor puesto: #' + tr : '') + '</div></div>' + (ok ? '<button class="btn sm red" data-a="tourGo" data-v="' + L.id + '">Inscribirme</button>' : '<span class="tag">🔒</span>') + '</div>'; });
     return h + '</div><div class="row" style="margin-top:10px"><button class="btn pap" data-a="close">Ahora no</button></div>';
   },
   strat: function (a) {
@@ -323,7 +313,7 @@ var PANELS = {
   },
   casa: function () {
     var cf = C.comfort(S), h = head('VILLA SERENA', 'Mi casa', 'Confort ' + cf + ' → tu energía se recupera +' + cf * 2 + '% más rápido.') + '<div class="spaced gold" style="margin:4px 0 6px">Muebles</div><div class="list">';
-    C.FURN.forEach(function (f) { h += item(f.ic, f.n, 'Confort +' + f.cf, S.house.f[f.id] ? '<span class="tag ok">En casa</span>' : bt('furn', f.id, C.fmt(f.c) + ' ●', f.c)); });
+    C.FURN.forEach(function (f) { h += item(f.ic, f.n, 'Confort +' + f.cf, S.house.f[f.id] ? '<span class="tag ok">En casa</span>' : bt('furn', f.id, C.fmt(C.pr(S, f.c)) + ' ●', C.pr(S, f.c))); });
     h += '</div><div class="spaced gold" style="margin:14px 0 6px">Armario</div><div class="row" style="align-items:flex-start"><canvas data-av width="150" height="170" style="width:88px;height:100px;border:3px solid #f2e8d5;background:#0f5c66"></canvas><div style="flex:1;min-width:180px">';
     [['skin', 'Piel'], ['shirt', 'Ropa'], ['hair', 'Cabello']].forEach(function (k) { h += '<div class="m">' + k[1] + '</div><div class="sw" style="margin-bottom:6px">' + C.LOOK[k[0]].map(function (col, i) { return '<button style="background:' + col + '" class="' + (S.look[k[0]] === i ? 'on' : '') + '" data-a="look" data-v="' + k[0] + ':' + i + '" aria-label="color"></button>'; }).join('') + '</div>'; });
     h += '</div></div><div class="spaced gold" style="margin:14px 0 6px">Mascotas · se ganan ayudando, nunca se compran</div><div class="list">';
@@ -343,9 +333,9 @@ var PANELS = {
   },
   chat: function () { var h = '<h2 class="mega">Chat rápido</h2><p class="m">Gestos de roleplay:</p><div class="row">' + bt('emote', 'saludo', '👋 Saludar', undefined, '', 'tea') + bt('emote', 'baile', '💃 Bailar', undefined, '', 'tea') + bt('emote', 'sentar', '🪑 Sentarse', undefined, '', 'tea') + '</div><p class="m">Frases seguras para saludar y hacer amigos.</p><div class="row">'; C.CHAT.forEach(function (t, i) { h += bt('say', i, esc(t), undefined, '', 'pap'); }); return h + '</div>'; },
   menu: function () {
-    var tabs = [['perfil', 'Perfil'], ['mis', 'Misiones'], ['amigos', 'Amigos'], ['clan', 'Clan'], ['logros', 'Logros'], ['codice', 'Códice'], ['brz', 'Brazaletes'], ['rank', 'Ranking'], ['shop', 'Tienda'], ['cron', 'Crónicas'], ['armario', 'Armario'], ['cfg', 'Ajustes'], ['guia', 'Guía']], t = PANEL.tab || 'perfil';
+    var tabs = [['perfil', 'Perfil'], ['ruta', 'La Ruta'], ['mis', 'Misiones'], ['novela', 'Novela'], ['armario', 'Armario'], ['coop', 'En compañía'], ['amigos', 'Amigos'], ['clan', 'Clan'], ['logros', 'Logros'], ['codice', 'Códice'], ['brz', 'Brazaletes'], ['rank', 'Ranking'], ['shop', 'Tienda'], ['cron', 'Crónicas'], ['cfg', 'Ajustes'], ['guia', 'Guía']], t = PANEL.tab || 'perfil';
     var h = '<div class="tabs">' + tabs.map(function (x) { return '<button class="' + (x[0] === t ? 'on' : '') + '" data-a="tab" data-v="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>';
-    if (t === 'rank') return h + PANELS.rank(); if (t === 'shop') return h + PANELS.shop(); if (t === 'brz') return h + PANELS.forge().replace(/data-a="(up|newb)"[^>]*>/g, 'disabled>');
+    if (t === 'rank') return h + PANELS.rank(); if (t === 'shop') return h + PANELS.tiendaR() + PANELS.shop(); if (t === 'ruta' || t === 'novela' || t === 'coop') return h + PANELS[t](); if (t === 'armario') return h + PANELS.armario(PANEL.cat); if (t === 'brz') return h + PANELS.forge().replace(/data-a="(up|newb)"[^>]*>/g, 'disabled>');
     if (t === 'perfil') {
       var cs = C.combat(S), p = C.poder(S), r = C.rankOf(p);
       h += '<div class="row" style="align-items:flex-start"><canvas data-av width="150" height="170" style="width:110px;height:125px;border:3px solid #f2e8d5;background:#0f5c66"></canvas><div style="flex:1;min-width:160px"><h2 class="mega" style="margin:0">' + esc(S.name) + '</h2><p class="kick" style="margin:2px 0">' + C.ORIG[S.origin].ic + ' ' + C.ORIG[S.origin].n + (S.title ? ' · ' + esc(S.title) : '') + '</p><span class="tag gold">' + C.RANKS[r][1] + '</span> <span class="m">' + (r < C.RANKS.length - 1 ? 'siguiente: ' + C.fmt(C.RANKS[r + 1][0]) : 'rango máximo') + '</span></div></div>';
@@ -356,7 +346,7 @@ var PANELS = {
     }
     if (t === 'mis') {
       var st = C.STORY[S.story.i], pr = C.stepProg(S);
-      h += '<div class="spaced gold">Historia · ' + (st.act <= 4 ? 'Acto ' + ['I', 'II', 'III', 'IV'][st.act - 1] : 'Epílogo') + '</div><h2 class="mega" style="font-size:36px">' + st.t + '</h2><p>' + C.stepHint(S) + (pr[1] > 1 ? ' · ' + C.fmt(pr[0]) + '/' + C.fmt(pr[1]) : '') + '</p>';
+      h += '<div class="spaced gold">Historia · ' + (st.act <= 5 ? 'Acto ' + ['I', 'II', 'III', 'IV', 'V'][st.act - 1] : 'Epílogo') + '</div><h2 class="mega" style="font-size:36px">' + st.t + '</h2><p>' + C.stepHint(S) + (pr[1] > 1 ? ' · ' + C.fmt(pr[0]) + '/' + C.fmt(pr[1]) : '') + '</p>' + RU.salta();
       h += '<div class="spaced gold" style="margin:12px 0 6px">Secundarias</div><div class="list">';
       C.SIDE.forEach(function (q) { var x = S.side[q.id]; if (!x && S.story.i < C.STI[q.req]) return; h += item(x && x.s === 2 ? '✅' : x ? '📜' : '❔', q.t + ' · ' + C.NPC[q.who].n, x && x.s === 2 ? 'Completada' : x ? q.h + ' · ' + Math.min(x.n, q.o.n) + '/' + q.o.n + (C.sideReady(S, q.id) ? ' · ¡vuelve con ' + C.NPC[q.who].n + '!' : '') : 'Habla con ' + C.NPC[q.who].n + ' (' + C.ZONES[NPCZ[q.who]].n + ')'); });
       h += '</div><div class="spaced gold" style="margin:12px 0 6px">Historia completada</div><div class="list">' + C.STORY.slice(0, S.story.i).map(function (x) { return '<div class="m">✔ ' + x.t + '</div>'; }).join('') + '</div>';
@@ -375,7 +365,6 @@ var PANELS = {
       return h + '</div>';
     }
     if (t === 'cron') return h + cronHTML();
-    if (t === 'armario') return h + armarioHTML();
     if (t === 'clan') return h + PANELS.clan().replace(/<div class="band">.*?<\/div>/, '');
     if (t === 'codice') {
       h += '<h2 class="mega">Códice</h2><p class="m">Fragmentos del Brazalete del Origen: ' + C.fragCount(S) + ' / ' + C.FRAG.length + '. Busca haces de luz azul en las zonas.</p><div class="list">';
@@ -433,7 +422,7 @@ var ACTS = {
   cosm: function (v) { var r = C.cosmBuy(S, v); toast(r === 'ok' ? '¡Es tuyo! Ya lo llevas puesto' : r === 'falta' ? 'Gemas insuficientes' : r === 'tienes' ? 'Ya lo tienes' : 'No disponible', r === 'ok' ? 'gold' : 'bad'); if (r === 'ok') { sfx('win'); save(); } renderPanel(); },
   vis: function (v) { var p = v.split(':'); if (C.visSet(S, p[0], p[1] || '')) { sfx('ui'); save(); } renderPanel(); },
   choose: function (v) { closePanel(); C.choose(S, v); refreshCombat(); save(); sfx('win'); dialog(ENDS[S.ending], function () { banner('FIN', S.title); hudFull(); }); },
-  say: function (v) { closePanel(); quickChat(C.CHAT[+v]); },
+  say: function (v) { closePanel(); quickChat(C.CHAT[+v]); COOP.di(+v); },
   party: function (v) { var bi = +v, on = S.party.indexOf(bi) < 0; if (C.setParty(S, bi, on)) { toast(on ? S.bots[bi].n + ' se une a tu grupo 🤝' : S.bots[bi].n + ' salió del grupo', 'ok'); if (mode === 'world') { ents = ents.filter(function (e) { return e.k !== 'ally'; }); spawnParty(); } save(); } renderPanel(); },
   cfg: function (v) { S.cfg[v] = S.cfg[v] ? 0 : 1; applyA11y(); if (v === 'q') { MAPS = {}; resize(); document.body.classList.toggle('low', !S.cfg.q); if (mode === 'world') { var z = MAP.id; MAP = null; loadZone(z); } } save(); renderPanel(); },
   exp: function () { exportSave(); },
@@ -441,10 +430,14 @@ var ACTS = {
   imp: function () { $('fileIn').click(); },
   reset: function () { if (confirm('¿Borrar tu partida? Exporta antes si quieres conservarla.') && confirm('¿Seguro? No se puede deshacer.')) { try { localStorage.removeItem(SKEY); } catch (e) { } location.reload(); } }
 };
+RU.usar({ S: function () { return S; }, esc: esc, paneles: PANELS, acciones: ACTS, sfx: sfx, save: save, visita: function () { return false; }, open: openPanel, close: closePanel,
+  toast: function (t, m) { toast(t, m ? 'bad' : 'gold'); }, arg: function (v) { if (v !== undefined) PANEL.cat = v; return PANEL && PANEL.a; }, luego: function () { setTimeout(storyCheck, 300); }, ver: function (t) { PANEL = null; openPanel('menu', t); },
+  re: function (n) { if (!PANEL || (n && PANEL.n !== n && PANEL.tab !== n)) return; var i = $('coIn'), v = i && i.value, k = i && i.placeholder; renderPanel(); i = $('coIn'); if (i && v && i.placeholder === k) i.value = v; },
+  pos: function () { return mode === 'world' && P && !P.dead ? { z: MAP.id, w: 2, x: Math.round(P.x), y: Math.round(P.y), d: P.dir, a: P.atkA > 0 ? 1 : 0 } : null; } });
 function burstUI() { parts(P.x, P.y - 30, '#f0b429', 6); }
 $('ov').addEventListener('click', function (e) {
   var b = e.target.closest('[data-a]');
-  if (!b) { if (e.target === $('ov') && PANEL && ['strat', 'res', 'cine', 'choice'].indexOf(PANEL.n) < 0) closePanel(); return; }
+  if (!b) { if (e.target === $('ov') && PANEL && ['strat', 'res', 'cine', 'choice', 'ruNiv', 'ruDec', 'ruAd'].indexOf(PANEL.n) < 0) closePanel(); return; }
   if (b.disabled) return; sfx('ui'); var f = ACTS[b.dataset.a]; if (f) f(b.dataset.v, b);
 });
 function showStrategy(name, b, cb) { openPanel('strat', { name: name, b: b, cb: cb }); }
@@ -638,7 +631,7 @@ window.addEventListener('keydown', function (e) {
   var k = e.key.toLowerCase(); if (e.target && e.target.tagName === 'INPUT') return;
   if (MG.on) { if ((k === ' ' || k === 'j' || k === 'enter') && !e.repeat) { mgAct('down'); e.preventDefault(); } if (k === 'escape') mgEnd(); return; }
   if (DLG.q) { if (k === ' ' || k === 'enter' || k === 'e') { dlgNext(); e.preventDefault(); } return; }
-  if (!$('ov').hidden) { if (k === 'escape' && PANEL && ['strat', 'res', 'cine', 'choice'].indexOf(PANEL.n) < 0) closePanel(); return; }
+  if (!$('ov').hidden) { if (k === 'escape' && PANEL && ['strat', 'res', 'cine', 'choice', 'ruNiv', 'ruDec', 'ruAd'].indexOf(PANEL.n) < 0) closePanel(); return; }
   if (mode === 'off') return;
   keys[k] = 1; if (k === ' ' || k.indexOf('arrow') === 0) e.preventDefault();
   if (e.repeat) return; au();
@@ -667,6 +660,7 @@ hold('bSk', function () { inp.sk = 1; }); hold('bDash', function () { inp.dash =
 $('bAct').addEventListener('click', function () { au(); interact(); });
 $('bMenu').addEventListener('click', function () { au(); sfx('ui'); openPanel('menu'); });
 $('bChat').addEventListener('click', function () { au(); sfx('ui'); if (mode === 'world') openPanel('chat'); });
+$('nivB').addEventListener('click', function () { au(); sfx('ui'); if (mode !== 'world') return; PANEL = null; openPanel('menu', 'ruta'); });
 $('mini').addEventListener('click', function () { var c = this, big = !c.classList.contains('big'); c.classList.toggle('big', big); c.width = big ? 330 : 132; c.height = big ? 260 : 104; drawMini(); });
 $('quest').addEventListener('click', function () { au(); sfx('ui'); PANEL = null; openPanel('menu', 'mis'); });
 
@@ -728,7 +722,7 @@ function applyA11y() { document.body.classList.toggle('big', !!S.cfg.big); docum
 function showPage(f, all) { openPanel('page', { f: f, all: all }); }
 function startGame(st, isNew) {
   S = st; if (isNew && ((navigator.deviceMemory || 8) <= 3 || (navigator.hardwareConcurrency || 8) <= 4)) S.cfg.q = 0;
-  au(); resize(); document.body.classList.toggle('low', !S.cfg.q); applyA11y(); $('cover').hidden = true; coverAnim = 0; MAPS = {}; P = null; MAP = null;
+  au(); resize(); document.body.classList.toggle('low', !S.cfg.q); applyA11y(); RU.empezar(); $('cover').hidden = true; coverAnim = 0; MAPS = {}; P = null; MAP = null;
   var off = isNew ? null : C.offline(S, Date.now()); S.last = Date.now();
   var gift = C.dailyCheck(S, Date.now());
   $('hud').hidden = false; $('ctl').hidden = false;
@@ -763,6 +757,7 @@ function frame(ts) {
     if (mode !== 'off' && mode !== 'pause' && !paused && P) { var g = dt; if (hitstop > 0) { hitstop -= dt; g = dt * .15; } for (var ts = 0; ts < TSCALE && mode !== 'pause' && !paused; ts++) update(g); scT += dt; if (scT > .5) { scT = 0; storyCheck(); if ((time | 0) % 60 === 0) clanCheck(); if ((time * 2 | 0) % 2 === 0) achTick(); } }
     sessTick(dt);
     if (MG.on) { mgUpdate(dt); mgDraw(); }
+    if (mode !== 'off') COOP.tic(dt);
     if (mode !== 'off') render(); else if (coverAnim) drawCover();
     hudT += dt; if (hudT > .1 && S && mode !== 'off') { hudT = 0; hud(); if (PANEL && !$('ov').hidden) afford(); }
     if (mode !== 'off') musicTick();
@@ -774,9 +769,10 @@ var ACTOS = {
   2: { k: 'ACTO II', t: 'Fragmentos', f: [['🏟️', 'Tras tu primer torneo, algo cambió en el Coliseo.'], ['💎', 'Dax encontró una piedra que late como un corazón.'], ['🗿', 'El Gólem de Obsidiana guarda el resto del secreto.']] },
   3: { k: 'ACTO III', t: 'El precio del poder', f: [['🔮', 'Nima ve sombras donde otros solo ven luces.'], ['🎩', 'El Anfitrión colecciona algo más que trofeos.'], ['🏆', 'Para salvar Ánima tendrás que llegar a la cima.']] },
   4: { k: 'ACTO IV', t: 'Lo que no se olvida', f: [['🕯️', 'La final terminó, pero las luces robadas siguen perdidas.'], ['🌑', 'Vant espera solo en el Coliseo vacío.'], ['🤝', 'Perdonar no es olvidar: es decidir quién eres.']] },
-  5: { k: 'EPÍLOGO', t: 'Ánima libre', f: [['🎉', 'El Festival del Origen une a todo el pueblo.'], ['✨', 'Tu brazalete ya no mide lo que tienes, sino lo que haces.'], ['📖', 'La historia sigue. Tú también.']] }
+  5: { k: 'ACTO V', t: 'La centésima página', f: [['📖', 'Al Códice le falta una página. No la arrancaron: se borró sola.'], ['🌫️', 'Lo que estaba escrito ahí, la gente lo está olvidando.'], ['✒️', 'Alguien borra las historias. Alguien tiene que volver a contarlas.']] },
+  6: { k: 'EPÍLOGO', t: 'Ánima libre', f: [['🎉', 'El Festival del Origen une a todo el pueblo.'], ['✨', 'Tu brazalete ya no mide lo que tienes, sino lo que haces.'], ['📖', 'La historia sigue. Tú también.']] }
 };
-function actoCheck() { if (!ANIMA) return false; var a = C.STORY[S.story.i].act; if (!ACTOS[a] || S.tips['acto' + a]) return false; S.tips['acto' + a] = 1; save(); sfx('win'); openPanel('acto', { n: a }); return true; }
+function actoCheck() { var a = C.STORY[S.story.i].act; if (!ACTOS[a] || S.tips['acto' + a]) return false; S.tips['acto' + a] = 1; save(); sfx('win'); openPanel('acto', { n: a }); return true; }
 var SESS = { t: 0, p0: 0, o0: 0, k0: 0, nextBreak: 45 * 60 };
 function sessStart() { SESS.t = 0; SESS.p0 = C.poder(S); SESS.o0 = S.cnt.oroTot; SESS.k0 = S.cnt.kills; SESS.nextBreak = 45 * 60; }
 function sessHTML() { var m = Math.floor(SESS.t / 60); return '<div class="film">Esta sesión: <b>' + m + ' min</b> · ⚡ +' + C.fmt(Math.max(0, C.poder(S) - SESS.p0)) + ' poder · ● +' + C.fmt(Math.max(0, S.cnt.oroTot - SESS.o0)) + ' oro · ⚔ ' + C.fmt(Math.max(0, S.cnt.kills - SESS.k0)) + ' enemigos</div>'; }
@@ -792,7 +788,7 @@ if (/[?&]qa=1(&|$)/.test(location.search)) window.__bdp = {
   ents: function () { return ents; }, go: loadZone, tourStart: tourStart, mg: mgStart, mgAct: mgAct, mgEnd: mgEnd, panel: openPanel, close: closePanel, act: function (a, v) { ACTS[a](v); },
   loadDuelTest: function (pw) { TR = { buf: { atk: 1, hp: 1, au: 1 }, br: [] }; loadDuel({ type: 'duelo', eP: pw, name: 'Prueba', el: 'rayo', look: botLook(120) }); TR.cd = 0; TR.opp.frozen = 0; TR.duelTest = 1; },
   set rscale(v) { RSCALE = v; resize(); }, set ts(v) { TSCALE = Math.max(1, Math.min(8, v | 0)); }, chat: function (t) { quickChat(t); }, dlgNext: dlgNext, get dlg() { return !!DLG.q; }, interact: interact, storyCheck: storyCheck, start: startGame, inp: inp, keys: keys, save: save,
-  zoneOpen: zoneOpen, sess: SESS, set crw(v) { CRW = v; }, storyCheck: storyCheck, ED: ED,
+  RU: RU, COOP: COOP, zoneOpen: zoneOpen, sess: SESS, set crw(v) { CRW = v; }, storyCheck: storyCheck, ED: ED,
   draw: { avatar: drawAvatar, star: star, ctext: ctext, NPCL: NPCL },
   nightSkip: function () { if (mode === 'night') TR.t = TR.L.night - .1; }, cercoSkip: function () { if (mode === 'cerco') TR.ct = C.TOUR.cercoT - .1; }, killOpp: function () { if (mode === 'duel' && TR.opp) { TR.opp.hp = 0; TR.cd = 0; } }, hurtMe: function () { if (P) { P.iT = 0; hurtP(1e9); } }
 };
