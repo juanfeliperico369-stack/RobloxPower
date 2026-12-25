@@ -1,6 +1,6 @@
 # Brazaletes del Poder
 
-**La historia completa** · versión 1.0.0
+**La historia completa** · versión 1.0.1
 
 > Este documento cuenta TODO, finales incluidos. Los diálogos son los mismos del juego. Donde la historia se divide según lo que decidas, están todos los caminos.
 

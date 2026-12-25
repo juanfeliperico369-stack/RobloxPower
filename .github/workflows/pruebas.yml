@@ -29,6 +29,9 @@ jobs:
   bot3d:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix: { ed: [original, anima] }
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with: { persist-credentials: false }
@@ -38,5 +41,4 @@ jobs:
       - run: npm install --no-save --no-audit --no-fund playwright@1.63.0
       - run: npx playwright install --with-deps chromium
       - run: node tools/build.js
-      - run: node tools/bot3d.js original
-      - run: node tools/bot3d.js anima
+      - run: node tools/bot3d.js ${{ matrix.ed }}
