@@ -51,7 +51,7 @@ const norm = v => JSON.parse(JSON.stringify(v, (k, x) => (x && typeof x === 'obj
 const DATA = { VERSION: C.VERSION, SAVE_KEY: C.SAVE_KEY, M: C.M, EL: C.EL, ELK5: C.ELK5, TIERS: C.TIERS, RANKS: C.RANKS, ORIG: C.ORIG, NPC: C.NPC, ZONES: C.ZONES, FOES: C.FOES, RINGS: C.RINGS,
   BLD: C.BLD, ACT: C.ACT, GEAR: C.GEAR, SHOP: C.SHOPL, TOUR: C.TOUR, LOOK: C.LOOK, CHAT: C.CHAT, BOTCHAT: C.BOTCHAT, REPLY: C.REPLY, STORY: C.STORY, SIDE: C.SIDE, DQ: C.DQ,
   FORGE: C.FORGE.slice(1), NEWB: C.NEWB, NA: C.NA, NB: C.NB, BAD: C.BAD, CYCLE: C.CYCLE, FOE_EL: C.FOE_EL, FRAG: C.FRAG, CLANS: C.CLANS, CLANPTS: C.CLANPTS, EVENTS: C.EVENTS, ACH: C.ACH, FISH: C.FISH, LEAGUES: C.LEAGUES, FURN: C.FURN, PETS: C.PETS, STYLES: C.STYLES,
-  TEMPS: C.TEMPS, TEMPSEL: C.TEMPSEL, ZOBJ: C.ZOBJ, COSAS: C.COSAS, FALL: C.FALL, HILOS: C.HILOS, CRONLV: C.CRONLV, COSM: C.COSM, VISK: C.VISK, KPL: C.KPL };
+  TEMPS: C.TEMPS, TEMPSEL: C.TEMPSEL, ZOBJ: C.ZOBJ, COSAS: C.COSAS, FALL: C.FALL, HILOS: C.HILOS, CRONLV: C.CRONLV, COSM: C.COSM, VISK: C.VISK, KPL: C.KPL, NIVMAX: C.NIVMAX, SEAS: C.SEAS, XPT: C.XPT, XPE: C.XPE, DEC: C.DEC, DECK: C.DECK, RETOS: C.RETOS };
 const datosSrc = '--!nonstrict\n-- ARCHIVO GENERADO por tools/gen-roblox.js desde src/core.js — NO EDITAR A MANO.\n-- Índices: BLD[i].i y STI son base 0 (igual que en la versión HTML) para que las partidas sean compatibles.\nreturn ' + lua(DATA) + '\n';
 const back = parseLua(datosSrc.slice(datosSrc.indexOf('return ') + 7));
 if (JSON.stringify(norm(back)) !== JSON.stringify(norm(DATA))) { console.error('✖ Datos.luau no coincide al releerlo'); process.exit(1); }
@@ -224,6 +224,30 @@ cases.sc.push(scenario('discipulo', 11, 'fuego', 300), scenario('mercader', 22, 
   for (const cat of ['capa', 'aura', 'rastro']) op('visColor', [cat], C.visColor(s, cat));
   cases.sc.push(sc);
 }
+/* escenario guionizado: la Ruta (niveles), decisiones, Acto V, desbloqueo total y retos en compañía */
+[1, 2, 3, 4, 5, 20, 50, 99].forEach(l => fn('nivNeed', [l], C.nivNeed(l))); for (let l = 2; l <= 100; l++) fn('nivPrem', [l], C.nivPrem(l));
+{
+  const s = C.newState({ name: 'Prueba ruta', origin: 'discipulo', seed: 66, el: 'fuego', now: NOW, skin: 2, shirt: 3, hair: 1 });
+  const sc = { origin: 'discipulo', seed: 66, el: 'fuego', now: NOW, name: 'Prueba ruta', init: snap(s), ops: [] };
+  const op = (f, a, r) => { const q = { f, a, r: r === undefined ? null : JSON.parse(JSON.stringify(r)), p: C.poder(s), v: C.validate(s).length }; if (sc.ops.length % 12 === 11) q.s = snap(s); sc.ops.push(q); };
+  op('visSet', ['gorro', 'g_cinta'], C.visSet(s, 'gorro', 'g_cinta')); op('xpAdd', [900], C.xpAdd(s, 900)); op('xpAdd', [0], C.xpAdd(s, 0)); op('visSet', ['gorro', 'g_cinta'], C.visSet(s, 'gorro', 'g_cinta'));
+  C.STORY.forEach((st, i) => {
+    if (st.id === 'ep') return; s.story.i = i; s.story.n = 0; s.ending = i > C.STI.c6 ? 'corona' : ''; op('setStory', [i, s.ending], C.stepDialog(s, 'd'));
+    for (const k of ['i', 'e']) op('stepDialog', [k], C.stepDialog(s, k));
+    const o = C.stepObj(s); if (o.k === 'choice') { op('choose', ['corona'], C.choose(s, 'corona')); return; }
+    if (o.k === 'nivel') op('xpAdd', [60000], C.xpAdd(s, 60000));
+    const d = JSON.parse(JSON.stringify({ st: o.st, type: o.type, who: o.who && C.who(s, o.who), t: o.t, rank: o.r || 5, n: o.n || 1 })); op('ev', [o.k, d], C.ev(s, o.k, JSON.parse(JSON.stringify(d)))); op('stepProg', [], C.stepProg(s));
+    op('decPend', [], C.decPend(s)); op('decide', [st.id, 9], C.decide(s, st.id, 9)); op('decide', [st.id, i % 3], C.decide(s, st.id, i % 3)); op('decide', [st.id, 0], C.decide(s, st.id, 0)); op('advance', [], C.advance(s).id);
+  });
+  op('novela', [], C.novela(s)); op('titles', [], C.titles(s)); op('titleSet', [0], C.titleSet(s, 0)); op('titleSet', [99], C.titleSet(s, 99)); op('titleSet', [-1], C.titleSet(s, -1));
+  op('retoPrem', [0], C.retoPrem(s, 0)); op('retoPrem', [50], C.retoPrem(s, 50));
+  op('skipStep', [], C.skipStep(s)); s.story.i = 0; s.ending = ''; op('setStory', [0, ''], C.stepDialog(s, 'd')); op('unlockAll', [], C.unlockAll(s)); op('leagueOpen', ['leyenda'], C.leagueOpen(s, 'leyenda')); op('forgeNew', ['luz'], C.forgeNew(s, 'luz')); op('furnBuy', ['cama'], C.furnBuy(s, 'cama')); op('styleBuy', ['dragon'], C.styleBuy(s, 'dragon')); op('setPet', ['luci'], C.setPet(s, 'luci'));
+  for (let k = 0; k < 6; k++) op('skipStep', [], C.skipStep(s)); for (const c of C.COSM) op('visSet', [c.cat, c.id], C.visSet(s, c.cat, c.id));
+  op('migrate', [], C.serialize(C.migrate(JSON.parse(C.serialize(s)))) === C.serialize(s) ? 1 : 0);
+  cases.sc.push(sc);
+}
+C.RETOS.forEach((r, i) => fn('retoMatch', [i, r.k, { type: r.type || 'eco', st: r.st || 'fue' }], C.retoMatch(i, r.k, { type: r.type || 'eco', st: r.st || 'fue' }))); fn('retoMatch', [1, 'kill', { type: 'eco' }], C.retoMatch(1, 'kill', { type: 'eco' }));
+['x', 5, { p2: 9, a4: 2, zz: 1, b1: 1.5, e8: 0 }].forEach(d => fn('cleanDec', [d], C.cleanDec(d)));
 /* partidas manipuladas: las crónicas se reparan igual en Luau */
 [7, 'x', { n: -3, mem: { b: 2.5, v: 'x', i: 4 }, nem: 120, sel: 3, temp: 'zzz', last: 'rival', an: [{ h: 'rival', w: 'kira', z: 'coliseo', a: -1, r: 4, x: 2, o: 1, t: 3 }, { h: 'nada', w: 'kira', z: 'coliseo', a: 0, r: 0, x: 0, o: 0, t: 1 }, { h: 'fiesta', w: '<b>', z: 'villa', a: 0, r: 0, x: 0, o: 0, t: 1 }] },
  { cur: { h: 'perdido', c: 1, n: 4, w: 'pip', a: 3, r: -1, x: 9, v: 1, z: ['plaza', 'bosque', 'tierras'], o: [0, 0, 2] } },

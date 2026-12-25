@@ -2,7 +2,7 @@
 -- ARCHIVO GENERADO por tools/gen-roblox.js desde src/core.js — NO EDITAR A MANO.
 -- Índices: BLD[i].i y STI son base 0 (igual que en la versión HTML) para que las partidas sean compatibles.
 return {
-	VERSION = "0.15.1",
+	VERSION = "1.0.0",
 	SAVE_KEY = "bdp.save.v1",
 	M = "@m",
 	EL = {
@@ -187,6 +187,10 @@ return {
 		rosa = {
 			n = "Abuela Rosa",
 			c = "#ff8fb8"
+		},
+		nadie = {
+			n = "El Sin Nombre",
+			c = "#d6dee9"
 		},
 		nar = {
 			n = "Narración",
@@ -918,10 +922,121 @@ return {
 				gemas = 50
 			},
 			h = "Habla con Vant después del Festival",
-			d = {{"vant", "Te vi pelear. No para quitarle nada a nadie. Para demostrar algo a ti."}, {"vant", "Devolví la última luz esta mañana. Era de una niña que me sonrió una vez, cuando nadie lo hacía."}, {"vant", "Ya no quiero que me llamen Anfitrión. Llámame Vant. Solo Vant."}, {"nar", "FIN DEL ACTO IV · Ánima sigue. Tú también. Gracias por jugar con el corazón."}}
+			d = {{"vant", "Te vi pelear. No para quitarle nada a nadie. Para demostrar algo a ti."}, {"vant", "Devolví la última luz esta mañana. Era de una niña que me sonrió una vez, cuando nadie lo hacía."}, {"vant", "Ya no quiero que me llamen Anfitrión. Llámame Vant. Solo Vant."}, {"nar", "FIN DEL ACTO IV · Esa noche, en el Códice, una letra empezó a borrarse."}}
+		}, {
+			id = "e1",
+			act = 5,
+			t = "La página que falta",
+			o = {
+				k = "talk",
+				who = "nima"
+			},
+			r = {
+				gemas = 10
+			},
+			h = "Habla con el Oráculo Nima (Plaza)",
+			i = {{"nar", "ACTO V · LA CENTÉSIMA PÁGINA"}, {"pip", "Oye… ¿cómo me decían de pequeño? Lo tenía en la punta de la lengua. Y ya no está."}},
+			d = {{"nima", "Al Códice le falta una página. No la arrancaron: se fue borrando sola."}, {"nima", "Lo que estaba escrito ahí, la gente lo olvida. Hoy fue un apodo. Mañana puede ser un nombre."}, {"nima", "Un poder se puede devolver. Una historia que nadie recuerda, no. Hay que volver a contarla."}}
+		}, {
+			id = "e2",
+			act = 5,
+			t = "Voces que se apagan",
+			o = {
+				k = "cron",
+				n = 2
+			},
+			r = {
+				gemas = 15,
+				chispas = 10
+			},
+			h = "Termina 2 Crónicas de Ánima",
+			i = {{"nima", "Vive historias nuevas y escríbelas en tus Anales. Cada una es una luz contra el olvido."}},
+			e = {{"pip", "¡Pulga! ¡Me decían Pulga! Acabo de acordarme. Lo escribiste tú y volvió."}}
+		}, {
+			id = "e3",
+			act = 5,
+			t = "El Eco que dice tu nombre",
+			o = {
+				k = "chest",
+				n = 3
+			},
+			r = {
+				gemas = 15,
+				chispas = 10
+			},
+			h = "Saca 3 cofres del Bosque de la Niebla",
+			i = {{"elio", "En la niebla hay un Eco distinto. No ataca. Solo repite un nombre: el tuyo."}, {"elio", "Busca los cofres viejos. Dicen que guardan páginas en blanco."}},
+			e = {{"nadie", "…tú… todavía… te acuerdas… de mí…"}, {"nar", "El Eco se deshace en papel. En tu mano queda una página vacía. Está tibia."}}
+		}, {
+			id = "e4",
+			act = 5,
+			t = "Un taller lleno",
+			o = {
+				k = "talk",
+				who = "dax"
+			},
+			r = {
+				oro = 80000
+			},
+			h = "Visita a Dax en las Tierras Rotas",
+			d = {{"dax", "Mira esto: doce aprendices. Y yo que pensaba que nadie iba a venir."}, {"dax", "Ayer uno olvidó cómo se llamaba su abuela. Lloró sin saber por qué."}, {"dax", "Hay algo comiéndose las historias. Y Vant sabe quién es: se le nota en la cara."}}
+		}, {
+			id = "e5",
+			act = 5,
+			t = "El peso de una historia",
+			o = {
+				k = "nivel",
+				n = 80
+			},
+			r = {
+				gemas = 30
+			},
+			h = "Alcanza el nivel 80 de tu Ruta",
+			i = {{"@m", "Para enfrentar al olvido hace falta una vida difícil de olvidar. Sigue escribiendo la tuya."}}
+		}, {
+			id = "e6",
+			act = 5,
+			t = "El primer Anfitrión",
+			o = {
+				k = "talk",
+				who = "vant"
+			},
+			r = {
+				gemas = 20
+			},
+			h = "Pregúntale a Vant quién hubo antes que él (Coliseo)",
+			d = {{"vant", "Antes de mí hubo otro Anfitrión. El primero. Tenía tanto miedo de perder que borró su propio nombre."}, {"vant", "Pensó: «si nadie sabe quién soy, nadie puede quitarme nada». Y funcionó. Lo perdió todo él solo."}, {"vant", "Yo robé poder para que me miraran. Él roba historias para que nadie exista más que él. Le decimos el Sin Nombre."}, {"vant", "Vendrá a la final del torneo. Siempre viene. Nadie se acuerda después."}}
+		}, {
+			id = "e7",
+			act = 5,
+			t = "El Sin Nombre",
+			o = {
+				k = "boss",
+				who = "nadie"
+			},
+			r = {
+				gemas = 60,
+				chispas = 40
+			},
+			h = "Gana el torneo y enfrenta al Sin Nombre",
+			e = {{"nadie", "No… no puedes ganarme. Nadie puede ganarle a nadie."}, {"nar", "Le tiendes la página vacía. Él la mira mucho rato. Le tiemblan las manos."}, {"nadie", "¿Y si no me acuerdo de cómo me llamaba?"}, {"nar", "Entonces empieza por lo que hiciste hoy. Los nombres vienen después."}}
+		}, {
+			id = "e8",
+			act = 5,
+			t = "La centésima página",
+			o = {
+				k = "nivel",
+				n = 100
+			},
+			r = {
+				gemas = 100
+			},
+			h = "Alcanza el nivel 100 de tu Ruta",
+			i = {{"nima", "La página volvió al Códice, pero sigue en blanco. Le toca a quien haya vivido cien."}},
+			e = {{"nima", "Cien páginas. Las leí todas. Ninguna habla de cuánto poder tenías."}, {"nima", "Todas hablan de lo que hiciste con él. Toma la pluma: la última es tuya."}}
 		}, {
 			id = "ep",
-			act = 5,
+			act = 6,
 			t = "Epílogo: Ánima libre",
 			o = {
 				k = "none"
@@ -1481,6 +1596,27 @@ return {
 			t = "De rival a amigo",
 			d = "Dale la mano a tu rival en una crónica",
 			v = "paz",
+			n = 1,
+			g = 10
+		}, {
+			id = "niv50",
+			t = "Media página",
+			d = "Llega al nivel 50 de la Ruta",
+			v = "nivel",
+			n = 50,
+			g = 15
+		}, {
+			id = "niv100",
+			t = "La centésima",
+			d = "Llega al nivel 100 de la Ruta",
+			v = "nivel",
+			n = 100,
+			g = 50
+		}, {
+			id = "equipo",
+			t = "Mejor en compañía",
+			d = "Completa un reto en compañía",
+			v = "reto",
 			n = 1,
 			g = 10
 		}},
@@ -2138,11 +2274,865 @@ return {
 			s = 6,
 			rbx = 149,
 			i = 23
+		}, {
+			id = "g_cinta",
+			cat = "gorro",
+			n = "Cinta del Dojo",
+			c = "#e0262f",
+			lv = 3,
+			h = "Maestra Ren se la da a quien vuelve al día siguiente. Nada más. Y nada menos.",
+			rbx = 99,
+			i = 24
+		}, {
+			id = "r_polvo",
+			cat = "rastro",
+			n = "Rastro de Polvo",
+			c = "#c68642",
+			lv = 4,
+			h = "El polvo del camino que hiciste a pie, cuando nadie te conocía.",
+			rbx = 49,
+			i = 25
+		}, {
+			id = "k_tinta",
+			cat = "golpe",
+			n = "Golpe de Tinta",
+			c = "#f2e8d5",
+			lv = 5,
+			h = "Dicen que Ánima fue dibujada. Tus golpes dejan mancha.",
+			rbx = 49,
+			i = 26
+		}, {
+			id = "m_vendas",
+			cat = "mascara",
+			n = "Vendas de Eco",
+			c = "#f2e8d5",
+			lv = 7,
+			h = "Un Eco se las quitó para verte mejor. Te las dejó de recuerdo.",
+			rbx = 99,
+			i = 27
+		}, {
+			id = "c_cumbre",
+			cat = "capa",
+			n = "Capa de la Cumbre",
+			c = "#e8eef5",
+			lv = 9,
+			h = "La tejen en silencio los que suben la montaña del Dojo.",
+			rbx = 149,
+			i = 28
+		}, {
+			id = "t_negra",
+			cat = "tinta",
+			n = "Novela Negra",
+			c = "",
+			lv = 10,
+			h = "Así veía Ánima el primer cronista: en blanco, negro y dudas.",
+			rbx = 99,
+			i = 29
+		}, {
+			id = "a_calma",
+			cat = "aura",
+			n = "Aura de Calma",
+			c = "#2fb8ff",
+			lv = 11,
+			h = "Inhala cuatro. Exhala cuatro. Un día empezó a verse.",
+			rbx = 99,
+			i = 30
+		}, {
+			id = "u_brasa",
+			cat = "marco",
+			n = "Marco de Brasa",
+			c = "#ff7a2e",
+			lv = 12,
+			h = "Don Tobías lo templó con el carbón de su primera fragua.",
+			rbx = 49,
+			i = 31
+		}, {
+			id = "g_paja",
+			cat = "gorro",
+			n = "Sombrero de Paja",
+			c = "#f0b429",
+			lv = 14,
+			h = "Abuela Rosa lo trenzó el verano en que volvieron las lluvias.",
+			rbx = 99,
+			i = 32
+		}, {
+			id = "k_brasa",
+			cat = "golpe",
+			n = "Golpe Brasa",
+			c = "#ff4d2e",
+			lv = 16,
+			h = "Lo aprendiste en el yunque: el metal también se defiende.",
+			rbx = 49,
+			i = 33
+		}, {
+			id = "m_panuelo",
+			cat = "mascara",
+			n = "Pañuelo del Camino",
+			c = "#0f5c66",
+			lv = 18,
+			h = "Kira lo usaba cuando cruzó las Tierras Rotas con ocho años.",
+			rbx = 99,
+			i = 34
+		}, {
+			id = "t_papel",
+			cat = "tinta",
+			n = "Papel Viejo",
+			c = "",
+			lv = 20,
+			h = "El color de los cuadernos que Pip guarda debajo de la cama.",
+			rbx = 99,
+			i = 35
+		}, {
+			id = "c_hollin",
+			cat = "capa",
+			n = "Capa de Hollín",
+			c = "#4a4a55",
+			lv = 21,
+			h = "Nadie la lava. Cada mancha es un pedido entregado a tiempo.",
+			rbx = 149,
+			i = 36
+		}, {
+			id = "g_visera",
+			cat = "gorro",
+			n = "Visera de Herrero",
+			c = "#c87f4a",
+			lv = 23,
+			h = "Para mirar de frente lo que brilla demasiado.",
+			rbx = 99,
+			i = 37
+		}, {
+			id = "u_marea",
+			cat = "marco",
+			n = "Marco de Marea",
+			c = "#39c8ff",
+			lv = 25,
+			h = "La fuente de la Plaza lo dejó en la orilla una mañana.",
+			rbx = 49,
+			i = 38
+		}, {
+			id = "r_paginas",
+			cat = "rastro",
+			n = "Rastro de Páginas",
+			c = "#f2e8d5",
+			lv = 26,
+			h = "Páginas sueltas del Códice. Te siguen porque les caes bien.",
+			rbx = 49,
+			i = 39
+		}, {
+			id = "k_trueno",
+			cat = "golpe",
+			n = "Golpe Trueno",
+			c = "#ffd23a",
+			lv = 27,
+			h = "El primer trueno del año cayó en el Coliseo vacío. Tú estabas ahí.",
+			rbx = 49,
+			i = 40
+		}, {
+			id = "m_zorro",
+			cat = "mascara",
+			n = "Máscara de Zorro",
+			c = "#ff7a2e",
+			lv = 29,
+			h = "En el Bosque de la Niebla los zorros guían a quien no presume.",
+			rbx = 99,
+			i = 41
+		}, {
+			id = "t_azul",
+			cat = "tinta",
+			n = "Azul de Imprenta",
+			c = "",
+			lv = 30,
+			h = "La primera edición del Códice salió azul por error. Fue la más querida.",
+			rbx = 99,
+			i = 42
+		}, {
+			id = "g_capucha",
+			cat = "gorro",
+			n = "Capucha de Kira",
+			c = "#1f8f6a",
+			lv = 32,
+			h = "Te la prestó «hasta mañana». Ya no la va a pedir.",
+			rbx = 99,
+			i = 43
+		}, {
+			id = "a_furia",
+			cat = "aura",
+			n = "Aura de Furia",
+			c = "#ff4d2e",
+			lv = 33,
+			h = "Sale cuando defiendes a alguien. Cuando no, se apaga sola.",
+			rbx = 99,
+			i = 44
+		}, {
+			id = "u_jade",
+			cat = "marco",
+			n = "Marco de Jade",
+			c = "#2dffb3",
+			lv = 35,
+			h = "Elio lo encontró creciendo en un árbol. No hace preguntas.",
+			rbx = 49,
+			i = 45
+		}, {
+			id = "c_rota",
+			cat = "capa",
+			n = "Capa Rota",
+			c = "#8a1219",
+			lv = 36,
+			h = "La de tu primer torneo. Remendada, pesa menos.",
+			rbx = 149,
+			i = 46
+		}, {
+			id = "k_petalo",
+			cat = "golpe",
+			n = "Golpe Pétalo",
+			c = "#ff8fb8",
+			lv = 38,
+			h = "Ren tiene un estilo que no enseña. Solo lo deja ver.",
+			rbx = 49,
+			i = 47
+		}, {
+			id = "g_orejas",
+			cat = "gorro",
+			n = "Orejas de Zorro",
+			c = "#ff7a2e",
+			lv = 41,
+			h = "El zorro del bosque insiste en que te quedan bien.",
+			rbx = 99,
+			i = 48
+		}, {
+			id = "t_neon",
+			cat = "tinta",
+			n = "Neón",
+			c = "",
+			lv = 45,
+			h = "Así se ve la Plaza la noche del torneo, cuando nadie quiere irse a dormir.",
+			rbx = 99,
+			i = 49
+		}, {
+			id = "m_guardian",
+			cat = "mascara",
+			n = "Máscara del Guardián",
+			c = "#e0262f",
+			lv = 47,
+			h = "Los guardianes del Origen la usaban para dar miedo sin hacer daño.",
+			rbx = 99,
+			i = 50
+		}, {
+			id = "c_noche",
+			cat = "capa",
+			n = "Capa de la Noche",
+			c = "#1c1c3a",
+			lv = 49,
+			h = "Un retazo de la Noche del torneo. Ya no susurra.",
+			rbx = 149,
+			i = 51
+		}, {
+			id = "u_neon",
+			cat = "marco",
+			n = "Marco Neón",
+			c = "#ff2fb3",
+			lv = 50,
+			h = "La mitad del camino se celebra con ruido.",
+			rbx = 49,
+			i = 52
+		}, {
+			id = "g_cuernos",
+			cat = "gorro",
+			n = "Cuernos de Obsidiana",
+			c = "#5a5a66",
+			lv = 52,
+			h = "El Gólem los dejó caer. Le vuelven a crecer, no te preocupes.",
+			rbx = 99,
+			i = 53
+		}, {
+			id = "a_eco",
+			cat = "aura",
+			n = "Aura de Eco",
+			c = "#a42cff",
+			lv = 54,
+			h = "Los Ecos que liberaste te acompañan un rato antes de descansar.",
+			rbx = 99,
+			i = 54
+		}, {
+			id = "k_vacio",
+			cat = "golpe",
+			n = "Golpe Vacío",
+			c = "#a42cff",
+			lv = 55,
+			h = "Vant te enseñó cómo se hace. Tú decidiste para qué.",
+			rbx = 49,
+			i = 55
+		}, {
+			id = "m_luna",
+			cat = "mascara",
+			n = "Media Luna",
+			c = "#d6dee9",
+			lv = 58,
+			h = "La otra mitad la tiene alguien que aún no conoces.",
+			rbx = 99,
+			i = 56
+		}, {
+			id = "t_riso",
+			cat = "tinta",
+			n = "Risografía",
+			c = "",
+			lv = 60,
+			h = "Los afiches del Festival del Origen se imprimen con dos tintas y mucho amor.",
+			rbx = 99,
+			i = 57
+		}, {
+			id = "g_farol",
+			cat = "gorro",
+			n = "Casco Farol",
+			c = "#fff1a8",
+			lv = 63,
+			h = "Elio lo encendió para buscar a un niño perdido. Lo encontró.",
+			rbx = 99,
+			i = 58
+		}, {
+			id = "u_luna",
+			cat = "marco",
+			n = "Marco de Luna",
+			c = "#d6dee9",
+			lv = 66,
+			h = "Solo se ve entero cuando dejas de mirar el marcador.",
+			rbx = 49,
+			i = 59
+		}, {
+			id = "c_capitana",
+			cat = "capa",
+			n = "Capa de la Capitana",
+			c = "#f0b429",
+			lv = 68,
+			h = "Sol la regala una vez por generación. Esta vez no lo pensó mucho.",
+			rbx = 149,
+			i = 60
+		}, {
+			id = "r_luces",
+			cat = "rastro",
+			n = "Rastro de Luces",
+			c = "#fff1a8",
+			lv = 70,
+			h = "Las luces sin dueño ya saben a dónde ir. Algunas te eligieron a ti.",
+			rbx = 49,
+			i = 61
+		}, {
+			id = "m_visor",
+			cat = "mascara",
+			n = "Visor de Rayo",
+			c = "#39c8ff",
+			lv = 72,
+			h = "Dax lo construyó en su taller nuevo. Es el primero que firma.",
+			rbx = 99,
+			i = 62
+		}, {
+			id = "k_campana",
+			cat = "golpe",
+			n = "Golpe de Campana",
+			c = "#f0b429",
+			lv = 74,
+			h = "La campana del Coliseo sonó sola la noche en que Vant dejó de llamarse Anfitrión.",
+			rbx = 49,
+			i = 63
+		}, {
+			id = "g_corona",
+			cat = "gorro",
+			n = "Corona de Papel",
+			c = "#f0b429",
+			lv = 77,
+			h = "La hicieron los aprendices de Dax. Vale más que la de verdad.",
+			rbx = 99,
+			i = 64
+		}, {
+			id = "t_acuarela",
+			cat = "tinta",
+			n = "Acuarela",
+			c = "",
+			lv = 80,
+			h = "Nima pinta así los recuerdos que no quiere que duelan.",
+			rbx = 99,
+			i = 65
+		}, {
+			id = "u_origen",
+			cat = "marco",
+			n = "Marco del Origen",
+			c = "#ffffff",
+			lv = 84,
+			h = "Hecho con lo que quedó del Brazalete del Origen.",
+			rbx = 49,
+			i = 66
+		}, {
+			id = "m_anfitrion",
+			cat = "mascara",
+			n = "Máscara del Anfitrión",
+			c = "#a42cff",
+			lv = 88,
+			h = "Vant te la dio en la mano. Dijo que ya no la necesita.",
+			rbx = 99,
+			i = 67
+		}, {
+			id = "a_libre",
+			cat = "aura",
+			n = "Aura Libre",
+			c = "",
+			lv = 90,
+			h = "Cambia con tu brazalete, porque ya sabes que el poder no eres tú.",
+			rbx = 99,
+			i = 68
+		}, {
+			id = "k_origen",
+			cat = "golpe",
+			n = "Golpe del Origen",
+			c = "#ffffff",
+			lv = 92,
+			h = "No suena fuerte. Suena cierto.",
+			rbx = 49,
+			i = 69
+		}, {
+			id = "r_origen",
+			cat = "rastro",
+			n = "Rastro del Origen",
+			c = "#ffffff",
+			lv = 94,
+			h = "Por donde pasas, alguien recuerda algo bonito.",
+			rbx = 49,
+			i = 70
+		}, {
+			id = "g_halo",
+			cat = "gorro",
+			n = "Halo del Origen",
+			c = "#fff1a8",
+			lv = 96,
+			h = "Nadie sabe quién lo puso ahí. Todos dicen que fue otro.",
+			rbx = 99,
+			i = 71
+		}, {
+			id = "c_origen",
+			cat = "capa",
+			n = "Capa del Origen",
+			c = "#ffffff",
+			lv = 98,
+			h = "Tejida con un hilo de cada persona a la que ayudaste.",
+			rbx = 149,
+			i = 72
+		}, {
+			id = "t_eclipse",
+			cat = "tinta",
+			n = "Eclipse",
+			c = "",
+			lv = 100,
+			h = "La última página, vista del otro lado.",
+			rbx = 99,
+			i = 73
 		}},
-	VISK = {"capa", "aura", "rastro"},
+	VISK = {"capa", "aura", "rastro", "gorro", "mascara", "golpe", "tinta", "marco"},
 	KPL = {
 		eco = "Ecos",
 		lobo = "Lobos de Ceniza",
 		bandido = "Bandidos"
-	}
+	},
+	NIVMAX = 100,
+	SEAS = {{
+			n = "La Chispa",
+			a = 1,
+			b = 20,
+			c = "#e0262f",
+			ic = "🔥",
+			tt = "Portador de la Chispa",
+			d = "Aprendes a caer y a levantarte. Papel rojo, trazo grueso, manos temblando."
+		}, {
+			n = "La Sombra",
+			a = 21,
+			b = 40,
+			c = "#a42cff",
+			ic = "🌑",
+			tt = "Caminante de Sombras",
+			d = "Descubres a dónde va el poder perdido. Más negro que color."
+		}, {
+			n = "El Origen",
+			a = 41,
+			b = 60,
+			c = "#f0b429",
+			ic = "👑",
+			tt = "Voz del Origen",
+			d = "Subes al palco. Lo que decidas ahí te va a acompañar."
+		}, {
+			n = "Las Luces",
+			a = 61,
+			b = 80,
+			c = "#39c8ff",
+			ic = "🕯️",
+			tt = "Guía de Luces",
+			d = "Reparar es más difícil que ganar. Tinta azul, noches largas."
+		}, {
+			n = "La Página",
+			a = 81,
+			b = 100,
+			c = "#2dffb3",
+			ic = "📖",
+			tt = "Leyenda de Ánima",
+			d = "Alguien borra las historias. La última te toca escribirla a ti."
+		}},
+	XPT = {
+		fue = 1,
+		tec = 3,
+		esp = 14
+	},
+	XPE = {
+		kill = 7,
+		perf = 2,
+		anvil = 0.3,
+		fish = 12,
+		cook = 8,
+		harvest = 2,
+		chest = 30,
+		build = 5,
+		frag = 120,
+		find = 60
+	},
+	DEC = {
+		p2 = {
+			w = "pip",
+			q = "Oye, una pregunta seria. Si un día ganas el torneo… ¿qué vas a hacer?",
+			at = "a5",
+			en = "d",
+			op = {{
+					t = "Ayudar a quien se quede atrás",
+					m = "b",
+					a = "prometió volver por los que se quedaran atrás",
+					e = "El niño de la Plaza dice que tú vas a volver por los demás. No lo hagas quedar mal.",
+					w = "heraldo"
+				}, {
+					t = "Ser la leyenda más grande de Ánima",
+					m = "v",
+					a = "prometió ser la leyenda más grande de Ánima",
+					e = "¿Leyenda? Eso me contó Pip. Las leyendas también se inscriben en esta fila.",
+					w = "heraldo"
+				}, {
+					t = "Averiguar quién inventó todo esto",
+					m = "i",
+					a = "prometió averiguar quién inventó el torneo",
+					e = "Pip dice que haces preguntas. Aquí las preguntas incómodas las contesta el Anfitrión.",
+					w = "heraldo"
+				}}
+		},
+		a4 = {
+			w = "kira",
+			q = "Espera. Ese último Eco no pelea. Está temblando. ¿Qué hacemos?",
+			at = "b1",
+			en = "i",
+			op = {{
+					t = "Dejarlo ir",
+					m = "b",
+					a = "dejó ir a un Eco que temblaba",
+					e = "El Eco que soltaste volvió. Trajo a otros dos. Ninguno atacó. No entiendo nada."
+				}, {
+					t = "Terminar lo que empezamos",
+					m = "v",
+					a = "no dudó, ni siquiera ante un Eco que temblaba",
+					e = "Desde aquel día los Ecos te rehúyen. Yo dormiría tranquila… pero no duermo."
+				}, {
+					t = "Seguirlo en silencio",
+					m = "i",
+					a = "siguió a un Eco en silencio hasta el muro del Coliseo",
+					e = "El Eco que seguiste iba siempre al mismo muro: el del palco del Coliseo. Anótalo."
+				}}
+		},
+		a7 = {
+			w = "vant",
+			q = "Puedo devolverte lo que perdiste. Solo tendrías que trabajar para mí.",
+			at = "c5",
+			en = "i",
+			op = {{
+					t = "No, gracias. Lo recupero yo",
+					m = "b",
+					a = "rechazó con calma el trato de Vant",
+					e = "Una vez me dijiste que no, sin gritar. Nadie me había dicho que no así."
+				}, {
+					t = "Retarlo delante de todos",
+					m = "v",
+					a = "retó a Vant delante de todo el Coliseo",
+					e = "Me retaste el primer día, delante de todos. Sube. Hoy te contesto."
+				}, {
+					t = "Fingir que lo vas a pensar",
+					m = "i",
+					a = "le hizo creer a Vant que aceptaría su trato",
+					e = "¿Todavía lo estás pensando? Me engañaste. Me gustó."
+				}}
+		},
+		b1 = {
+			w = "dax",
+			q = "Ya sé cómo suena. ¿Me crees o piensas que perdí la cabeza?",
+			at = "c2",
+			en = "d",
+			op = {{
+					t = "Te creo",
+					m = "b",
+					a = "le creyó a Dax cuando nadie lo hacía",
+					e = "Me creíste sin una sola prueba. Eso valió más que el oro."
+				}, {
+					t = "Demuéstramelo",
+					m = "v",
+					a = "le exigió pruebas a Dax, y él las encontró",
+					e = "Me pediste que lo demostrara. Me hiciste levantarme de la cama."
+				}, {
+					t = "Busquemos pruebas juntos",
+					m = "i",
+					a = "buscó pruebas codo a codo con Dax",
+					e = "Dijiste «juntos». Todavía tengo el cuaderno donde anotamos todo."
+				}}
+		},
+		b3 = {
+			w = "@m",
+			q = "Este fragmento es peligroso. ¿Quién debería guardarlo?",
+			at = "c1",
+			en = "d",
+			op = {{
+					t = "Tú. Confío en ti",
+					m = "b",
+					a = "le confió el fragmento a su mentor",
+					e = "Le confiaste el fragmento a otra persona. Vant jamás pudo hacer eso.",
+					w = "nima"
+				}, {
+					t = "Yo. Que venga quien quiera",
+					m = "v",
+					a = "cargó con el fragmento a la vista de todos",
+					e = "Cargas el fragmento a la vista. Es valiente. También es lo que haría él.",
+					w = "nima"
+				}, {
+					t = "Nadie. Enterrémoslo",
+					m = "i",
+					a = "enterró el fragmento donde nadie buscaría",
+					e = "Enterraste el fragmento. Los secretos bien guardados también pesan, ¿sabes?",
+					w = "nima"
+				}}
+		},
+		b6 = {
+			w = "nar",
+			q = "La Noche terminó. Junto a la salida, un chico con la linterna apagada no se atreve a moverse.",
+			at = "c4",
+			en = "i",
+			op = {{
+					t = "Darle tu luz",
+					m = "b",
+					a = "le regaló su luz a un desconocido al terminar la Noche",
+					e = "Hay un chico en la grada con tu linterna. Trajo a toda su familia a verte.",
+					w = "heraldo"
+				}, {
+					t = "Caminar delante para que te siga",
+					m = "v",
+					a = "abrió camino para que otro pudiera salir de la Noche",
+					e = "Hay un chico en la grada que camina igual que tú. Dice que así se sale de la Noche.",
+					w = "heraldo"
+				}, {
+					t = "Enseñarle a recargarla",
+					m = "i",
+					a = "le enseñó a un desconocido a encender su propia luz",
+					e = "Hay un chico en la grada vendiendo linternas. Dice que tú le enseñaste.",
+					w = "heraldo"
+				}}
+		},
+		c2 = {
+			w = "dax",
+			q = "Mi taller va a abrir. ¿Qué enseño primero?",
+			at = "e4",
+			en = "d",
+			op = {{
+					t = "A cuidar a los demás",
+					m = "b",
+					a = "hizo que el taller de Dax enseñara a cuidar",
+					e = "Los puse a cuidarse entre ellos, como dijiste. Cuando el niño lloró, once fueron a abrazarlo."
+				}, {
+					t = "A no rendirse",
+					m = "v",
+					a = "hizo que el taller de Dax enseñara a no rendirse",
+					e = "Les enseño a no rendirse, como dijiste. El niño ya se inventó otro nombre para la abuela, por si acaso."
+				}, {
+					t = "A hacer buenas preguntas",
+					m = "i",
+					a = "hizo que el taller de Dax enseñara a preguntar",
+					e = "Les enseño a preguntar, como dijiste. Fue el niño quien notó primero que faltaban recuerdos."
+				}}
+		},
+		c4 = {
+			w = "vant",
+			q = "Antes de la última pelea, cena conmigo. Sin público. ¿Vienes?",
+			at = "d2",
+			en = "d",
+			op = {{
+					t = "Ir y escucharlo",
+					m = "b",
+					a = "cenó con Vant y lo escuchó hasta el final",
+					e = "Aquella cena fue la primera vez en años que alguien me preguntó cómo estaba."
+				}, {
+					t = "Ir y decirle la verdad en la cara",
+					m = "v",
+					a = "le dijo a Vant la verdad en su propia mesa",
+					e = "En aquella cena me dijiste lo que nadie se atrevía. Dormí mal. Me hizo bien."
+				}, {
+					t = "Ir y mirar qué hay en el palco",
+					m = "i",
+					a = "contó los frascos del palco mientras Vant servía la cena",
+					e = "Sé que en aquella cena contaste los frascos. Eran trescientos doce. Yo también los contaba."
+				}}
+		},
+		d2 = {
+			w = "vant",
+			q = "Tengo que decírselo a la gente. ¿Cómo lo hago?",
+			at = "d7",
+			en = "i",
+			op = {{
+					t = "Pide perdón a cada uno",
+					m = "b",
+					a = "le aconsejó a Vant pedir perdón puerta por puerta",
+					e = "Vant fue casa por casa. Le cerraron muchas puertas. Volvió a tocar todas.",
+					w = "heraldo"
+				}, {
+					t = "En la Plaza, delante de todos",
+					m = "v",
+					a = "le aconsejó a Vant dar la cara en la Plaza",
+					e = "Vant habló en la Plaza, sin máscara. Nadie aplaudió. Nadie se fue.",
+					w = "heraldo"
+				}, {
+					t = "Que hable lo que hagas",
+					m = "i",
+					a = "le aconsejó a Vant hablar con hechos",
+					e = "Vant no dijo nada. Arregló el techo de la escuela. Al tercer día alguien le llevó sopa.",
+					w = "heraldo"
+				}}
+		},
+		d5 = {
+			w = "@m",
+			q = "Entonces dime: ¿tú qué vas a hacer con él?",
+			at = "d8",
+			en = "d",
+			op = {{
+					t = "Perdonarlo",
+					m = "b",
+					a = "perdonó a Vant",
+					e = "Me perdonaste antes de que yo pudiera hacerlo. Todavía estoy aprendiendo.",
+					w = "vant"
+				}, {
+					t = "Todavía no puedo",
+					m = "v",
+					a = "le dijo a Vant que todavía no podía perdonarlo",
+					e = "Me dijiste «todavía no». Me quedé con el «todavía». Con eso me alcanza.",
+					w = "vant"
+				}, {
+					t = "Primero, que repare",
+					m = "i",
+					a = "le pidió a Vant reparar antes de hablar de perdón",
+					e = "Me pediste reparar primero. Llevo una lista. La tuya es la última línea.",
+					w = "vant"
+				}}
+		},
+		e3 = {
+			w = "nar",
+			q = "La página tibia tiembla en tu mano. ¿Qué escribes en ella?",
+			at = "e6",
+			en = "d",
+			op = {{
+					t = "El nombre de alguien a quien quieres",
+					m = "b",
+					a = "escribió en la página el nombre de alguien a quien quiere",
+					e = "Escribiste un nombre que no era el tuyo. Contra eso, él no sabe pelear.",
+					w = "vant"
+				}, {
+					t = "El tuyo, bien grande",
+					m = "v",
+					a = "escribió su propio nombre bien grande en la página",
+					e = "Pusiste tu nombre en la página. Va a venir directo hacia ti. Eso querías, ¿no?",
+					w = "vant"
+				}, {
+					t = "Nada. Falta la pregunta",
+					m = "i",
+					a = "dejó la página en blanco hasta tener la pregunta",
+					e = "No escribiste nada. Él tampoco escribió nunca. Quizá seas quien mejor lo entienda.",
+					w = "vant"
+				}}
+		},
+		e8 = {
+			w = "nima",
+			q = "La última página de tu historia. ¿Qué pones?",
+			at = "",
+			en = "",
+			op = {{
+					t = "Dejarla en blanco para quien venga después",
+					m = "b",
+					a = "dejó la última página en blanco para quien viniera después",
+					e = ""
+				}, {
+					t = "Firmarla con tu nombre",
+					m = "v",
+					a = "firmó la última página con su nombre",
+					e = ""
+				}, {
+					t = "Escribir una pregunta",
+					m = "i",
+					a = "escribió una pregunta en la última página: «¿y tú, qué harías?»",
+					e = ""
+				}}
+		}
+	},
+	DECK = {"p2", "a4", "a7", "b1", "b3", "b6", "c2", "c4", "d2", "d5", "e3", "e8"},
+	RETOS = {{
+			id = "ecos",
+			ic = "👻",
+			t = "Noche de Ecos",
+			d = "Derroten 40 enemigos entre todos",
+			k = "kill",
+			n = 40
+		}, {
+			id = "coloso",
+			ic = "🗿",
+			t = "El Coloso",
+			d = "Derroten 3 veces al Gólem de Obsidiana",
+			k = "kill",
+			type = "golem",
+			n = 3
+		}, {
+			id = "saco",
+			ic = "🥊",
+			t = "Mil golpes",
+			d = "Den 300 golpes al saco",
+			k = "train",
+			st = "fue",
+			n = 300
+		}, {
+			id = "calma",
+			ic = "🧘",
+			t = "Respirar a la par",
+			d = "Completen 12 respiraciones",
+			k = "train",
+			st = "esp",
+			n = 12
+		}, {
+			id = "cosecha",
+			ic = "🌾",
+			t = "La gran cosecha",
+			d = "Cosechen 60 veces",
+			k = "harvest",
+			n = 60
+		}, {
+			id = "cena",
+			ic = "🥖",
+			t = "Cena para todos",
+			d = "Completen 15 rondas de cocina",
+			k = "cook",
+			n = 15
+		}, {
+			id = "pesca",
+			ic = "🎣",
+			t = "Tarde de pesca",
+			d = "Pesquen 12 peces",
+			k = "fish",
+			n = 12
+		}, {
+			id = "cofres",
+			ic = "🌫️",
+			t = "Nadie se pierde",
+			d = "Saquen 8 cofres del Bosque",
+			k = "chest",
+			n = 8
+		}}
 }

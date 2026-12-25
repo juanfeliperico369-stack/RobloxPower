@@ -154,10 +154,10 @@ function Reglas.newState(o)
 		stats = { fue = O.st.fue, tec = O.st.tec, esp = O.st.esp }, legado = 0, en = 100, hp = -1,
 		oro = O.oro, gemas = 10, chispas = 0,
 		brz = { { id = 1, el = el, t = 0, m = 0 } }, eq = 1, nid = 2,
-		gear = { fue = 0, tec = 0, esp = 0 }, elix = 0, tyc = {}, caja = 0, cos = { aura = 0, capa = 0 }, friends = {}, party = {}, side = {}, tips = {}, compras = {}, frag = {}, clan = { id = "", since = 0, week = 0, pts = 0, last = {} }, evt = "", ach = {}, fish = {}, farm = { p = { 0 }, lv = 0, auto = 0 }, trof = {}, house = { f = {} }, pet = "", style = "", styles = {}, vis = { capa = "", aura = "", rastro = "" }, cron = { n = 0, cur = nil, mem = { b = 0, v = 0, i = 0 }, an = {}, nem = -1, sel = 0, temp = "", last = "" },
+		gear = { fue = 0, tec = 0, esp = 0 }, elix = 0, tyc = {}, caja = 0, cos = { aura = 0, capa = 0 }, friends = {}, party = {}, side = {}, tips = {}, compras = {}, frag = {}, clan = { id = "", since = 0, week = 0, pts = 0, last = {} }, evt = "", ach = {}, fish = {}, farm = { p = { 0 }, lv = 0, auto = 0 }, trof = {}, house = { f = {} }, pet = "", style = "", styles = {}, vis = { capa = "", aura = "", rastro = "", gorro = "", mascara = "", golpe = "", tinta = "", marco = "" }, niv = { l = 1, x = 0, v = 1 }, dec = {}, tod = 0, cron = { n = 0, cur = nil, mem = { b = 0, v = 0, i = 0 }, an = {}, nem = -1, sel = 0, temp = "", last = "" },
 		zone = O.z, story = { i = 0, n = 0, seen = "" }, unlock = {}, ending = "",
 		daily = { day = "", q = {} },
-		cnt = { taps = 0, kills = 0, deaths = 0, oroTot = 0, play = 0, tours = 0, wins = 0, best = 0, cook = 0, harvest = 0, chest = 0, cron = 0, paz = 0 },
+		cnt = { taps = 0, kills = 0, deaths = 0, oroTot = 0, play = 0, tours = 0, wins = 0, best = 0, cook = 0, harvest = 0, chest = 0, cron = 0, paz = 0, reto = 0 },
 		tours = {}, title = "", pend = nil,
 		bots = makeBots(seed),
 		cfg = { snd = 1, mus = 1, q = 1, vib = 1, big = 0, calm = 0, dif = 1 },
@@ -186,6 +186,7 @@ local function keyOk(k) return #k <= 32 and string.match(k, "^[%w_%-]+$") ~= nil
 local function botNameOk(n) return type(n) == "string" and #n >= 1 and #n <= 24 and string.match(n, "^[%w_]+$") ~= nil end
 local function titleOk(t)
 	if t == "" or t == "Corazón de Ánima" or t == "Nuevo Anfitrión" or t == "Guardián del Origen" then return true end
+	for _, x in ipairs(D.SEAS) do if x.tt == t then return true end end
 	for _, l in ipairs(D.LEAGUES) do if l.title == t then return true end end
 	for _, q in ipairs(D.SIDE) do if q.title == t then return true end end
 	return false
@@ -291,8 +292,14 @@ function Reglas.migrate(o)
 	if type(o.cos) == "table" then for k, v in pairs(o.cos) do if type(k) == "string" and Reglas.COSMI[k] and isNum(v) then cs[k] = v end end end
 	d.cos = { aura = 0, capa = 0 }
 	for k, v in pairs(cs) do d.cos[k] = v > 0 and 1 or 0 end
+	d.tod = T(d.tod) and 1 or 0; d.dec = Reglas.cleanDec(o.dec)
+	local nv = type(o.niv) == "table" and o.niv or nil
+	local function ent(v, a, b) return isNum(v) and math.floor(v) == v and v >= a and v <= b end
+	if nv and ent(nv.l, 1, D.NIVMAX) then d.niv = { l = nv.l, x = clamp(nn(nv.x), 0, Reglas.nivNeed(nv.l)), v = ent(nv.v, 1, nv.l) and nv.v or nv.l }
+	else d.niv = { l = 1, x = 0, v = 1 } end
 	d.cron = Reglas.cleanCron(o.cron); d.vis = Reglas.cleanVis(o.vis, d)
 	local nm = Reglas.cleanName(d.name); d.name = nm ~= "" and nm or "Heroe"; d.v = 1; d.ver = D.VERSION
+	if not nv then d.niv = { l = 1, x = 0, v = 1 }; Reglas.xpAdd(d, Reglas.xpHist(d)); d.niv.v = d.niv.l end -- partidas de antes de la 1.0
 	return d
 end
 function Reglas.validate(s)
@@ -410,6 +417,12 @@ function Reglas.ev(s, t, d)
 		if t == "tourney" then cp = math.max(1, (101 - d.rank) / 5) else cp = (D.CLANPTS[t] or 0) * nOr1(d.n) end
 		s.clan.pts = s.clan.pts + cp * Reglas.evMul(s, "clan")
 	end
+	local xp
+	if t == "tourney" then xp = 60 + (101 - d.rank) * 4
+	elseif t == "kill" and D.FOES[d.type] and T(D.FOES[d.type].boss) then xp = 60
+	elseif t == "train" then xp = D.XPT[d.st] or 0
+	else xp = (D.XPE[t] or 0) * nOr1(d.n) end
+	if xp > 0 then Reglas.xpAdd(s, xp) end
 end
 local ev = Reglas.ev
 
@@ -468,23 +481,24 @@ function Reglas.killReward(s, t, eP, R)
 end
 
 ---------------------------------------------------------------- brazaletes y tienda
-function Reglas.elLocked(s, el) local L = D.EL[el] and D.EL[el].lock; return (T(L) and not T(s.unlock[L])) and true or false end
+function Reglas.pr(s, n) return T(s.tod) and 0 or n end -- con todo desbloqueado, lo que se compra una sola vez es gratis
+function Reglas.elLocked(s, el) local L = D.EL[el] and D.EL[el].lock; return (T(L) and not T(s.unlock[L]) and not T(s.tod)) and true or false end
 function Reglas.brzOf(s, el) for _, b in ipairs(s.brz) do if b.el == el then return b end end return nil end
 function Reglas.forgeNew(s, el)
 	if not D.EL[el] then return "x" end
 	if Reglas.elLocked(s, el) then return "bloqueado" end
 	if Reglas.brzOf(s, el) then return "tienes" end
-	if s.oro < D.NEWB.o or s.chispas < D.NEWB.ch then return "falta" end
-	s.oro = s.oro - D.NEWB.o; s.chispas = s.chispas - D.NEWB.ch
-	local id = s.nid; s.nid = s.nid + 1; table.insert(s.brz, { id = id, el = el, t = 0, m = 0 }); return "ok"
+	if s.oro < Reglas.pr(s, D.NEWB.o) or s.chispas < Reglas.pr(s, D.NEWB.ch) then return "falta" end
+	s.oro = s.oro - Reglas.pr(s, D.NEWB.o); s.chispas = s.chispas - Reglas.pr(s, D.NEWB.ch)
+	local id = s.nid; s.nid = s.nid + 1; table.insert(s.brz, { id = id, el = el, t = 0, m = 0 }); Reglas.xpAdd(s, 60); return "ok"
 end
 function Reglas.forgeUp(s, id)
 	local b = nil; for _, x in ipairs(s.brz) do if x.id == id then b = x end end
 	if not b then return "x" end
 	if b.t >= 3 then return "max" end
 	local c = D.FORGE[b.t + 1]
-	if s.oro < c.o or s.chispas < c.ch then return "falta" end
-	s.oro = s.oro - c.o; s.chispas = s.chispas - c.ch; b.t = b.t + 1; ev(s, "forge", { t = b.t }); return "ok"
+	if s.oro < Reglas.pr(s, c.o) or s.chispas < Reglas.pr(s, c.ch) then return "falta" end
+	s.oro = s.oro - Reglas.pr(s, c.o); s.chispas = s.chispas - Reglas.pr(s, c.ch); b.t = b.t + 1; ev(s, "forge", { t = b.t }); Reglas.xpAdd(s, 150 * b.t); return "ok"
 end
 function Reglas.equip(s, id)
 	for _, b in ipairs(s.brz) do if b.id == id then s.eq = id; ev(s, "forge", { t = Reglas.eqB(s).t }); return true end end
@@ -493,19 +507,19 @@ end
 function Reglas.shopBuy(s, id, el)
 	local it = nil; for _, x in ipairs(D.SHOP) do if x.id == id then it = x end end
 	if not it then return "x" end
-	if s.gemas < it.g then return "falta" end
+	if s.gemas < Reglas.pr(s, it.g) then return "falta" end
 	if id == "plata" or id == "oro" then
 		local t = id == "plata" and 1 or 2
 		if not D.EL[el] or Reglas.elLocked(s, el) then return "bloqueado" end
 		local b = Reglas.brzOf(s, el)
 		if b and b.t >= t then return "tienes" end
-		s.gemas = s.gemas - it.g
+		s.gemas = s.gemas - Reglas.pr(s, it.g)
 		if b then b.t = t else local nid = s.nid; s.nid = s.nid + 1; table.insert(s.brz, { id = nid, el = el, t = t, m = 0 }) end
 		ev(s, "forge", { t = t }); return "ok"
 	end
-	if id == "caja" then if s.caja >= 8 then return "max" end s.gemas = s.gemas - it.g; s.caja = s.caja + 1; return "ok" end
+	if id == "caja" then if s.caja >= 8 then return "max" end s.gemas = s.gemas - Reglas.pr(s, it.g); s.caja = s.caja + 1; return "ok" end
 	if T(s.cos[id]) then return "tienes" end
-	s.gemas = s.gemas - it.g; s.cos[id] = 1
+	s.gemas = s.gemas - Reglas.pr(s, it.g); s.cos[id] = 1
 	if (id == "aura" or id == "capa") and not T(s.vis[id]) then s.vis[id] = id end
 	return "ok"
 end
@@ -599,21 +613,28 @@ function Reglas.stepHint(s)
 	return T(h) and h or st.t
 end
 function Reglas.stepDialog(s, key)
-	local st = D.STORY[s.story.i + 1]; local d = st[key or "d"]
-	if not d then return nil end
-	if d[1] == nil then d = d[s.ending] or d[s.origin] or d.compartir or d.discipulo end
+	key = key or "d"
+	local st = D.STORY[s.story.i + 1]; local d = st[key]
 	local out = {}
-	for i, l in ipairs(d) do out[i] = { Reglas.who(s, l[1]), l[2] } end
-	return out
+	if d then
+		if d[1] == nil then d = d[s.ending] or d[s.origin] or d.compartir or d.discipulo end
+		for i, l in ipairs(d) do out[i] = { Reglas.who(s, l[1]), l[2] } end
+	end
+	for _, id in ipairs(D.DECK) do -- lo que decidiste vuelve más adelante
+		local D0, k = D.DEC[id], s.dec[id]
+		if k ~= nil and D0.at == st.id and D0.en == key then local op = D0.op[k + 1]; table.insert(out, { Reglas.who(s, T(op.w) and op.w or D0.w), op.e }) end
+	end
+	return #out > 0 and out or nil
 end
 local function stepNeed(s)
 	local o = Reglas.stepObj(s); if not o then return 1 end
-	if o.k == "oro" or o.k == "train" or o.k == "kill" or o.k == "build" or o.k == "fish" then return o.n end
+	if o.k == "oro" or o.k == "train" or o.k == "kill" or o.k == "build" or o.k == "fish" or o.k == "cron" or o.k == "chest" then return o.n end
 	return 1
 end
 function Reglas.stepProg(s)
 	local o = Reglas.stepObj(s); if not o then return { 0, 1 } end
 	if o.k == "power" then return { math.min(Reglas.poder(s), o.n), o.n } end
+	if o.k == "nivel" then return { math.min(s.niv.l, o.n), o.n } end
 	if o.k == "none" then return { 0, 1 } end
 	return { math.min(s.story.n, stepNeed(s)), stepNeed(s) }
 end
@@ -621,6 +642,7 @@ function Reglas.stepDone(s)
 	local o = Reglas.stepObj(s)
 	if not o or o.k == "none" or o.k == "choice" then return false end
 	if o.k == "power" then return Reglas.poder(s) >= o.n end
+	if o.k == "nivel" then return s.niv.l >= o.n end
 	if o.k == "forge" then for _, b in ipairs(s.brz) do if b.t >= o.t then return true end end end
 	return s.story.n >= stepNeed(s)
 end
@@ -633,6 +655,7 @@ end
 function Reglas.advance(s)
 	local st = D.STORY[s.story.i + 1]; giveReward(s, st.r)
 	if T(st.u) then s.unlock[st.u] = 1 end
+	Reglas.xpAdd(s, 120 + s.story.i * 45)
 	if s.story.i < #D.STORY - 1 then s.story.i = s.story.i + 1 end
 	s.story.n = 0
 	return D.STORY[s.story.i + 1]
@@ -665,7 +688,7 @@ function Reglas.sideAccept(s, id) if not SIDEI[id] or s.side[id] then return fal
 function Reglas.sideReady(s, id) local st, q = s.side[id], SIDEI[id]; return (st ~= nil and st.s == 1 and st.n >= q.o.n) and true or false end
 function Reglas.sideFinish(s, id)
 	if not Reglas.sideReady(s, id) then return false end
-	local q = SIDEI[id]; s.side[id].s = 2; giveReward(s, q.r)
+	local q = SIDEI[id]; s.side[id].s = 2; giveReward(s, q.r); Reglas.xpAdd(s, 350)
 	if T(q.title) then s.title = q.title end
 	return true
 end
@@ -766,6 +789,7 @@ function Reglas.achVal(s, a)
 	if v == "side" then local n = 0 for _, q in pairs(s.side) do if q.s == 2 then n += 1 end end return n end
 	if v == "brz" then return #s.brz end
 	if v == "poder" then return Reglas.poder(s) end
+	if v == "nivel" then return s.niv.l end
 	if v == "clan" then return s.clan.pts end
 	if v == "ending" then return T(s.ending) and 1 or 0 end
 	if v == "furn" then local nf = 0 for hk in pairs(s.house.f) do if Reglas.FURNI[hk] then nf += 1 end end return nf end
@@ -778,7 +802,7 @@ end
 function Reglas.achCheck(s)
 	local got = {}
 	for _, a in ipairs(D.ACH) do
-		if not T(s.ach[a.id]) and Reglas.achVal(s, a) >= a.n then s.ach[a.id] = 1; s.gemas += a.g; table.insert(got, a.id) end
+		if not T(s.ach[a.id]) and Reglas.achVal(s, a) >= a.n then s.ach[a.id] = 1; s.gemas += a.g; Reglas.xpAdd(s, 150 + a.g * 10); table.insert(got, a.id) end
 	end
 	return got
 end
@@ -815,18 +839,18 @@ Reglas.LEAGUEI = LEAGUEI
 Reglas.FURNI = FURNI
 Reglas.PETI = PETI
 function Reglas.league(id) return LEAGUEI[id] or D.LEAGUES[1] end
-function Reglas.leagueOpen(s, id) return LEAGUEI[id] ~= nil and Reglas.poder(s) >= LEAGUEI[id].req end
+function Reglas.leagueOpen(s, id) return LEAGUEI[id] ~= nil and (T(s.tod) or Reglas.poder(s) >= LEAGUEI[id].req) end
 function Reglas.comfort(s) local c = 0 for k in pairs(s.house.f) do if FURNI[k] then c += FURNI[k].cf end end return c end
 function Reglas.furnBuy(s, id)
 	local f = FURNI[id]
-	if not f or T(s.house.f[id]) or s.oro < f.c then return false end
-	s.oro -= f.c; s.house.f[id] = 1; return true
+	if not f or T(s.house.f[id]) or s.oro < Reglas.pr(s, f.c) then return false end
+	s.oro -= Reglas.pr(s, f.c); s.house.f[id] = 1; return true
 end
 function Reglas.setLook(s, k, i) -- i base 0
 	if not D.LOOK[k] or type(i) ~= "number" or not (i >= 0 and i < #D.LOOK[k]) or i ~= math.floor(i) then return false end
 	s.look[k] = i; return true
 end
-function Reglas.petOwned(s, id) local q = PETI[id]; return (q ~= nil and s.side[q.q] ~= nil and s.side[q.q].s == 2) and true or false end
+function Reglas.petOwned(s, id) local q = PETI[id]; return (q ~= nil and (T(s.tod) or (s.side[q.q] ~= nil and s.side[q.q].s == 2))) and true or false end
 function Reglas.setPet(s, id)
 	if id == "" then s.pet = ""; return true end
 	if not Reglas.petOwned(s, id) then return false end
@@ -834,8 +858,8 @@ function Reglas.setPet(s, id)
 end
 function Reglas.styleBuy(s, id)
 	local t = D.STYLES[id]
-	if not t or T(s.styles[id]) or s.oro < t.c then return false end
-	s.oro -= t.c; s.styles[id] = 1; s.style = id; return true
+	if not t or T(s.styles[id]) or s.oro < Reglas.pr(s, t.c) then return false end
+	s.oro -= Reglas.pr(s, t.c); s.styles[id] = 1; s.style = id; return true
 end
 function Reglas.styleSet(s, id)
 	if id ~= "" and not T(s.styles[id]) then return false end
@@ -966,7 +990,7 @@ function Reglas.tempSync(s, now)
 	if s.cron.temp ~= t.id then s.cron.temp = t.id; s.cron.sel = 0; return t.id end
 	return ""
 end
-function Reglas.cosmOwned(s, id) local c = COSMI[id]; return (c ~= nil and (T(s.cos[id]) or (T(c.ach) and T(s.ach[c.ach])))) and true or false end
+function Reglas.cosmOwned(s, id) local c = COSMI[id]; return (c ~= nil and (T(s.cos[id]) or (T(c.ach) and T(s.ach[c.ach])) or T(s.tod) or (T(c.lv) and s.niv.l >= c.lv))) and true or false end
 function Reglas.cosmBuy(s, id)
 	local c = COSMI[id]
 	if not c or not T(c.g) then return "x" end
@@ -985,7 +1009,7 @@ function Reglas.visSet(s, cat, id)
 end
 function Reglas.visColor(s, cat) local c = COSMI[s.vis[cat]]; if not c then return "" end return T(c.c) and c.c or "el" end
 
-function Reglas.cronOpen(s) return s.story.i >= STI.a7 end
+function Reglas.cronOpen(s) return s.story.i >= STI.a7 or T(s.tod) end
 local function giverOk(s, w)
 	if w == "vant" then return T(s.ending) end
 	if w == "dax" then return s.story.i >= STI.b1 end
@@ -1099,7 +1123,7 @@ function Reglas.cronAnal(s, e) return fill(HILOI[e.h].op[e.o + 1].an, cronSlots(
 function Reglas.cronStep(s)
 	local u = s.cron.cur
 	if not u or u.c >= 2 or not Reglas.cronDone(s) then return false end
-	Reglas.addOro(s, round(150 + Reglas.prod(s) * 90)); s.gemas += 2; u.c += 1; u.n = 0
+	Reglas.addOro(s, round(150 + Reglas.prod(s) * 90)); s.gemas += 2; u.c += 1; u.n = 0; Reglas.xpAdd(s, 160)
 	return true
 end
 function Reglas.cronFinish(s, opt)
@@ -1116,7 +1140,7 @@ function Reglas.cronFinish(s, opt)
 	end
 	Reglas.addOro(s, round(300 + Reglas.prod(s) * 180)); s.gemas += 8; s.chispas += 3
 	table.insert(c.an, 1, e); if #c.an > 30 then c.an[31] = nil end
-	c.n += 1; c.cur = nil; s.cnt.cron = (s.cnt.cron or 0) + 1
+	c.n += 1; c.cur = nil; s.cnt.cron = (s.cnt.cron or 0) + 1; Reglas.xpAdd(s, 450); ev(s, "cron", { n = 1 })
 	local got = {}
 	if T(c.temp) then
 		c.sel += 1
@@ -1159,7 +1183,8 @@ function Reglas.cleanCron(c)
 	return d
 end
 function Reglas.cleanVis(v, s)
-	local d = { capa = "", aura = "", rastro = "" }
+	local d = {}
+	for _, k in ipairs(D.VISK) do d[k] = "" end
 	if type(v) ~= "table" then
 		if T(s.cos.capa) then d.capa = "capa" end
 		if T(s.cos.aura) then d.aura = "aura" end
@@ -1170,6 +1195,94 @@ function Reglas.cleanVis(v, s)
 		if type(id) == "string" and COSMI[id] and COSMI[id].cat == k and Reglas.cosmOwned(s, id) then d[k] = id end
 	end
 	return d
+end
+
+---------------------------------------------------------------- La Ruta (100 niveles) y decisiones
+function Reglas.nivNeed(l) return round((300 + 38 * l) * math.min(1, l / 4)) end
+function Reglas.seasOf(l) return D.SEAS[clamp(math.floor((l - 1) / 20), 0, 4) + 1] end
+function Reglas.nivCosm(l) for _, c in ipairs(D.COSM) do if c.lv == l then return c end end return nil end
+function Reglas.nivPrem(l)
+	local r: any = { oro = round(20 * l ^ 1.9), gemas = (l % 10 == 0 and 15) or (l % 5 == 0 and 8) or 2 }
+	local c = Reglas.nivCosm(l)
+	if c then r.cos = c.id else r.gemas += 3; if l % 2 == 0 then r.chispas = 3 + math.floor(l / 10) end end
+	if l % 20 == 0 then r.title = Reglas.seasOf(l).tt end
+	return r
+end
+function Reglas.xpAdd(s, n)
+	if not (n and n > 0) or not s.niv or s.niv.l >= D.NIVMAX then return 0 end
+	local up = 0; s.niv.x += n
+	while s.niv.l < D.NIVMAX and s.niv.x >= Reglas.nivNeed(s.niv.l) do
+		s.niv.x -= Reglas.nivNeed(s.niv.l); s.niv.l += 1; up += 1
+		local p = Reglas.nivPrem(s.niv.l); s.oro += p.oro; s.cnt.oroTot += p.oro; s.gemas += p.gemas
+		if p.chispas then s.chispas += p.chispas end
+	end
+	if s.niv.l >= D.NIVMAX then s.niv.x = 0 end
+	return up
+end
+function Reglas.xpHist(s)
+	local x = 0
+	for i = 0, s.story.i - 1 do x += 120 + i * 45 end
+	for _, q in pairs(s.side) do if q.s == 2 then x += 350 end end
+	for _ in pairs(s.ach) do x += 200 end
+	local c = s.cnt
+	return x + c.kills * 7 + c.taps * 2 + c.tours * 250 + c.cron * 770 + c.chest * 30 + c.harvest * 2 + c.cook * 8
+end
+function Reglas.titles(s)
+	local a = {}
+	for _, x in ipairs(D.SEAS) do if T(s.tod) or s.niv.l >= x.b then table.insert(a, x.tt) end end
+	for _, l in ipairs(D.LEAGUES) do if s.trof[l.id] == 1 then table.insert(a, l.title) end end
+	for _, q in ipairs(D.SIDE) do if T(q.title) and s.side[q.id] and s.side[q.id].s == 2 then table.insert(a, q.title) end end
+	if Reglas.fragCount(s) == #D.FRAG then table.insert(a, "Guardián del Origen") end
+	if T(s.ending) then table.insert(a, s.ending == "compartir" and "Corazón de Ánima" or "Nuevo Anfitrión") end
+	return a
+end
+function Reglas.titleSet(s, i) -- i base 0 · -1 = sin título
+	local a = Reglas.titles(s)
+	if i == -1 then s.title = ""; return true end
+	if not intIn(i, 0, #a - 1) then return false end
+	s.title = a[i + 1]; return true
+end
+function Reglas.unlockAll(s) s.tod = 1; return true end
+function Reglas.skipStep(s)
+	if not T(s.tod) then return false end
+	local id = D.STORY[s.story.i + 1].id
+	if id == "c6" or id == "ep" or (D.DEC[id] and s.dec[id] == nil) then return false end
+	Reglas.advance(s); return true
+end
+function Reglas.decPend(s)
+	local id = D.STORY[s.story.i + 1].id
+	return (D.DEC[id] and s.dec[id] == nil and Reglas.stepDone(s)) and id or ""
+end
+function Reglas.decide(s, id, k) -- k base 0
+	local D0 = type(id) == "string" and D.DEC[id] or nil
+	if not D0 or s.dec[id] ~= nil or not intIn(k, 0, #D0.op - 1) or D.STORY[s.story.i + 1].id ~= id then return false end
+	s.dec[id] = k; local m = D0.op[k + 1].m; s.cron.mem[m] += 1; Reglas.xpAdd(s, 100); return true
+end
+function Reglas.cleanDec(d)
+	local r = {}
+	if type(d) == "table" then for _, id in ipairs(D.DECK) do if intIn(d[id], 0, #D.DEC[id].op - 1) then r[id] = d[id] end end end
+	return r
+end
+function Reglas.novela(s)
+	local cierre = { b = "En Ánima lo recuerdan por las manos que tendió.", v = "En Ánima lo recuerdan por no haber dado nunca un paso atrás.", i = "En Ánima lo recuerdan por las preguntas que nadie más hacía." }
+	local out = {}
+	for _, id in ipairs(D.DECK) do
+		local k = s.dec[id]
+		if k ~= nil then local st, op = D.STORY[STI[id] + 1], D.DEC[id].op[k + 1]; table.insert(out, { act = st.act, id = id, t = st.t, x = s.name .. " " .. op.a .. ".", m = op.m }) end
+	end
+	if T(s.ending) then
+		local cp = s.ending == "compartir"
+		table.insert(out, { act = 3, id = "c6", t = D.STORY[STI.c6 + 1].t, x = s.name .. (cp and " rompió el Brazalete del Origen y le devolvió el poder a la gente." or " se quedó con el Brazalete del Origen y ocupó el palco."), m = cp and "b" or "v" })
+	end
+	table.sort(out, function(a, b) return STI[a.id] < STI[b.id] end)
+	if s.dec.e8 ~= nil then local dm = cronDom(s); if dm == "" then dm = "b" end; table.insert(out, { act = 6, id = "fin", t = "Lo que quedó escrito", x = cierre[dm], m = dm }) end
+	return out
+end
+--- retos en compañía: en Roblox la meta se reparte entre quienes estén en el servidor
+function Reglas.retoMatch(i, t, d) local r = D.RETOS[i + 1]; return (r ~= nil and match(r, t, d)) and true or false end
+function Reglas.retoPrem(s, i)
+	if not D.RETOS[i + 1] then return false end
+	Reglas.xpAdd(s, 500); s.gemas += 10; Reglas.addOro(s, round(400 + Reglas.prod(s) * 120)); s.cnt.reto = (s.cnt.reto or 0) + 1; return true
 end
 
 return Reglas

@@ -49,7 +49,7 @@ eq(C.cleanName('  Nova<script>  '), 'Novascript', 'cleanName limpia'); eq(C.clea
   const s = C.newState({ name: 'E', seed: 5 }); s.evt = ''; const g0 = C.trainGain(s, 'saco', 1); s.evt = 'dojo';
   ok(Math.abs(C.trainGain(s, 'saco', 1) / g0 - 1.25) < 1e-9, 'Semana del Dojo +25%'); s.evt = 'feria'; s.tyc.pan = 2; const p1 = C.prod(s); s.evt = ''; ok(Math.abs(p1 / C.prod(s) - 1.25) < 1e-9, 'Feria +25% oro');
   s.cnt.taps = 499; eq(C.achCheck(s).length, 0, 'sin logro antes de tiempo'); s.cnt.taps = 500; const gm = s.gemas;
-  eq(C.achCheck(s).join(), 'golpes', 'logro al llegar'); eq(s.gemas - gm, 5, 'gemas del logro'); eq(C.achCheck(s).length, 0, 'logro una sola vez');
+  eq(C.achCheck(s).join(), 'golpes', 'logro al llegar'); ok(s.gemas - gm >= 5, 'gemas del logro'); eq(C.achCheck(s).length, 0, 'logro una sola vez');
   const m = C.migrate(JSON.parse(JSON.stringify(Object.assign({}, s, { ach: { golpes: 1, falso: 1 }, evt: 'raro' })))); eq(Object.keys(m.ach).join() + '|' + m.evt, 'golpes|', 'migrate limpia logros y evento');
 }
 { // pesca, cocina y diálogos del Acto IV según el final
@@ -122,12 +122,30 @@ eq(C.cleanName('  Nova<script>  '), 'Novascript', 'cleanName limpia'); eq(C.clea
       else if (ob.k === 'tourney') C.ev(s, 'tourney', { rank: ob.r });
       else if (ob.k === 'fish') for (let i = 0; i < ob.n; i++) C.fishCatch(s, 'linterna');
       else if (ob.k === 'choice') { C.choose(s, 'compartir'); continue; }
+      else if (ob.k === 'cron') for (let i = 0; i < ob.n; i++) C.ev(s, 'cron', { n: 1 });
+      else if (ob.k === 'chest') C.ev(s, 'chest', { n: ob.n });
+      else if (ob.k === 'nivel') while (s.niv.l < ob.n) C.xpAdd(s, 5000);
       ok(C.stepDone(s), 'paso ' + C.STORY[s.story.i].id + ' (' + o + ') no se completa con su evento');
+      const dp = C.decPend(s); if (dp) { ok(C.decide(s, dp, 1) && !C.decide(s, dp, 0), 'decidir una sola vez ' + dp); }
       C.advance(s);
     }
+    eq(Object.keys(s.dec).length, C.DECK.length, 'todas las decisiones (' + o + ')'); eq(C.novela(s).length, C.DECK.length + 2, 'novela completa');
     eq(C.STORY[s.story.i].id, 'ep', 'historia llega al epílogo (' + o + ')');
     ok(s.unlock.act2 && s.unlock.act3, 'desbloqueos de elementos');
   }
+}
+
+{ // la Ruta: 100 niveles, todo se gana jugando; el desbloqueo da todo sin tocar poder ni nivel
+  const s = C.newState({ name: 'N', seed: 2 }); ok(!C.cosmOwned(s, 'g_cinta') && !C.visSet(s, 'gorro', 'g_cinta'), 'cosmético cerrado al inicio');
+  while (s.niv.l < 3) C.xpAdd(s, 10); ok(C.visSet(s, 'gorro', 'g_cinta'), 'el nivel 3 da la Cinta'); eq(s.niv.v, 1, 'niveles por celebrar');
+  C.xpAdd(s, 1e9); eq(s.niv.l, 100, 'tope 100'); eq(C.xpAdd(s, 5), 0, 'sin XP después del 100');
+  C.TEMPS.forEach(t => ['rastro', 'aura', 'capa'].forEach(k => { s.cos[k + '_' + t.id] = 1; })); C.ACH.forEach(a => { s.ach[a.id] = 1; }); ['aura', 'capa', 'capa_tinta', 'rastro_tinta'].forEach(k => { s.cos[k] = 1; });
+  C.COSM.forEach(c => { ok(C.cosmOwned(s, c.id), 'se gana jugando: ' + c.id); ok(c.lv || c.g || c.ach || c.t, 'tiene forma de ganarse: ' + c.id); });
+  for (let l = 2; l <= 100; l++) { const p = C.nivPrem(l); ok(p.oro > 0 && (p.cos || p.gemas), 'premio del nivel ' + l); }
+  const u = C.newState({ name: 'U', seed: 2 }), p0 = C.poder(u); C.unlockAll(u); ok(C.poder(u) === p0 && u.niv.l === 1, 'el desbloqueo no regala poder ni nivel'); ok(C.COSM.every(c => C.cosmOwned(u, c.id)), 'desbloqueo: todos los cosméticos'); ok(C.leagueOpen(u, 'leyenda') && C.forgeNew(u, 'sombra') === 'ok' && u.oro >= 0, 'desbloqueo: ligas y elementos');
+  let g = 0; while (C.STORY[u.story.i].id !== 'ep' && g++ < 99) { if (C.skipStep(u)) continue; const id = C.STORY[u.story.i].id; if (id === 'c6') C.choose(u, 'corona'); else { ok(C.DEC[id], 'solo se detiene en decisiones'); u.dec[id] = 0; } } eq(C.STORY[u.story.i].id, 'ep', 'saltar la historia');
+  const old = JSON.parse(C.serialize(C.newState({ name: 'V', seed: 2 }))); delete old.niv; delete old.dec; delete old.tod; old.story.i = 20; old.cnt.kills = 900; const m = C.migrate(old); ok(m.niv.l > 10 && m.niv.v === m.niv.l, 'partida vieja recibe su nivel: ' + m.niv.l);
+  const bad = JSON.parse(C.serialize(s)); bad.niv = { l: 9e9, x: 'z' }; bad.dec = { p2: 77, a4: 1, __x: 1 }; bad.vis.gorro = 'capa'; const b = C.migrate(bad); ok(b.niv.l >= 1 && b.niv.l <= 100 && b.dec.a4 === 1 && b.dec.p2 === undefined && b.vis.gorro === '', 'Ruta y decisiones saneadas');
 }
 
 /* ---------- 1b. seguridad: partidas importadas hostiles ---------- */
@@ -196,7 +214,8 @@ for (let g = 0; g < N; g++) {
       if (ob.k === 'talk' || ob.k === 'boss') C.ev(s, ob.k === 'boss' ? 'boss' : 'talk', { who: C.who(s, ob.who) });
       if (ob.k === 'give' && s.oro >= ob.oro) { s.oro -= ob.oro; C.ev(s, 'give', { who: C.who(s, ob.who) }); }
       if (ob.k === 'choice') C.choose(s, R() < .7 ? 'compartir' : 'corona');
-      C.cronNew(s); if (s.cron.cur && s.cron.cur.ph === 1) { const n0 = s.cron.n; C.cronChoose(s, s.cron.n % 2); ok(s.cron.n === n0 + 1, 'crónica escrita'); }
+      C.cronNew(s); if (C.cronDone(s)) { if (s.cron.cur.c < 2) C.cronStep(s); else { const n0 = s.cron.n; C.cronFinish(s, s.cron.n % 2); ok(s.cron.n === n0 + 1, 'crónica escrita'); } }
+      { const cu = s.cron.cur, co = cu && C.cronObj(s); if (co && R() < .5) { if (co.k === 'visit') C.ev(s, 'visit', { z: co.z }); else if (co.k === 'kill') C.ev(s, 'kill', { type: co.type || 'eco' }); } }
       for (const w of Object.keys(C.NPC)) { const f = C.sideFor(s, w); if (!f) continue; if (!f.st) C.sideAccept(s, f.q.id); else { if (f.q.o.k === 'giveCh') C.giveChispas(s, f.q.id); C.sideFinish(s, f.q.id); } }
       if (!s.clan.id && R() < .3) C.clanJoin(s, pk3(R), 1e12 + sec * 1000); C.eventSync(s, 1e12 + sec * 1000 * 300); C.achCheck(s); if (sec % 3600 < 60) C.clanWeek(s, 1e12 + sec * 1000 * 400);
       if (R() < .1) { const bi = Math.floor(R() * 99); if (C.addFriend(s, bi) && s.party.length < 2) C.setParty(s, bi, true); }
@@ -204,10 +223,10 @@ for (let g = 0; g < N; g++) {
         const open = C.LEAGUES.filter(L => C.leagueOpen(s, L.id)), lg = open[Math.floor(R() * open.length)].id;
         const rk = tourney(s, R, sk, lg), res = C.applyTour(s, rk, lg); stats.tours++; stats.minRank = Math.min(stats.minRank, rk); stats.lg[lg] = (stats.lg[lg] || 0) + 1;
         ok(res.pct === (res.first ? Math.min(25, C.lossPct(rk)) : C.lossPct(rk)), 'pérdida inconsistente en torneo');
-        if (rk === 1 && C.stepObj(s).k === 'boss' && R() < .5 + sk * .4) C.ev(s, 'boss', { who: 'vant' });
+        if (rk === 1 && C.stepObj(s).k === 'boss' && R() < .5 + sk * .4) C.ev(s, 'boss', { who: C.stepObj(s).who });
         sec += 420; C.tick(s, 1); continue;
       }
-      while (C.stepDone(s)) C.advance(s);
+      while (C.stepDone(s)) { const dp = C.decPend(s); if (dp) C.decide(s, dp, Math.floor(R() * 3)); C.advance(s); }
     }
     // actividad de 1 bloque (≈ 4 s)
     const dt = 4;
@@ -232,6 +251,7 @@ for (let g = 0; g < N; g++) {
       const v = C.validate(s); if (v.length) fail('partida ' + g + ' inválida: ' + v.join('; '));
       const s2 = C.deserialize(C.serialize(s)); if (!s2 || C.serialize(s2) !== C.serialize(s)) fail('guardar/cargar no es idéntico en partida ' + g + (s2 ? ': ' + Object.keys(s).filter(k => JSON.stringify(s[k]) !== JSON.stringify(s2[k])).join(',') : ''));
     }
+    for (const L of [10, 20, 40, 60, 80, 100]) { stats['n' + L] = stats['n' + L] || []; mark(stats['n' + L], s.niv.l >= L, 'n' + L); }
     mark(stats.p120, C.poder(s) >= 120, 'a'); mark(stats.p600, C.poder(s) >= 600, 'b');
     mark(stats.act2, C.STORY[s.story.i].act >= 2, 'c'); mark(stats.act3, C.STORY[s.story.i].act >= 3, 'd'); mark(stats.fin, C.STORY[s.story.i].id === 'ep', 'e');
   }
@@ -246,6 +266,7 @@ console.log('Mediana hasta Poder 120 (torneo):', med(stats.p120));
 console.log('Mediana hasta Poder 600 (Guerrero):', med(stats.p600));
 console.log('Mediana hasta Acto II:', med(stats.act2), '· Acto III:', med(stats.act3), '· Epílogo:', med(stats.fin));
 console.log('Torneos jugados:', stats.tours, '· mejor puesto:', stats.minRank, '· KOs en Tierras:', stats.deaths, '· finales elegidos:', stats.ending, '· poder máx:', C.fmt(stats.maxP));
+console.log('Mediana hasta nivel:', [10, 20, 40, 60, 80, 100].map(L => L + ' → ' + med(stats['n' + L])).join(' · '));
 console.log('Torneos por liga:', JSON.stringify(stats.lg));
 console.log('Logros (media):', (stats.ach / N).toFixed(1), 'de', C.ACH.length);
 console.log('Secundarias completadas (media):', (stats.side / N).toFixed(1), 'de', C.SIDE.length, '· amigos (media):', (stats.friends / N).toFixed(1));

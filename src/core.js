@@ -2,7 +2,7 @@
    Lo usan el juego (navegador) y tools/sim.js (Node). Todas las fórmulas viven aquí. */
 (function (root) {
 'use strict';
-var VERSION = '0.15.1';
+var VERSION = '1.0.0';
 var SAVE_KEY = 'bdp.save.v1';
 
 /* ---------- utilidades ---------- */
@@ -52,7 +52,7 @@ var ORIG = {
 var NPC = {
   ren: { n: 'Maestra Ren', c: '#e0262f' }, tobias: { n: 'Don Tobías', c: '#f0b429' }, kira: { n: 'Kira', c: '#2dffb3' },
   pip: { n: 'Pip', c: '#39c8ff' }, heraldo: { n: 'El Heraldo', c: '#d6dee9' }, vant: { n: 'Vant, el Anfitrión', c: '#a42cff' },
-  dax: { n: 'Dax', c: '#ff2fb3' }, nima: { n: 'Oráculo Nima', c: '#fff1a8' }, sol: { n: 'Capitana Sol', c: '#f0b429' }, elio: { n: 'Guardabosques Elio', c: '#2dffb3' }, rosa: { n: 'Abuela Rosa', c: '#ff8fb8' }, nar: { n: 'Narración', c: '#f0b429' }
+  dax: { n: 'Dax', c: '#ff2fb3' }, nima: { n: 'Oráculo Nima', c: '#fff1a8' }, sol: { n: 'Capitana Sol', c: '#f0b429' }, elio: { n: 'Guardabosques Elio', c: '#2dffb3' }, rosa: { n: 'Abuela Rosa', c: '#ff8fb8' }, nadie: { n: 'El Sin Nombre', c: '#d6dee9' }, nar: { n: 'Narración', c: '#f0b429' }
 };
 var ZONES = {
   plaza:   { n: 'Plaza Ágora',        k: 'Social · Paz' },
@@ -107,7 +107,7 @@ var LEAGUES = [
 ];
 var LEAGUEI = {}; LEAGUES.forEach(function (l, i) { LEAGUEI[l.id] = l; l.i = i; });
 function league(id) { return LEAGUEI[id] || LEAGUES[0]; }
-function leagueOpen(s, id) { return !!LEAGUEI[id] && poder(s) >= LEAGUEI[id].req; }
+function leagueOpen(s, id) { return !!LEAGUEI[id] && (!!s.tod || poder(s) >= LEAGUEI[id].req); }
 var LOOK = {
   skin: ['#f5d0a9', '#e0ac69', '#c68642', '#8d5524', '#ffdbac', '#a0e0ff'],
   shirt: ['#e0262f', '#f0b429', '#0f5c66', '#39c8ff', '#a42cff', '#2dffb3', '#f2e8d5', '#1b1b22'],
@@ -208,8 +208,28 @@ var STORY = [
   { id: 'd7', act: 4, t: 'El Festival del Origen', o: { k: 'tourney', r: 3 }, r: { gemas: 40 }, h: 'Queda en el Top 3 del torneo (Festival del Origen)',
     i: [['heraldo', 'Este año el torneo lo organiza el pueblo. Se llama Festival del Origen. Y el palco… está abierto para todos.']] },
   { id: 'd8', act: 4, t: 'Un nombre nuevo', o: { k: 'talk', who: 'vant' }, r: { gemas: 50 }, h: 'Habla con Vant después del Festival',
-    d: [['vant', 'Te vi pelear. No para quitarle nada a nadie. Para demostrar algo a ti.'], ['vant', 'Devolví la última luz esta mañana. Era de una niña que me sonrió una vez, cuando nadie lo hacía.'], ['vant', 'Ya no quiero que me llamen Anfitrión. Llámame Vant. Solo Vant.'], ['nar', 'FIN DEL ACTO IV · Ánima sigue. Tú también. Gracias por jugar con el corazón.']] },
-  { id: 'ep', act: 5, t: 'Epílogo: Ánima libre', o: { k: 'none' }, r: {}, h: 'Juego libre: sigue mejorando, el torneo continúa' }
+    d: [['vant', 'Te vi pelear. No para quitarle nada a nadie. Para demostrar algo a ti.'], ['vant', 'Devolví la última luz esta mañana. Era de una niña que me sonrió una vez, cuando nadie lo hacía.'], ['vant', 'Ya no quiero que me llamen Anfitrión. Llámame Vant. Solo Vant.'], ['nar', 'FIN DEL ACTO IV · Esa noche, en el Códice, una letra empezó a borrarse.']] },
+  { id: 'e1', act: 5, t: 'La página que falta', o: { k: 'talk', who: 'nima' }, r: { gemas: 10 }, h: 'Habla con el Oráculo Nima (Plaza)',
+    i: [['nar', 'ACTO V · LA CENTÉSIMA PÁGINA'], ['pip', 'Oye… ¿cómo me decían de pequeño? Lo tenía en la punta de la lengua. Y ya no está.']],
+    d: [['nima', 'Al Códice le falta una página. No la arrancaron: se fue borrando sola.'], ['nima', 'Lo que estaba escrito ahí, la gente lo olvida. Hoy fue un apodo. Mañana puede ser un nombre.'], ['nima', 'Un poder se puede devolver. Una historia que nadie recuerda, no. Hay que volver a contarla.']] },
+  { id: 'e2', act: 5, t: 'Voces que se apagan', o: { k: 'cron', n: 2 }, r: { gemas: 15, chispas: 10 }, h: 'Termina 2 Crónicas de Ánima',
+    i: [['nima', 'Vive historias nuevas y escríbelas en tus Anales. Cada una es una luz contra el olvido.']],
+    e: [['pip', '¡Pulga! ¡Me decían Pulga! Acabo de acordarme. Lo escribiste tú y volvió.']] },
+  { id: 'e3', act: 5, t: 'El Eco que dice tu nombre', o: { k: 'chest', n: 3 }, r: { gemas: 15, chispas: 10 }, h: 'Saca 3 cofres del Bosque de la Niebla',
+    i: [['elio', 'En la niebla hay un Eco distinto. No ataca. Solo repite un nombre: el tuyo.'], ['elio', 'Busca los cofres viejos. Dicen que guardan páginas en blanco.']],
+    e: [['nadie', '…tú… todavía… te acuerdas… de mí…'], ['nar', 'El Eco se deshace en papel. En tu mano queda una página vacía. Está tibia.']] },
+  { id: 'e4', act: 5, t: 'Un taller lleno', o: { k: 'talk', who: 'dax' }, r: { oro: 80000 }, h: 'Visita a Dax en las Tierras Rotas',
+    d: [['dax', 'Mira esto: doce aprendices. Y yo que pensaba que nadie iba a venir.'], ['dax', 'Ayer uno olvidó cómo se llamaba su abuela. Lloró sin saber por qué.'], ['dax', 'Hay algo comiéndose las historias. Y Vant sabe quién es: se le nota en la cara.']] },
+  { id: 'e5', act: 5, t: 'El peso de una historia', o: { k: 'nivel', n: 80 }, r: { gemas: 30 }, h: 'Alcanza el nivel 80 de tu Ruta',
+    i: [[M, 'Para enfrentar al olvido hace falta una vida difícil de olvidar. Sigue escribiendo la tuya.']] },
+  { id: 'e6', act: 5, t: 'El primer Anfitrión', o: { k: 'talk', who: 'vant' }, r: { gemas: 20 }, h: 'Pregúntale a Vant quién hubo antes que él (Coliseo)',
+    d: [['vant', 'Antes de mí hubo otro Anfitrión. El primero. Tenía tanto miedo de perder que borró su propio nombre.'], ['vant', 'Pensó: «si nadie sabe quién soy, nadie puede quitarme nada». Y funcionó. Lo perdió todo él solo.'], ['vant', 'Yo robé poder para que me miraran. Él roba historias para que nadie exista más que él. Le decimos el Sin Nombre.'], ['vant', 'Vendrá a la final del torneo. Siempre viene. Nadie se acuerda después.']] },
+  { id: 'e7', act: 5, t: 'El Sin Nombre', o: { k: 'boss', who: 'nadie' }, r: { gemas: 60, chispas: 40 }, h: 'Gana el torneo y enfrenta al Sin Nombre',
+    e: [['nadie', 'No… no puedes ganarme. Nadie puede ganarle a nadie.'], ['nar', 'Le tiendes la página vacía. Él la mira mucho rato. Le tiemblan las manos.'], ['nadie', '¿Y si no me acuerdo de cómo me llamaba?'], ['nar', 'Entonces empieza por lo que hiciste hoy. Los nombres vienen después.']] },
+  { id: 'e8', act: 5, t: 'La centésima página', o: { k: 'nivel', n: 100 }, r: { gemas: 100 }, h: 'Alcanza el nivel 100 de tu Ruta',
+    i: [['nima', 'La página volvió al Códice, pero sigue en blanco. Le toca a quien haya vivido cien.']],
+    e: [['nima', 'Cien páginas. Las leí todas. Ninguna habla de cuánto poder tenías.'], ['nima', 'Todas hablan de lo que hiciste con él. Toma la pluma: la última es tuya.']] },
+  { id: 'ep', act: 6, t: 'Epílogo: Ánima libre', o: { k: 'none' }, r: {}, h: 'Juego libre: sigue mejorando, el torneo continúa' }
 ];
 var STI = {}; STORY.forEach(function (s, i) { STI[s.id] = i; });
 
@@ -231,10 +251,10 @@ function newState(o) {
     stats: { fue: O.st.fue, tec: O.st.tec, esp: O.st.esp }, legado: 0, en: 100, hp: -1,
     oro: O.oro, gemas: 10, chispas: 0,
     brz: [{ id: 1, el: el, t: 0, m: 0 }], eq: 1, nid: 2,
-    gear: { fue: 0, tec: 0, esp: 0 }, elix: 0, tyc: {}, caja: 0, cos: { aura: 0, capa: 0 }, friends: [], party: [], side: {}, tips: {}, compras: {}, frag: {}, clan: { id: '', since: 0, week: 0, pts: 0, last: {} }, evt: '', ach: {}, fish: {}, farm: { p: [0], lv: 0, auto: 0 }, trof: {}, house: { f: {} }, pet: '', style: '', styles: {}, vis: { capa: '', aura: '', rastro: '' }, cron: { n: 0, cur: null, mem: { b: 0, v: 0, i: 0 }, an: [], nem: -1, sel: 0, temp: '', last: '' },
+    gear: { fue: 0, tec: 0, esp: 0 }, elix: 0, tyc: {}, caja: 0, cos: { aura: 0, capa: 0 }, friends: [], party: [], side: {}, tips: {}, compras: {}, frag: {}, clan: { id: '', since: 0, week: 0, pts: 0, last: {} }, evt: '', ach: {}, fish: {}, farm: { p: [0], lv: 0, auto: 0 }, trof: {}, house: { f: {} }, pet: '', style: '', styles: {}, vis: { capa: '', aura: '', rastro: '', gorro: '', mascara: '', golpe: '', tinta: '', marco: '' }, niv: { l: 1, x: 0, v: 1 }, dec: {}, tod: 0, cron: { n: 0, cur: null, mem: { b: 0, v: 0, i: 0 }, an: [], nem: -1, sel: 0, temp: '', last: '' },
     zone: O.z, story: { i: 0, n: 0, seen: '' }, unlock: {}, ending: '',
     daily: { day: '', q: [] },
-    cnt: { taps: 0, kills: 0, deaths: 0, oroTot: 0, play: 0, tours: 0, wins: 0, best: 0, cook: 0, harvest: 0, chest: 0, cron: 0, paz: 0 },
+    cnt: { taps: 0, kills: 0, deaths: 0, oroTot: 0, play: 0, tours: 0, wins: 0, best: 0, cook: 0, harvest: 0, chest: 0, cron: 0, paz: 0, reto: 0 },
     tours: [], title: '', pend: null,
     bots: makeBots(seed),
     cfg: { snd: 1, mus: 1, q: 1, vib: 1, big: 0, calm: 0, dif: 1 }
@@ -261,6 +281,7 @@ function onlyNums(m, ok) { var r = {}; for (var k in m) if (has(m, k) && isNum(m
 var BOTN = /^[A-Za-z0-9_]{1,24}$/;
 function titleOk(t) {
   if (t === '' || t === 'Corazón de Ánima' || t === 'Nuevo Anfitrión' || t === 'Guardián del Origen') return true;
+  for (var n = 0; n < SEAS.length; n++) if (SEAS[n].tt === t) return true;
   for (var i = 0; i < LEAGUES.length; i++) if (LEAGUES[i].title === t) return true;
   for (var j = 0; j < SIDE.length; j++) if (SIDE[j].title === t) return true;
   return false;
@@ -335,10 +356,15 @@ function migrate(o) {
   if (d.ending !== 'compartir' && d.ending !== 'corona') d.ending = '';
   d.daily = cleanDaily(d.daily);
   var cs = onlyNums(o.cos && typeof o.cos === 'object' ? o.cos : {}, function (k) { return has(COSMI, k); }); d.cos = { aura: 0, capa: 0 }; for (var ck in cs) d.cos[ck] = cs[ck] > 0 ? 1 : 0;
+  d.tod = d.tod ? 1 : 0; d.dec = cleanDec(o.dec);
+  var nv = o.niv && typeof o.niv === 'object' ? o.niv : null;
+  if (nv && intIn(nv.l, 1, NIVMAX)) d.niv = { l: nv.l, x: clamp(nn(nv.x), 0, nivNeed(nv.l)), v: intIn(nv.v, 1, nv.l) ? nv.v : nv.l };
+  else d.niv = { l: 1, x: 0, v: 1 };
   d.cron = cleanCron(o.cron); d.vis = cleanVis(o.vis, d);
   d.tours = d.tours.filter(function (x) { return x && isNum(x.d) && isNum(x.r) && isNum(x.pct) && isNum(x.lost) && isNum(x.p0); }).slice(0, 20).map(function (x) { var r = { d: x.d, r: clamp(x.r, 1, 100), pct: x.pct, lost: x.lost, p0: x.p0 }; if (has(LEAGUEI, x.lg)) r.lg = x.lg; return r; });
   d.pend = d.pend && isNum(d.pend.r) && isNum(d.pend.t) ? { r: clamp(Math.round(d.pend.r), 1, 100), t: d.pend.t } : null;
   d.name = cleanName(d.name) || 'Heroe'; d.v = 1; d.ver = VERSION;
+  if (!nv) { d.niv = { l: 1, x: 0, v: 1 }; xpAdd(d, xpHist(d)); d.niv.v = d.niv.l; } /* partidas de antes de la 1.0: el nivel se calcula con lo que ya hiciste */
   return d;
 }
 function validate(s) {
@@ -447,31 +473,32 @@ function buyCaja(s) { var c = cajaCost(s.caja); if (s.caja >= 8 || s.oro < c) re
 /* ---------- brazaletes ---------- */
 var FORGE = [null, { o: 2500, ch: 20 }, { o: 25000, ch: 80 }, { o: 250000, ch: 300 }];
 var NEWB = { o: 800, ch: 10 };
-function elLocked(s, el) { var L = EL[el] && EL[el].lock; return !!(L && !s.unlock[L]); }
+function pr(s, n) { return s.tod ? 0 : n; } /* con todo desbloqueado, lo que se compra una sola vez es gratis */
+function elLocked(s, el) { var L = EL[el] && EL[el].lock; return !!(L && !s.unlock[L] && !s.tod); }
 function brzOf(s, el) { for (var i = 0; i < s.brz.length; i++) if (s.brz[i].el === el) return s.brz[i]; return null; }
 function forgeNew(s, el) {
   if (!EL[el]) return 'x'; if (elLocked(s, el)) return 'bloqueado'; if (brzOf(s, el)) return 'tienes';
-  if (s.oro < NEWB.o || s.chispas < NEWB.ch) return 'falta';
-  s.oro -= NEWB.o; s.chispas -= NEWB.ch; s.brz.push({ id: s.nid++, el: el, t: 0, m: 0 }); return 'ok';
+  if (s.oro < pr(s, NEWB.o) || s.chispas < pr(s, NEWB.ch)) return 'falta';
+  s.oro -= pr(s, NEWB.o); s.chispas -= pr(s, NEWB.ch); s.brz.push({ id: s.nid++, el: el, t: 0, m: 0 }); xpAdd(s, 60); return 'ok';
 }
 function forgeUp(s, id) {
   var b = null; s.brz.forEach(function (x) { if (x.id === id) b = x; }); if (!b) return 'x';
   if (b.t >= 3) return 'max'; var c = FORGE[b.t + 1];
-  if (s.oro < c.o || s.chispas < c.ch) return 'falta';
-  s.oro -= c.o; s.chispas -= c.ch; b.t++; ev(s, 'forge', { t: b.t }); return 'ok';
+  if (s.oro < pr(s, c.o) || s.chispas < pr(s, c.ch)) return 'falta';
+  s.oro -= pr(s, c.o); s.chispas -= pr(s, c.ch); b.t++; ev(s, 'forge', { t: b.t }); xpAdd(s, 150 * b.t); return 'ok';
 }
 function equip(s, id) { if (s.brz.some(function (b) { return b.id === id; })) { s.eq = id; ev(s, 'forge', { t: eqB(s).t }); return true; } return false; }
 function shopBuy(s, id, el) {
   var it = null; SHOP.forEach(function (x) { if (x.id === id) it = x; }); if (!it) return 'x';
-  if (s.gemas < it.g) return 'falta';
+  if (s.gemas < pr(s, it.g)) return 'falta';
   if (id === 'plata' || id === 'oro') {
     var t = id === 'plata' ? 1 : 2; if (!EL[el] || elLocked(s, el)) return 'bloqueado';
     var b = brzOf(s, el); if (b && b.t >= t) return 'tienes';
-    s.gemas -= it.g; if (b) b.t = t; else s.brz.push({ id: s.nid++, el: el, t: t, m: 0 });
+    s.gemas -= pr(s, it.g); if (b) b.t = t; else s.brz.push({ id: s.nid++, el: el, t: t, m: 0 });
     ev(s, 'forge', { t: t }); return 'ok';
   }
-  if (id === 'caja') { if (s.caja >= 8) return 'max'; s.gemas -= it.g; s.caja++; return 'ok'; }
-  if (s.cos[id]) return 'tienes'; s.gemas -= it.g; s.cos[id] = 1; if ((id === 'aura' || id === 'capa') && !s.vis[id]) s.vis[id] = id; return 'ok';
+  if (id === 'caja') { if (s.caja >= 8) return 'max'; s.gemas -= pr(s, it.g); s.caja++; return 'ok'; }
+  if (s.cos[id]) return 'tienes'; s.gemas -= pr(s, it.g); s.cos[id] = 1; if ((id === 'aura' || id === 'capa') && !s.vis[id]) s.vis[id] = id; return 'ok';
 }
 
 /* ---------- jugadores-bot del mundo (ranking) ---------- */
@@ -535,9 +562,10 @@ function stepObj(s, st) { st = st || STORY[s.story.i]; var o = st.o; return o.k 
 function who(s, w) { return w === M ? mentor(s) : w; }
 function stepHint(s) { var st = STORY[s.story.i], h = st.h; if (h && typeof h === 'object') h = h[s.origin]; if (!h && st.o.k === 'talk') h = 'Habla con ' + NPC[who(s, st.o.who)].n; return h || st.t; }
 function stepDialog(s, key) {
-  var st = STORY[s.story.i], d = st[key || 'd']; if (!d) return null;
+  var st = STORY[s.story.i], d = st[key || 'd'] || []; key = key || 'd';
   if (!Array.isArray(d)) d = d[s.ending] || d[s.origin] || d[Object.keys(d)[0]];
-  return d.map(function (l) { return [who(s, l[0]), l[1]]; });
+  DECK.forEach(function (id) { var D0 = DEC[id], k = s.dec[id]; if (k !== undefined && D0.at === st.id && D0.en === key) d = d.concat([[D0.op[k].w || D0.w, D0.op[k].e]]); }); /* lo que decidiste vuelve más adelante */
+  return d.length ? d.map(function (l) { return [who(s, l[0]), l[1]]; }) : null;
 }
 function match(o, type, d) {
   if (!o || o.k !== type) return false;
@@ -564,23 +592,28 @@ function ev(s, type, d) {
   for (var id in s.side) { var sq = s.side[id], so = SIDEI[id]; if (sq.s === 1 && so && match(so.o, type, d)) sq.n += type === 'tourney' ? 1 : (d.n || 1); }
   var cu = s.cron && s.cron.cur; if (cu) { var co = cronObj(s); if (match(co, type, d)) cu.n += type === 'oro' ? d.n : (type === 'tourney' ? 1 : (d.n || 1)); }
   if (s.clan.id) { var cp = type === 'tourney' ? Math.max(1, (101 - d.rank) / 5) : (CLANPTS[type] || 0) * (d.n || 1); s.clan.pts += cp * evMul(s, 'clan'); }
+  var xp = type === 'tourney' ? 60 + (101 - d.rank) * 4 : type === 'kill' && FOES[d.type] && FOES[d.type].boss ? 60 : type === 'train' ? XPT[d.st] : (XPE[type] || 0) * (d.n || 1);
+  if (xp > 0) xpAdd(s, xp);
+  if (API.onEv) API.onEv(s, type, d); /* la interfaz escucha (retos en compañía) */
 }
-function stepNeed(s) { var o = stepObj(s); if (!o) return 1; return o.k === 'oro' || o.k === 'train' || o.k === 'kill' || o.k === 'build' || o.k === 'fish' ? o.n : 1; }
+function stepNeed(s) { var o = stepObj(s); if (!o) return 1; return o.k === 'oro' || o.k === 'train' || o.k === 'kill' || o.k === 'build' || o.k === 'fish' || o.k === 'cron' || o.k === 'chest' ? o.n : 1; }
 function stepProg(s) {
   var o = stepObj(s); if (!o) return [0, 1];
   if (o.k === 'power') return [Math.min(poder(s), o.n), o.n];
+  if (o.k === 'nivel') return [Math.min(s.niv.l, o.n), o.n];
   if (o.k === 'none') return [0, 1];
   return [Math.min(s.story.n, stepNeed(s)), stepNeed(s)];
 }
 function stepDone(s) {
   var st = STORY[s.story.i], o = stepObj(s); if (!o || o.k === 'none' || o.k === 'choice') return false;
   if (o.k === 'power') return poder(s) >= o.n;
+  if (o.k === 'nivel') return s.niv.l >= o.n;
   if (o.k === 'forge' && s.brz.some(function (b) { return b.t >= o.t; })) return true;
   return s.story.n >= stepNeed(s);
 }
 function giveReward(s, r) { if (!r) return; if (r.oro) addOro(s, r.oro); if (r.gemas) s.gemas += r.gemas; if (r.chispas) s.chispas += r.chispas; }
 function advance(s) {
-  var st = STORY[s.story.i]; giveReward(s, st.r); if (st.u) s.unlock[st.u] = 1;
+  var st = STORY[s.story.i]; giveReward(s, st.r); if (st.u) s.unlock[st.u] = 1; xpAdd(s, 120 + s.story.i * 45);
   if (s.story.i < STORY.length - 1) s.story.i++;
   s.story.n = 0; return STORY[s.story.i];
 }
@@ -631,7 +664,7 @@ function sideFor(s, w) {
 }
 function sideAccept(s, id) { if (!SIDEI[id] || s.side[id]) return false; s.side[id] = { s: 1, n: 0 }; return true; }
 function sideReady(s, id) { var st = s.side[id], q = SIDEI[id]; return !!(st && st.s === 1 && st.n >= q.o.n); }
-function sideFinish(s, id) { if (!sideReady(s, id)) return false; var q = SIDEI[id]; s.side[id].s = 2; giveReward(s, q.r); if (q.title) s.title = q.title; return true; }
+function sideFinish(s, id) { if (!sideReady(s, id)) return false; var q = SIDEI[id]; s.side[id].s = 2; giveReward(s, q.r); xpAdd(s, 350); if (q.title) s.title = q.title; return true; }
 function giveChispas(s, id) { var st = s.side[id], q = SIDEI[id]; if (!st || st.s !== 1 || q.o.k !== 'giveCh' || s.chispas < q.o.n) return false; s.chispas -= q.o.n; st.n = q.o.n; return true; }
 
 /* ---------- fragmentos del Brazalete del Origen (exploración + Códice de historia) ---------- */
@@ -707,7 +740,10 @@ var ACH = [
   { id: 'artes', t: 'Artista marcial', d: 'Aprende los 3 estilos de combate', v: 'styles', n: 3, g: 15 },
   { id: 'cronica', t: 'Primera crónica', d: 'Termina una Crónica de Ánima', v: 'cron', n: 1, g: 5 },
   { id: 'cronista', t: 'Cronista', d: 'Termina 10 Crónicas de Ánima', v: 'cron', n: 10, g: 15 },
-  { id: 'paz', t: 'De rival a amigo', d: 'Dale la mano a tu rival en una crónica', v: 'paz', n: 1, g: 10 }
+  { id: 'paz', t: 'De rival a amigo', d: 'Dale la mano a tu rival en una crónica', v: 'paz', n: 1, g: 10 },
+  { id: 'niv50', t: 'Media página', d: 'Llega al nivel 50 de la Ruta', v: 'nivel', n: 50, g: 15 },
+  { id: 'niv100', t: 'La centésima', d: 'Llega al nivel 100 de la Ruta', v: 'nivel', n: 100, g: 50 },
+  { id: 'equipo', t: 'Mejor en compañía', d: 'Completa un reto en compañía', v: 'reto', n: 1, g: 10 }
 ];
 var ACHI = {}; ACH.forEach(function (a) { ACHI[a.id] = a; });
 function achVal(s, a) {
@@ -717,6 +753,7 @@ function achVal(s, a) {
   if (v === 'side') { var n = 0; for (var k in s.side) if (s.side[k].s === 2) n++; return n; }
   if (v === 'brz') return s.brz.length;
   if (v === 'poder') return poder(s);
+  if (v === 'nivel') return s.niv.l;
   if (v === 'clan') return s.clan.pts;
   if (v === 'ending') return s.ending ? 1 : 0;
   if (v === 'furn') { var nf = 0; for (var hk in s.house.f) if (FURNI[hk]) nf++; return nf; }
@@ -728,7 +765,7 @@ function achVal(s, a) {
 }
 function achCheck(s) {
   var got = [];
-  for (var i = 0; i < ACH.length; i++) { var a = ACH[i]; if (!s.ach[a.id] && achVal(s, a) >= a.n) { s.ach[a.id] = 1; s.gemas += a.g; got.push(a.id); } }
+  for (var i = 0; i < ACH.length; i++) { var a = ACH[i]; if (!s.ach[a.id] && achVal(s, a) >= a.n) { s.ach[a.id] = 1; s.gemas += a.g; xpAdd(s, 150 + a.g * 10); got.push(a.id); } }
   return got;
 }
 
@@ -760,7 +797,7 @@ var FURN = [
 ];
 var FURNI = {}; FURN.forEach(function (f, i) { FURNI[f.id] = f; f.i = i; });
 function comfort(s) { var c = 0; for (var k in s.house.f) if (FURNI[k]) c += FURNI[k].cf; return c; }
-function furnBuy(s, id) { var f = FURNI[id]; if (!f || s.house.f[id] || s.oro < f.c) return false; s.oro -= f.c; s.house.f[id] = 1; return true; }
+function furnBuy(s, id) { var f = FURNI[id]; if (!f || s.house.f[id] || s.oro < pr(s, f.c)) return false; s.oro -= pr(s, f.c); s.house.f[id] = 1; return true; }
 function setLook(s, k, i) { if (!LOOK[k] || !(i >= 0 && i < LOOK[k].length) || i !== Math.floor(i)) return false; s.look[k] = i; return true; }
 /* mascotas: se ganan ayudando (nunca se compran). Solo compañía. */
 var PETS = [
@@ -769,7 +806,7 @@ var PETS = [
   { id: 'luci', n: 'Luciérnaga', ic: '✨', q: 'niebla', how: 'Completa «Lo que guarda la niebla»' }
 ];
 var PETI = {}; PETS.forEach(function (p) { PETI[p.id] = p; });
-function petOwned(s, id) { var p = PETI[id]; return !!(p && s.side[p.q] && s.side[p.q].s === 2); }
+function petOwned(s, id) { var p = PETI[id]; return !!(p && s.tod) || !!(p && s.side[p.q] && s.side[p.q].s === 2); }
 function setPet(s, id) { if (id === '') { s.pet = ''; return true; } if (!petOwned(s, id)) return false; s.pet = id; return true; }
 /* ---------- artes marciales: estilos que se aprenden en el Dojo ---------- */
 var STYLES = {
@@ -777,7 +814,7 @@ var STYLES = {
   grulla: { n: 'Estilo Grulla', ic: '🕊️', c: 2500, d: 'Golpes veloces: 12% menos de espera entre golpes y +5% de crítico.' },
   dragon: { n: 'Estilo Dragón', ic: '🐉', c: 9000, d: 'El aura fluye: +50% de aura por golpe y poder especial +10%.' }
 };
-function styleBuy(s, id) { var t = STYLES[id]; if (!t || s.styles[id] || s.oro < t.c) return false; s.oro -= t.c; s.styles[id] = 1; s.style = id; return true; }
+function styleBuy(s, id) { var t = STYLES[id]; if (!t || s.styles[id] || s.oro < pr(s, t.c)) return false; s.oro -= pr(s, t.c); s.styles[id] = 1; s.style = id; return true; }
 function styleSet(s, id) { if (id !== '' && !s.styles[id]) return false; s.style = id; return true; }
 
 function farmG(s) { return 30 * Math.pow(0.85, s.farm.lv) / Math.sqrt(magia(s)); } /* segundos por cosecha */
@@ -954,6 +991,7 @@ var HILOS = [
          { t: 'Guardar el secreto', m: 'b', an: '{yo} descubrió el secreto de {cosa} en {lugar} y lo guardó. {quien} dice que fue lo más sabio.' }] }
 ];
 var HILOI = {}; HILOS.forEach(function (h, i) { HILOI[h.id] = h; h.i = i; });
+var RBX = { rastro: 49, golpe: 49, marco: 49, aura: 99, gorro: 99, mascara: 99, tinta: 99, capa: 149 }; /* Robux por tipo */
 /* cosméticos: nunca dan poder. Todos se ganan jugando; en Roblox, además, se pueden comprar (rbx = Robux sugeridos) */
 var COSM = [
   { id: 'aura', cat: 'aura', n: 'Aura de Tinta', c: '', g: 40, rbx: 99 }, { id: 'capa', cat: 'capa', n: 'Capa del Eclipse', c: '#a42cff', g: 60, rbx: 149 },
@@ -961,14 +999,67 @@ var COSM = [
   { id: 'aura_oro', cat: 'aura', n: 'Aura de Campeón', c: '#f0b429', ach: 'campeon', rbx: 0 }, { id: 'capa_cronista', cat: 'capa', n: 'Capa de Papel Viejo', c: '#f2e8d5', ach: 'cronista', rbx: 0 }
 ];
 TEMPS.forEach(function (t) { ['rastro', 'aura', 'capa'].forEach(function (cat, k) { COSM.push({ id: cat + '_' + t.id, cat: cat, n: t.it[k], c: t.c, t: t.id, s: TEMPSEL[k], rbx: [49, 99, 149][k] }); }); });
+/* de la Ruta: llegan solos al subir de nivel (lv) y cada uno tiene su porqué en la historia (h) */
+[
+  ['g_cinta', 'gorro', 'Cinta del Dojo', '#e0262f', 3, 'Maestra Ren se la da a quien vuelve al día siguiente. Nada más. Y nada menos.'],
+  ['r_polvo', 'rastro', 'Rastro de Polvo', '#c68642', 4, 'El polvo del camino que hiciste a pie, cuando nadie te conocía.'],
+  ['k_tinta', 'golpe', 'Golpe de Tinta', '#f2e8d5', 5, 'Dicen que Ánima fue dibujada. Tus golpes dejan mancha.'],
+  ['m_vendas', 'mascara', 'Vendas de Eco', '#f2e8d5', 7, 'Un Eco se las quitó para verte mejor. Te las dejó de recuerdo.'],
+  ['c_cumbre', 'capa', 'Capa de la Cumbre', '#e8eef5', 9, 'La tejen en silencio los que suben la montaña del Dojo.'],
+  ['t_negra', 'tinta', 'Novela Negra', '', 10, 'Así veía Ánima el primer cronista: en blanco, negro y dudas.'],
+  ['a_calma', 'aura', 'Aura de Calma', '#2fb8ff', 11, 'Inhala cuatro. Exhala cuatro. Un día empezó a verse.'],
+  ['u_brasa', 'marco', 'Marco de Brasa', '#ff7a2e', 12, 'Don Tobías lo templó con el carbón de su primera fragua.'],
+  ['g_paja', 'gorro', 'Sombrero de Paja', '#f0b429', 14, 'Abuela Rosa lo trenzó el verano en que volvieron las lluvias.'],
+  ['k_brasa', 'golpe', 'Golpe Brasa', '#ff4d2e', 16, 'Lo aprendiste en el yunque: el metal también se defiende.'],
+  ['m_panuelo', 'mascara', 'Pañuelo del Camino', '#0f5c66', 18, 'Kira lo usaba cuando cruzó las Tierras Rotas con ocho años.'],
+  ['t_papel', 'tinta', 'Papel Viejo', '', 20, 'El color de los cuadernos que Pip guarda debajo de la cama.'],
+  ['c_hollin', 'capa', 'Capa de Hollín', '#4a4a55', 21, 'Nadie la lava. Cada mancha es un pedido entregado a tiempo.'],
+  ['g_visera', 'gorro', 'Visera de Herrero', '#c87f4a', 23, 'Para mirar de frente lo que brilla demasiado.'],
+  ['u_marea', 'marco', 'Marco de Marea', '#39c8ff', 25, 'La fuente de la Plaza lo dejó en la orilla una mañana.'],
+  ['r_paginas', 'rastro', 'Rastro de Páginas', '#f2e8d5', 26, 'Páginas sueltas del Códice. Te siguen porque les caes bien.'],
+  ['k_trueno', 'golpe', 'Golpe Trueno', '#ffd23a', 27, 'El primer trueno del año cayó en el Coliseo vacío. Tú estabas ahí.'],
+  ['m_zorro', 'mascara', 'Máscara de Zorro', '#ff7a2e', 29, 'En el Bosque de la Niebla los zorros guían a quien no presume.'],
+  ['t_azul', 'tinta', 'Azul de Imprenta', '', 30, 'La primera edición del Códice salió azul por error. Fue la más querida.'],
+  ['g_capucha', 'gorro', 'Capucha de Kira', '#1f8f6a', 32, 'Te la prestó «hasta mañana». Ya no la va a pedir.'],
+  ['a_furia', 'aura', 'Aura de Furia', '#ff4d2e', 33, 'Sale cuando defiendes a alguien. Cuando no, se apaga sola.'],
+  ['u_jade', 'marco', 'Marco de Jade', '#2dffb3', 35, 'Elio lo encontró creciendo en un árbol. No hace preguntas.'],
+  ['c_rota', 'capa', 'Capa Rota', '#8a1219', 36, 'La de tu primer torneo. Remendada, pesa menos.'],
+  ['k_petalo', 'golpe', 'Golpe Pétalo', '#ff8fb8', 38, 'Ren tiene un estilo que no enseña. Solo lo deja ver.'],
+  ['g_orejas', 'gorro', 'Orejas de Zorro', '#ff7a2e', 41, 'El zorro del bosque insiste en que te quedan bien.'],
+  ['t_neon', 'tinta', 'Neón', '', 45, 'Así se ve la Plaza la noche del torneo, cuando nadie quiere irse a dormir.'],
+  ['m_guardian', 'mascara', 'Máscara del Guardián', '#e0262f', 47, 'Los guardianes del Origen la usaban para dar miedo sin hacer daño.'],
+  ['c_noche', 'capa', 'Capa de la Noche', '#1c1c3a', 49, 'Un retazo de la Noche del torneo. Ya no susurra.'],
+  ['u_neon', 'marco', 'Marco Neón', '#ff2fb3', 50, 'La mitad del camino se celebra con ruido.'],
+  ['g_cuernos', 'gorro', 'Cuernos de Obsidiana', '#5a5a66', 52, 'El Gólem los dejó caer. Le vuelven a crecer, no te preocupes.'],
+  ['a_eco', 'aura', 'Aura de Eco', '#a42cff', 54, 'Los Ecos que liberaste te acompañan un rato antes de descansar.'],
+  ['k_vacio', 'golpe', 'Golpe Vacío', '#a42cff', 55, 'Vant te enseñó cómo se hace. Tú decidiste para qué.'],
+  ['m_luna', 'mascara', 'Media Luna', '#d6dee9', 58, 'La otra mitad la tiene alguien que aún no conoces.'],
+  ['t_riso', 'tinta', 'Risografía', '', 60, 'Los afiches del Festival del Origen se imprimen con dos tintas y mucho amor.'],
+  ['g_farol', 'gorro', 'Casco Farol', '#fff1a8', 63, 'Elio lo encendió para buscar a un niño perdido. Lo encontró.'],
+  ['u_luna', 'marco', 'Marco de Luna', '#d6dee9', 66, 'Solo se ve entero cuando dejas de mirar el marcador.'],
+  ['c_capitana', 'capa', 'Capa de la Capitana', '#f0b429', 68, 'Sol la regala una vez por generación. Esta vez no lo pensó mucho.'],
+  ['r_luces', 'rastro', 'Rastro de Luces', '#fff1a8', 70, 'Las luces sin dueño ya saben a dónde ir. Algunas te eligieron a ti.'],
+  ['m_visor', 'mascara', 'Visor de Rayo', '#39c8ff', 72, 'Dax lo construyó en su taller nuevo. Es el primero que firma.'],
+  ['k_campana', 'golpe', 'Golpe de Campana', '#f0b429', 74, 'La campana del Coliseo sonó sola la noche en que Vant dejó de llamarse Anfitrión.'],
+  ['g_corona', 'gorro', 'Corona de Papel', '#f0b429', 77, 'La hicieron los aprendices de Dax. Vale más que la de verdad.'],
+  ['t_acuarela', 'tinta', 'Acuarela', '', 80, 'Nima pinta así los recuerdos que no quiere que duelan.'],
+  ['u_origen', 'marco', 'Marco del Origen', '#ffffff', 84, 'Hecho con lo que quedó del Brazalete del Origen.'],
+  ['m_anfitrion', 'mascara', 'Máscara del Anfitrión', '#a42cff', 88, 'Vant te la dio en la mano. Dijo que ya no la necesita.'],
+  ['a_libre', 'aura', 'Aura Libre', '', 90, 'Cambia con tu brazalete, porque ya sabes que el poder no eres tú.'],
+  ['k_origen', 'golpe', 'Golpe del Origen', '#ffffff', 92, 'No suena fuerte. Suena cierto.'],
+  ['r_origen', 'rastro', 'Rastro del Origen', '#ffffff', 94, 'Por donde pasas, alguien recuerda algo bonito.'],
+  ['g_halo', 'gorro', 'Halo del Origen', '#fff1a8', 96, 'Nadie sabe quién lo puso ahí. Todos dicen que fue otro.'],
+  ['c_origen', 'capa', 'Capa del Origen', '#ffffff', 98, 'Tejida con un hilo de cada persona a la que ayudaste.'],
+  ['t_eclipse', 'tinta', 'Eclipse', '', 100, 'La última página, vista del otro lado.']
+].forEach(function (x) { COSM.push({ id: x[0], cat: x[1], n: x[2], c: x[3], lv: x[4], h: x[5], rbx: RBX[x[1]] }); });
 var COSMI = {}; COSM.forEach(function (c, i) { COSMI[c.id] = c; c.i = i; });
-var VISK = ['capa', 'aura', 'rastro'];
-function cosmOwned(s, id) { var c = COSMI[id]; return !!(c && (s.cos[id] || (c.ach && s.ach[c.ach]))); }
+var VISK = ['capa', 'aura', 'rastro', 'gorro', 'mascara', 'golpe', 'tinta', 'marco'];
+function cosmOwned(s, id) { var c = COSMI[id]; return !!(c && (s.tod || s.cos[id] || (c.ach && s.ach[c.ach]) || (c.lv && s.niv.l >= c.lv))); }
 function cosmBuy(s, id) { var c = COSMI[id]; if (!c || !c.g) return 'x'; if (cosmOwned(s, id)) return 'tienes'; if (s.gemas < c.g) return 'falta'; s.gemas -= c.g; s.cos[id] = 1; if (!s.vis[c.cat]) s.vis[c.cat] = id; return 'ok'; }
 function visSet(s, cat, id) { if (VISK.indexOf(cat) < 0) return false; if (id === '') { s.vis[cat] = ''; return true; } var c = COSMI[id]; if (!c || c.cat !== cat || !cosmOwned(s, id)) return false; s.vis[cat] = id; return true; }
 function visColor(s, cat) { var c = COSMI[s.vis[cat]]; return c ? (c.c || 'el') : ''; }
 
-function cronOpen(s) { return s.story.i >= STI.a7; }
+function cronOpen(s) { return s.story.i >= STI.a7 || !!s.tod; }
 function giverOk(s, w) { if (w === 'vant') return !!s.ending; if (w === 'dax') return s.story.i >= STI.b1; if (w === 'nima') return s.story.i >= STI.c1; return true; }
 function isFriend(s, bi) { for (var i = 0; i < s.friends.length; i++) if (s.friends[i].bi === bi) return true; return false; }
 function cronNew(s) {
@@ -1025,7 +1116,7 @@ function cronAnal(s, e) { return fill(HILOI[e.h].op[e.o].an, cronSlots(s, e, e.z
 /* cierra un capítulo (0 o 1). El último se cierra con cronFinish y una decisión */
 function cronStep(s) {
   var u = s.cron.cur; if (!u || u.c >= 2 || !cronDone(s)) return false;
-  addOro(s, Math.round(150 + prod(s) * 90)); s.gemas += 2; u.c++; u.n = 0; return true;
+  addOro(s, Math.round(150 + prod(s) * 90)); s.gemas += 2; u.c++; u.n = 0; xpAdd(s, 160); return true;
 }
 function cronFinish(s, opt) {
   var c = s.cron, u = c.cur; if (!u || u.c !== 2 || !cronDone(s) || (opt !== 0 && opt !== 1)) return null;
@@ -1035,7 +1126,7 @@ function cronFinish(s, opt) {
   if (u.h === 'rival' && u.r >= 0) { if (opt === 0) { addFriend(s, u.r); c.nem = -1; s.cnt.paz = (s.cnt.paz || 0) + 1; } else s.bots[u.r].p *= 1.15; }
   addOro(s, Math.round(300 + prod(s) * 180)); s.gemas += 8; s.chispas += 3;
   c.an.unshift(e); if (c.an.length > 30) c.an.length = 30;
-  c.n++; c.cur = null; s.cnt.cron = (s.cnt.cron || 0) + 1;
+  c.n++; c.cur = null; s.cnt.cron = (s.cnt.cron || 0) + 1; xpAdd(s, 450); ev(s, 'cron', { n: 1 });
   var got = [];
   if (c.temp) { c.sel++; ['rastro', 'aura', 'capa'].forEach(function (cat, k) { var id = cat + '_' + c.temp; if (c.sel >= TEMPSEL[k] && !s.cos[id]) { s.cos[id] = 1; got.push(id); } }); }
   return { e: e, got: got };
@@ -1061,11 +1152,124 @@ function cleanCron(c) {
   return d;
 }
 function cleanVis(v, s) {
-  var d = { capa: '', aura: '', rastro: '' };
+  var d = {}; VISK.forEach(function (k) { d[k] = ''; });
   if (!v || typeof v !== 'object') { if (s.cos.capa) d.capa = 'capa'; if (s.cos.aura) d.aura = 'aura'; return d; } /* partidas de antes: se ve lo que ya tenías */
   VISK.forEach(function (k) { var id = v[k]; if (typeof id === 'string' && has(COSMI, id) && COSMI[id].cat === k && cosmOwned(s, id)) d[k] = id; });
   return d;
 }
+
+/* ---------- LA RUTA: 100 niveles en 5 temporadas (una por acto). Cada nivel da un premio; al terminar, todo es tuyo ---------- */
+var NIVMAX = 100;
+var SEAS = [
+  { n: 'La Chispa', a: 1, b: 20, c: '#e0262f', ic: '🔥', tt: 'Portador de la Chispa', d: 'Aprendes a caer y a levantarte. Papel rojo, trazo grueso, manos temblando.' },
+  { n: 'La Sombra', a: 21, b: 40, c: '#a42cff', ic: '🌑', tt: 'Caminante de Sombras', d: 'Descubres a dónde va el poder perdido. Más negro que color.' },
+  { n: 'El Origen', a: 41, b: 60, c: '#f0b429', ic: '👑', tt: 'Voz del Origen', d: 'Subes al palco. Lo que decidas ahí te va a acompañar.' },
+  { n: 'Las Luces', a: 61, b: 80, c: '#39c8ff', ic: '🕯️', tt: 'Guía de Luces', d: 'Reparar es más difícil que ganar. Tinta azul, noches largas.' },
+  { n: 'La Página', a: 81, b: 100, c: '#2dffb3', ic: '📖', tt: 'Leyenda de Ánima', d: 'Alguien borra las historias. La última te toca escribirla a ti.' }
+];
+var XPT = { fue: 1, tec: 3, esp: 14 }, XPE = { kill: 7, perf: 2, anvil: .3, fish: 12, cook: 8, harvest: 2, chest: 30, build: 5, frag: 120, find: 60 };
+function nivNeed(l) { return Math.round((300 + 38 * l) * Math.min(1, l / 4)); }
+function seasOf(l) { return SEAS[clamp(Math.floor((l - 1) / 20), 0, 4)]; }
+function nivCosm(l) { for (var i = 0; i < COSM.length; i++) if (COSM[i].lv === l) return COSM[i]; return null; }
+/* premio de un nivel: cosmético, recursos y, al cerrar temporada, un título */
+function nivPrem(l) {
+  var r = { oro: Math.round(20 * Math.pow(l, 1.9)), gemas: l % 10 === 0 ? 15 : l % 5 === 0 ? 8 : 2 }, c = nivCosm(l);
+  if (!c) { r.gemas += 3; if (l % 2 === 0) r.chispas = 3 + Math.floor(l / 10); } else r.cos = c.id;
+  if (l % 20 === 0) r.title = seasOf(l).tt;
+  return r;
+}
+function xpAdd(s, n) {
+  if (!(n > 0) || !s.niv || s.niv.l >= NIVMAX) return 0;
+  var up = 0; s.niv.x += n;
+  while (s.niv.l < NIVMAX && s.niv.x >= nivNeed(s.niv.l)) { s.niv.x -= nivNeed(s.niv.l); s.niv.l++; up++; var p = nivPrem(s.niv.l); s.oro += p.oro; s.cnt.oroTot += p.oro; s.gemas += p.gemas; if (p.chispas) s.chispas += p.chispas; }
+  if (s.niv.l >= NIVMAX) s.niv.x = 0;
+  return up;
+}
+function xpHist(s) { var x = 0; for (var i = 0; i < s.story.i; i++) x += 120 + i * 45; for (var k in s.side) if (s.side[k].s === 2) x += 350; for (var a in s.ach) x += 200; return x + s.cnt.kills * 7 + s.cnt.taps * 2 + s.cnt.tours * 250 + s.cnt.cron * 770 + s.cnt.chest * 30 + s.cnt.harvest * 2 + s.cnt.cook * 8; }
+function titles(s) { var a = []; SEAS.forEach(function (x) { if (s.tod || s.niv.l >= x.b) a.push(x.tt); }); LEAGUES.forEach(function (L) { if (s.trof[L.id] === 1) a.push(L.title); }); SIDE.forEach(function (q) { if (q.title && s.side[q.id] && s.side[q.id].s === 2) a.push(q.title); }); if (fragCount(s) === FRAG.length) a.push('Guardián del Origen'); if (s.ending) a.push(s.ending === 'compartir' ? 'Corazón de Ánima' : 'Nuevo Anfitrión'); return a; }
+function titleSet(s, i) { var a = titles(s); if (i === -1) { s.title = ''; return true; } if (!intIn(i, 0, a.length - 1)) return false; s.title = a[i]; return true; }
+/* Todo desbloqueado: cosméticos, elementos, ligas, zonas, mascotas y poder saltar la historia. Tu poder y tu nivel siguen siendo los tuyos */
+function unlockAll(s) { s.tod = 1; return true; }
+function skipStep(s) { if (!s.tod) return false; var id = STORY[s.story.i].id; if (id === 'c6' || id === 'ep' || (DEC[id] && s.dec[id] === undefined)) return false; advance(s); return true; }
+
+/* ---------- decisiones: qué respondes cambia lo que te dicen después, lo que Ánima recuerda de ti y tu novela ----------
+   clave = paso en que se decide · w,q = quién pregunta y qué · op: t opción, m rasgo (b bondad, v valor, i ingenio), a cómo se cuenta en tu novela, e eco que vuelve en el paso «at» */
+var DEC = {
+  p2: { w: 'pip', q: 'Oye, una pregunta seria. Si un día ganas el torneo… ¿qué vas a hacer?', at: 'a5', en: 'd', op: [
+    { t: 'Ayudar a quien se quede atrás', m: 'b', a: 'prometió volver por los que se quedaran atrás', e: 'El niño de la Plaza dice que tú vas a volver por los demás. No lo hagas quedar mal.', w: 'heraldo' },
+    { t: 'Ser la leyenda más grande de Ánima', m: 'v', a: 'prometió ser la leyenda más grande de Ánima', e: '¿Leyenda? Eso me contó Pip. Las leyendas también se inscriben en esta fila.', w: 'heraldo' },
+    { t: 'Averiguar quién inventó todo esto', m: 'i', a: 'prometió averiguar quién inventó el torneo', e: 'Pip dice que haces preguntas. Aquí las preguntas incómodas las contesta el Anfitrión.', w: 'heraldo' }] },
+  a4: { w: 'kira', q: 'Espera. Ese último Eco no pelea. Está temblando. ¿Qué hacemos?', at: 'b1', en: 'i', op: [
+    { t: 'Dejarlo ir', m: 'b', a: 'dejó ir a un Eco que temblaba', e: 'El Eco que soltaste volvió. Trajo a otros dos. Ninguno atacó. No entiendo nada.' },
+    { t: 'Terminar lo que empezamos', m: 'v', a: 'no dudó, ni siquiera ante un Eco que temblaba', e: 'Desde aquel día los Ecos te rehúyen. Yo dormiría tranquila… pero no duermo.' },
+    { t: 'Seguirlo en silencio', m: 'i', a: 'siguió a un Eco en silencio hasta el muro del Coliseo', e: 'El Eco que seguiste iba siempre al mismo muro: el del palco del Coliseo. Anótalo.' }] },
+  a7: { w: 'vant', q: 'Puedo devolverte lo que perdiste. Solo tendrías que trabajar para mí.', at: 'c5', en: 'i', op: [
+    { t: 'No, gracias. Lo recupero yo', m: 'b', a: 'rechazó con calma el trato de Vant', e: 'Una vez me dijiste que no, sin gritar. Nadie me había dicho que no así.' },
+    { t: 'Retarlo delante de todos', m: 'v', a: 'retó a Vant delante de todo el Coliseo', e: 'Me retaste el primer día, delante de todos. Sube. Hoy te contesto.' },
+    { t: 'Fingir que lo vas a pensar', m: 'i', a: 'le hizo creer a Vant que aceptaría su trato', e: '¿Todavía lo estás pensando? Me engañaste. Me gustó.' }] },
+  b1: { w: 'dax', q: 'Ya sé cómo suena. ¿Me crees o piensas que perdí la cabeza?', at: 'c2', en: 'd', op: [
+    { t: 'Te creo', m: 'b', a: 'le creyó a Dax cuando nadie lo hacía', e: 'Me creíste sin una sola prueba. Eso valió más que el oro.' },
+    { t: 'Demuéstramelo', m: 'v', a: 'le exigió pruebas a Dax, y él las encontró', e: 'Me pediste que lo demostrara. Me hiciste levantarme de la cama.' },
+    { t: 'Busquemos pruebas juntos', m: 'i', a: 'buscó pruebas codo a codo con Dax', e: 'Dijiste «juntos». Todavía tengo el cuaderno donde anotamos todo.' }] },
+  b3: { w: '@m', q: 'Este fragmento es peligroso. ¿Quién debería guardarlo?', at: 'c1', en: 'd', op: [
+    { t: 'Tú. Confío en ti', m: 'b', a: 'le confió el fragmento a su mentor', e: 'Le confiaste el fragmento a otra persona. Vant jamás pudo hacer eso.', w: 'nima' },
+    { t: 'Yo. Que venga quien quiera', m: 'v', a: 'cargó con el fragmento a la vista de todos', e: 'Cargas el fragmento a la vista. Es valiente. También es lo que haría él.', w: 'nima' },
+    { t: 'Nadie. Enterrémoslo', m: 'i', a: 'enterró el fragmento donde nadie buscaría', e: 'Enterraste el fragmento. Los secretos bien guardados también pesan, ¿sabes?', w: 'nima' }] },
+  b6: { w: 'nar', q: 'La Noche terminó. Junto a la salida, un chico con la linterna apagada no se atreve a moverse.', at: 'c4', en: 'i', op: [
+    { t: 'Darle tu luz', m: 'b', a: 'le regaló su luz a un desconocido al terminar la Noche', e: 'Hay un chico en la grada con tu linterna. Trajo a toda su familia a verte.', w: 'heraldo' },
+    { t: 'Caminar delante para que te siga', m: 'v', a: 'abrió camino para que otro pudiera salir de la Noche', e: 'Hay un chico en la grada que camina igual que tú. Dice que así se sale de la Noche.', w: 'heraldo' },
+    { t: 'Enseñarle a recargarla', m: 'i', a: 'le enseñó a un desconocido a encender su propia luz', e: 'Hay un chico en la grada vendiendo linternas. Dice que tú le enseñaste.', w: 'heraldo' }] },
+  c2: { w: 'dax', q: 'Mi taller va a abrir. ¿Qué enseño primero?', at: 'e4', en: 'd', op: [
+    { t: 'A cuidar a los demás', m: 'b', a: 'hizo que el taller de Dax enseñara a cuidar', e: 'Los puse a cuidarse entre ellos, como dijiste. Cuando el niño lloró, once fueron a abrazarlo.' },
+    { t: 'A no rendirse', m: 'v', a: 'hizo que el taller de Dax enseñara a no rendirse', e: 'Les enseño a no rendirse, como dijiste. El niño ya se inventó otro nombre para la abuela, por si acaso.' },
+    { t: 'A hacer buenas preguntas', m: 'i', a: 'hizo que el taller de Dax enseñara a preguntar', e: 'Les enseño a preguntar, como dijiste. Fue el niño quien notó primero que faltaban recuerdos.' }] },
+  c4: { w: 'vant', q: 'Antes de la última pelea, cena conmigo. Sin público. ¿Vienes?', at: 'd2', en: 'd', op: [
+    { t: 'Ir y escucharlo', m: 'b', a: 'cenó con Vant y lo escuchó hasta el final', e: 'Aquella cena fue la primera vez en años que alguien me preguntó cómo estaba.' },
+    { t: 'Ir y decirle la verdad en la cara', m: 'v', a: 'le dijo a Vant la verdad en su propia mesa', e: 'En aquella cena me dijiste lo que nadie se atrevía. Dormí mal. Me hizo bien.' },
+    { t: 'Ir y mirar qué hay en el palco', m: 'i', a: 'contó los frascos del palco mientras Vant servía la cena', e: 'Sé que en aquella cena contaste los frascos. Eran trescientos doce. Yo también los contaba.' }] },
+  d2: { w: 'vant', q: 'Tengo que decírselo a la gente. ¿Cómo lo hago?', at: 'd7', en: 'i', op: [
+    { t: 'Pide perdón a cada uno', m: 'b', a: 'le aconsejó a Vant pedir perdón puerta por puerta', e: 'Vant fue casa por casa. Le cerraron muchas puertas. Volvió a tocar todas.', w: 'heraldo' },
+    { t: 'En la Plaza, delante de todos', m: 'v', a: 'le aconsejó a Vant dar la cara en la Plaza', e: 'Vant habló en la Plaza, sin máscara. Nadie aplaudió. Nadie se fue.', w: 'heraldo' },
+    { t: 'Que hable lo que hagas', m: 'i', a: 'le aconsejó a Vant hablar con hechos', e: 'Vant no dijo nada. Arregló el techo de la escuela. Al tercer día alguien le llevó sopa.', w: 'heraldo' }] },
+  d5: { w: '@m', q: 'Entonces dime: ¿tú qué vas a hacer con él?', at: 'd8', en: 'd', op: [
+    { t: 'Perdonarlo', m: 'b', a: 'perdonó a Vant', e: 'Me perdonaste antes de que yo pudiera hacerlo. Todavía estoy aprendiendo.', w: 'vant' },
+    { t: 'Todavía no puedo', m: 'v', a: 'le dijo a Vant que todavía no podía perdonarlo', e: 'Me dijiste «todavía no». Me quedé con el «todavía». Con eso me alcanza.', w: 'vant' },
+    { t: 'Primero, que repare', m: 'i', a: 'le pidió a Vant reparar antes de hablar de perdón', e: 'Me pediste reparar primero. Llevo una lista. La tuya es la última línea.', w: 'vant' }] },
+  e3: { w: 'nar', q: 'La página tibia tiembla en tu mano. ¿Qué escribes en ella?', at: 'e6', en: 'd', op: [
+    { t: 'El nombre de alguien a quien quieres', m: 'b', a: 'escribió en la página el nombre de alguien a quien quiere', e: 'Escribiste un nombre que no era el tuyo. Contra eso, él no sabe pelear.', w: 'vant' },
+    { t: 'El tuyo, bien grande', m: 'v', a: 'escribió su propio nombre bien grande en la página', e: 'Pusiste tu nombre en la página. Va a venir directo hacia ti. Eso querías, ¿no?', w: 'vant' },
+    { t: 'Nada. Falta la pregunta', m: 'i', a: 'dejó la página en blanco hasta tener la pregunta', e: 'No escribiste nada. Él tampoco escribió nunca. Quizá seas quien mejor lo entienda.', w: 'vant' }] },
+  e8: { w: 'nima', q: 'La última página de tu historia. ¿Qué pones?', at: '', en: '', op: [
+    { t: 'Dejarla en blanco para quien venga después', m: 'b', a: 'dejó la última página en blanco para quien viniera después', e: '' },
+    { t: 'Firmarla con tu nombre', m: 'v', a: 'firmó la última página con su nombre', e: '' },
+    { t: 'Escribir una pregunta', m: 'i', a: 'escribió una pregunta en la última página: «¿y tú, qué harías?»', e: '' }] }
+};
+var DECK = Object.keys(DEC);
+function decPend(s) { var id = STORY[s.story.i].id; return DEC[id] && s.dec[id] === undefined && stepDone(s) ? id : ''; }
+function decide(s, id, k) { var D0 = DEC[id]; if (!D0 || s.dec[id] !== undefined || !intIn(k, 0, D0.op.length - 1) || STORY[s.story.i].id !== id) return false; s.dec[id] = k; s.cron.mem[D0.op[k].m]++; xpAdd(s, 100); return true; }
+function cleanDec(d) { var r = {}; if (d && typeof d === 'object') DECK.forEach(function (id) { if (intIn(d[id], 0, DEC[id].op.length - 1)) r[id] = d[id]; }); return r; }
+/* tu novela: cada decisión contada en tercera persona, por temporada */
+function novela(s) {
+  var out = [], cierre = { b: 'En Ánima lo recuerdan por las manos que tendió.', v: 'En Ánima lo recuerdan por no haber dado nunca un paso atrás.', i: 'En Ánima lo recuerdan por las preguntas que nadie más hacía.' };
+  DECK.forEach(function (id) { var k = s.dec[id]; if (k === undefined) return; var st = STORY[STI[id]]; out.push({ act: st.act, id: id, t: st.t, x: s.name + ' ' + DEC[id].op[k].a + '.', m: DEC[id].op[k].m }); });
+  if (s.ending) out.push({ act: 3, id: 'c6', t: STORY[STI.c6].t, x: s.name + (s.ending === 'compartir' ? ' rompió el Brazalete del Origen y le devolvió el poder a la gente.' : ' se quedó con el Brazalete del Origen y ocupó el palco.'), m: s.ending === 'compartir' ? 'b' : 'v' });
+  out.sort(function (a, b) { return STI[a.id] - STI[b.id]; });
+  if (s.dec.e8 !== undefined) out.push({ act: 6, id: 'fin', t: 'Lo que quedó escrito', x: cierre[cronDom(s) || 'b'], m: cronDom(s) || 'b' });
+  return out;
+}
+/* retos en compañía: la meta se reparte entre quienes estén en la partida */
+var RETOS = [
+  { id: 'ecos', ic: '👻', t: 'Noche de Ecos', d: 'Derroten 40 enemigos entre todos', k: 'kill', n: 40 },
+  { id: 'coloso', ic: '🗿', t: 'El Coloso', d: 'Derroten 3 veces al Gólem de Obsidiana', k: 'kill', type: 'golem', n: 3 },
+  { id: 'saco', ic: '🥊', t: 'Mil golpes', d: 'Den 300 golpes al saco', k: 'train', st: 'fue', n: 300 },
+  { id: 'calma', ic: '🧘', t: 'Respirar a la par', d: 'Completen 12 respiraciones', k: 'train', st: 'esp', n: 12 },
+  { id: 'cosecha', ic: '🌾', t: 'La gran cosecha', d: 'Cosechen 60 veces', k: 'harvest', n: 60 },
+  { id: 'cena', ic: '🥖', t: 'Cena para todos', d: 'Completen 15 rondas de cocina', k: 'cook', n: 15 },
+  { id: 'pesca', ic: '🎣', t: 'Tarde de pesca', d: 'Pesquen 12 peces', k: 'fish', n: 12 },
+  { id: 'cofres', ic: '🌫️', t: 'Nadie se pierde', d: 'Saquen 8 cofres del Bosque', k: 'chest', n: 8 }
+];
+function retoMatch(i, type, d) { var r = RETOS[i]; return !!r && match(r, type, d); }
+function retoPrem(s, i) { if (!RETOS[i]) return false; xpAdd(s, 500); s.gemas += 10; addOro(s, Math.round(400 + prod(s) * 120)); s.cnt.reto = (s.cnt.reto || 0) + 1; return true; }
 
 /* ---------- tiempo ---------- */
 function tick(s, dt) {
@@ -1126,7 +1330,9 @@ var API = {
   farmG: farmG, farmVal: farmVal, farmCost: farmCost, farmBuy: farmBuy, farmTick: farmTick, farmHarvest: farmHarvest, farmWater: farmWater, chestLoot: chestLoot, bankBag: bankBag,
   LEAGUES: LEAGUES, LEAGUEI: LEAGUEI, league: league, leagueOpen: leagueOpen, aliveAt2: aliveAt2, mastLv: mastLv,
   FURN: FURN, FURNI: FURNI, comfort: comfort, furnBuy: furnBuy, setLook: setLook, PETS: PETS, PETI: PETI, petOwned: petOwned, setPet: setPet, STYLES: STYLES, styleBuy: styleBuy, styleSet: styleSet,
-  MED: MED, medNote: medNote, medCode: medCode
+  MED: MED, medNote: medNote, medCode: medCode,
+  NIVMAX: NIVMAX, SEAS: SEAS, XPT: XPT, XPE: XPE, RBX: RBX, nivNeed: nivNeed, nivPrem: nivPrem, nivCosm: nivCosm, seasOf: seasOf, xpAdd: xpAdd, titles: titles, titleSet: titleSet, unlockAll: unlockAll, skipStep: skipStep, pr: pr,
+  DEC: DEC, DECK: DECK, decPend: decPend, decide: decide, cleanDec: cleanDec, novela: novela, RETOS: RETOS, retoMatch: retoMatch, retoPrem: retoPrem, onEv: null
 };
 root.BDP = API;
 if (typeof module !== 'undefined' && module.exports) module.exports = API;
