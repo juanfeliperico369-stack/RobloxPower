@@ -1,58 +1,87 @@
 # Evidencia de autoría · Brazaletes del Poder
 
-Generado: 2026-12-22T00:25:32.898Z · reglas 0.15.1 · Ánima 1.7.1
+Generado: 2026-12-25T07:40:05.440Z · reglas 1.0.0 · Ánima 2.0.0
 
 Cada línea es la huella SHA-256 de un archivo. Cualquier cambio en el archivo cambia la huella: sirve para demostrar qué versión existía en esta fecha.
 
+## Archivos publicados (APK/AAB/web)
+```
+e7bd5614b0ee9e8defd6192f10797ad845087a2b0f24a062e41c159f1534b919  brazaletes-del-poder-v1.0.0.apk
+d37d81a8d907552a404fc4652dbc35d0913ad6ea207d1c99cdebd82a6024b3c0  brazaletes-del-poder-v1.0.0.aab
+f7d1f415aea3ebaf84a47ca1accb652d9d6b052246f02128d218fb848afd950d  brazalete-del-poder-anima-v2.0.0.apk
+0932a0cbfe0c59cf71e4ae31f9b0be017b768d73379d3e252d73f4e6013100c4  brazalete-del-poder-anima-v2.0.0.aab
+```
+
 ## Archivos del proyecto
 ```
-085b093ace998aedf371e817633ae82dda5ee6b8470782718938a095359a663e  src/3d/juego3d.js
-30df2f59775b012cd13e7e70f81bc6028c60c5a7e5e46472c7a74b2917b1c62e  src/3d/shell.html
-4d4c7bb7d9883db3136be3d920be0bf543c6237a66bd25157f9f244298b3bcef  src/3d/vida3d.js
-b00e33200eadc9e57ac434c2a182df8d275e2b634e6a33b7fc14a3cca6bd95e5  src/core.js
+ad736480166a77c66bb0798681d823ac1b83d3b70da8acf565fce4e68a8c51ca  src/3d/juego3d.js
+a0d9d3b27fd48f633a7b2320ed6a27eca8e1f1c1434ac6dbcbf10b28f79982b5  src/3d/malla3d.js
+052c53b636f8032f774418f6eccb99c037fcf3cda4c5132647103070d9d8bb7d  src/3d/shell.html
+79367dcc65e6c0df6914781e22b8d828c082f20edfa414d18cfc5084ae5c2f31  src/3d/vida3d.js
+700666c03c0c471635134108e735e9d7abd3886b22cbef3cf30c5164b6168e48  src/arte2d.js
+e4ea8fceafdcad86433076811a18749ae35f454cdeedd6a91883285e075d4901  src/coop.js
+61248a31bbbd3408cce7e6b78b7c7be38acefd793d03b54e8406b57d5f966ef5  src/core.js
 3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62  src/fonts/cuerpo.woff2
 1b04064ccb99b501826aab4a38f9fdf69f8b13b95010ace9b8fd44edb80514f4  src/fonts/titulos.woff
-427c2eb6a8170031b6112f479aa4eb2af15b896ecb522f33e02d8a20bc859dd6  src/game.js
-0de3097b3f1fa0d7658c70fa9958759cf98af46d1e265b0039d7848e3b964f02  src/mundo3d.js
-afba994eb370e521f3eb05069defb61d97674cd83efc43d07a1b44033dadbd29  src/shell.html
-e9c3e31d122a5243d01c5e1e4d752d7f9bbc7c483419691b2796f2f0ac2c16b2  src/style.css
-f4223062630e2e20855b28c3306753c155e710e90e50d7c2dc7a0b6ca24cd032  src/ui.js
+3fc6abbd97a98e8042a2fc9f0a29f89e15927fda3cc0b1884aff94b0ebd29092  src/game.js
+b152bbf967715fa9da208ad7aedbdbbdca5413df355a98929fbf0d46fae9e44a  src/moda.js
+120aa077bebb548cad538c924b09d1707f3856397b8bc648a68d25e3f6a1ac8d  src/mundo3d.js
+e30a342b5c68b5cbb77a1782c21da448bc8e78ce0626512c554da999a3dce9a6  src/oficial.html
+99b45dfac62e1755451be68afa6b0b3704b39cc25667068d5452af1ec83ad5c5  src/oficial.js
+8a98c309284a68a136cbba1a3471d1b832b4ebb97579073cdc1f7fcc68f73062  src/ruta.css
+f4ab9d89ae0a87d0ac95e7d6fa068f22be426d9701a86027f1ee1f7bd2ef53af  src/ruta.js
+ca4ee92c465598dc8894b5738dfe0779049752753ba613910eea03f28bfa54e5  src/shell.html
+ac52e41cd53e2d41527c43b7320f9a915a85c1d2bde0f895523eb9b75478758d  src/style.css
+9a5b222f95e60c4b06cc768b26c99de31b39de6b66c07cbe648c268c73851523  src/ui.js
+a5794f95923b50b0fcf35d9f4f472d0767b3869de028fc3a34c7a053c4b41aa8  tools/android.sh
 11f6bfe0dd4e9487beccb428a5c349b042a78a1cc67c13647bd4a876b2bf851e  tools/assets-anima.js
-22dfe8df3b31dec9a3584278e4de6bf75de9e91f3c6de65fa632a74021c38118  tools/assets.js
-126367013af97732889ef56a2bdb60c83c2dd27d357c706ca3c1c2f4c6355122  tools/biblia.js
-b37ef8dc514411b563482017880f3c801616ee7018443bc9a2797dfcd5db6c59  tools/bot-idiomas.js
-7c08fdbc07d40dc287eeaafbfe5b594185aa001fb1bd62d611e031b86314c9f2  tools/bot.js
-536f988f6a6485f87ac640db3d20579745c199042b93f402a2b1cd6907cc30f2  tools/bot3d.js
-02545ac57088bf53d41af72964f0184cf87aaafeddeb1e373bd297ec9f779ff1  tools/build.js
-262bbca1fb80d41c5af7e4a211dd0bd65d839c6a1507809957db0f52d6c315f8  tools/check.js
-429d84404e6eb034dc106222fc809ac4a8fd6ed30687f15ae47635072fdd82ed  tools/editions.js
+12863d248cdae6b5db48737fd6b1107387cdbab2d4500f8ec0ca8b231f73a740  tools/assets.js
+7ab94b8f0e4ff99aa73f02b753937fd4e48ee1eb6e1195138a7b1031d5fbe7d2  tools/biblia.js
+71dcc252fe0555cae387567e20674be32f8e8f1497c4a89bbac6d777d8c00e16  tools/bot-idiomas.js
+fac44fbcc8c5b78b766a0d13dc14c5266d09cf5cc72199eb2221bc5e86868355  tools/bot-ruta.js
+e2f1b4069b40be619db66ba7dfd459c7977b1074f7811665c572cf15ad54cbc0  tools/bot.js
+9c01fde4fd2cb485262a2a8666f61746184e684597196f4c6a32638d4145d159  tools/bot3d.js
+47e5e1aaf3a0829c80686e2ae4e5eb5124687148bb0145c37d6111c7ce69c50f  tools/build.js
+954e84c39e1717dc66d36d493ec76a154690d6695ef64d1cac4b8803a1bfbf80  tools/capturas.js
+d1da12beb36c653f7f0dbc7a28cd6f70dc1f9521f4b0de0335ed97cf9dfb5a48  tools/check.js
+875e4ac353194474818e07523b3e7177f3f47dec09b89206448b2e295170e42b  tools/editions.js
 e57c7bdd9d6ed5f62492265a90b1579fd0cce4faf8c0a6086b0ac31e93b4736a  tools/evidencia.js
 598b376d495bdc001deb08e97d318b63fb47f6136597ad06a0fed67b732448eb  tools/firmar.sh
-26c35faee9de4cb95517c3ed12edc8ccf64b7a65c3c2e68f3ed159787c68f042  tools/gen-roblox.js
-84701b44496f73c51f9ac6b9df96ac8f6e9861b8ea16d2fd8dcabdb1bc5d6870  tools/i18n.js
+c28ec8d68908f510e4987fa733a28e095b630fd51e3eb4373d14b5d2f0c7ce1a  tools/ganancias.js
+c86ed581e8a915038c8dee4d1cff6c7a2ebfda59e4804b6df86fa4c8e6b02b93  tools/gen-roblox.js
+14aab11ecdf642b66a7a1d90564fbc3be26ba26baec50a7a60764669df5814df  tools/historia.js
+0e83f91c6b263cf3bc37d9d3c07e13c4fdd2c86fe76cc441743bd184f17338e7  tools/i18n.js
 ae8be7192e7abaf323ee9ac17f6b47144434ef73ac6f78b4f0d88f6b56530aae  tools/luacheck.js
-afc9fc6b56f26c5eff289f67fd48bfd52714749ae82e16c8f76832dff5c5d10b  tools/mercado.js
-cea0cf6118e0be16005f8209ccf0f0fa594a7b9f2c1c03c98a2d621093ddd952  tools/roblox-test.sh
-d61a7948beb5f37cd729cf60682cc237e3941299705cd0963236710f8863ae13  tools/sim.js
+36f3efac40547ff444e5e8d33a9d6d0116af86426953bf41d23125a3272231e9  tools/mercado.js
+17b11cd707a838a43f01ef13f428fff82ef9cb3e0dfda255ef28a2ec9362c4a8  tools/negocio.js
+3679a7c329f80d39feba4207a53061ef77545ee4944cd73a47d8216486b9d142  tools/pc.js
+a425a0ffd99ea7f690a6b458039fd27cfda219c2e6ead322d2b5b636d061ea82  tools/productos.js
+55fb8d15292bd2c5c8524c6227b236a71ed4278a187aee464074184a2b7dda33  tools/roblox-mundo.js
+71b7951352f403998c6302004ff9381c66975d4e6306c1a9b607fd60ddfc1c88  tools/roblox-test.sh
+c9a352dd03f63752c95226279a32752297831387070a555d5ca4cb979e002426  tools/sim.js
 34df40096242833f95dd90e888d5edf0cb0ceef1bb025c9ca2f8bfa25a4f5a0d  tools/verify.js
 59a74d7e6db4d3fe72b39f2130cce94465d34361dc8855f4ede3dfac0596559c  roblox/.luaurc
-415a9c7b1646d083d45eb4651dcfaa40554ef72622b26735341af5bb9db40f80  roblox/README.md
+783ddabce3e1df96e14c8f9e005bb6636a9aff46a98871345f94f51ffaf9e684  roblox/README.md
 161db77e7ee59a4a6b1752878454d6af3f3c15f3fdb0436f0a7fcb9d0d09459c  roblox/default.project.json
-000cf6eebcb188946abf719e5a1187f8a3adbe42e01ba874775484f240df3b22  roblox/src/client/Cliente.client.luau
-f44f445407f8769398b9529d2aba1f9648c7baebef3c9217c9f30af86398f574  roblox/src/server/Combate.luau
-79c58a134528bc4bedc47d87f005a7b1c0efdeffc487ec62f0257872309fc8b4  roblox/src/server/ConstruirMundo.server.luau
+4f14cfdfae10baca9ee3cb185ccff5a1883c3c1c68f55c028f9e04542ff3fa60  roblox/src/client/Cliente.client.luau
+2a2f224edddbe29d2e9ed866c3a8c40a892f587a2ce525c502d9bbc30dce095c  roblox/src/server/Combate.luau
+786a81e21891019ad4db911c5105ec345e48b666cd97b9a540fc574dd802fbef  roblox/src/server/ConstruirMundo.server.luau
 5dba180946061ed901613c898eabb97d17808a6488c9d0f33c693ab88da57dac  roblox/src/server/Gemas.luau
-1f9b051bc861b5926d27c367c4565f716288153a53c00092e4c4d505d856f064  roblox/src/server/Golden.luau
+b5ebf6640cd661a7c2ce1bd2ed470e16f07c654d57b5e1ac482a04350bc1f4ce  roblox/src/server/Golden.luau
 3db1e80febeccee381e8ca96c4ec5f518baf55d762ff3b2c9be2bb443790436d  roblox/src/server/Medicion.luau
 7e0f472198c6e13ed6fd186e0aeb7dc990b9f8304d6af317650ae463007bb9c6  roblox/src/server/Pruebas.server.luau
 0aeed574a48d171677335a824d7c9f57191397fbeb5b03194ef3a666d89f9e9c  roblox/src/server/PruebasNucleo.luau
-ce42596544be7220c62def9fe3abde295339b5f10a63c76f8399886346cf3dbe  roblox/src/server/Servidor.server.luau
-1f28ed102987227d6c97262af0f271fb20786b53b47e3fbab895636ae6a12947  roblox/src/server/Torneo.luau
-3f5ca3e907403f03e250541f8d4f04de876acbc7876575646223b76150498257  roblox/src/shared/Datos.luau
-7f484b3abe428bc698503a6420777fcd8a88d7a7a3d3ea5e70a2a0363416e8c4  roblox/src/shared/Mundo.luau
-6470e0b08c24a687ac8cc31cef8df182aec1923dc902e5ddf719439f3f829a07  roblox/src/shared/Reglas.luau
+c60028a0695ba592b0f34862fcadd0c9947f89ef1d82f1a62d6372d39b860327  roblox/src/server/Sala.luau
+9a046b025a5693d2b441016313648316ac5980f77a61334077e5980bacbd4971  roblox/src/server/Servidor.server.luau
+a85a3b9f09725acab4d4ee4f138bdcfac39547f14d39fb6daa4b484af59c920d  roblox/src/server/Torneo.luau
+a4a7ec85623405162e46eaa49bfad04616764faa89c0f21aa952964f0637b932  roblox/src/shared/Datos.luau
+286230597a3734a108af8d85cf925f5c905a981fbf5df5c6d89b09f16b462e9f  roblox/src/shared/Figuras.luau
+7d6a25a271bb529787a282d108be69c4b064dd23e5757a746fc87ddc7d86b3fd  roblox/src/shared/Mundo.luau
+a5ccd779b8ad27e594f9ec36297fabd5b884f645b42eff3150de2743bf8aa4f2  roblox/src/shared/Reglas.luau
 550447dd5d0493a7f6dc9f75ba0aa7289691bb088a505dde0f220bd1f1bcf02d  roblox/tests/gemas.luau
+716937feed2ce66fbb8f7bfe95ed95eff82806464dbb623a159d5ea841b24ede  roblox/tests/mundo.luau
 82d152972c3d7c672842ec0fec7800a4d5a3af9b1501cacb7805b8b545c8a3cc  roblox/tests/run.luau
+1d97d50a074f5f519e37a34a5872a966cda27b55628f73d210e9da244f3375f8  roblox/tests/sala.luau
 1ff4ba61b003829e1f39cf5901786b761b6168992fed8907325aa9563a6b572a  pwa/android/res/mipmap-hdpi/ic_launcher.png
 80df6aa4c28a308c3f1c750d7be2fd9cf35fec4d301a745018362661d0efbdc9  pwa/android/res/mipmap-hdpi/ic_launcher_foreground.png
 1ff4ba61b003829e1f39cf5901786b761b6168992fed8907325aa9563a6b572a  pwa/android/res/mipmap-hdpi/ic_launcher_round.png
@@ -68,12 +97,23 @@ af315cdca32c2616012749fb85826bfb610c4f1000a4f08c892e922c7e63d204  pwa/android/re
 77502692788dca044b8c42cd91e48369d20a7eb46e6a8637e75c1bb899696e70  pwa/android/res/mipmap-xxxhdpi/ic_launcher.png
 975e05668167d6050e8ee4236f8ce6198691658911b778d4aa931071d79eb9eb  pwa/android/res/mipmap-xxxhdpi/ic_launcher_foreground.png
 77502692788dca044b8c42cd91e48369d20a7eb46e6a8637e75c1bb899696e70  pwa/android/res/mipmap-xxxhdpi/ic_launcher_round.png
-641066c3602cb85b12a4cb63a69386b03d299d429ab8b2672c210d73b4b79419  pwa/apple-touch-icon.png
-58f5adc86ae7f4cc3f93a831f1cab264d8a2e8a7c5ccfca2364331d0ce481b32  pwa/compartir.png
-92f72affccda6231215ddc9588cde987fe5e1f4267108e0f353d47ba0d8076df  pwa/favicon.png
-918108559c70833ceb9f18879d4bdaed8a200fe621292de5efcb722a03048b6a  pwa/icon-192.png
-58ec8aa0020d88bdf35b4d5e31af0fb759b36935a9373935bbd244c21e211235  pwa/icon-512.png
-ef7df043b4d5464760640e2be42fd610b403ef348ee838505d0aa815b88c60c8  pwa/icon-maskable-512.png
+113aaf74a41190c47aab8f92529938dc6589fe1959a7d984357eeb9acd53c689  pwa/apple-touch-icon.png
+d11eb2f4b859f94475791575e052ea02e60caf2d4c981fb3f384439b12078e8c  pwa/compartir.png
+087d69266f7318565643e5570c120d0d0ccc0071928a37df62391edf71768e40  pwa/favicon.png
+eae8c168bcf5e835ebb0b55c8d7716eed437b8bdf04d80674e9f16d747acb7bd  pwa/icon-192.png
+652d2e3bbae30c0af340a9e3611dc107942b07831851e570a601ebae36197eab  pwa/icon-512.png
+30d5a146e37d638944c128012f361d7c46dd03854caf3be2a1a3882b6e3d9e1b  pwa/icon-maskable-512.png
+5b766e1b19dd9d82a9cd0f1709ae26205116abdf2bd39f66548a6b566ff627da  pwa/oficial/armario.webp
+b8338ca2d3232409513f6ae19059b2805e852c458c5bc09f7794cc8f3b03b7a2  pwa/oficial/bosque.webp
+54fb3e0ef16f2c20d50e35ffbaf1272fd98ac40fd8f6a081d218dd13f21982a3  pwa/oficial/comic.webp
+2d3f1030278b36c875fb68afe5017c9f798b4e28a2270da6467c8f7539915abb  pwa/oficial/decision.webp
+fa80cb9de5ecd50f772ce96277703d5a4d301a23b677e7c88ad3835b5a9cf150  pwa/oficial/forja.webp
+5002bd298e694bffdb8be762a1417afa1cc3e46987f82075beae93a7670e2e62  pwa/oficial/noche.webp
+41f8ab3e2fe7ecbcd282006dfc0b0feb1fbfb1a4b000459e79ad103bd37e0e3e  pwa/oficial/pixel.webp
+cc4bd3b49138a7b6305a547937bbd0b09890890c4fc4f79e8adf1db182894955  pwa/oficial/ruta.webp
+414e18829f59580938b7baff4f28a8bc9987876d7efff5dfb5fa8a5f85ab062f  pwa/oficial/sala.webp
+cb92d000dbfab355eb8438685f7f820f848c2bcdba06f330dfd40f173fb4f187  pwa/oficial/tierras.webp
+3f45191119cda0a0951013e3898e9a2f73ae4c3520224d9585efaafec038f038  pwa/oficial/tres.webp
 e39fe99308ddb1340006114d187f06b3e8a1a458391db7ba0f1750d2a3e29e40  pwa/sw.js
 36c445c074b409bc957f8bc443a60afa61154e3a3f43e454e4e517da73e5b30d  pwa-anima/android/res/mipmap-hdpi/ic_launcher.png
 c7ca09849b7b66f0262a196b1e5a22cd020d71ef602b5d032494f4beba6c124f  pwa-anima/android/res/mipmap-hdpi/ic_launcher_foreground.png
@@ -91,19 +131,19 @@ b4acea70f4703e8fdc690b7449e1ff561510b2a559fadaf5828bbb04ee0bd8de  pwa-anima/andr
 7ea2eaaf349639afd372f9fd3f75c43111ba42a6119a0d2678e3a9742a387262  pwa-anima/android/res/mipmap-xxxhdpi/ic_launcher_foreground.png
 8a656e4b7594b0c57c55ea4bb97882f4731ac3f42c63cbcd07aa7b5095646beb  pwa-anima/android/res/mipmap-xxxhdpi/ic_launcher_round.png
 02f0720137c33e3b6f6fb69dd0752ec028aeaff4517b40e2952c7abe21b8d593  pwa-anima/apple-touch-icon.png
-b5c7ec9a6fb811adca961d8def4da4180a4ca374e5461aafc02450eefaaa7ace  pwa-anima/compartir.png
+5920c31706894ce9c229fbb96b49b0a1be7c55c50bad8f73e9b1aeb8ab0cfbe7  pwa-anima/compartir.png
 ae5610824a5c79eeb155ea0cd76d9c129279ae962a07a2f47697aedf99205de7  pwa-anima/favicon.png
 17f65a4d75f89190f4eff0a07cb4f1aaa05f5bbd5e09669699ac080d5fda4395  pwa-anima/icon-192.png
 14091bf26b5d4d653304a842e41476a9be1f0b3fda8518f5e22081bc21ef2fc3  pwa-anima/icon-512.png
 e9b15127bee2591f83d9150a621543b2abb13ee428ed5e351e1b8007b5ebf47a  pwa-anima/icon-maskable-512.png
-421ea421d5b0af4cf79a4ba55e8043a400390187fda964825ca93dd652f720e0  dist/index.html
-574b01f032c7c30dff345283176dc0d3854da7540d31088dca4b6b3a936e3313  dist/anima/index.html
-a5349468d11dfd6b2d03fdbd38ead751c808aa1c7235e790d47cab08f70168f4  dist/3d/index.html
-79a8354a8dbe8d93f564cd1a59acde2e815e5710f133e99ac504d97ba02dfe22  dist/anima/3d/index.html
-237d2276c98bb3daf3f2c03283aa2dcf03368f5ff06477ad6c1035becd4e7322  docs/BIBLIA.md
-bcb7f046e8f221e58b386a966f7af27060449eb9fcdaa46ed57bbb50f8e21142  docs/BIBLIA.pdf
+f14a1d12dc62f5572afe36dae7bd0425c6dc6065369627ed6e87620415c5ae7d  dist/index.html
+f95e11f77b0a53eae502e1f5153c28650c617a7c475c6e327b2c0f2ce707ec7b  dist/anima/index.html
+2145af8023eb85a0ce0de058675f7b0f5b587f9f69c63652d55a916aa9c12afc  dist/3d/index.html
+d6717bb570efff778be20e125e1ef634591caf5f5cb1d0f7787f222af467c83f  dist/anima/3d/index.html
+bd0676e2c79e6c618c975f9031562fb8519aff0847e275e0d24cc570f9dfad7b  docs/BIBLIA.md
+154cf9bc8a4472e30ef8474a2534d113f6edeb54670a773ad2a838b2fa6a3a8a  docs/BIBLIA.pdf
 1bd40f99a137f666432e59aa5c32a0eeeca17255c39036b6edbdd73b9e5f5ceb  LICENSE
-618be1497d172dcdcfbe81d8659258cff0a3c176374fc025a7e62a9f22d2c0b1  README.md
+41139f93d2387d2226b0839bb974695354860d0719587f6218021e97367a7f36  README.md
 ```
 
 ## Historial (commits)
@@ -174,6 +214,20 @@ a5b0f14 2026-12-21T06:22:55+00:00 Une main (0.13.1) con el 3D de Claude B: vida3
 88a14ad 2026-12-21T23:41:44+00:00 0.15.0 / Ánima 1.7.0: el 3D completo (jefes, anillos 2 y 3, Códice, logros, eventos, amigos y grupo, chat, viñetas y pausa) en tres idiomas; Roblox, Biblia y evidencia regenerados
 31804cb 2026-12-21T23:47:00+00:00 Buzón: 0.15.0 publicada
 a1a1b0f 2026-12-22T00:21:12+00:00 bot3d en verde y en la CI: viñetas y pausa respetan QUIET, el robot pelea con un Eco y comprueba las viñetas de Ánima
+7340fb4 2026-12-22T00:25:49+00:00 0.15.1 / Ánima 1.7.1: el 3D probado por el robot en la CI; Roblox, Biblia y evidencia regenerados
+1d57adb 2026-12-22T01:42:28+00:00 bot.js: la prueba de crónicas ya no choca con la viñeta del Acto II (Ánima); era la falla intermitente
+24e745a 2026-12-22T01:59:29+00:00 Reporte del estado del proyecto (22-dic): fase, faltantes, mejoras, valoración, simulación y plan de lanzamiento
+1a929d6 2026-12-25T01:18:27+00:00 Núcleo 1.0: la Ruta de 100 niveles, decisiones, Acto V y cosméticos nuevos (JS y Luau)
+31725e2 2026-12-25T01:33:25+00:00 Versión 1.0 en pantalla: la Ruta, tienda, anuncio por nivel, decisiones, novela, armario de 8 tipos y partida en compañía (2D y 3D)
+1107e36 2026-12-25T01:35:15+00:00 Roblox 1.0: Ruta, decisiones, novela, retos del servidor, tintas, gorros y máscaras, colección completa y propina
+8dad966 2026-12-25T01:37:39+00:00 Textos nuevos en inglés y portugués
+154ad14 2026-12-25T06:05:30+00:00 Diccionarios en francés, chino y japonés (aún sin conectar)
+33e7972 2026-12-25T06:05:41+00:00 Diccionario en ruso
+fa7079f 2026-12-25T06:07:29+00:00 Siete idiomas: español, inglés, portugués, francés, ruso, japonés y chino; idioma automático en la primera visita; nombres en cualquier alfabeto; Ánima 2.0.0
+abe9fab 2026-12-25T06:25:04+00:00 Versión 1.0.0 / Ánima 2.0.0: página oficial, escritorio, Android 9, sala del torneo y documentos
+a22830b 2026-12-25T07:20:02+00:00 Gráficos nuevos: 3D modelado, 2D de cómic y estilo píxel
+d6c9d3c 2026-12-25T07:34:37+00:00 Página oficial con los tres estilos, imágenes nuevas y documentos al día
+5721a4f 2026-12-25T07:40:05+00:00 Android: reintenta si el servidor de librerías se satura; relevo y bitácora
 ```
 
-Huella de este listado (sin esta línea): 9b17ec23eba94eff57b56c215eed0d44080ecb41aba5b55239a97c040d85cc67
+Huella de este listado (sin esta línea): d9a5ef8cdb678926edb2eb6c0aa96fe690bf93970aa52aadffe3d5e2504a4beb
