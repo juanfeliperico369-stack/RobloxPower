@@ -369,7 +369,7 @@ function suelo2(m) {
   g.scale(q, q); g.lineJoin = g.lineCap = 'round'; var pasto = id === 'huertos' || id === 'villa' || id === 'bosque', at = function (a, b) { return tAt(m, a, b); }, F = function (a) { return th.rf ? th.rf[a < 15 ? 0 : a < 30 ? 1 : 2] : th.f; };
   g.fillStyle = th.bg; g.fillRect(0, 0, m.w * T, m.h * T);
   /* base */
-  for (j = 0; j < m.h; j++) for (i = 0; i < m.w; i++) { v = at(i, j); x = i * T; y = j * T; if (v === 9) continue; g.fillStyle = v === 2 ? th.wa : F(i)[0]; g.fillRect(x, y, T + .5, T + .5); }
+  for (j = 0; j < m.h; j++) for (i = 0; i < m.w; i++) { v = at(i, j); x = i * T; y = j * T; if (v === 9) continue; g.fillStyle = v === 2 ? th.wa : F(i)[0]; g.fillRect(x, y, T + 2, T + 2); }
   /* manchas grandes de tono, de forma orgánica */
   for (i = 0; i < m.w * m.h / 9; i++) { x = R() * m.w; y = R() * m.h; if (at(x | 0, y | 0) > 1) continue; g.globalAlpha = .5; g.fillStyle = i % 2 ? tono(F(x | 0)[0], .93) : tono(F(x | 0)[0], 1.1); g.beginPath(); g.ellipse(x * T, y * T, 26 + R() * 44, 13 + R() * 22, R() * 3, 0, TAU); g.fill(); } g.globalAlpha = 1;
   for (j = 0; j < m.h; j++) for (i = 0; i < m.w; i++) {

@@ -68,11 +68,12 @@
 | Estética más ruda y cambiante | Completado (siete tintas, marcos y actos con color propio) |
 | Historia interactiva, procedural y con decisiones | Completado (`docs/HISTORIA-COMPLETA.md` y PDF) |
 | Campaña con amigos | Completado por internet y red local. Bluetooth, solo compartiendo la conexión del teléfono. Los enemigos no se comparten: sí las misiones, los retos y los saludos |
+| **Mejorar los gráficos básicos: 3D, 2D vectorial y píxel (25-dic)** | Completado: arte nuevo en las tres caras, estilo píxel en Ajustes y Armario con vista previa (`docs/ESTILO.md` §7). En Roblox, falta verlo en Studio |
 | Roblox completo | En proceso (código completo; falta jugarlo en Studio). `docs/PLAN-ROBLOX.md` |
 | Simulación de ganancias, lanzamiento y comunidad | Completado (`docs/MERCADO-Y-LANZAMIENTO.md`) |
 | Publicar en tiendas | No completado (solo el autor: `docs/PUBLICAR.md`) |
 
-**Mapa rápido de lo nuevo:** `tools/negocio.js` (cuentas y precios) · `src/ruta.js` (niveles, anuncios, tienda, decisiones, novela, armario) · `src/coop.js` (compañía) · `src/oficial.html` (página) · `pc/main.js` y `tools/pc.js` (escritorio) · `tools/android.sh` (Android) · `tools/historia.js`, `tools/ganancias.js` y `tools/productos.js` (documentos) · `roblox/src/server/Sala.luau` (torneo con jugadores reales).
+**Mapa rápido de lo nuevo:** `src/moda.js`, `src/arte2d.js` y `src/3d/malla3d.js` (gráficos) · `tools/capturas.js` (imágenes de la página oficial) · `tools/negocio.js` (cuentas y precios) · `src/ruta.js` (niveles, anuncios, tienda, decisiones, novela, armario) · `src/coop.js` (compañía) · `src/oficial.html` (página) · `pc/main.js` y `tools/pc.js` (escritorio) · `tools/android.sh` (Android) · `tools/historia.js`, `tools/ganancias.js` y `tools/productos.js` (documentos) · `roblox/src/server/Sala.luau` (torneo con jugadores reales).
 
 **Reglas que no se rompen:** nada de lo que se vende da poder; `src/core.js` y `Reglas.luau` van juntos; cada frase nueva se traduce a los seis idiomas (`node tools/i18n.js --comprobar`); nunca se suben llaves ni paquetes del canal `tienda`.
 

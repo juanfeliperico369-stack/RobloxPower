@@ -37,14 +37,14 @@ const OUT = path.join(__dirname, '../pwa');
       '<div style="font-family:Titulos;text-transform:uppercase;font-size:124px;line-height:.86;color:#fff;text-shadow:6px 6px 0 #e0262f,12px 12px 0 #0b0b0f">Brazaletes</div>' +
       '<div style="font-family:Titulos;text-transform:uppercase;font-size:104px;line-height:.9;color:transparent;-webkit-text-stroke:4px #f0b429">del Poder</div>' +
       '<div style="font-family:Georgia,serif;font-style:italic;font-size:34px;color:#ff2fb3;margin:14px 0 10px">¿Cuánto vale tu poder?</div>' +
-      '<div style="font-family:Titulos;text-transform:uppercase;font-size:42px;line-height:.95;color:#2dffb3;text-shadow:3px 3px 0 #0b0b0f">Entrena · Forja · Sobrevive a la Noche</div></div>' +
+      '<div style="font-family:Titulos;text-transform:uppercase;font-size:36px;line-height:.95;color:#2dffb3;text-shadow:3px 3px 0 #0b0b0f">Entrena · Forja · Sobrevive a la Noche</div></div>' +
       '<div style="position:absolute;left:0;right:0;bottom:0;height:62px;background:#e0262f;border-top:5px solid #0b0b0f;display:flex;align-items:center;justify-content:space-between;padding:0 28px;font-family:Titulos;font-size:28px;color:#fff;text-transform:uppercase">RPG de acción · Cómic & anime · Tycoon · Torneo<span style="border:3px solid #fff;padding:2px 10px;font-size:22px">7 a 25 años</span></div></div>';
     const c = document.getElementById('ogc'), g = c.getContext('2d'), D = __bdp.draw;
     g.fillStyle = 'rgba(224,38,47,.28)'; for (let y = 0; y < 630; y += 9) for (let x = (y / 9 & 1) * 4.5; x < 1200; x += 9) g.fillRect(x, y, 2.2, 2.2);
     g.lineWidth = 5; g.strokeStyle = '#0b0b0f'; D.star(g, 930, 330, 300, 190, 14, '#e0262f'); D.star(g, 930, 330, 215, 160, 10, '#f0b429');
-    g.save(); g.translate(1060, 520); g.scale(5.2, 5.2); g.globalAlpha = .9; D.avatar(g, 0, 0, D.NPCL.vant, { dir: 0, mad: 1, aura: '#a42cff' }); g.restore();
-    g.save(); g.translate(880, 560); g.scale(7.2, 7.2); D.avatar(g, 0, 0, { skin: '#e0ac69', shirt: '#e0262f', pants: '#1b1b22', hair: '#1b1b22' }, { dir: 0, atk: 1, el: '#39c8ff', aura: '#39c8ff' }); g.restore();
-    D.ctext(g, '¡POW!', 720, 200, 64, '#f0b429', -.2);
+    g.save(); g.translate(1060, 520); g.scale(5.2, 5.2); D.avatar(g, 0, 0, D.NPCL.vant, { dir: 0, mad: 1, aura: '#a42cff' }); g.restore();
+    g.save(); g.translate(880, 560); g.scale(7.2, 7.2); D.avatar(g, 0, 0, { skin: '#e0ac69', shirt: '#e0262f', pants: '#1b1b22', hair: '#1b1b22' }, { dir: 0, atk: 1, el: '#39c8ff' }); g.restore();
+    D.ctext(g, '¡POW!', 690, 500, 78, '#f0b429', -.2);
   });
   await p.waitForTimeout(200);
   await p.screenshot({ path: path.join(OUT, 'compartir.png') });

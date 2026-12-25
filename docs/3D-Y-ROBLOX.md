@@ -19,7 +19,7 @@ Desde la 0.12 (Ánima 1.4) también están en 3D: el equipo y los estilos (Maest
 ## 1. Lo que se hizo en la v0.9 (Original 0.9.0 · Ánima 1.1.0)
 | Pieza | Archivo | Qué es |
 |---|---|---|
-| **Mundo único** | `src/mundo3d.js` | Una sola descripción del mundo 3D: zonas, 219 piezas (cajas, cilindros y conos), 10 estaciones, lotes del negocio e inicio por origen. No depende de ningún motor. |
+| **Mundo único** | `src/mundo3d.js` | Una sola descripción del mundo 3D: zonas, 2.743 piezas de 13 formas (caja, cilindro, cono, elipsoide, tejado, cuña, roca, aro y pasto, con giro y material), 10 estaciones, lotes del negocio e inicio por origen. No depende de ningún motor. |
 | **Vista 3D web** | `src/3d/juego3d.js` → `dist/3d/`, `dist/anima/3d/` | Motor 3D propio en WebGL 1, **sin librerías**: sombreado de cómic en 3 tonos, contorno de tinta (casco invertido), bruma de papel y trama de puntos. Una sola cámara que se acerca hasta casi tercera persona, joystick táctil y teclado. |
 | **Mismas reglas** | `src/core.js` | El 3D llama a `train`, `tapOro`, `buyB`, `combat`, `foeStats`, `killReward`, `tick` y `offline`, las mismas funciones del 2D. No se copió ni una fórmula. |
 | **Misma partida** | `localStorage` de cada edición | El 3D abre tu personaje del 2D y guarda con `serialize`, que pasa `migrate()` sin cambios. Lo que ganas en 3D vale en 2D. Sin partida, entra en «modo visita» y no escribe nada. |

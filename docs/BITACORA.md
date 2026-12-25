@@ -2,6 +2,14 @@
 
 Formato: una entrada por sesión, la más reciente arriba. Máximo ~10 líneas: qué cambió, qué se probó, qué falta.
 
+## 2026-12-25 (b) · Gráficos nuevos en 3D, 2D y píxel
+- Pedido del autor: «hay que mejorar los detalles de esos gráficos básicos… tanto los 3D como también los 2d vectoriales y el pixel».
+- 3D: kit de mallas propio (`malla3d.js`), personajes articulados con peinado y ropa propios, enemigos con forma, mundo de 219 a 2.743 piezas, materiales, sombras, cielo y mar.
+- 2D: `arte2d.js` redibuja todo. Con la CPU frenada 4 veces, las Tierras Rotas pasan de 16 a 47 fps gracias al suelo guardado.
+- Estilo píxel nuevo (Ajustes → 👾) y Armario que muestra a tu personaje con cada una de las 74 prendas.
+- Roblox: `Figuras.luau`, formas nuevas en `ConstruirMundo` y una prueba que levanta el mundo y los enemigos en un Roblox simulado (`roblox/tests/mundo.luau`).
+- El robot 2D fallaba a veces en las Crónicas por no esperar al capítulo; ya espera. Falta: verlo en Studio.
+
 ## 2026-12-25 · v1.0.0 + Ánima 2.0.0 · el juego completo
 - Siete idiomas (2.288 frases cada uno), página oficial, programas de Windows, Mac y Linux (Electron), Android con compras y anuncios (Capacitor 9) y una sola publicación automática (`paquetes.yml`).
 - Roblox: torneo de 100 cupos con jugadores reales (`Sala.luau`) y vista superior.

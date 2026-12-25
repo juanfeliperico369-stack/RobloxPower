@@ -8,6 +8,8 @@
 
 > **1.0.0:** el estilo ahora **cambia**: cada acto imprime el mundo distinto (papel rojo, negro, dorado, azul, menta) y hay siete tintas para elegir. La página oficial usa las mismas reglas: un bloque de color por sección, trama de rayos y viñetas torcidas.
 
+> **1.0.0, gráficos nuevos:** todo el arte se rehízo en las tres caras y se añadió el **estilo píxel** (Ajustes → 👾). Un mismo personaje se define una sola vez en `src/moda.js` (seis peinados, ocho trajes y los NPC) y lo dibujan el 2D, el 3D y Roblox. Detalle en §7.
+
 ## 1. La idea en una frase
 **Un cómic de tinta que se mueve:**
 - papel cálido y tinta negra gruesa;
@@ -25,7 +27,7 @@
    - Cada elemento tiene su color (`EL[x].c`).
    - Prohibido inventar colores fuera de la paleta sin anotarlos aquí.
 4. **Trama de puntos (halftone)** solo en fondos y papel (`--dots`), nunca sobre la cara de un personaje.
-5. **Formas de bloque:** avatares y edificios con siluetas que se leen a 40 px. Los personajes siguen el estilo de bloques genérico, sin parecerse a ninguna marca.
+5. **Siluetas que se leen a 40 px.** Personajes de cabeza grande, cuerpo redondeado y manos claras: cada uno se reconoce por el peinado y el corte de la ropa, no solo por el color. Sin parecerse a ninguna marca.
 6. **Viñetas para la historia:**
    - la historia se cuenta en paneles de papel con borde de tinta y sombra dura (`.cronfilm`, `.vin`);
    - los diálogos llevan retrato con fondo del color del personaje.
@@ -43,7 +45,7 @@
 | Tema | Regla |
 |---|---|
 | Un solo HTML | Sin librerías ni red; CSP con hash por script; `connect-src 'none'` en 3D |
-| Rendimiento | 2D: 60 fps en gama media y ≥ 30 fps con CPU 4× (`QUAL` y calidad baja automática). 3D: mundo estático en 1 VBO y ≤ 120 dibujos por cuadro |
+| Rendimiento | 2D: 60 fps en gama media y ≥ 30 fps con CPU 4× (`QUAL` y calidad baja automática). 2D: cada pose se dibuja una vez y se guarda como estampa; el suelo visible también (`pintaSuelo`). 3D: mallas por zona; si baja de 40 fps, la calidad baja sola |
 | Táctil | Objetivos ≥ 44 px; joystick a la izquierda y acciones a la derecha; probado a 412 × 860 |
 | Accesibilidad | Texto grande, modo calma (sin destellos ni sacudidas), contraste AA en paneles y nada que dependa solo del color |
 | Partida | Una sola regla de verdad: `src/core.js`. Todo lo que llega de fuera pasa por `migrate`. Roblox usa `Reglas.luau`, idéntico y probado con casos de oro |
@@ -60,5 +62,17 @@
 
 ## 6. Lo que ya se aplicó en la 0.10.0
 - Anales y Crónicas en **viñetas de papel entintado**: trama, sombra dura y una leve inclinación que se quita en modo calma (`.cronfilm`).
-- **Armario** con la muestra de color de cada cosmético. Las capas, auras y rastros se dibujan con el color de su temporada.
+- **Armario** con tu personaje llevando cada prenda (`probador` en `src/ruta.js`). Las capas, auras y rastros se dibujan con el color de su temporada.
 - La guía de estilo de la interfaz de Roblox para Claude B, en la tabla de arriba.
+
+## 7. Gráficos 1.0.0: dónde está cada cosa
+| Cara | Archivo | Qué hace |
+|---|---|---|
+| Aspecto común | `src/moda.js` | Peinados (`PEI`), trajes (`TRAJE`) y los personajes de la historia (`NPCL`) |
+| 2D cómic | `src/arte2d.js` | Personajes, enemigos, mascotas, sombreros, máscaras, edificios, muros, suelos y objetos, con trazos propios |
+| 2D píxel | `src/arte2d.js` (`PX`, `reduce`) | La misma estampa se dibuja 4 veces más grande y cada píxel toma el color que más se repite; la tinta pesa más. El suelo usa 16 niveles con tramado. Los textos quedan nítidos |
+| 3D | `src/3d/malla3d.js` | Generadores de mallas (torno, tubo, bisel, roca, hoja…), materiales dibujados por fórmula, sombras y personajes de 10 piezas articuladas |
+| Mundo 3D | `src/mundo3d.js` | 2.743 piezas de 13 formas; Roblox levanta el mismo mundo, menos el pasto suelto |
+| Roblox | `roblox/src/shared/Figuras.luau` | Los mismos personajes, los 8 enemigos y el gato, hechos con piezas |
+
+Reglas al añadir arte: usar los colores de la paleta; pasar por `guarda`/`estampa` lo que no se mueva; mirar el resultado en cómic **y** en píxel.

@@ -2131,5 +2131,14 @@
  "Apoyar al autor": "支持作者",
  "Idioma": "语言",
  "Estilo píxel": "像素风格",
- "Dibuja el mundo como arte de píxel; apágalo para volver al cómic": "以像素画绘制世界；关闭后恢复漫画风格"
+ "Dibuja el mundo como arte de píxel; apágalo para volver al cómic": "以像素画绘制世界；关闭后恢复漫画风格",
+ "Tres formas de verlo": "三种画面风格",
+ "Cómic": "漫画",
+ "Tinta gruesa y color plano, dibujado trazo a trazo.": "粗墨线与平涂色彩，一笔一笔绘制。",
+ "Píxel": "像素",
+ "El mismo mundo, punto por punto. Se activa en Ajustes.": "同一个世界，逐点呈现。可在设置中开启。",
+ "Camina por toda la isla con la misma partida.": "用同一存档走遍整座岛。",
+ "La Plaza Ágora en estilo cómic": "漫画风格的集会广场",
+ "Las Tierras Rotas en estilo píxel": "像素风格的破碎之地",
+ "La Plaza Ágora en 3D": "3D 集会广场"
 }

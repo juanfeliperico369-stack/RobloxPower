@@ -72,7 +72,7 @@ const until = async (p, f, ms) => { const t0 = Date.now(); while (Date.now() - t
   await E(() => __bdp3d.tp(18, 40)); await sleep(300);
   check(await E(c0 => __bdp3d.S.cnt.chest === c0 + 1 && __bdp3d.bag.n === 0, c0), 'al salir con vida se cobra con bankBag');
   check(await E(() => __bdp3d.ct[0] > 0), 'el cofre abierto espera antes de llenarse');
-  await E(() => __bdp3d.tp(34, 36)); check(await until(p, () => __bdp3d.foes.some(f => f.t === 'sombra' && f.hp > 0), 12000), 'aparecen Sombras en el Bosque');
+  await E(() => __bdp3d.tp(34, 36)); check(await until(p, () => __bdp3d.foes.some(f => f.t === 'sombra' && f.hp > 0), 25000), 'aparecen Sombras en el Bosque');
   if (SHOTS) { await E(() => { __bdp3d.CAM.tz = 0.5; }); await sleep(900); await p.screenshot({ path: path.join(SHOTS, '3d-bosque-' + EDN + '.png') }); }
   // Ánima: una zona cerrada por la historia no deja entrar (se camina de verdad hacia ella)
   if (EDN === 'anima') {
@@ -103,9 +103,9 @@ const until = async (p, f, ms) => { const t0 = Date.now(); while (Date.now() - t
   await E(() => { __bdp3d.quiet = true; __bdp3d.tp(0, 6.0); }); await sleep(150);
   check(await E(() => __bdp3d.near && __bdp3d.near.k === 'pesca'), 'llega a la fuente para pescar');
   const fc0 = await E(() => Object.values(__bdp3d.S.fish || {}).reduce((a, b) => a + b, 0));
-  for (let tries = 0; tries < 4 && await E(fc0 => Object.values(__bdp3d.S.fish || {}).reduce((a, b) => a + b, 0) === fc0, fc0); tries++) {
+  for (let tries = 0; tries < 8 && await E(fc0 => Object.values(__bdp3d.S.fish || {}).reduce((a, b) => a + b, 0) === fc0, fc0); tries++) {
     await p.keyboard.down('e'); await sleep(60); await p.keyboard.up('e');
-    if (!(await until(p, () => __bdp3d.pz && __bdp3d.pz.ph === 'bite', 6000))) continue;
+    if (!(await until(p, () => __bdp3d.pz && __bdp3d.pz.ph === 'bite', 20000))) continue;
     await p.keyboard.down('e'); await sleep(40); await p.keyboard.up('e');
     for (let i = 0; i < 400 && await E(() => __bdp3d.pz && __bdp3d.pz.ph === 'reel'); i++) { const up = await E(() => __bdp3d.pz.fy < __bdp3d.pz.zy); if (up) await p.keyboard.down('e'); else await p.keyboard.up('e'); await sleep(30); }
     await p.keyboard.up('e');

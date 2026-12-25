@@ -2112,5 +2112,14 @@
  "Apoyar al autor": "Support the author",
  "Idioma": "Language",
  "Estilo píxel": "Pixel style",
- "Dibuja el mundo como arte de píxel; apágalo para volver al cómic": "Draws the world as pixel art; turn it off to go back to the comic look"
+ "Dibuja el mundo como arte de píxel; apágalo para volver al cómic": "Draws the world as pixel art; turn it off to go back to the comic look",
+ "Tres formas de verlo": "Three ways to see it",
+ "Cómic": "Comic",
+ "Tinta gruesa y color plano, dibujado trazo a trazo.": "Bold ink and flat color, drawn stroke by stroke.",
+ "Píxel": "Pixel",
+ "El mismo mundo, punto por punto. Se activa en Ajustes.": "The same world, dot by dot. Turn it on in Settings.",
+ "Camina por toda la isla con la misma partida.": "Walk the whole island with the same save.",
+ "La Plaza Ágora en estilo cómic": "Agora Square in comic style",
+ "Las Tierras Rotas en estilo píxel": "The Broken Lands in pixel style",
+ "La Plaza Ágora en 3D": "Agora Square in 3D"
 }
