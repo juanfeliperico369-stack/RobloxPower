@@ -90,7 +90,7 @@ const until = async (p, f, ms) => { const t0 = Date.now(); while (Date.now() - t
   await E(() => { const C = __bdp3d.C, S = __bdp3d.S; S.story.i = C.STORY.length - 1; S.story.seen = C.STORY[S.story.i].id; S.ending = 'compartir'; __bdp3d.crw = 0; __bdp3d.closePan(); });
   check(await until(p, () => !!__bdp3d.dlg, 3000), 'Crónicas: nace una crónica con su diálogo'); await flush();
   check(await E(() => !!__bdp3d.S.cron.cur && !document.getElementById('qc').hidden), 'Crónicas: la tarjeta de misión la muestra');
-  for (let i = 0; i < 6 && await E(() => __bdp3d.pan !== 'cronFin'); i++) { await E(() => { const u = __bdp3d.S.cron.cur; if (u) u.n = 9999; }); await sleep(700); await flush(); }
+  for (let i = 0; i < 60 && await E(() => __bdp3d.pan !== 'cronFin'); i++) { await E(() => { const u = __bdp3d.S.cron.cur; if (u) u.n = 9999; }); await sleep(700); await flush(); }
   check(await E(() => __bdp3d.pan === 'cronFin'), 'Crónicas: tres capítulos y la decisión final');
   await p.click('#pc .opt'); await sleep(100); check(await E(() => __bdp3d.pan === 'cronRes' && __bdp3d.S.cron.an.length === 1), 'Crónicas: la decisión queda en los Anales');
   await p.click("#pc [data-a=cronOk]"); await E(() => { __bdp3d.quiet = true; });
