@@ -2,7 +2,7 @@
 name: Pruebas
 on:
   push:
-    branches: [main, 'claude/**', 'ia/**']
+    branches: [main, 'ccr-**', 'claude/**', 'ia/**']
   pull_request:
     branches: [main]
 permissions:
