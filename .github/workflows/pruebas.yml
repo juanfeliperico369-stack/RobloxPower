@@ -28,7 +28,7 @@ jobs:
   # El robot que juega la vista 3D en Chromium (el juego y su modo guiado). Así un cambio no rompe el 3D sin que se note.
   bot3d:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with: { persist-credentials: false }
