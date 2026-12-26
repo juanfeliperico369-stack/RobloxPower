@@ -30,7 +30,18 @@ Un RPG de acción con estética de anime y cómic. Es **un solo juego con dos ve
 
 - Web: https://juanfeliperico369-stack.github.io/RobloxPower/ (3D en `/3d/`, página oficial en `/oficial/`)
 
-## 3. Reglas de la auditoría
+## 3. Alcance: todo
+**Nada queda fuera de la evaluación.** Las partes de la sección 6 son el mínimo, no el límite. Incluye también:
+- todos los documentos, los PDF, el prompt de relevo y esta misma hoja;
+- la web publicada, la página oficial, las descargas y la instalación en cada sistema que puedas abrir;
+- el historial de cambios, las ramas sin unir, las pruebas automáticas y las reglas de `.claude/`, `.agents/` y `skills-externas.json`;
+- las decisiones del autor, la forma de trabajar con varias IA y la organización del repositorio;
+- los precios, las simulaciones, el plan de lanzamiento y el de comunidad;
+- cualquier cosa que encuentres y que nadie te haya pedido mirar.
+
+Agrega a `00-RESUMEN.md` una **tabla de cobertura** con cada carpeta y cada parte: revisado completo, por muestreo o no revisado, y el motivo. Si algo no cabe en una sesión, sigue en la siguiente; no lo omitas en silencio.
+
+## 4. Reglas de la auditoría
 1. **No corrijas el juego.** Solo escribes dentro de `docs/auditoria/`, en una rama nueva llamada `auditoria/<tu-nombre>-<fecha>`. No toques `main` ni `gh-pages`, y no publiques nada.
 2. **Los documentos no son prueba.** Lo que digan `RELEVO`, `BITACORA`, las pruebas o esta misma hoja son afirmaciones por comprobar. Si el código dice otra cosa, manda el código.
 3. **Primero juega, después lee.** Juega 30 minutos sin abrir los documentos y anota tu primera impresión: esa mirada no se recupera.
@@ -42,7 +53,7 @@ Un RPG de acción con estética de anime y cómic. Es **un solo juego con dos ve
 9. **Secretos y datos personales:** si encuentras una llave o contraseña, anota solo dónde está, nunca su valor. No escribas datos personales del autor.
 10. No copies material de otros juegos. Puedes compararlos.
 
-## 4. Cómo ejecutarlo
+## 5. Cómo ejecutarlo
 Hace falta Node 22 o superior. Para los robots, también Playwright con Chromium (`npm install -g playwright` y `npx playwright install chromium`, si tu equipo no los trae).
 
 ```
@@ -65,7 +76,7 @@ sh tools/roblox-archivo.sh         # arma el .rbxl para Roblox Studio (Linux)
 
 Que las pruebas pasen no demuestra que el juego esté bien: **audita también las pruebas**. Di qué no cubren y cuáles pasarían aunque el juego estuviera roto.
 
-## 5. Qué revisar
+## 6. Qué revisar
 
 ### A. Código y archivos
 - Lee completo el código propio de `src/`, `tools/` y `roblox/src/`. Los archivos generados (`dist/`, `Datos.luau`, `Mundo.luau`, `Golden.luau`) se revisan por su generador y por muestreo.
@@ -121,7 +132,7 @@ Aclara que un navegador simulado no equivale a un celular real.
 - Competencia: al menos ocho juegos comparables en Roblox, móviles, web y Steam, entre ellos fracasos. No mires solo los éxitos.
 - **Las dos simulaciones existentes usan supuestos distintos** (`tools/ganancias.js` y `tools/mercado.js`). Explica la diferencia, critica cada supuesto y di cuál conviene conservar o si hay que rehacerlas.
 
-## 6. Cómo calificar
+## 7. Cómo calificar
 **Gravedad de cada hallazgo**
 - **Crítico:** se pierde la partida o el dinero, hay un hueco de seguridad o no se puede jugar.
 - **Alto:** rompe una función importante o hará que mucha gente se vaya.
@@ -132,7 +143,7 @@ Aclara que un navegador simulado no equivale a un celular real.
 
 Califica por separado: código, seguridad, rendimiento, diversión, funciones, historia, idiomas, arte, originalidad, preparación para el lanzamiento y potencial comercial. No las promedies en una sola nota: di cuáles pesan más y por qué.
 
-## 7. Qué entregas
+## 8. Qué entregas
 Todo dentro de `docs/auditoria/`:
 
 | Archivo | Contenido |
@@ -142,8 +153,8 @@ Todo dentro de `docs/auditoria/`:
 | `02-JUEGO.md` | Parte D y tu primera impresión sin editar |
 | `03-HISTORIA-E-IDIOMAS.md` | Partes E y F |
 | `04-ARTE.md` | Parte G, con capturas |
-| `05-NEGOCIO.md` | Parte H y la sección 9 |
-| `06-REFLEXION.md` | La sección 8 |
+| `05-NEGOCIO.md` | Parte H y la sección 10 |
+| `06-REFLEXION.md` | La sección 9 |
 | `HALLAZGOS.csv` | `id,gravedad,area,archivo_linea,que_pasa,como_repetirlo,evidencia,arreglo_sugerido,esfuerzo,seguridad` |
 | `datos/` | Medidas, capturas y resultados de los comandos |
 
@@ -151,7 +162,7 @@ Ordena los hallazgos por gravedad. En `esfuerzo` pon pequeño, mediano o grande.
 
 Guarda un commit al terminar cada parte, para no perder trabajo si te interrumpen. Si no alcanzas a terminar, deja en `00-RESUMEN.md` lo que falta.
 
-## 8. Reflexión final: ¿qué le espera a este proyecto?
+## 9. Reflexión final: ¿qué le espera a este proyecto?
 Escríbela al final, cuando ya tengas la evidencia. Sin publicidad y sin compasión:
 1. **Qué es en realidad**, en una frase, frente a lo que el autor cree que es.
 2. **Qué tiene de único.** Si nada, dilo.
@@ -163,7 +174,7 @@ Escríbela al final, cuando ya tengas la evidencia. Sin publicidad y sin compasi
 8. **Visión y propósito:** propón una frase para cada uno. Preséntalos como propuesta; decide el autor.
 9. **Tu consejo directo:** qué harías mañana si fuera tuyo.
 
-## 9. Base para el plan de negocio y las ganancias
+## 10. Base para el plan de negocio y las ganancias
 **Nadie puede dar una cifra definitiva antes de tener jugadores.** Entrega una base honesta que se afine con datos reales:
 1. **Tabla de supuestos:** instalaciones, visitas, costo por jugador, cuántos vuelven al día 1, 7 y 30, cuántos pagan, cuánto gastan, anuncios vistos y pago por anuncio. Cada uno con valor bajo, medio y alto, fuente, fecha y seguridad.
 2. **Simulación** a 12 y 24 meses, por canal y con miles de repeticiones. Muestra ingresos, comisiones, impuestos como punto por consultar con un contador, costos y ganancia neta. Da los resultados malo, típico y bueno (P10, P50 y P90) y la probabilidad de perder dinero. Guarda el código o la hoja en `datos/`.
@@ -172,11 +183,12 @@ Escríbela al final, cuando ya tengas la evidencia. Sin publicidad y sin compasi
 5. **Plan de prueba** con 20 a 50 personas: qué medir, durante cuánto tiempo y qué números harían cambiar la decisión.
 6. **Plan de negocio en dos páginas:** cliente, propuesta, canales, precios, costos, riesgos, calendario de 90 días y primer paso.
 
-## 10. Antes de entregar
+## 11. Antes de entregar
 - ¿Cada hallazgo grave tiene evidencia y se puede repetir?
 - ¿Dijiste con claridad qué no comprobaste?
 - ¿Las notas coinciden con lo que escribiste?
 - ¿El resumen se entiende sin saber programar?
+- ¿La tabla de cobertura está completa?
 - ¿Solo cambiaste archivos dentro de `docs/auditoria/`?
 
 Termina con un mensaje corto al autor: el veredicto en dos frases, los tres arreglos más urgentes y el enlace a tu rama.
