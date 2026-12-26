@@ -1,6 +1,8 @@
 # 03 · Historia e idiomas
 
-Leí la lista de misiones y sus diálogos en `src/core.js:145-233`. No leí completas las crónicas, secundarias, códice ni `HISTORIA-COMPLETA`.
+Leí la lista de misiones y sus diálogos en `src/core.js:145-233` y, en la segunda pasada, `HISTORIA-COMPLETA` (decisiones, secundarias, códice, crónicas) y `HISTORIA-VIVA`.
+
+**Corrección:** cada una de las 12 decisiones de la historia **vuelve más adelante** en boca de un personaje y queda escrita en la novela del jugador. Es un punto fuerte que no había reconocido. La crítica al final (problema 2) se mantiene solo para la trama del Acto IV.
 
 ## E. Historia [OPINIÓN salvo las citas]
 **Lo mejor:** una idea con corazón (el poder perdido no desaparece: alguien lo guarda), un villano con motivo y con reparación posible, y el acto V (el olvido que borra apodos y nombres) es lo más original del proyecto. «¡Pulga! ¡Me decían Pulga!» es la mejor escena.
@@ -8,7 +10,7 @@ Leí la lista de misiones y sus diálogos en `src/core.js:145-233`. No leí comp
 **Problemas**
 | # | Problema | Dónde | Gravedad |
 |---|---|---|---|
-| 1 | Nima dice que Vant «creó el torneo»; después Vant dice que antes de él hubo otro Anfitrión, el primero | `c1` contra `e6` | Medio |
+| 1 | Nima dice que Vant «creó el torneo»; después Vant dice que antes de él hubo otro Anfitrión, el primero | `c1` contra `e6`; además el códice (`f6`) dice que Vant puso la regla del cien y la lista de personajes (`tools/historia.js:29`) que el Sin Nombre inventó el torneo | Medio |
 | 2 | Si te quedas el Brazalete, Vant igual pide ayuda con las luces, dice haber devuelto la última y el pueblo organiza un palco abierto. La elección no pesa | `d2`, `d7`, `d8` (solo `d1` tiene dos versiones) | **Medio-alto** |
 | 3 | Los tres mentores (Ren, Tobías, Kira) dicen las mismas frases en `b3` y `d5`; pierden su voz | `b3`, `d5` | Medio |
 | 4 | Ayudar a Dax es obligatorio y se presenta como generosidad | `c2` | Bajo |

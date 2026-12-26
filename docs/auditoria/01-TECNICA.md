@@ -96,3 +96,8 @@ No soy abogado: esto señala riesgos, no los resuelve.
 - Perfil de funciones: en 2D, 78 % del tiempo en reposo, dibujar imágenes 2 %, cada función propia ≤0,3 %. En 3D, 98 % es el dibujo por software. **No hay «cinco funciones» que valga la pena optimizar** con estos datos.
 - Memoria [MEDIDO, 2D, cambiando de zona]: 2,5 MB al empezar, 4,2 MB a los 5 min, 4,5 MB a los 15; elementos y escuchas estables, 0 errores. No se ve una fuga. La toma del minuto 20 no quedó registrada (`datos/memoria.txt`).
 - Peso y tiempo de carga son una ventaja real: menos de 300 KB comprimidos.
+
+## Segunda pasada: compañía y ocho horas
+- **Compañía** [MEDIDO, una sola máquina, Chromium]: códigos de unos 230 caracteres, entran 3 invitados, el anfitrión no puede invitar a un quinto, un código basura no produce errores y al cerrar la sala los invitados siguen con su partida. No prueba redes distintas ni el servidor STUN.
+- **Código** [CÓDIGO]: los mensajes tienen límite de cantidad y tamaño, y el saludo se limpia campo por campo (`src/coop.js`). Quedan dos detalles: la invitación lleva direcciones de red (H25) y el anfitrión acepta el avance que declare un invitado (H26).
+- **Simulación de 8 h** [MEDIDO, `datos/sim-8h.txt`]: 120 partidas, 0 errores; Acto III en 119, Epílogo en ninguna, misión media 25,6 de 39, ninguna llega al nivel 80. El simulador es más eficiente que una persona, según la propia guía.

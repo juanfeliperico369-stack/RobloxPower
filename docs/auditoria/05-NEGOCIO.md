@@ -88,6 +88,25 @@ El total incluye vender en PC, que hoy no tiene página en ninguna tienda.
 
 **Los tres supuestos que más pesan:** copias de PC, visitas en Roblox e instalaciones. Los tres son **cuánta gente llega**, no cuánto paga.
 
+## 4b. Segunda versión con datos de mercado (la que vale)
+La primera versión usaba rangos de criterio propio para «cuánta gente llega». Los revisé con datos públicos y eran optimistas. Código y salida: `datos/simulacion-v2.js` y `.txt`.
+
+| Supuesto (bajo / medio / alto, al año) | Antes | Ahora | Base | Confianza |
+|---|---|---|---|---|
+| Instalaciones Android | 200 / 2.000 / 30.000 | 50 / 400 / 5.000 | La app mediana de Google Play suma 305 descargas en toda su vida y el 62,7 % no llega a 1.000 ([Testers Community, ago-2026](https://www.testerscommunity.com/research/average-app-installs)) | media-baja (un proveedor, mezcla apps y juegos) |
+| Visitas Roblox | 500 / 10.000 / 500.000 | 100 / 2.000 / 50.000 | Se estima que mucho menos del 1 % de juegos nuevos pasa de 100.000 visitas sin pagar ([RoWatcher](https://rowatcher.com/news/from-zero-to-1-million-how-long-does-it-actually-take)) | baja (opinión de foros) |
+| Copias de PC | 10 / 100 / 2.000 | 5 / 40 / 600 | Mediana de Steam 2025 cerca de 249 USD brutos (fuente en §2) | baja |
+| USD por 1.000 anuncios | 0,5 / 1,5 / 4 | 0,5 / 1,5 / 3 | Video con premio en Latinoamérica cerca de 2 USD en Android ([Adnimation, datos de 2024](https://www.adnimation.com/?p=14962)); con niños, menos | media-baja |
+
+| Neto en USD (total) | P10 | P50 | P90 | Prob. de perder |
+|---|---|---|---|---|
+| 12 meses | −122 | **5** | 2.145 | 49 % |
+| 24 meses | −114 | **83** | 3.310 | 41 % |
+
+La mediana por hora de trabajo es de unos 0,01 USD. Con los valores medios de cada supuesto, el año cierra en −42 USD. El canal que más mueve el resultado es vender en PC, que todavía no tiene página en ninguna tienda.
+
+**Comprar jugadores no sirve hoy.** Un jugador de RPG en Android cuesta 0,87 USD en Brasil y 0,77 en México ([AppsFlyer, T3 2026](https://www.appsflyer.com/blog/measurement-analytics/gaming-app-market-benchmarks-q3/)), y deja unos 0,031 USD según esta simulación: se pierde cerca de 25 veces lo invertido.
+
 ## 5. Prueba con 20 a 50 personas (2 semanas, casi gratis)
 - A quién: 10 de 9-12 años y 10 de 13-17 (con permiso de un adulto), 10 adultos que no sean familia.
 - Cómo: enlace web; mirar en silencio a 8 de ellas los primeros 20 minutos. No recoger datos personales.

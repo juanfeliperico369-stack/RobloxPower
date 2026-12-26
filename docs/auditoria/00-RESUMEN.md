@@ -33,7 +33,14 @@ No hay promedio. Diversión es la que más pesa y la de menor seguridad, porque 
 3. Reglas únicas para web y Roblox, verificadas con 7148 casos, sin llaves filtradas.
 
 ## Lo que no pude comprobar
-30 minutos de juego humano a ciegas · `npm ci` · un celular real · sonido · Roblox Studio · compañía entre dos equipos · instalar APK y programas · anuncios y compras reales · búsqueda de marcas · revisión nativa de idiomas · probar los enlaces de la web con mi terminal (vi la página oficial por una herramienta de lectura).
+30 minutos de juego humano a ciegas · `npm ci` · un celular real · sonido · Roblox Studio · compañía entre dos equipos reales · instalar APK y programas · anuncios y compras reales · búsqueda de marcas · revisión nativa de idiomas · probar los enlaces de la web con mi terminal (vi la página oficial por una herramienta de lectura).
+
+## Segunda pasada (26-dic): qué cambió
+- **Negocio:** con datos públicos la ganancia mediana a 12 meses baja de 422 a **5 USD** (05 §4b).
+- **Historia:** las 12 decisiones **sí vuelven** más adelante con una frase propia; no lo había reconocido. Lo que sigue sin cambiar es la trama del Acto IV según el final (03).
+- **Compañía:** funciona con 4 jugadores, rechaza el quinto y los códigos inválidos, y al cerrar la sala cada quien conserva su partida. Dos hallazgos bajos nuevos (H25, H26).
+- **Ocho horas simuladas:** 120 partidas, **ninguna llegó al Epílogo** ni al nivel 80. Refuerza H05 y H07.
+- **Evidencia de autoría:** las 119 huellas de archivos presentes coinciden; las 3 restantes son archivos de descarga que no bajé.
 
 ## Cobertura
 | Parte | Cobertura | Motivo |
@@ -44,7 +51,9 @@ No hay promedio. Diversión es la que más pesa y la de menor seguridad, porque 
 | `tools/` | pruebas ejecutadas; algunas leídas | las de empaquetado no |
 | `roblox/` | muestreada | sin Studio |
 | `i18n/` | automática completa + muestra de 45 por idioma | |
-| `docs/` | leídos: mercado, patentes, publicar, derechos, reporte 22-dic, hoja de auditoría; en parte: relevo, 3D, README. **No leídos:** guía, bitácora, biblia, historia completa, historia viva, estilo, plan Roblox, plan único, evidencia, segunda versión, skills, productos, buzón y PDF | tiempo |
+| `docs/` (segunda pasada) | guía, biblia, historia completa e historia viva, estilo, plan único, plan Roblox, segunda versión, skills, evidencia, productos, bitácora y buzón, leídos en todo o en parte | los archivos largos, en parte; los PDF repiten los documentos |
+| Compañía | probada: 4 jugadores en una misma máquina | entre dos equipos reales, sin probar |
+| `docs/` en la primera pasada | leídos: mercado, patentes, publicar, derechos, reporte 22-dic, hoja de auditoría; en parte: relevo, 3D, README. **No leídos:** guía, bitácora, biblia, historia completa, historia viva, estilo, plan Roblox, plan único, evidencia, segunda versión, skills, productos, buzón y PDF | tiempo |
 | Página publicada y oficial | muestreada | |
 | Releases | lista y tamaños | no descargadas |
 | Historial de Git y ramas | búsqueda de secretos completa; ramas vistas por resumen | |
