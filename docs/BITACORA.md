@@ -2,6 +2,11 @@
 
 Formato: una entrada por sesión, la más reciente arriba. Máximo ~10 líneas: qué cambió, qué se probó, qué falta.
 
+## 2026-12-26 (b) · v1.2.2 · letras más anchas
+- Cada aparato usa letras de respaldo distintas para los íconos (⚡ ● 🎒), y en GitHub las fichas salían 3 px más altas y rozaban las barras. Ahora fichas y letreros tienen altura fija y holgura.
+- Prueba nueva: `LETRA=ancha node tools/pantallas.js` simula esas letras. El letrero del 3D ya dice «Brazaletes del Poder».
+- **Regla:** publicar en `main` solo cuando las pruebas de la rama estén en verde en GitHub.
+
 ## 2026-12-26 · v1.2.1 · ficha que saltaba de renglón
 - En el 3D horizontal de 568×320, con cifras anchas, una ficha tapaba la barra de vida. Lo encontró la prueba de pantallas en GitHub. Ahora la fila no se parte, y la prueba usa cifras largas.
 

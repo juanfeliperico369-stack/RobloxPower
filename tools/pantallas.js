@@ -25,7 +25,8 @@ const MARGEN = (w, h) => h < 500 && w > 800 ? '--sal:44px;--sar:44px;--sab:21px'
 
     const ve = async (p, est, sels, libres, corr) => { n++; const r = await p.evaluate(MIDE, [sels, libres || [], corr || []]); if (SH) await p.screenshot({ path: path.join(SH, est + '-' + w + 'x' + h + '.png') }); if (r.length) { mal += r.length; console.log('✖ ' + w + '×' + h + ' ' + est + ': ' + r.slice(0, 7).join(' | ')); } };
     const muesca = (p, w, h) => p.evaluate(s => { const e = document.documentElement; for (const k of ['--sat', '--sab', '--sal', '--sar']) e.style.removeProperty(k); e.style.cssText += s; }, MARGEN(w, h));
-    const abre = async u => { const p = await ctx.newPage(); p.on('pageerror', e => { mal++; console.log('✖ ' + w + '×' + h + ' error: ' + e.message); }); await p.goto(U + u); await muesca(p, w, h); await sleep(500); return p; };
+    const OTRA = process.env.LETRA; // LETRA=ancha simula un equipo cuyas letras de respaldo son más anchas y altas
+    const abre = async u => { const p = await ctx.newPage(); p.on('pageerror', e => { mal++; console.log('✖ ' + w + '×' + h + ' error: ' + e.message); }); await p.goto(U + u); await muesca(p, w, h); if (OTRA) await p.addStyleTag({ content: '.chip,.chip *,.zb *,.zbox *,.bar span{font-family:"DejaVu Sans",Verdana,sans-serif!important}' }); await sleep(500); return p; };
     if (!QUE || QUE === '2d') {
       const p = await abre('?qa=1'); await ve(p, 'portada', [], [], ['.cover', '.cbody']); await p.click('#cvNew'); await sleep(200); await ve(p, 'crear', [], [], ['.cover', '.cbody', '.card']);
       await p.fill('#crName', 'Pantallas'); await p.click('#crGo'); await sleep(500); await ve(p, 'dialogo', ['.panel'], [], ['.panel']);

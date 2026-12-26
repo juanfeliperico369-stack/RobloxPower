@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ZwUKfLgJQzGLQz7Xxw81iPROQSFzxjICU+oHB5l+m6A=' 'sha256-9t/cUwQy+mBlokJtQb7/+We9+EWqg4ILy9bTcwJ8aEs='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; media-src 'self' data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-16vGkeFJychWbgc1reET2Umih0dtUxM0pA1ZX6/Timw=' 'sha256-4rL0eJY6q6SwOED5XQwcPjJHVI6Sb1vESDnEuyQZyRk='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; media-src 'self' data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#0b0b0f"><meta name="color-scheme" content="dark">
@@ -354,6 +354,7 @@ body[data-marco] .panel,body[data-marco] .dp{border-color:var(--marco);outline:3
 .cband,.cfoot{flex:none}.band{padding-right:58px}.band .spaced{min-width:0}
 #bAct{white-space:normal;max-width:min(64vw,300px);line-height:1.05;text-align:center;min-height:44px}
 #mini.big{z-index:3}#hud:has(#mini.big)~#coach{visibility:hidden}
+.chip{line-height:20px;height:26px}
 #bMenu,#bChat{width:44px;height:42px}
 .cL,.cR{display:flex;flex-direction:column;align-items:center;width:100%}
 /* vertical: las fichas van en su propia fila y todo baja en orden (título · fichas · barras · misión) */
@@ -365,12 +366,13 @@ body[data-marco] .panel,body[data-marco] .dp{border-color:var(--marco);outline:3
 @media(orientation:portrait) and (max-width:599px) and (max-height:740px){#coach{top:calc(170px + var(--sat))}#hud:has(~#coach:not([hidden])) #quest{visibility:hidden}}
 @media(max-width:400px){.cband{padding-left:6px;padding-right:6px}.cband>div{font-size:14.5px;letter-spacing:0!important;padding:4px 3px}}
 @media(max-width:359px){
- .t1{font-size:16.4vw}.t2{font-size:14vw}.cband{padding-left:4px;padding-right:4px}.cband>div{font-size:12.5px!important;padding:4px 2px}.bars{width:42vw}#mini{width:72px;height:58px}.chip{font-size:14px;padding:1px 5px}#tbar{top:calc(150px + var(--sat));font-size:15px}
+ .t1{font-size:16.4vw}.t2{font-size:14vw}.cband{padding-left:4px;padding-right:4px}.cband>div{font-size:12.5px!important;padding:4px 2px}.bars{width:42vw}#mini{width:72px;height:58px}.chip{font-size:14px;padding:1px 5px}#tbar{top:calc(158px + var(--sat));font-size:15px}
  .abtns{transform:scale(.86);transform-origin:bottom right}#bAct{bottom:calc(188px + var(--sab));font-size:17px}#joyHint{left:10px;width:80px;height:80px}
  .sheet{padding:12px}.sheet .it{flex-wrap:wrap}.sheet .it .ic{width:30px;font-size:22px}.sheet .it .tx{flex-basis:120px}
 }
 /* celular en horizontal: la acción va al lado de los golpes, el consejo entre la misión y el mapa, y los avisos abajo */
 @media(orientation:landscape) and (max-height:480px){
+ .htop,.chips{flex-wrap:nowrap}.zbox{flex:0 1 auto;min-width:0;overflow:hidden}.zbox *{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.chips{flex:none}.chip{flex:none;font-size:14px;padding:1px 5px}
  #mini{top:calc(56px + var(--sat))}#bAct{right:calc(184px + var(--sar));bottom:calc(20px + var(--sab));max-width:min(30vw,260px)}
  #coach{top:calc(52px + var(--sat));left:calc(256px + var(--sal));right:calc(118px + var(--sar));width:auto;max-width:440px;margin:0 auto;transform:none;font-size:12.5px;padding:5px 9px 6px}
  #toast{top:auto;bottom:calc(84px + var(--sab));width:min(50vw,420px)}#feed{bottom:calc(8px + var(--sab));left:calc(130px + var(--sal));max-width:30vw}
@@ -431,7 +433,7 @@ body[data-marco] .panel,body[data-marco] .dp{border-color:var(--marco);outline:3
    Lo usan el juego (navegador) y tools/sim.js (Node). Todas las fórmulas viven aquí. */
 (function (root) {
 'use strict';
-var VERSION = '1.2.1';
+var VERSION = '1.2.2';
 var SAVE_KEY = 'bdp.save.v1';
 
 /* ---------- utilidades ---------- */
@@ -1771,7 +1773,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = API;
 </script>
 <script>
 (function(){'use strict';
-var ED = {"id":"original","ver":"1.2.1","core":"1.2.1","name":"Brazaletes del Poder","short":"Brazaletes","site":"https://juanfeliperico369-stack.github.io/RobloxPower/ru/","lang":"ru","langs":{"es":"../","en":"../en/","pt":"../pt/","fr":"../fr/","ru":"./","ja":"../ja/","zh":"../zh/"},"langN":{"es":"Español","en":"English","pt":"Português","fr":"Français","ru":"Русский","ja":"日本語","zh":"简体中文"},"canal":"web","neg":{"precio":"2,99 USD","propina":"0,99 USD","precios":{"rastro":"0,49 USD","golpe":"0,49 USD","marco":"0,49 USD","aura":"0,99 USD","gorro":"0,99 USD","mascara":"0,99 USD","tinta":"0,99 USD","capa":"1,49 USD"},"espera":45,"donar":"","adsense":""}};
+var ED = {"id":"original","ver":"1.2.2","core":"1.2.2","name":"Brazaletes del Poder","short":"Brazaletes","site":"https://juanfeliperico369-stack.github.io/RobloxPower/ru/","lang":"ru","langs":{"es":"../","en":"../en/","pt":"../pt/","fr":"../fr/","ru":"./","ja":"../ja/","zh":"../zh/"},"langN":{"es":"Español","en":"English","pt":"Português","fr":"Français","ru":"Русский","ja":"日本語","zh":"简体中文"},"canal":"web","neg":{"precio":"2,99 USD","propina":"0,99 USD","precios":{"rastro":"0,49 USD","golpe":"0,49 USD","marco":"0,49 USD","aura":"0,99 USD","gorro":"0,99 USD","mascara":"0,99 USD","tinta":"0,99 USD","capa":"1,49 USD"},"espera":45,"donar":"","adsense":""}};
 /* BRAZALETES DEL PODER · ruta.js — lo que comparten el juego 2D y la vista 3D:
    la Ruta de 100 niveles, tienda, «todo desbloqueado», anuncios por nivel, decisiones, tu novela y la partida en compañía.
    Se pega dentro del cierre de cada vista. La vista entrega un adaptador con RU.usar({...}); aquí no se dibuja el mundo. */

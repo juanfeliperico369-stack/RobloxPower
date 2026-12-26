@@ -1,7 +1,7 @@
 # Biblia del proyecto · Brazaletes del Poder
 
 > Documento maestro del videojuego: visión, mundo, historia, personajes, sistemas, economía, ética, estética, tecnología y versiones.
-> Las tablas de datos se generan del código real (`src/core.js`, versión de reglas **1.2.1**) con `node tools/biblia.js`, así que no se desactualizan.
+> Las tablas de datos se generan del código real (`src/core.js`, versión de reglas **1.2.2**) con `node tools/biblia.js`, así que no se desactualizan.
 > Autor y titular: el creador del proyecto (GitHub `juanfeliperico369-stack`). Desarrollo asistido por IA bajo su dirección (ver `docs/DERECHOS-DE-AUTOR.md`).
 
 ## 1. Identidad
@@ -195,7 +195,7 @@ Daño ×1,25 si eres fuerte contra el rival, ×0,8 si eres débil.
 |  | Para dispositivos | Para Roblox |
 |---|---|---|
 | Nombre | Brazaletes del Poder | El mismo juego, sin la marca «Roblox» en el nombre |
-| Versión | 1.2.1 | Reglas 1.2.1 |
+| Versión | 1.2.2 | Reglas 1.2.2 |
 | Dónde | Web 2D y 3D, Android, Windows, Mac y Linux | Roblox (proyecto Rojo en `roblox/`) |
 | Web | https://juanfeliperico369-stack.github.io/RobloxPower/ | — |
 | Android | com.juanfeliperico.brazaletes · llave «bdp-original» | — |
