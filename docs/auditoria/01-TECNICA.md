@@ -94,5 +94,5 @@ No soy abogado: esto señala riesgos, no los resuelve.
 
 - El 3D dibuja por software aquí (sin tarjeta gráfica): **no vale como medida de un celular real**. Sí conviene medirlo en 2 o 3 teléfonos baratos antes de quitarle el «beta».
 - Perfil de funciones: en 2D, 78 % del tiempo en reposo, dibujar imágenes 2 %, cada función propia ≤0,3 %. En 3D, 98 % es el dibujo por software. **No hay «cinco funciones» que valga la pena optimizar** con estos datos.
-- Memoria: ver `datos/memoria.txt`.
+- Memoria [MEDIDO, 2D, cambiando de zona]: 2,5 MB al empezar, 4,2 MB a los 5 min, 4,5 MB a los 15; elementos y escuchas estables, 0 errores. No se ve una fuga. La toma del minuto 20 no quedó registrada (`datos/memoria.txt`).
 - Peso y tiempo de carga son una ventaja real: menos de 300 KB comprimidos.
