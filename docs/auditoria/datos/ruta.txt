@@ -1,0 +1,11 @@
+✔ página de nivel
+✔ un anuncio de la casa por nivel
+✔ aparece la decisión
+✔ la decisión queda escrita y la historia avanza
+✔ todo desbloqueado gratis en la web
+✔ saltar misión
+  invitación: 228 letras
+✔ sala conectada en los dos lados
+✔ reto cumplido entre los dos y premio para el invitado
+✔ al cerrar la sala, el invitado sigue con su partida
+RUTA OK

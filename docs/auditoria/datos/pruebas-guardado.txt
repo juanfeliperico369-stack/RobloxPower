@@ -1,0 +1,5 @@
+antes: poder 9000 pend 100
+tras reabrir (abandono en la Noche): poder 0 stats {"fue":0,"tec":0,"esp":0} legado 2250
+importada: compras {"completo":1} gemas 1000000000000000 oro 1e+300
+archivo corrupto -> null  · sin nombre -> null
+cleanName Sexto/Marcus/Computadora: Sexto="" Essex="" Calculo="" Putaendo="" Maricarmen="" sh1t="sh1t" p.u.t.a="" h i t l e r="h i t l e r" Basil="Basil"

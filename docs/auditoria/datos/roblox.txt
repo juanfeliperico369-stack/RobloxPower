@@ -1,0 +1,24 @@
+Mundo.luau 366 KB (verificado) · 2546 piezas · 26 estaciones
+Datos.luau 80 KB (verificado) · Golden.luau 1361 KB · 2469 casos
+✔ roblox/src/client/Cliente.client.luau
+✔ roblox/src/server/Combate.luau
+✔ roblox/src/server/ConstruirMundo.server.luau
+✔ roblox/src/server/Gemas.luau
+✔ roblox/src/server/Golden.luau
+✔ roblox/src/server/Medicion.luau
+✔ roblox/src/server/Pruebas.server.luau
+✔ roblox/src/server/PruebasNucleo.luau
+✔ roblox/src/server/Sala.luau
+✔ roblox/src/server/Servidor.server.luau
+✔ roblox/src/server/Torneo.luau
+✔ roblox/src/shared/Datos.luau
+✔ roblox/src/shared/Figuras.luau
+✔ roblox/src/shared/Mundo.luau
+✔ roblox/src/shared/Reglas.luau
+LUACHECK OK · 15 archivos
+✅ PRUEBAS REGLAS: 7148/7148 OK (Luau = JS)
+✅ PRUEBAS GEMAS (Plata y Oro solo jugando): OK
+SALA OK · 109 comprobaciones
+🌍 Mundo 3D construido: 2546 piezas, 26 estaciones (mismo mundo que la vista 3D web)
+MUNDO OK · 27 comprobaciones · 4166 piezas en el mundo · 369 en los 8 enemigos
+ANÁLISIS LUAU OK

@@ -1,0 +1,13 @@
+Simulación de ganancias · 3.000 corridas × 24 meses · USD · costos fijos 647 USD en 2 años
+
+| Canal (mediana, 24 meses) | conservador | base | optimista |
+|---|---:|---:|---:|
+| Anuncios en Android y iOS (uno por nivel) | 24 | 966 | 51.274 |
+| Compras en Android y iOS (completa, piezas, propina) | 52 | 1.922 | 57.548 |
+| Donaciones en la web | 11 | 224 | 4.408 |
+| Versión de Pago (Steam, Epic, Microsoft, Amazon) | 130 | 802 | 9.669 |
+| Roblox | 59 | 4.780 | 285.050 |
+| **Queda en 24 meses, después de costos** | **-315** | **8.090** | **439.126** |
+| Rango probable (de P10 a P90) | -466 a -24 | 3.303 a 18.681 | 208.899 a 999.641 |
+| Anuncios que ve cada jugador en total | 7 | 9 | 18 |
+| Probabilidad de perder dinero | 91 % | 0 % | 0 % |

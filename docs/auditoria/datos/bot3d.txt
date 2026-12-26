@@ -1,0 +1,72 @@
+  ✓ sin partida entra en modo visita
+  ✓ el modo visita no escribe partida
+  ✓ con partida abre la misma partida
+  ✓ el mundo se dibuja (42 colores muestreados)
+  ✓ llamadas de dibujo > 20
+  ✓ camina con el teclado
+  ✓ la cámara se acerca (＋)
+  ✓ llega al saco
+  ✓ entrenar sube la Fuerza
+  ✓ meditar sube el Espíritu
+  ✓ la mesa da oro
+  ✓ compra el primer edificio
+  ✓ aparecen Ecos
+  ✓ derrota un Eco con killReward
+  ✓ llega a los Huertos
+  ✓ regar hace crecer la parcela
+  ✓ cosechar con farmHarvest
+  ✓ compra una parcela
+  ✓ llega a un cofre del Bosque
+  ✓ el cofre va a la bolsa (aún no es tuyo)
+  ✓ al salir con vida se cobra con bankBag
+  ✓ el cofre abierto espera antes de llenarse
+  ✓ aparecen Sombras en el Bosque
+  ✓ modo guiado: la Villa cerrada por la historia no deja entrar
+  ✓ hay una misión de hablar con un NPC del mundo 3D
+  ✓ Historia: el diálogo en viñeta se abre (ren)
+  ✓ Historia: hablar con ren completa la misión
+  ✓ las viñetas del acto se abren en 3D
+  ✓ Crónicas: nace una crónica con su diálogo
+  ✓ Crónicas: la tarjeta de misión la muestra
+  ✓ Crónicas: tres capítulos y la decisión final
+  ✓ Crónicas: la decisión queda en los Anales
+  ✓ el menú abre la misión
+  ✓ Armario: comprar un cosmético lo pone en el avatar
+  ✓ Esc cierra el menú
+  ✓ llega a la fuente para pescar
+  ✓ pesca un pez (lanzar, pique y mantener)
+  ✓ llega al horno
+  ✓ cocina dos recetas (cookRound)
+  ✓ el yunque da oro
+  ✓ Ren abre el equipo
+  ✓ compra equipo (buyGear)
+  ✓ Tobías abre la forja
+  ✓ mejora un brazalete (forgeUp)
+  ✓ el tablón muestra las 3 misiones del día
+  ✓ compra en la tienda (shopBuy)
+  ✓ el ranking muestra tu puesto
+  ✓ encuentra al gato de Pip (secundaria)
+  ✓ Pip cierra la secundaria
+  ✓ Capitana Sol abre los clanes
+  ✓ se une a un clan (clanJoin)
+  ✓ la Abuela Rosa abre la granja
+  ✓ compra una parcela (farmBuy)
+  ✓ entra a la casa
+  ✓ compra un mueble (furnBuy)
+  ✓ cambia su aspecto (setLook)
+  ✓ lleva la mascota ganada (setPet)
+  ✓ medición local de la beta, sin datos personales
+  ✓ el Heraldo abre el Torneo
+  ✓ la Noche: aparecen Sombras y cae la oscuridad
+  ✓ sobrevive la Noche: top 32
+  ✓ el Cerco empieza con 32
+  ✓ pasa el Cerco: duelos
+  ✓ el torneo termina con resultados
+  ✓ applyTour registra el torneo (puesto 1)
+  ✓ vuelve al Coliseo
+  ✓ la partida guardada pasa migrate() sin cambios
+  ✓ el 2D abre la misma partida (poder 13185)
+  ✓ la portada 2D enlaza al 3D
+  ✓ la vista 3D abre sin conexión (PWA)
+  ✓ CPU 4× y sin tarjeta gráfica: 20 fps reales, calidad 0.5
+BOT3D OK · 71 comprobaciones
