@@ -73,6 +73,10 @@
 | Revisar los diez repositorios del reel (25-dic, noche) | Completado: se aplicó la idea de meshoptimizer con código propio (`docs/BITACORA.md`) |
 | **Un solo juego; solo cambian la versión para dispositivos y la de Roblox (25-dic, noche)** | Completado en 1.2.0: Ánima se unió (dificultad, modo guiado o libre, pausas). Su dirección lleva al juego único y la partida se hereda. No volver a crear ediciones. La de Roblox sale en un archivo `.rbxl` (`tools/roblox-archivo.sh`) |
 | **Vertical y horizontal en todo tipo de pantalla (25-dic, noche)** | Completado en 1.2.0: 20 tamaños revisados con `tools/pantallas.js`, que también corre en GitHub |
+| **Publicar, actualizar y entregar todo (26-dic)** | Completado: 1.2.2 en la web, en descargas y entregada al autor |
+| **Prompt para que otra IA audite el proyecto (26-dic)** | Completado: `docs/PROMPT-AUDITORIA.md`. La auditoría todavía no se ha hecho; irá en `docs/auditoria/` |
+| **Mudar el proyecto a un repositorio privado y dejar público solo lo público (26-dic)** | En proceso: falta que el autor cree el repositorio privado. Después se copia con su historial, se comprueba y solo entonces se limpia el público, con su confirmación |
+| **Plan de negocio y simulación definitiva (26-dic)** | No completado: se hace con la auditoría y con datos de jugadores reales |
 | Roblox completo | En proceso (código completo; falta jugarlo en Studio). `docs/PLAN-ROBLOX.md` |
 | Simulación de ganancias, lanzamiento y comunidad | Completado (`docs/MERCADO-Y-LANZAMIENTO.md`) |
 | Publicar en tiendas | No completado (solo el autor: `docs/PUBLICAR.md`) |

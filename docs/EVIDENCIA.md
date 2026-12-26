@@ -1,6 +1,6 @@
 # Evidencia de autoría · Brazaletes del Poder
 
-Generado: 2026-12-26T01:16:08.010Z · reglas 1.2.2
+Generado: 2026-12-26T03:04:08.222Z · reglas 1.2.2
 
 Cada línea es la huella SHA-256 de un archivo. Cualquier cambio en el archivo cambia la huella: sirve para demostrar qué versión existía en esta fecha.
 
@@ -229,6 +229,8 @@ b41b187 2026-12-25T18:10:01+00:00 v1.1.0 / Ánima 2.1.0: estilo propio, letras n
 1cb9230 2026-12-26T00:01:15+00:00 v1.2.0: un solo juego, adaptado a toda pantalla, y versión para Roblox en un archivo
 949ff95 2026-12-26T00:34:35+00:00 v1.2.1: la fila de fichas del 3D no se parte y prueba de pantallas estable
 d5f7d02 2026-12-26T01:02:39+00:00 v1.2.2: fichas y letreros con holgura para letras más anchas
+11fb28d 2026-12-26T01:16:08+00:00 Evidencia de la 1.2.2
+3b85f2b 2026-12-26T01:37:03+00:00 Pruebas: más tiempo para revisar todas las pantallas
 ```
 
-Huella de este listado (sin esta línea): 5db49844421802f04b86365dbe1cd0a2d97feef978e2f75f8450f52e254ee1b2
+Huella de este listado (sin esta línea): 0ab90563c4578deb13da59c497cd5fa8ff298c464d4c8f1c7dc5d7ee228121bd

@@ -14,9 +14,9 @@ Después: `node tools/build.js && node tools/check.js`, y a `main`. La página y
 
 ## 2. Llaves de Android
 Te entregué dos llaves con sus claves. **Guarda dos copias fuera del computador**: si se pierden, no podrás actualizar la app.
-En GitHub → *Settings → Secrets and variables → Actions*, crea cuatro secretos: `BDP_ORIGINAL_KEYSTORE`, `BDP_ORIGINAL_PASSWORD`, `BDP_ANIMA_KEYSTORE` y `BDP_ANIMA_PASSWORD`. Los dos `KEYSTORE` llevan el archivo en base64 (`base64 -w0 bdp-original.p12`).
+En GitHub → *Settings → Secrets and variables → Actions*, crea dos secretos: `BDP_ORIGINAL_KEYSTORE` y `BDP_ORIGINAL_PASSWORD`. El `KEYSTORE` lleva el archivo en base64 (`base64 -w0 bdp-original.p12`).
 
-## 3. Google Play (primero la Original)
+## 3. Google Play
 1. Crea la cuenta y la app: nombre, español como idioma principal, juego, gratis.
 2. En *Monetización*, crea los productos de `docs/PRODUCTOS.csv` con el **mismo id**. `completo` y las piezas se compran una vez; `propina` se puede repetir.
 3. Sube el archivo `.aab` a la **prueba cerrada**, con 20 correos invitados. Deben quedar mínimo 12 inscritos durante 14 días seguidos.

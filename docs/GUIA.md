@@ -176,6 +176,9 @@ node tools/assets.js   # (si cambia el arte) íconos → luego build otra vez
 | HTML sin internet, PWA, exportar partida, APK, bot de pruebas, bitácora, guía | ✅ (+ APK/AAB release firmados, Biblia, seguridad) |
 | Versión Roblox | ⏳ reglas portadas y verificadas (Luau = JS); falta construir en Studio mapas 3D, combate e interfaz |
 
+## 9 ter. Auditoría externa
+Instrucciones para la IA auditora: `docs/PROMPT-AUDITORIA.md`. Sus anotaciones van en `docs/auditoria/`, en su propia rama.
+
 ## 10. Pendiente / ideas
 - Ver `docs/RELEVO.md` §5 (prioridades) y `docs/MERCADO-Y-LANZAMIENTO.md` §4 (futuro).
 - Clanes, intercambio, eventos de temporada sin FOMO, más fragmentos del Brazalete del Origen (expansión de historia), jefes por anillo, más minijuegos (cocina en la panadería, carreras en la plaza), accesibilidad (modo daltónico, texto grande), traducción.

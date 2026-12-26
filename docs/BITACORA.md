@@ -2,6 +2,11 @@
 
 Formato: una entrada por sesión, la más reciente arriba. Máximo ~10 líneas: qué cambió, qué se probó, qué falta.
 
+## 2026-12-26 (c) · auditoría externa y mudanza
+- Prompt para la IA auditora en `docs/PROMPT-AUDITORIA.md`. Hallazgo previo para ella: `ganancias.js` y `mercado.js` usan supuestos distintos.
+- Mudanza a un repositorio privado, en proceso. Los enlaces públicos (web y descargas) se quedan donde están.
+- La prueba `bot3d` de GitHub tiene ahora 40 minutos de límite.
+
 ## 2026-12-26 (b) · v1.2.2 · letras más anchas
 - Cada aparato usa letras de respaldo distintas para los íconos (⚡ ● 🎒), y en GitHub las fichas salían 3 px más altas y rozaban las barras. Ahora fichas y letreros tienen altura fija y holgura.
 - Prueba nueva: `LETRA=ancha node tools/pantallas.js` simula esas letras. El letrero del 3D ya dice «Brazaletes del Poder».
