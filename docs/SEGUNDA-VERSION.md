@@ -1,5 +1,8 @@
 # Segunda versión · Brazalete del Poder: Ánima
 
+> **Archivado (25-dic-2026).** Por decisión del autor hay **un solo juego** desde la 1.2.0: lo mejor de Ánima (dificultad, modo guiado, viñetas y pausas) vive en «Brazaletes del Poder». Este documento queda como historia.
+
+
 **Qué es:** el mismo videojuego que la Edición Original (mismo mundo, historia, reglas y formato de partida), con **otra identidad y otra firma**, y con las mejoras que propuse para hacerlo mejor como producto. Sigue el patrón que el autor ya usa en *Run City Directo* («el mismo juego con otra app y otra firma»).
 
 | | Original (idea del autor) | Ánima (segunda versión) |

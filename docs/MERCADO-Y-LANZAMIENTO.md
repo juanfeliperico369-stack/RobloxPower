@@ -1,6 +1,6 @@
 # Negocio, mercado, lanzamiento y comunidad · Brazaletes del Poder
 
-> Diciembre de 2026 · versión 1.1.1 (Original) y 2.1.1 (Ánima). Las cifras de la simulación son **escenarios con supuestos a la vista**, no promesas. Se recalculan con `node tools/ganancias.js` y `node tools/mercado.js`.
+> Diciembre de 2026 · versión 1.2.0. Las cifras de la simulación son **escenarios con supuestos a la vista**, no promesas. Se recalculan con `node tools/ganancias.js` y `node tools/mercado.js`.
 
 ## 1. Las dos versiones
 | | Versión Normal (gratis) | Versión de Pago (2,99 USD) |
@@ -64,7 +64,7 @@ Los tres escenarios:
 | 4 · Steam | Página en la semana 4, venta en la 16 | Versión de Pago | 1.000 personas en lista de deseados, o el próximo festival de demos |
 | 5 · Epic, Microsoft y Amazon | Semanas 16 a 22 | Versión de Pago | Steam estable un mes |
 | 6 · App Store | Cuando haya Mac y cuenta de Apple | Versión Normal | Lo que gane Android paga la cuenta |
-| 7 · Ánima | Dos o tres meses después de cada tienda | La segunda edición, como novedad | La Original ya tiene comunidad |
+| 7 · Gran actualización | Dos o tres meses después de cada tienda | Historia y zona nuevas, como novedad | La comunidad ya existe |
 
 **Lo que pide cada tienda**
 | Tienda | Cuesta | Lo que no se puede olvidar |

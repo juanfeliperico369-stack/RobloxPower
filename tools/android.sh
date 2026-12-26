@@ -1,6 +1,6 @@
 #!/bin/sh
-# Arma el proyecto Android (Capacitor 9) de una edición y compila AAB, APK sin firmar y APK de prueba.
-# Uso: sh tools/android.sh <original|anima>     (necesita Node 24+, Java 21 y ANDROID_HOME)
+# Arma el proyecto Android (Capacitor 9) y compila AAB, APK sin firmar y APK de prueba.
+# Uso: sh tools/android.sh     (necesita Node 24+, Java 21 y ANDROID_HOME)
 # BDP_CANAL=tienda sh tools/android.sh <edición> arma la Versión de Pago para Amazon (Fire): sin compras, sin anuncios y todo desbloqueado.
 # Lo usan igual la CI y cualquier equipo. Salida: build/android/salida/
 set -e

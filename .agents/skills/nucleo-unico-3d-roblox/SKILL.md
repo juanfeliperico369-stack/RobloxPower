@@ -46,4 +46,4 @@ Las reglas se escriben **una vez** (un archivo JS puro, sin DOM: `src/core.js`).
 
 ## Comandos (en RobloxPower)
 - `node tools/build.js` → `node tools/check.js` → `node tools/sim.js` → `sh tools/roblox-test.sh`
-- Bots, solo al cerrar una fase o en la auditoría: `node tools/bot.js 1 original|anima` y `node tools/bot3d.js original|anima`.
+- Bots, solo al cerrar una fase o en la auditoría: `node tools/bot.js 1`, `node tools/bot3d.js` y `node tools/pantallas.js`.

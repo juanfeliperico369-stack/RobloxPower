@@ -2,7 +2,7 @@
    Lo usan el juego (navegador) y tools/sim.js (Node). Todas las fórmulas viven aquí. */
 (function (root) {
 'use strict';
-var VERSION = '1.1.1';
+var VERSION = '1.2.0';
 var SAVE_KEY = 'bdp.save.v1';
 
 /* ---------- utilidades ---------- */
@@ -257,7 +257,7 @@ function newState(o) {
     cnt: { taps: 0, kills: 0, deaths: 0, oroTot: 0, play: 0, tours: 0, wins: 0, best: 0, cook: 0, harvest: 0, chest: 0, cron: 0, paz: 0, reto: 0 },
     tours: [], title: '', pend: null,
     bots: makeBots(seed),
-    cfg: { snd: 1, mus: 1, q: 1, vib: 1, big: 0, calm: 0, dif: 1, px: 0 }
+    cfg: { snd: 1, mus: 1, q: 1, vib: 1, big: 0, calm: 0, dif: 1, px: 0, guia: 0 }
   };
   BLD.forEach(function (d) { s.tyc[d.id] = 0; });
   return s;

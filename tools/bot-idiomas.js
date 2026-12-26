@@ -15,16 +15,16 @@ function revisa(tag, txt) { for (const l of txt.split('\n')) { const x = l.repla
 (async () => {
   await new Promise(r => srv.listen(0, r)); const port = srv.address().port, b = await chromium.launch();
   const SH = process.env.SHOTS;
-  await Promise.all(LS.map(async lang => { for (const ed of ['', 'anima/']) {
-    const tag = (ed || 'original/') + lang, ctx = await b.newContext({ viewport: { width: 412, height: 860 }, isMobile: true, hasTouch: true }), p = await ctx.newPage(), errs = [];
+  await Promise.all(LS.map(async lang => { {
+    const tag = 'juego/' + lang, ctx = await b.newContext({ viewport: { width: 412, height: 860 }, isMobile: true, hasTouch: true }), p = await ctx.newPage(), errs = [];
     p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error' && !/favicon|404/.test(m.text())) errs.push(m.text()); });
-    const base = 'http://localhost:' + port + '/' + ed + lang + '/';
+    const base = 'http://localhost:' + port + '/' + lang + '/';
     await p.goto(base + '?qa=1'); await sleep(600);
     if (await p.evaluate(() => document.documentElement.lang) !== lang) problems.push(tag + ': <html lang> no es ' + lang);
     revisa(tag + ' portada', await p.evaluate(() => document.body.innerText));
     const links = await p.evaluate(() => [...document.querySelectorAll('.langs a')].map(a => a.getAttribute('href')));
     if (links.length !== I18N.LANGS.length) problems.push(tag + ': selector de idioma con ' + links.length + ' enlaces');
-    if (SH && ed) await p.screenshot({ path: path.join(SH, lang + '-1.png') });
+    if (SH) await p.screenshot({ path: path.join(SH, lang + '-1.png') });
     await p.click('#cvNew'); await sleep(300); revisa(tag + ' creación', await p.evaluate(() => document.body.innerText));
     await p.fill('#crName', 'Tester'); await p.click('#crGo'); await sleep(800);
     const txt = await p.evaluate(async () => {
@@ -35,7 +35,7 @@ function revisa(tag, txt) { for (const l of txt.split('\n')) { const x = l.repla
       out.push(document.body.innerText); return out.join('\n');
     });
     revisa(tag + ' paneles', txt);
-    if (SH && ed) { await sleep(300); await p.screenshot({ path: path.join(SH, lang + '-2.png') }); await p.evaluate(() => window.__bdp.panel('menu', 'cron')); await sleep(400); await p.screenshot({ path: path.join(SH, lang + '-3.png') }); await p.evaluate(() => window.__bdp.close()); }
+    if (SH) { await sleep(300); await p.screenshot({ path: path.join(SH, lang + '-2.png') }); await p.evaluate(() => window.__bdp.panel('menu', 'cron')); await sleep(400); await p.screenshot({ path: path.join(SH, lang + '-3.png') }); await p.evaluate(() => window.__bdp.close()); }
     // 3D
     const p3 = await ctx.newPage(); p3.on('pageerror', e => errs.push('3d: ' + e.message));
     await p3.goto(base + '3d/?qa=1'); await sleep(800);
@@ -55,6 +55,6 @@ function revisa(tag, txt) { for (const l of txt.split('\n')) { const x = l.repla
   const h = [...hallazgos.keys()];
   if (LISTA) h.forEach(x => console.log('  · ' + x));
   problems.forEach(x => console.error('  ✗ ' + x));
-  console.log(problems.length || h.length ? 'IDIOMAS: ' + problems.length + ' problema(s), ' + h.length + ' línea(s) con español' : 'IDIOMAS OK · original y Ánima en ' + LS.join(', ') + ' (2D y 3D), sin restos de español ni errores');
+  console.log(problems.length || h.length ? 'IDIOMAS: ' + problems.length + ' problema(s), ' + h.length + ' línea(s) con español' : 'IDIOMAS OK · ' + LS.join(', ') + ' (2D y 3D), sin restos de español ni errores');
   process.exit(problems.length || h.length ? 1 : 0);
 })();

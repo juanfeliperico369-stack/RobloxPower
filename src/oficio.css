@@ -75,4 +75,4 @@
 #tone,[class*="acto-"] #tone{background:var(--dots);opacity:.5}
 .panel{clip-path:none!important}.panel.vil{border-color:var(--pur)}
 .cband>div{white-space:nowrap}:is(html:lang(ja),html:lang(zh)) .cband>div{font-size:13.5px}
-.card .bad{color:#ff7a70}.ed-anima .card .bad{color:#c39bff}
+.card .bad{color:#ff7a70}

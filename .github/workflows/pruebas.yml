@@ -25,13 +25,10 @@ jobs:
       - run: node tools/i18n.js --comprobar
       - run: node tools/sim.js
       - run: sh tools/roblox-test.sh
-  # El robot que juega la vista 3D en Chromium (las dos ediciones). Así un cambio no rompe el 3D sin que se note.
+  # El robot que juega la vista 3D en Chromium (el juego y su modo guiado). Así un cambio no rompe el 3D sin que se note.
   bot3d:
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    strategy:
-      fail-fast: false
-      matrix: { ed: [original, anima] }
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with: { persist-credentials: false }
@@ -41,4 +38,6 @@ jobs:
       - run: npm install --no-save --no-audit --no-fund playwright@1.63.0
       - run: npx playwright install --with-deps chromium
       - run: node tools/build.js
-      - run: node tools/bot3d.js ${{ matrix.ed }}
+      - run: node tools/bot3d.js
+      - name: Todas las pantallas, en vertical y horizontal
+        run: node tools/pantallas.js

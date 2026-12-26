@@ -1,8 +1,8 @@
 // Bot de la versión 1.0: niveles, anuncio por nivel, decisiones, novela, armario, tienda, saltar misiones y una sala real 2D ↔ 3D.
-// Uso: node tools/bot-ruta.js [original|anima] [idioma]   ·   SHOTS=carpeta guarda capturas
+// Uso: node tools/bot-ruta.js [idioma]   ·   SHOTS=carpeta guarda capturas
 'use strict';
 const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path');
-const EDN = process.argv[2] || 'original', LANG = process.argv[3] || '', BASE = (EDN === 'anima' ? '/anima/' : '/') + (LANG ? LANG + '/' : ''), DIST = path.join(__dirname, '..', 'dist'), SH = process.env.SHOTS;
+const LANG = process.argv.slice(2).filter(x => x !== 'original')[0] || '', BASE = '/' + (LANG ? LANG + '/' : ''), DIST = path.join(__dirname, '..', 'dist'), SH = process.env.SHOTS;
 const srv = http.createServer((q, r) => { let f = path.join(DIST, decodeURIComponent(q.url.split('?')[0])); if (f.endsWith('/') || f.endsWith(path.sep)) f += 'index.html'; fs.readFile(f, (e, d) => { r.writeHead(e ? 404 : 200, { 'Content-Type': /\.html$/.test(f) ? 'text/html; charset=utf-8' : /\.js$/.test(f) ? 'text/javascript' : 'image/png' }); r.end(d); }); });
 const zz = ms => new Promise(r => setTimeout(r, ms)), malos = [];
 (async () => {

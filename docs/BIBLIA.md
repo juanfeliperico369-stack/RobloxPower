@@ -1,7 +1,7 @@
 # Biblia del proyecto · Brazaletes del Poder
 
-> Documento maestro del videojuego: visión, mundo, historia, personajes, sistemas, economía, ética, estética, tecnología y ediciones.
-> Las tablas de datos se generan del código real (`src/core.js`, versión de reglas **1.1.1**) con `node tools/biblia.js`, así que no se desactualizan.
+> Documento maestro del videojuego: visión, mundo, historia, personajes, sistemas, economía, ética, estética, tecnología y versiones.
+> Las tablas de datos se generan del código real (`src/core.js`, versión de reglas **1.2.0**) con `node tools/biblia.js`, así que no se desactualizan.
 > Autor y titular: el creador del proyecto (GitHub `juanfeliperico369-stack`). Desarrollo asistido por IA bajo su dirección (ver `docs/DERECHOS-DE-AUTOR.md`).
 
 ## 1. Identidad
@@ -184,24 +184,22 @@ Daño ×1,25 si eres fuerte contra el rival, ×0,8 si eres débil.
 
 ## 8. Tecnología
 - **Un solo núcleo de reglas** (`src/core.js`, sin DOM) usado por el juego, el simulador, el bot y la generación de datos para Roblox.
-- **Juego web:** `src/game.js` (motor, mapas, combate, torneo) + `src/ui.js` (interfaz) + `src/style.css` → un solo HTML offline por edición (`tools/build.js`), PWA con service worker y CSP por hash.
+- **Juego web:** `src/game.js` (motor, mapas, combate, torneo) + `src/ui.js` (interfaz) + `src/style.css` → un solo HTML offline (`tools/build.js`), PWA con service worker y CSP por hash.
 - **Crónicas de Ánima (v0.10):** historia procedural de 3 capítulos armada con fragmentos escritos a mano (6 hilos, 6 temporadas narrativas, rival que recuerda, Anales con tu nombre) y armario de 74 cosméticos que nunca dan poder. Detalle: `docs/HISTORIA-VIVA.md`; estilo: `docs/ESTILO.md`; reparto entre IA: `docs/PLAN-UNICO.md`.
 - **Vista 3D (v0.9; completa en 0.11):** `src/3d/juego3d.js`, un motor WebGL 1 propio y sin librerías (tonos de cómic + contorno de tinta), sobre el MISMO `core.js` y la MISMA partida. Desde la 0.11 trae las 8 zonas, la historia con diálogos, las Crónicas, el Armario visible, el Torneo completo, la pesca, la cocina y funciona sin conexión. El mundo 3D se describe una sola vez en `src/mundo3d.js` (2546 piezas, 26 estaciones) y se traduce a Roblox (`Mundo.luau` + `ConstruirMundo`). Detalle: `docs/3D-Y-ROBLOX.md`.
 - **Roblox:** `roblox/` (Rojo). `Reglas.luau` es la traducción del núcleo; `Datos.luau` y `Golden.luau` se generan desde JS; 3745 casos verifican que Luau = JS.
 - **Calidad:** verificador estático, simulador (120 partidas), bot de navegador (todas las zonas y modos, sin conexión, celular modesto con CPU 4× más lenta), verificación del sitio publicado.
-- **Android:** Capacitor 6, dos apps con firmas distintas.
+- **Android:** Capacitor 9, una app.
 
-## 9. Ediciones
-|  | Original | Ánima |
+## 9. Versiones
+|  | Para dispositivos | Para Roblox |
 |---|---|---|
-| Nombre | Brazaletes del Poder | Brazalete del Poder: Ánima |
-| Versión | 1.1.1 | 2.1.1 (reglas 1.1.1) |
-| Web | https://juanfeliperico369-stack.github.io/RobloxPower/ | https://juanfeliperico369-stack.github.io/RobloxPower/anima/ |
-| Android | com.juanfeliperico.brazaletes | com.juanfeliperico.brazalete.anima |
-| Firma | Llave «bdp-original» | Llave «bdp-anima» |
-| Partida | Mismo formato (se puede exportar/importar entre ediciones) | Ídem; además «Traer de la Original» |
-| Vista 3D (beta) | https://juanfeliperico369-stack.github.io/RobloxPower/3d/ | https://juanfeliperico369-stack.github.io/RobloxPower/anima/3d/ |
-| Diferencias | La idea del autor tal cual | Dificultad, zonas guiadas por la historia, viñetas por acto, pausas saludables, otra identidad visual |
+| Nombre | Brazaletes del Poder | El mismo juego, sin la marca «Roblox» en el nombre |
+| Versión | 1.2.0 | Reglas 1.2.0 |
+| Dónde | Web 2D y 3D, Android, Windows, Mac y Linux | Roblox (proyecto Rojo en `roblox/`) |
+| Web | https://juanfeliperico369-stack.github.io/RobloxPower/ | — |
+| Android | com.juanfeliperico.brazaletes · llave «bdp-original» | — |
+| Modos | Guiado (las zonas se abren con la historia) o libre · tres dificultades | Los del servidor |
 
 ### 9.1 El mundo en 3D (de `src/mundo3d.js`, el mismo en la web y en Roblox)
 | Estación | Zona | Qué hace | Regla que usa |

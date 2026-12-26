@@ -14,7 +14,7 @@
 **Un cómic de tinta que se mueve:**
 - papel cálido y tinta negra gruesa;
 - color plano en bloques;
-- un solo acento neón por edición (rojo en la Original, morado en Ánima);
+- un solo acento neón (rojo);
 - movimiento con golpe, como las viñetas de acción.
 
 ## 2. Reglas de arte (las 8 que no se rompen)
@@ -32,7 +32,7 @@
    - la historia se cuenta en paneles de papel con borde de tinta y sombra dura (`.cronfilm`, `.vin`);
    - los diálogos llevan retrato con fondo del color del personaje.
 7. **Onomatopeyas y estallidos** (¡PAM!, ¡ZAS!) solo en golpes y logros, con hit-stop corto. El **modo calma** los apaga.
-8. **Un acento por pantalla:** el neón de la edición marca lo importante (botón principal, brazalete, misión). Si todo brilla, nada brilla.
+8. **Un acento por pantalla:** el neón marca lo importante (botón principal, brazalete, misión). Si todo brilla, nada brilla.
 
 ## 3. Tipografía y textos
 - **Titulares:** «Titulos», letra de rótulo pintado (Londrina Solid; en ruso Yanone Kaffeesatz, en japonés Reggae One, en chino ZCOOL KuaiLe).

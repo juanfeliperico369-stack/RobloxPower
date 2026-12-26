@@ -4,10 +4,9 @@
 
 **Página oficial:** https://juanfeliperico369-stack.github.io/RobloxPower/oficial/ (jugar, descargas para Windows, Mac y Linux, tiendas y privacidad)
 
-| Edición | Jugar en 2D | Jugar en 3D |
+| Versión | Jugar en 2D | Jugar en 3D |
 |---|---|---|
-| **Original** · v1.1.1 | https://juanfeliperico369-stack.github.io/RobloxPower/ | [/3d/](https://juanfeliperico369-stack.github.io/RobloxPower/3d/) |
-| **Ánima** · v2.1.1 (segunda edición) | https://juanfeliperico369-stack.github.io/RobloxPower/anima/ | [/anima/3d/](https://juanfeliperico369-stack.github.io/RobloxPower/anima/3d/) |
+| **1.2.0** · un solo juego | https://juanfeliperico369-stack.github.io/RobloxPower/ | [/3d/](https://juanfeliperico369-stack.github.io/RobloxPower/3d/) |
 
 **Idiomas:** español, [English](https://juanfeliperico369-stack.github.io/RobloxPower/en/), [Português](https://juanfeliperico369-stack.github.io/RobloxPower/pt/), [Français](https://juanfeliperico369-stack.github.io/RobloxPower/fr/), [Русский](https://juanfeliperico369-stack.github.io/RobloxPower/ru/), [日本語](https://juanfeliperico369-stack.github.io/RobloxPower/ja/) y [简体中文](https://juanfeliperico369-stack.github.io/RobloxPower/zh/), en las dos ediciones, en 2D y en 3D.
 
@@ -36,8 +35,8 @@ Las dos son el mismo juego (mismas reglas y mismo formato de partida) con distin
 ```
 npm install
 node tools/build.js && node tools/check.js && node tools/sim.js
-node tools/bot.js 3 original && node tools/bot.js 3 anima
-node tools/bot3d.js original && node tools/bot3d.js anima
+node tools/bot.js 3 && node tools/pantallas.js   # juega solo · revisa 20 tamaños de pantalla
+node tools/bot3d.js
 sh tools/roblox-test.sh
 ```
 

@@ -1,5 +1,5 @@
 // Arma los programas de escritorio con Electron.
-//   node tools/pc.js <original|anima> <win32|darwin|linux> [arquitectura] [canal]
+//   node tools/pc.js original <win32|darwin|linux> [arquitectura] [canal]
 //     canal pc     (por defecto) → descarga gratis de la página oficial, con anuncios de la casa
 //     canal tienda → Versión de Pago (Steam, Epic, Microsoft Store, Amazon): todo desbloqueado y sin anuncios
 // Sale en build/pc/salida/<nombre>-<sistema>-<arq>.zip (o .tar.gz en Linux).

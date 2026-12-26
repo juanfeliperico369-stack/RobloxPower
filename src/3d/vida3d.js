@@ -127,7 +127,7 @@
     step0(dt); banda(dt);
     if ((calT -= dt) <= 0) { calT = 10; calendario(); }
     if (actoVisto !== S.story.i && actoCheck()) actoVisto = S.story.i;
-    if (ED.id === 'anima' && !VISITA && !document.hidden) { sesT += dt; if (sesT >= pausaEn && !busy() && !TR && !QUIET) { pausaEn = sesT + 45 * 60; openPan('pausa', { min: Math.round(sesT / 60) }); } }
+    if (!VISITA && !document.hidden) { sesT += dt; if (sesT >= pausaEn && !busy() && !TR && !QUIET) { pausaEn = sesT + 45 * 60; openPan('pausa', { min: Math.round(sesT / 60) }); } }
     vidaSocial(dt);
     jefeBarra();
     if (GESTO.t > 0) GESTO.t -= dt;

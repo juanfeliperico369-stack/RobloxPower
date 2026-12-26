@@ -1,6 +1,6 @@
 # RELEVO · estado del proyecto para quien continúe (persona o IA)
 
-**Fecha:** 2026-12-25 · **Rama de trabajo:** `ccr-c09a962e-axs1lp` (unida a `main`) · **Versiones:** Original 1.1.1 · Ánima 2.1.1 · reglas 1.1.1.
+**Fecha:** 2026-12-25 · **Rama de trabajo:** `ccr-c09a962e-axs1lp` (unida a `main`) · **Versiones:** 1.2.0, un solo juego (y aparte su versión de Roblox).
 
 > **Plan vigente entre las IA:** `docs/PLAN-UNICO.md` (una fase por IA, partición de archivos, buzón en `docs/buzon/`). Historia, cosméticos y enganches: `docs/HISTORIA-VIVA.md`. Estilo: `docs/ESTILO.md`.
 
@@ -53,7 +53,7 @@
 - **F4 · Beta con jugadores:** medir retención 2D frente a 3D; idiomas EN/PT.
 - **F5 · Auditoría y lanzamiento:** prueba completa, tiendas, DNDA y SIC, campaña.
 
-## 0·1. Lo último (25-dic-2026) · Original 1.1.1 / Ánima 2.1.1 · el juego completo con estilo propio
+## 0·1. Lo último (25-dic-2026) · 1.2.0 · un solo juego en toda pantalla
 **Qué cambió:** el juego gratis con 100 niveles, un anuncio por nivel, armario de 74 piezas, 12 decisiones y novela, Acto V, juego en compañía, siete idiomas, página oficial, programas de escritorio, app de Android con compras y Roblox a la par.
 
 | Pedido del 24-dic | Estado |
@@ -71,6 +71,8 @@
 | **Mejorar los gráficos básicos: 3D, 2D vectorial y píxel (25-dic)** | Completado: arte nuevo en las tres caras, estilo píxel en Ajustes y Armario con vista previa (`docs/ESTILO.md` §7). En Roblox, falta verlo en Studio |
 | **Que no parezca hecho por IA: letras nuevas, dibujos con detalles únicos y optimización (25-dic, noche)** | Completado en 1.1.0 (`docs/ESTILO.md` §8) |
 | Revisar los diez repositorios del reel (25-dic, noche) | Completado: se aplicó la idea de meshoptimizer con código propio (`docs/BITACORA.md`) |
+| **Un solo juego; solo cambian la versión para dispositivos y la de Roblox (25-dic, noche)** | Completado en 1.2.0: Ánima se unió (dificultad, modo guiado o libre, pausas). Su dirección lleva al juego único y la partida se hereda. No volver a crear ediciones. La de Roblox sale en un archivo `.rbxl` (`tools/roblox-archivo.sh`) |
+| **Vertical y horizontal en todo tipo de pantalla (25-dic, noche)** | Completado en 1.2.0: 20 tamaños revisados con `tools/pantallas.js`, que también corre en GitHub |
 | Roblox completo | En proceso (código completo; falta jugarlo en Studio). `docs/PLAN-ROBLOX.md` |
 | Simulación de ganancias, lanzamiento y comunidad | Completado (`docs/MERCADO-Y-LANZAMIENTO.md`) |
 | Publicar en tiendas | No completado (solo el autor: `docs/PUBLICAR.md`) |
@@ -227,8 +229,8 @@ Lee en este orden: este archivo → `docs/GUIA.md` (manual técnico) → `docs/B
 ```
 npm install
 node tools/build.js && node tools/check.js && node tools/sim.js
-node tools/bot.js 3 original && node tools/bot.js 3 anima
-node tools/bot3d.js original && node tools/bot3d.js anima   # vista 3D (añade en|pt para otro idioma)
+node tools/bot.js 3 && node tools/pantallas.js
+node tools/bot3d.js   # vista 3D (añade en|pt para otro idioma)
 node tools/i18n.js --comprobar && node tools/bot-idiomas.js   # idiomas
 sh tools/roblox-test.sh            # paridad Luau (descarga Luau 0.745 la primera vez)
 node tools/biblia.js && node tools/evidencia.js   # documentos generados

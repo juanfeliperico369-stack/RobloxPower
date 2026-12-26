@@ -1,5 +1,5 @@
 /* BRAZALETES DEL PODER · interfaz: portada, creación, HUD, diálogos, paneles, minijuegos, guardado, entrada. */
-var SKEY = C.SAVE_KEY + (ED.save || ''), ANIMA = ED.id === 'anima';
+var SKEY = C.SAVE_KEY;
 var DLG = { q: null, i: 0, cb: null, full: '', shown: 0, tm: 0 }, PANEL = null, SC = { busy: 0 }, lastRank = -1, installEv = null;
 
 /* ---------- avisos ---------- */
@@ -374,8 +374,8 @@ var PANELS = {
     if (t === 'cfg') {
       var on = function (k) { return S.cfg[k] ? 'Sí' : 'No'; };
       h += '<h2 class="mega">Ajustes</h2><p class="m">' + esc(ED.name) + ' · v' + ED.ver + (ED.ver !== ED.core ? ' · reglas ' + ED.core : '') + '</p><div class="list">' + item('🔊', 'Sonido', 'Efectos sintetizados', bt('cfg', 'snd', on('snd'))) + item('🎵', 'Música', 'Melodías por zona', bt('cfg', 'mus', on('mus'))) + item('📱', 'Calidad alta', 'Desactívala en celulares modestos', bt('cfg', 'q', on('q'))) + item('👾', 'Estilo píxel', 'Dibuja el mundo como arte de píxel; apágalo para volver al cómic', bt('cfg', 'px', on('px'))) + item('📳', 'Vibración', 'En golpes y daño', bt('cfg', 'vib', on('vib'))) + item('🔠', 'Texto grande', 'Diálogos, misiones y avisos más grandes', bt('cfg', 'big', on('big'))) + item('🕊️', 'Modo calma', 'Sin destellos ni sacudidas de pantalla (fotosensibilidad)', bt('cfg', 'calm', on('calm'))) + '</div>';
-      if (ANIMA) { h += '<div class="spaced gold" style="margin:14px 0 6px">Dificultad</div><div class="list">' + DIFS.map(function (d, i) { return item(['🌱', '⚔', '🔥'][i], d.n, d.d, S.cfg.dif === i ? '<span class="tag ok">Activa</span>' : bt('dif', i, 'Elegir', undefined, '', 'pap')); }).join('') + '</div><div class="spaced gold" style="margin:14px 0 6px">Tu sesión</div>' + sessHTML(); }
-      h += '<div class="spaced gold" style="margin:14px 0 6px">Tu partida</div><div class="row">' + (ANIMA ? bt('fromOrig', '', '⇄ Traer de la Original', undefined, '', 'blk') : '') + bt('exp', '', '⬇ Exportar partida', undefined, '', 'tea') + bt('imp', '', '⬆ Importar', undefined, '', 'pap') + bt('reset', '', 'Borrar partida', undefined, '', 'red') + '</div><p class="m">Se guarda sola en este dispositivo. Exporta un archivo para respaldarla o pasarla a otro teléfono.</p><p class="pag">Versión ' + C.VERSION + '</p>';
+      h += '<div class="spaced gold" style="margin:14px 0 6px">Dificultad</div><div class="list">' + DIFS.map(function (d, i) { return item(['🌱', '⚔', '🔥'][i], d.n, d.d, S.cfg.dif === i ? '<span class="tag ok">Activa</span>' : bt('dif', i, 'Elegir', undefined, '', 'pap')); }).join('') + (S.tod ? '' : item('🧭', 'Modo guiado', 'Las zonas se abren con la historia; apágalo para ir a donde quieras', bt('cfg', 'guia', on('guia')))) + '</div><div class="spaced gold" style="margin:14px 0 6px">Tu sesión</div>' + sessHTML();
+      h += '<div class="spaced gold" style="margin:14px 0 6px">Tu partida</div><div class="row">' + (VIEJA.lee() ? bt('deAnima', '', '⇄ Traer mi partida de Ánima', undefined, '', 'blk') : '') + bt('exp', '', '⬇ Exportar partida', undefined, '', 'tea') + bt('imp', '', '⬆ Importar', undefined, '', 'pap') + bt('reset', '', 'Borrar partida', undefined, '', 'red') + '</div><p class="m">Se guarda sola en este dispositivo. Exporta un archivo para respaldarla o pasarla a otro teléfono.</p><p class="pag">Versión ' + C.VERSION + '</p>';
       h += '<div class="spaced gold" style="margin:14px 0 6px">Idioma · Language</div>' + idiomas();
       var mm = med(S); h += '<div class="spaced gold" style="margin:14px 0 6px">Medición de la beta</div><p class="m">Se guarda solo en este equipo, sin tu nombre ni ningún dato tuyo, y nunca sale de aquí. Si estás probando el juego, copia el código y envíaselo al autor si quieres.</p>' + (mm ? '<div class="film">' + esc(C.medCode(mm, ED.id)) + '</div>' : '') + '<div class="row">' + bt('medCopy', '', '📋 Copiar código', undefined, '', 'pap') + '</div>';
       return h;
@@ -410,7 +410,7 @@ var ACTS = {
   pausaOk: function () { closePanel(); },
   pausaSalir: function () { closePanel(); save(); showCover(S); },
   dif: function (v) { S.cfg.dif = Math.max(0, Math.min(2, v | 0)); save(); toast('Dificultad: ' + DIFS[S.cfg.dif].n, 'ok'); renderPanel(); },
-  fromOrig: function () { var raw = null; try { raw = localStorage.getItem(C.SAVE_KEY); } catch (e) { } var st = raw && C.deserialize(raw); if (!st) { toast('No hay partida de la edición Original en este dispositivo', 'bad'); return; } if (!confirm('¿Traer la partida de ' + st.name + ' (⚡' + C.fmt(C.poder(st)) + ') desde la edición Original? Reemplaza la de Ánima en este dispositivo; la Original no se toca.')) return; S = st; save(); location.reload(); },
+  deAnima: function () { var st = VIEJA.lee(); if (!st || !confirm('¿Traer la partida de ' + st.name + ' (⚡' + C.fmt(C.poder(st)) + ') de la antigua edición Ánima? Reemplaza la que tienes ahora; expórtala antes si quieres conservarla.')) return; S = st; save(); location.reload(); },
   clanJoin: function (v) { var r = C.clanJoin(S, v, Date.now()); if (r === true) { toast('¡Bienvenida, bienvenido al ' + C.CLANI[v].n + '! ' + C.CLANI[v].ic, 'gold'); sfx('win'); refreshCombat(); save(); if (mode === 'world') { ents = ents.filter(function (e) { return e.k !== 'bot'; }); spawnBots(MAP.id); } } else if (r === 'espera') toast('Solo puedes cambiar de clan una vez cada 24 h', 'bad'); renderPanel(); },
   farm: function (v) { if (C.farmBuy(S, v)) { sfx('up'); toast(v === 'plot' ? '¡Nueva parcela! 🌱' : v === 'lv' ? '¡Abono mejorado! 🧪' : '¡Nuevo ayudante! 👩‍🌾', 'ok'); if (mode === 'world' && MAP.id === 'huertos' && v === 'auto') loadZone('huertos', 'huertos'); save(); } renderPanel(); },
   emote: function (v) { closePanel(); emote(P, v); },
@@ -428,7 +428,7 @@ var ACTS = {
   exp: function () { exportSave(); },
   medCopy: function () { var m = med(S), t = m ? C.medCode(m, ED.id) : ''; var ok = function () { toast('Código copiado. Envíalo solo si quieres.'); }, no = function () { toast('Mantén pulsado el código de arriba para copiarlo'); }; if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, no); else no(); },
   imp: function () { $('fileIn').click(); },
-  reset: function () { if (confirm('¿Borrar tu partida? Exporta antes si quieres conservarla.') && confirm('¿Seguro? No se puede deshacer.')) { try { localStorage.removeItem(SKEY); } catch (e) { } location.reload(); } }
+  reset: function () { if (confirm('¿Borrar tu partida? Exporta antes si quieres conservarla.') && confirm('¿Seguro? No se puede deshacer.')) { BORRADA = true; try { localStorage.removeItem(SKEY); } catch (e) { } location.reload(); } }
 };
 RU.usar({ S: function () { return S; }, esc: esc, paneles: PANELS, acciones: ACTS, sfx: sfx, save: save, visita: function () { return false; }, open: openPanel, close: closePanel,
   toast: function (t, m) { toast(t, m ? 'bad' : 'gold'); }, arg: function (v) { if (v !== undefined) PANEL.cat = v; return PANEL && PANEL.a; }, luego: function () { setTimeout(storyCheck, 300); }, ver: function (t) { PANEL = null; openPanel('menu', t); },
@@ -447,9 +447,10 @@ function cinematic(t, s, cb) { openPanel('cine', { t: t, s: s, cb: cb }); }
 /* ---------- guardado ---------- */
 /* Idiomas: cada idioma es su propia página (/, /en/, /pt/) con la misma partida. */
 function idiomas() { var L = ED.langs || {}, n = ED.langN || {}; return '<nav class="langs" aria-label="Idioma · Language">' + Object.keys(n).map(function (k) { return k === ED.lang ? '<b>' + n[k] + '</b>' : L[k] ? '<a href="' + L[k] + '" hreflang="' + k + '" lang="' + k + '">' + n[k] + '</a>' : ''; }).join('') + '</nav>'; }
-var MKEY = 'bdp.med' + (ED.save || '');
+var MKEY = 'bdp.med';
 function med(s) { try { var m = null; try { m = JSON.parse(localStorage.getItem(MKEY)); } catch (e) { } m = C.medNote(m, s, Date.now(), '2d'); localStorage.setItem(MKEY, JSON.stringify(m)); return m; } catch (e) { return null; } }
-function save() { if (!S) return; med(S); S.last = Date.now(); if (P && mode === 'world') S.hp = P.hp; try { localStorage.setItem(SKEY, C.serialize(S)); } catch (e) { } }
+var BORRADA = false; /* al borrar, el guardado de cierre no debe volver a escribir la partida */
+function save() { if (!S || BORRADA) return; med(S); S.last = Date.now(); if (P && mode === 'world') S.hp = P.hp; try { localStorage.setItem(SKEY, C.serialize(S)); } catch (e) { } }
 function exportSave() {
   save(); var d = new Date(), name = 'brazaletes-' + S.name.replace(/[^\p{L}\p{N}]+/gu, '') + '-' + d.getFullYear() + (d.getMonth() + 1) + d.getDate() + '.json';
   RU.bajar(name, C.serialize(S), 'application/json');
@@ -621,10 +622,11 @@ $('mgX').addEventListener('click', mgEnd);
 function resize() {
   W = innerWidth; H = innerHeight; DPR = Math.min(window.devicePixelRatio || 1, S && !S.cfg.q ? 1 : 2) * (S && !S.cfg.q ? RSCALE : 1);
   cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
-  Z = W > H * 1.25 ? C.clamp(H / (9 * T), .7, 1.6) : C.clamp(Math.min(W, H) / (9.5 * T), .7, 1.5);
+  Z = W > H * 1.25 ? C.clamp(H / (9 * T), .7, Math.max(1.6, H / (15 * T))) : C.clamp(Math.min(W, H) / (9.5 * T), .7, Math.max(1.5, Math.min(W, H) / (15 * T)));
+  if (MAP) Z = Math.max(Z, Math.min(W / (MAP.w * T), H / (10 * T))); /* monitores muy anchos: el mapa llena la pantalla */
   if (MG.on) mgResize();
 }
-window.addEventListener('resize', resize);
+window.addEventListener('resize', resize); window.addEventListener('orientationchange', function () { joy.id = -1; joy.x = joy.y = 0; $('joy').style.display = 'none'; setTimeout(resize, 250); });
 var KMAP = { ' ': 'atk', j: 'atk', k: 'sk', l: 'dash', shift: 'dash' };
 window.addEventListener('keydown', function (e) {
   var k = e.key.toLowerCase(); if (e.target && e.target.tagName === 'INPUT') return;
@@ -666,14 +668,14 @@ $('quest').addEventListener('click', function () { au(); sfx('ui'); PANEL = null
 /* ---------- portada y creación ---------- */
 var CR = null, coverAnim = 0;
 function coverHTML(st) {
-  return '<div class="cband"><div>' + (ANIMA ? 'Edición Ánima · v' + ED.ver : 'Edición Nº 1 · Ánima') + '</div><div>Funciona sin internet</div></div><div class="cbody">' +
+  return '<div class="cband"><div>' + 'Nº 1 · El mundo de Ánima' + '</div><div>Funciona sin internet</div></div><div class="cbody port"><div class="cL">' +
     '<div class="srf">RPG de acción · Cómic & anime · Tycoon · Torneo de supervivencia</div>' +
-    '<h1 class="mega t1">' + ED.name.split(' ')[0] + '</h1><canvas id="coverCv" width="560" height="560"></canvas><div class="mega t2">del Poder</div>' + (ANIMA ? '<div class="mega t3">Ánima</div>' : '') +
+    '<h1 class="mega t1">' + ED.name.split(' ')[0] + '</h1><canvas id="coverCv" width="560" height="560"></canvas><div class="mega t2">del Poder</div></div><div class="cR">' +
     '<p class="kick" style="font-size:19px;color:#ff2fb3;margin:6px 0">¿Cuánto vale tu poder?</p>' +
-    '<div class="ctag">Entrena. Forja.<br>Sobrevive a la Noche.</div><div class="cbtns">' +
+    '<div class="ctag">Entrena. Forja. <br>Sobrevive a la Noche.</div><div class="cbtns">' +
     (st ? '<button class="btn red" id="cvCont">Continuar · ' + esc(st.name) + ' · ⚡' + C.fmt(C.poder(st)) + '</button>' : '') +
     '<button class="btn" id="cvNew">' + (st ? 'Nueva partida' : '¡Jugar!') + '</button><button class="btn pap" id="cvImp">Importar partida</button><a class="btn tea" id="cv3d" href="3d/index.html">Probar en 3D</a>' +
-    '<button class="btn blk" id="cvInst" hidden>Instalar app</button></div>' + idiomas() + '</div>' +
+    '<button class="btn blk" id="cvInst" hidden>Instalar app</button></div>' + idiomas() + '</div></div>' +
     '<div class="cfoot"><div class="mega">Revista de aventuras de Ánima</div><div class="adv">Para<b>7–25</b>años</div></div>';
 }
 function showCover(st) {
@@ -686,13 +688,13 @@ function showCover(st) {
 function drawCover() {
   var c = $('coverCv'); if (!c) { coverAnim = 0; return; } var g = c.getContext('2d'), L = CR ? lookOf(CR) : { skin: '#e0ac69', shirt: '#e0262f', pants: '#1b1b22', hair: '#1b1b22' }, el = CR ? C.EL[CR.el].c : '#39c8ff';
   g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height);
-  g.save(); g.translate(c.width / 2, c.height / 2); g.rotate(time * .12); g.lineWidth = 4; g.strokeStyle = INK; aroTejido(g, 262, 196, ANIMA ? '#6a2bd9' : '#e0262f', PAP, 18); g.restore();
-  g.save(); g.translate(c.width / 2, c.height / 2); g.rotate(-time * .16); g.lineWidth = 4; g.strokeStyle = INK; aroTejido(g, 190, 146, ANIMA ? '#2de0c2' : '#f0b429', ANIMA ? '#1b1238' : '#0f5c66', 16); g.beginPath(); g.arc(0, 0, 142, 0, TAU); g.fillStyle = ANIMA ? '#1f3a8a' : '#0f5c66'; g.fill(); g.stroke(); g.restore();
+  g.save(); g.translate(c.width / 2, c.height / 2); g.rotate(time * .12); g.lineWidth = 4; g.strokeStyle = INK; aroTejido(g, 262, 196, '#e0262f', PAP, 18); g.restore();
+  g.save(); g.translate(c.width / 2, c.height / 2); g.rotate(-time * .16); g.lineWidth = 4; g.strokeStyle = INK; aroTejido(g, 190, 146, '#f0b429', '#0f5c66', 16); g.beginPath(); g.arc(0, 0, 142, 0, TAU); g.fillStyle = '#0f5c66'; g.fill(); g.stroke(); g.restore();
   g.save(); g.translate(c.width / 2, c.height - 60); g.scale(6.2, 6.2); drawAvatar(g, 0, 0, L, { dir: 0, atk: Math.sin(time * 2) > .3 ? 1 : 0, el: el, aura: el }); g.restore();
 }
 function lookOf(o) { return { skin: C.LOOK.skin[o.skin], shirt: C.LOOK.shirt[o.shirt], pants: o.shirt === 7 ? '#33333d' : '#1b1b22', hair: C.LOOK.hair[o.hair] }; }
 function showCreate() {
-  CR = CR || { name: '', origin: 'discipulo', el: 'fuego', skin: 1, shirt: 0, hair: 0, dif: 1 };
+  CR = CR || { name: '', origin: 'discipulo', el: 'fuego', skin: 1, shirt: 0, hair: 0, dif: 1, guia: 1 };
   var c = $('cover'), sw = function (k, arr) { return '<div class="sw">' + arr.map(function (col, i) { return '<button style="background:' + col + '" class="' + (CR[k] === i ? 'on' : '') + '" data-k="' + k + '" data-i="' + i + '" aria-label="color"></button>'; }).join('') + '</div>'; };
   var h = '<div class="cband"><div>Crea tu personaje</div><div>Pág. 2</div></div><div class="cbody" style="text-align:left;align-items:stretch;max-width:640px">';
   h += '<canvas id="coverCv" width="560" height="560" style="width:min(48vw,200px);height:min(48vw,200px);margin:0 auto"></canvas>';
@@ -700,14 +702,15 @@ function showCreate() {
   h += '<div class="spaced gold" style="margin-top:14px">¿Dónde empieza tu historia?</div><div class="opts">' + Object.keys(C.ORIG).map(function (k) { var o = C.ORIG[k]; return '<button class="card' + (CR.origin === k ? ' on' : '') + '" data-o="' + k + '"><div class="nm">' + o.ic + ' ' + o.n + '</div><div class="ds">' + o.d + '</div><div class="ds gold">Empiezas en: ' + C.ZONES[o.z].n + '</div></button>'; }).join('') + '</div>';
   h += '<div class="spaced gold" style="margin-top:14px">Tu primer brazalete</div><div class="opts">' + C.ELK5.map(function (k) { var e = C.EL[k]; return '<button class="card' + (CR.el === k ? ' on' : '') + '" data-e="' + k + '"><div class="nm" style="color:' + e.c + '">' + e.ic + ' ' + e.n + '</div><div class="ds">' + e.sk + ': ' + e.d + afTxt(k) + '</div></button>'; }).join('') + '</div>';
   h += '<div class="spaced gold" style="margin-top:14px">Piel</div>' + sw('skin', C.LOOK.skin) + '<div class="spaced gold" style="margin-top:10px">Ropa</div>' + sw('shirt', C.LOOK.shirt) + '<div class="spaced gold" style="margin-top:10px">Cabello</div>' + sw('hair', C.LOOK.hair);
-  if (ANIMA) h += '<div class="spaced gold" style="margin-top:14px">Dificultad</div><div class="opts">' + DIFS.map(function (d, i) { return '<button class="card' + (CR.dif === i ? ' on' : '') + '" data-d="' + i + '"><div class="nm">' + ['🌱', '⚔', '🔥'][i] + ' ' + d.n + '</div><div class="ds">' + d.d + '</div></button>'; }).join('') + '</div>';
+  if (RU.canal !== 'tienda') h += '<div class="spaced gold" style="margin-top:14px">Modo de juego</div><div class="opts">' + [['🧭 ', 'Guiado', 'Las zonas se abren a medida que avanza la historia. Ideal para empezar.'], ['🗺️ ', 'Libre', 'Todas las zonas abiertas desde el primer minuto. Tú decides a dónde ir.']].map(function (m, i) { return '<button class="card' + (CR.guia === 1 - i ? ' on' : '') + '" data-g="' + (1 - i) + '"><div class="nm">' + m[0] + m[1] + '</div><div class="ds">' + m[2] + '</div></button>'; }).join('') + '</div>';
+  h += '<div class="spaced gold" style="margin-top:14px">Dificultad</div><div class="opts">' + DIFS.map(function (d, i) { return '<button class="card' + (CR.dif === i ? ' on' : '') + '" data-d="' + i + '"><div class="nm">' + ['🌱', '⚔', '🔥'][i] + ' ' + d.n + '</div><div class="ds">' + d.d + '</div></button>'; }).join('') + '</div>';
   h += '<div class="cbtns" style="margin:18px auto"><button class="btn red" id="crGo">¡Comenzar la historia!</button><button class="btn pap" id="crBack">Volver</button></div></div>';
   c.innerHTML = h; coverAnim = 1;
   $('crName').addEventListener('input', function () { CR.name = this.value; });
   c.onclick = function (e) {
     var b = e.target.closest('button'); if (!b) return; sfx('ui');
-    if (b.dataset.o) CR.origin = b.dataset.o; else if (b.dataset.d) CR.dif = +b.dataset.d; else if (b.dataset.e) CR.el = b.dataset.e; else if (b.dataset.k) CR[b.dataset.k] = +b.dataset.i;
-    else if (b.id === 'crGo') { var n = C.cleanName(CR.name); if (!n) { toast('Escribe un nombre (sin groserías)', 'bad'); return; } CR.name = n; c.onclick = null; var st = C.newState({ name: n, origin: CR.origin, el: CR.el, skin: CR.skin, shirt: CR.shirt, hair: CR.hair }); if (ANIMA) st.cfg.dif = CR.dif; startGame(st, true); return; }
+    if (b.dataset.o) CR.origin = b.dataset.o; else if (b.dataset.d) CR.dif = +b.dataset.d; else if (b.dataset.g) CR.guia = +b.dataset.g; else if (b.dataset.e) CR.el = b.dataset.e; else if (b.dataset.k) CR[b.dataset.k] = +b.dataset.i;
+    else if (b.id === 'crGo') { var n = C.cleanName(CR.name); if (!n) { toast('Escribe un nombre (sin groserías)', 'bad'); return; } CR.name = n; c.onclick = null; var st = C.newState({ name: n, origin: CR.origin, el: CR.el, skin: CR.skin, shirt: CR.shirt, hair: CR.hair }); st.cfg.dif = CR.dif; st.cfg.guia = CR.guia; startGame(st, true); return; }
     else if (b.id === 'crBack') { c.onclick = null; boot2(); return; }
     else return;
     var sc = c.scrollTop; showCreate(); c.scrollTop = sc;
@@ -745,7 +748,7 @@ function idiomaAuto() {
 }
 function ponIdioma(k) { try { localStorage.setItem('bdp_lang', k); } catch (e) { } }
 document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('.langs a'); if (a) ponIdioma(a.getAttribute('hreflang')); }, true);
-function boot2() { if (idiomaAuto()) return; var raw = null; try { raw = localStorage.getItem(SKEY); } catch (e) { } var st = raw ? C.deserialize(raw) : null; med(st); showCover(st); }
+function boot2() { if (idiomaAuto()) return; var raw = null; try { raw = localStorage.getItem(SKEY); } catch (e) { } var st = raw ? C.deserialize(raw) : null; med(st); showCover(st); try { if (localStorage.getItem('bdp.unida') === 'aviso') { localStorage.setItem('bdp.unida', '1'); toast('Tu partida de Ánima ya está aquí. Ahora es un solo juego.', 'gold'); } } catch (e) { } }
 
 /* ---------- bucle principal ---------- */
 var RSCALE = 1, TSCALE = 1, hudT = 0, scT = 0, saveT = 0, fpsE = 60, slowT = 0;
@@ -786,7 +789,7 @@ var SESS = { t: 0, p0: 0, o0: 0, k0: 0, nextBreak: 45 * 60 };
 function sessStart() { SESS.t = 0; SESS.p0 = C.poder(S); SESS.o0 = S.cnt.oroTot; SESS.k0 = S.cnt.kills; SESS.nextBreak = 45 * 60; }
 function sessHTML() { var m = Math.floor(SESS.t / 60); return '<div class="film">Esta sesión: <b>' + m + ' min</b> · ⚡ +' + C.fmt(Math.max(0, C.poder(S) - SESS.p0)) + ' poder · ● +' + C.fmt(Math.max(0, S.cnt.oroTot - SESS.o0)) + ' oro · ⚔ ' + C.fmt(Math.max(0, S.cnt.kills - SESS.k0)) + ' enemigos</div>'; }
 function sessTick(dt) {
-  if (!ANIMA || !S || mode === 'off' || document.hidden) return; SESS.t += dt;
+  if (!S || mode === 'off' || document.hidden) return; SESS.t += dt;
   if (SESS.t >= SESS.nextBreak && mode === 'world' && !paused && !DLG.q && !MG.on) { SESS.nextBreak = SESS.t + 45 * 60; openPanel('pausa', { min: Math.round(SESS.t / 60) }); }
 }
 window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); installEv = e; var b = $('cvInst'); if (b) b.hidden = false; });

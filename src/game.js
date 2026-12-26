@@ -646,7 +646,7 @@ function loadZone(id, from) {
   var prev = MAP && MAP.id;
   if (prev === 'bosque' && from !== 'respawn') bankForest();
   if (id === 'bosque') delete MAPS.bosque;
-  MAP = getMap(id); if (id === 'forja') refreshForja();
+  MAP = getMap(id); resize(); if (id === 'forja') refreshForja();
   mode = 'world'; S.zone = id; ents = []; fx = []; $('tbar').hidden = true; document.body.classList.remove('tour');
   if (!P) P = mkPlayer(); P.dead = 0; refreshCombat();
   var a = (from && MAP.arrive[from]) || (prev && MAP.arrive[prev]) || null;
@@ -675,11 +675,11 @@ function interact() { if (curInter && !P.dead && mode === 'world') { sfx('ui'); 
 
 /* ---------- objetivo (flecha guía) ---------- */
 var ZG = { plaza: ['coliseo', 'tierras', 'dojo', 'forja', 'villa'], dojo: ['plaza'], forja: ['plaza', 'huertos'], tierras: ['plaza', 'bosque'], coliseo: ['plaza'], huertos: ['forja'], bosque: ['tierras'], villa: ['plaza'] };
-/* ---------- edición Ánima: dificultad y zonas guiadas por la historia (en la Original todo queda como siempre) ---------- */
+/* ---------- dificultad y modo guiado (cfg.guia: las zonas se abren con la historia) ---------- */
 var DIFS = [{ n: 'Relajado', d: 'Recibes menos daño y golpeas más fuerte. Ideal para disfrutar la historia.', i: .6, o: 1.25 }, { n: 'Normal', d: 'La experiencia pensada para todos.', i: 1, o: 1 }, { n: 'Desafío', d: 'Los enemigos pegan más y resisten. Para expertos.', i: 1.35, o: .9 }];
-function difM() { return ED.id === 'anima' && S ? DIFS[S.cfg.dif] || DIFS[1] : DIFS[1]; }
+function difM() { return S ? DIFS[S.cfg.dif] || DIFS[1] : DIFS[1]; }
 var ZREQ = { tierras: 3, huertos: 5, coliseo: 7, bosque: 7, villa: 8 }; /* índice de la misión de historia que abre cada zona */
-function zoneOpen(z) { if (ED.id !== 'anima' || !S || S.tod || !(z in ZREQ)) return true; return S.story.i >= ZREQ[z] || C.ORIG[S.origin].z === z || S.zone === z; }
+function zoneOpen(z) { if (!S || !S.cfg.guia || S.tod || !(z in ZREQ)) return true; return S.story.i >= ZREQ[z] || C.ORIG[S.origin].z === z || S.zone === z; }
 var lockMsgT = -9;
 function zoneLockedMsg(z) { if (time - lockMsgT < 2.5) return; lockMsgT = time; toast('🔒 ' + C.ZONES[z].n + ' se abre con la misión «' + C.STORY[ZREQ[z]].t + '»', 'bad'); sfx('ui'); }
 function hop(a, z) { /* siguiente zona en el camino más corto de a → z */

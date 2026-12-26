@@ -1,7 +1,7 @@
-// Bot de QA: juega el HTML real en Chromium (Playwright), recorre todo y caza errores. Uso: node tools/bot.js [partidas=3] [original|anima]
+// Bot de QA: juega el HTML real en Chromium (Playwright), recorre todo y caza errores. Uso: node tools/bot.js [partidas=3] [idioma]
 'use strict';
 const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path');
-const RUNS = +process.argv[2] || 3, EDN = process.argv[3] || 'original', LANG = process.argv[4] || '', BASEP = (EDN === 'anima' ? '/anima/' : '/') + (LANG ? LANG + '/' : ''), DIST = path.join(__dirname, '../dist'), SHOTS = process.env.SHOTS || '';
+const RUNS = +process.argv[2] || 3, LANG = process.argv.slice(3).filter(x => x !== 'original')[0] || '', BASEP = '/' + (LANG ? LANG + '/' : ''), DIST = path.join(__dirname, '../dist'), SHOTS = process.env.SHOTS || '';
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.json': 'application/json' };
 const srv = http.createServer((q, r) => {
   let f = path.join(DIST, decodeURIComponent(q.url.split('?')[0])); if (f.endsWith(path.sep) || f.endsWith('/')) f += 'index.html';
@@ -175,23 +175,23 @@ async function run(b, i, port) {
     console.log((okSec ? '✔' : '✖') + ' partida manipulada neutralizada (sin scripts, sin prototipos, nombres saneados)'); if (!okSec) problems.push('partida hostil: ' + JSON.stringify({ alerted, bad, perr }));
     await sc.close();
   }
-  if (EDN === 'anima') {
+  {
     const ac = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }), ap = await ac.newPage(), aerr = [];
     ap.on('pageerror', e => aerr.push(e.message));
     await ap.goto('http://localhost:' + port + BASEP + '?qa=1'); await sleep(500);
-    await ap.click('#cvNew'); await ap.fill('#crName', 'Anima'); await ap.click('[data-d="0"]'); await ap.click('#crGo'); await sleep(500);
+    await ap.click('#cvNew'); await ap.fill('#crName', 'Guiada'); await ap.click('[data-d="0"]'); await ap.click('#crGo'); await sleep(500);
     const r = await ap.evaluate(async () => {
       const o = {}; while (__bdp.dlg) __bdp.dlgNext();
-      o.ed = document.body.classList.contains('ed-anima'); o.dif = __bdp.S.cfg.dif; o.lock = !__bdp.zoneOpen('coliseo') && __bdp.zoneOpen('plaza');
-      __bdp.S.story.i = 7; o.unlock = __bdp.zoneOpen('coliseo');
+      o.guia = __bdp.S.cfg.guia; o.dif = __bdp.S.cfg.dif; o.lock = !__bdp.zoneOpen('coliseo') && __bdp.zoneOpen('plaza');
+      __bdp.S.story.i = 7; o.unlock = __bdp.zoneOpen('coliseo'); __bdp.S.story.i = 0; __bdp.S.cfg.guia = 0; o.libre = __bdp.zoneOpen('coliseo'); __bdp.S.cfg.guia = 1;
       __bdp.S.story.i = 10; __bdp.S.story.seen = 'b1'; __bdp.storyCheck(true); await new Promise(r => setTimeout(r, 200)); o.acto = !!document.querySelector('#ov .vins');
       __bdp.act('actoOk'); await new Promise(r => setTimeout(r, 200));
       __bdp.close(); while (__bdp.dlg) __bdp.dlgNext(); __bdp.sess.nextBreak = 0; await new Promise(r => setTimeout(r, 400)); o.pausa = /PAUSA SALUDABLE|HEALTHY BREAK|PAUSA SAUDÁVEL/.test(document.getElementById('ov').textContent);
-      __bdp.act('pausaOk'); __bdp.panel('menu', 'cfg'); o.cfg = /Dificultad|Difficulty|Dificuldade/.test(document.getElementById('ov').textContent) && /Ánima/.test(document.getElementById('ov').textContent); o.med = /BDP-anima-.* · (pasos|steps|passos) 0\.0/.test(document.getElementById('ov').textContent); __bdp.close();
+      __bdp.act('pausaOk'); __bdp.panel('menu', 'cfg'); o.cfg = /Dificultad|Difficulty|Dificuldade/.test(document.getElementById('ov').textContent); o.med = /BDP-original-.* · (pasos|steps|passos) 0\.0/.test(document.getElementById('ov').textContent); __bdp.close();
       return o;
     });
-    const okA = r.ed && r.dif === 0 && r.lock && r.unlock && r.acto && r.pausa && r.cfg && r.med && !aerr.length;
-    console.log((okA ? '✔' : '✖') + ' Ánima: identidad, dificultad, zonas guiadas, viñetas, pausa saludable, medición local ' + JSON.stringify(r)); if (!okA) problems.push('ánima: ' + JSON.stringify(r) + ' ' + aerr.join(' | '));
+    const okA = r.guia === 1 && r.libre && r.dif === 0 && r.lock && r.unlock && r.acto && r.pausa && r.cfg && r.med && !aerr.length;
+    console.log((okA ? '✔' : '✖') + ' modo guiado y libre, dificultad, zonas guiadas, viñetas, pausa saludable, medición local ' + JSON.stringify(r)); if (!okA) problems.push('modo guiado: ' + JSON.stringify(r) + ' ' + aerr.join(' | '));
     await ac.close();
   }
   // celular modesto: CPU 4× más lenta, calidad baja
@@ -208,6 +208,6 @@ async function run(b, i, port) {
   console.log('ℹ rendimiento con CPU 4× más lenta (fps): ' + JSON.stringify(perf));
   if (Math.min(...Object.values(perf)) < 24) problems.push('rendimiento bajo en celular modesto: ' + JSON.stringify(perf));
   await b.close(); srv.close();
-  console.log(problems.length ? 'BOT (' + EDN + '): ' + problems.length + ' problema(s)' : 'BOT OK (' + EDN + ') · ' + RUNS + ' partidas jugadas sin errores');
+  console.log(problems.length ? 'BOT: ' + problems.length + ' problema(s)' : 'BOT OK · ' + RUNS + ' partidas jugadas sin errores');
   process.exit(problems.length ? 1 : 0);
 })();

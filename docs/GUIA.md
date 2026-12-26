@@ -96,15 +96,15 @@ src/core.js     Reglas puras (sin DOM): datos, fórmulas, estado, guardado, hist
 src/game.js     Motor: mapas por zona, suelo pre-renderizado, dibujo cómic, entidades, IA, combate, la Noche, duelos.
 src/ui.js       Interfaz: portada, creación, HUD, diálogos, paneles, minijuegos, guardado/exportar, entrada táctil/teclado, bucle.
 src/style.css   Estilo base. src/oficio.css (rótulo, zócalos y papel cortado) va encima en 2D y 3D.
-src/shell.html  Esqueleto HTML con metadatos PWA/Open Graph y CSP ({{CSP}}, {{NAME}}… los rellena build.js por edición).
-pwa/            sw.js (plantilla: caché "bdp-<edición>-v{versión}"), íconos y compartir.png de la Original (el manifest lo genera build.js).
-pwa-anima/      Íconos e imagen para compartir de Ánima (tools/assets.js los dibuja para las dos ediciones).
-tools/editions.js Definición de las 2 ediciones (nombre, appId, colores, caché, sufijo de guardado, versión).
-tools/build.js  Construye dist/ (Original) y dist/anima/ (Ánima): un solo HTML offline cada una + CSP con hashes SHA-256 + manifest + sw + _headers.
-tools/check.js  Verificador estático (acorn) de ambas ediciones: sintaxis, identificadores sin declarar, CSP con el hash de cada script, sin manejadores en línea.
+src/shell.html  Esqueleto HTML con metadatos PWA/Open Graph y CSP ({{CSP}}, {{NAME}}… los rellena build.js).
+pwa/            sw.js (plantilla: caché "bdp-original-v{versión}"), íconos y compartir.png (el manifest lo genera build.js).
+src/pantallas.css, src/3d/pantallas3d.css  Reglas para vertical, horizontal, plegables, tabletas y monitores. Se revisan con tools/pantallas.js.
+tools/editions.js Identidad del juego (nombre, appId, caché). «original» es el nombre interno atado a la firma de Android: no se cambia.
+tools/build.js  Construye dist/: un solo HTML offline + CSP con hashes SHA-256 + manifest + sw + _headers. dist/anima/ solo redirige al juego único.
+tools/check.js  Verificador estático (acorn): sintaxis, identificadores sin declarar, CSP con el hash de cada script, sin manejadores en línea.
 tools/sim.js    Pruebas unitarias + 120 partidas simuladas con invariantes y métricas de balance.
 src/mundo3d.js  Mundo 3D único (zonas, piezas, estaciones): lo dibuja la vista 3D y se traduce a Roblox (Mundo.luau).
-src/3d/         Vista 3D (beta): shell.html + juego3d.js (motor WebGL 1 propio, mismo core.js, misma partida) → dist/3d/ y dist/anima/3d/.
+src/3d/         Vista 3D (beta): shell.html + juego3d.js (motor WebGL 1 propio, mismo core.js, misma partida) → dist/3d/.
 tools/bot3d.js  Bot QA de la vista 3D: camina, entrena, gana oro, construye, pelea, guarda y comprueba que el 2D abre la misma partida.
 tools/bot.js    Bot QA en Chromium: juega el HTML real (todas las zonas, paneles, minijuegos, torneo, guardar/cargar, exportar, modo sin conexión).
 tools/assets.js Genera íconos y compartir.png con el propio motor de dibujo.
@@ -113,7 +113,7 @@ tools/luacheck.js Revisión estática de los .luau (bloques, paréntesis, JS col
 tools/verify.js Verifica el sitio publicado (carga, service worker, sin conexión, instalabilidad en Chrome, metas y archivos PWA). Uso: node tools/verify.js [url].
 tools/mercado.js Simulación Monte Carlo de mercado (3 escenarios × 24 meses). tools/biblia.js genera docs/BIBLIA.md/.pdf desde core.js.
 tools/evidencia.js Huellas SHA-256 para derechos de autor (docs/EVIDENCIA.md). tools/firmar.sh firma APK/AAB con apksigner/jarsigner.
-.github/workflows/paquetes.yml  Android, Windows, macOS y Linux de las 2 ediciones en una sola Release; firma Android si hay secretos.
+.github/workflows/paquetes.yml  Android, Windows, macOS y Linux en una sola Release; firma Android si hay secretos.
 tools/negocio.js Precios, cuentas de anuncios, donación y enlaces de tiendas. Es lo único que cambia el autor.
 src/ruta.js      La Ruta: 100 niveles, anuncios, tienda, decisiones, novela y armario. src/coop.js: juego en compañía (WebRTC con código).
 src/oficial.html Página oficial (build.js la escribe en dist/oficial/ en 7 idiomas).
@@ -124,12 +124,12 @@ tools/historia.js · ganancias.js · productos.js  Documentos generados: histori
 .github/workflows/pruebas.yml · codeql.yml · dependabot.yml  CI de pruebas, análisis de seguridad y actualizaciones. Acciones fijadas por SHA.
 ```
 - game.js y ui.js se concatenan dentro de un mismo IIFE (comparten variables) que recibe `ED` (la edición). `window.__bdp` (ganchos de prueba) **solo existe con `?qa=1`**.
-- **Ediciones:** las diferencias de Ánima se activan con `ED.id === 'anima'`: `difM()` (dificultad), `zoneOpen()`/`ZREQ` (zonas por historia) en game.js; `ACTOS`/`actoCheck` (viñetas), `SESS`/`sessTick` (pausa saludable), `fromOrig` en ui.js. Ver `docs/SEGUNDA-VERSION.md`.
+- **Un solo juego (desde 1.2.0):** `cfg.dif` es la dificultad (`difM()`) y `cfg.guia` el modo guiado (`zoneOpen()`/`ZREQ` en 2D, `zonaAbierta()` en 3D). La partida de la antigua edición Ánima (`…-anima`) se hereda sola en `src/ruta.js` (`VIEJA`) y nunca se borra.
 - **Seguridad:** todo dato externo pasa por `migrate()` (core.js: `scrub`, `has`, listas blancas, `cleanDaily`, `titleOk`); textos de estado con `esc()` o `textContent`; CSP sin `unsafe-inline` para scripts. Ver `SECURITY.md`.
 - Guardado: `localStorage['bdp.save.v1']` (Ánima: `bdp.save.v1-anima`) cada 10 s, al ocultar la app y al salir. `migrate()` repara/actualiza partidas viejas o importadas.
 - Rendimiento: suelo pre-renderizado por zona, dibujo solo de lo visible, DPR máx 2 (1 en calidad baja), oscuridad a media resolución (0.35 en baja). Calidad baja automática en equipos con ≤3 GB de RAM o ≤4 núcleos, y un *gobernador* que la baja si el juego va a <38 fps durante 6 s.
 - Interfaz nueva v0.2: minimapa (toca para agrandar), consejos de Pip (`tip(id, texto)`, se muestran una sola vez y se guardan en `S.tips`), orbes que vuelan hacia ti al derrotar enemigos.
-- Service worker: la página va “red primero” y solo se guarda si es la portada; el resto “caché primero” solo para los archivos de su lista. Cada edición tiene su caché y la Original ignora `/anima/`. Borra las cachés viejas `brazaletes-del-poder-*`.
+- Service worker: la página va “red primero” y solo se guarda si es la portada; el resto “caché primero” solo para los archivos de su lista. El juego ignora `/anima/`, cuyo service worker borra su caché y se retira. Borra las cachés viejas `brazaletes-del-poder-*`.
 - Ganchos de prueba: `__bdp.ts = n` acelera el juego n veces; `__bdp.loadDuelTest(poder)` abre un duelo aislado.
 
 ## 8. Cómo trabajar
@@ -138,9 +138,9 @@ npm install                # solo herramientas (acorn); Playwright ya viene en e
 node tools/build.js        # construir dist/
 node tools/check.js        # verificación estática
 node tools/sim.js 120 480  # 120 partidas × 8 h de juego simulado
-node tools/bot.js 3 original   # 3 partidas reales en Chromium + sin conexión + seguridad + celular modesto
-node tools/bot.js 3 anima      # ídem para Ánima + dificultad, zonas guiadas, viñetas y pausa
-node tools/bot3d.js original   # vista 3D (19 comprobaciones)  ·  node tools/bot3d.js anima (20, con zonas guiadas)
+node tools/bot.js 3            # 3 partidas reales en Chromium + sin conexión + seguridad + celular modesto
+node tools/pantallas.js        # 20 tamaños de pantalla, vertical, horizontal y girando: nada se sale ni se tapa
+node tools/bot3d.js            # vista 3D, con y sin modo guiado
 sh tools/roblox-test.sh        # paridad Luau = JS
 node tools/assets.js   # (si cambia el arte) íconos → luego build otra vez
 ```
@@ -173,7 +173,7 @@ node tools/assets.js   # (si cambia el arte) íconos → luego build otra vez
 | Terror y supervivencia como géneros | ✅ la Noche + Bosque de la Niebla |
 | Historia seria que madura; villano central | ✅ 4 actos, 2 finales, Códice, 10 secundarias; Vant |
 | Mapa extenso por zonas según el origen | ✅ 8 zonas, 3 orígenes |
-| HTML sin internet, PWA, exportar partida, APK, bot de pruebas, bitácora, guía | ✅ (+ APK/AAB release firmados, segunda edición Ánima, Biblia, seguridad) |
+| HTML sin internet, PWA, exportar partida, APK, bot de pruebas, bitácora, guía | ✅ (+ APK/AAB release firmados, Biblia, seguridad) |
 | Versión Roblox | ⏳ reglas portadas y verificadas (Luau = JS); falta construir en Studio mapas 3D, combate e interfaz |
 
 ## 10. Pendiente / ideas

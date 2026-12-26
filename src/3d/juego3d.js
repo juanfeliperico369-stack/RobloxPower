@@ -1,10 +1,10 @@
 /* BRAZALETES DEL PODER · VISTA 3D (beta)
    Motor 3D propio en WebGL 1 (sin librerías): sombreado de cómic + contorno de tinta. Los modelos, materiales y sombras están en malla3d.js.
    Reglas: las MISMAS de src/core.js (BDP). Mundo: src/mundo3d.js (MUNDO3D), que también se traduce a Roblox.
-   Partida: la misma de la edición (localStorage SAVE_KEY + sufijo), leída y escrita solo con BDP.deserialize/serialize. */
+   Partida: la misma del 2D (localStorage SAVE_KEY), leída y escrita solo con BDP.deserialize/serialize. */
 var C = window.BDP, W = window.MUNDO3D, $ = function (id) { return document.getElementById(id); };
 var QA = /[?&]qa=1(&|$)/.test(location.search);
-var SKEY = C.SAVE_KEY + (ED.save || ''), S = null, VISITA = false;
+var SKEY = C.SAVE_KEY, S = null, VISITA = false;
 var cv = $('cv'), gl = null;
 try { gl = cv.getContext('webgl', { antialias: true, alpha: false, stencil: true, preserveDrawingBuffer: QA }) || cv.getContext('experimental-webgl'); } catch (e) { gl = null; }
 function hexRGB(h) { var n = parseInt(h.slice(1), 16); return [(n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255]; }
@@ -42,7 +42,7 @@ function load() {
     : 'Hola, <b>' + esc(S.name) + '</b>. Es tu misma partida (⚡ ' + C.fmt(C.poder(S)) + '): lo que ganes aquí también vale en el 2D.';
   if (S.cfg && S.cfg.calm) document.body.classList.add('calm');
 }
-var MKEY = 'bdp.med' + (ED.save || '');
+var MKEY = 'bdp.med';
 function med(s) { try { var m = null; try { m = JSON.parse(localStorage.getItem(MKEY)); } catch (e) { } localStorage.setItem(MKEY, JSON.stringify(C.medNote(m, s, Date.now(), '3d'))); } catch (e) { } }
 function save() { if (VISITA || !S) return; med(S); S.last = Date.now(); S.hp = Math.round(PL.hp); try { localStorage.setItem(SKEY, C.serialize(S)); } catch (e) { } }
 
@@ -142,7 +142,7 @@ function bolsa(dt) {
   enBosque = dentro;
 }
 function soltarBolsa(why) { if (!BAG.n) return; toast(why + ': se te cayó la bolsa (● ' + C.fmt(BAG.o) + ')', true); BAG = { o: 0, ch: 0, gem: 0, n: 0 }; }
-var DIF = ED.id === 'anima' ? [0.7, 1, 1.3] : [1, 1, 1];
+var DIF = [0.7, 1, 1.3];
 function golpeRival(f, st) { var dm = f.dmg * (1 - st.def) * (DIF[S.cfg ? S.cfg.dif | 0 : 1] || 1) * (f.el ? C.afin(f.el, C.eqB(S).el) : 1); PL.hp -= dm; float('-' + Math.round(dm), PL.x, 2.4, PL.z, 'r'); }
 function foes(dt) {
   var st = stats();
@@ -653,9 +653,9 @@ function mascota(dt) {
 }
 
 /* ---------------- simulación ---------------- */
-/* Ánima: las zonas se abren con la historia (igual que zoneOpen() del 2D) */
+/* Modo guiado: las zonas se abren con la historia (igual que zoneOpen() del 2D) */
 var ZREQ = { tierras: 3, huertos: 5, coliseo: 7, bosque: 7, villa: 8 }, lockT = 0;
-function zonaAbierta(z) { if (ED.id !== 'anima' || !(z in ZREQ)) return true; return S.story.i >= ZREQ[z] || C.ORIG[S.origin].z === z || S.zone === z; }
+function zonaAbierta(z) { if (!S.cfg.guia || S.tod || !(z in ZREQ)) return true; return S.story.i >= ZREQ[z] || C.ORIG[S.origin].z === z || S.zone === z; }
 function cerrojo(px, pz) {
   for (var i = 0; i < W.ZONAS.length; i++) { var Z = W.ZONAS[i]; if (zonaAbierta(Z.id)) continue;
     if (Math.hypot(PL.x - Z.x, PL.z - Z.z) < Z.r + 1) { PL.x = px; PL.z = pz; if (time - lockT > 2.5) { lockT = time; toast('🔒 ' + C.ZONES[Z.id].n + ' se abre con la misión «' + C.STORY[ZREQ[Z.id]].t + '»', true); } return; } }

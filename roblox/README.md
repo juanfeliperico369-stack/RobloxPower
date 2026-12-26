@@ -18,7 +18,12 @@ roblox/
   src/client/Cliente.client.luau  interfaz completa y vista superior (V)
 ```
 
-## Conectar con Roblox Studio (en tu PC)
+## Lo más fácil: abrir el archivo
+1. Descarga `brazaletes-del-poder-para-roblox.rbxl` de [la última versión](https://github.com/juanfeliperico369-stack/RobloxPower/releases/latest) (o ármalo con `sh tools/roblox-archivo.sh`).
+2. Ábrelo en **Roblox Studio** con doble clic y dale **Play**.
+3. Cuando esté a tu gusto: *File → Publish to Roblox*.
+
+## Conectar con Roblox Studio para editar el código (en tu PC)
 1. Instala **Roblox Studio**.
 2. Instala **Rojo**: descarga `rojo` desde https://rojo.space (o con Aftman/Rokit) y el **plugin de Rojo** en Studio (Plugins → Manage Plugins, o desde la página de Rojo).
 3. Clona este repositorio y en una terminal: `cd roblox` → `rojo serve`.

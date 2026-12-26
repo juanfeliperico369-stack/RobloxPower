@@ -1,6 +1,15 @@
 /* BRAZALETES DEL PODER · ruta.js — lo que comparten el juego 2D y la vista 3D:
    la Ruta de 100 niveles, tienda, «todo desbloqueado», anuncios por nivel, decisiones, tu novela y la partida en compañía.
    Se pega dentro del cierre de cada vista. La vista entrega un adaptador con RU.usar({...}); aquí no se dibuja el mundo. */
+/* La antigua edición Ánima guardaba aparte (sufijo -anima). Ahora es un solo juego: la primera vez, si no hay otra partida, se sigue con aquella en modo guiado.
+   La copia vieja nunca se borra; si había dos partidas, Ajustes ofrece traerla. */
+var VIEJA = { k: window.BDP.SAVE_KEY + '-anima',
+  lee: function () { var s = null; try { var r = localStorage.getItem(VIEJA.k); s = r ? window.BDP.deserialize(r) : null; } catch (e) { } if (s) s.cfg.guia = 1; return s; } };
+(function () { try {
+  var C = window.BDP; if (localStorage.getItem('bdp.unida')) return; var s = localStorage.getItem(C.SAVE_KEY) ? null : VIEJA.lee();
+  if (s) localStorage.setItem(C.SAVE_KEY, C.serialize(s));
+  localStorage.setItem('bdp.unida', s ? 'aviso' : '1');
+} catch (e) { } })();
 var RU = (function () {
   var C = window.BDP, H = null, S = null;
   var CANAL = ED.canal || 'web', N = ED.neg || {}, PAGO = CANAL === 'tienda', APP = CANAL === 'android' || CANAL === 'ios';

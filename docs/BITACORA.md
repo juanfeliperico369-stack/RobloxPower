@@ -2,6 +2,15 @@
 
 Formato: una entrada por sesión, la más reciente arriba. Máximo ~10 líneas: qué cambió, qué se probó, qué falta.
 
+## 2026-12-25 (f) · v1.2.0 · un solo juego en toda pantalla
+- **Decisión del autor:** un solo juego. Solo se separan la versión para dispositivos (web, Android, Windows, Mac, Linux) y la de Roblox.
+- **Lo que se conserva de Ánima:** dificultad, zonas guiadas por la historia (ahora «Modo guiado», que se puede apagar), viñetas y pausas saludables. Se retiran su nombre, su app, su paleta morada y sus íconos.
+- **Partidas:** la de Ánima se hereda sola si no hay otra; si hay dos, Ajustes ofrece traerla. La copia vieja no se borra. `/anima/` redirige, por idioma y también el 3D.
+- **Pantallas:** el primer repaso encontró 149 choques en 20 tamaños; quedan 0. Portada en dos columnas en horizontal, fichas en su propia fila en vertical, acción junto a los golpes, y letreros a escala en monitores grandes. Prueba nueva: `tools/pantallas.js`.
+- **Fallo corregido:** «Borrar partida» no borraba, porque el guardado de cierre volvía a escribirla.
+- **Versión para Roblox en un archivo:** `brazaletes-del-poder-para-roblox.rbxl`, que se abre con doble clic en Studio. Falta abrirlo en un Studio real.
+- En 3D, «todo desbloqueado» también abre las zonas del modo guiado.
+
 ## 2026-12-25 (e) · v1.1.1 + Ánima 2.1.1 · vértices compartidos en el 3D
 - El autor propuso diez repositorios (JoltPhysics, Terrain3D, Effekseer, godot_voxel, recastnavigation, material-maker, ozz-animation, meshoptimizer, FastNoise2 y The-Forge). No se copió nada: son para motores nativos o Godot, y este juego va en un solo HTML sin librerías.
 - De meshoptimizer se tomó la idea, con código propio (`malla` en `malla3d.js`): cada vértice repetido se guarda una sola vez. De 469.716 a 172.119 vértices al empezar, y entre 8 y 27 % más fps en la misma máquina sin tarjeta gráfica.

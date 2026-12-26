@@ -1,8 +1,8 @@
 // Bot de QA de la vista 3D (beta): la juega en Chromium con una partida real y comprueba que el 2D la sigue abriendo igual.
-// Uso: node tools/bot3d.js [original|anima]   (SHOTS=carpeta para guardar capturas)
+// Uso: node tools/bot3d.js [idioma]   (SHOTS=carpeta para guardar capturas)
 'use strict';
 const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path');
-const EDN = process.argv[2] || 'original', LANG = process.argv[3] || '', BASEP = (EDN === 'anima' ? '/anima/' : '/') + (LANG ? LANG + '/' : ''), DIST = path.join(__dirname, '../dist'), SHOTS = process.env.SHOTS || '';
+const LANG = process.argv.slice(2).filter(x => x !== 'original')[0] || '', BASEP = '/' + (LANG ? LANG + '/' : ''), DIST = path.join(__dirname, '../dist'), SHOTS = process.env.SHOTS || '';
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
 const srv = http.createServer((q, r) => {
   let f = path.join(DIST, decodeURIComponent(q.url.split('?')[0])); if (!f.startsWith(DIST)) { r.writeHead(403); r.end(); return; } if (f.endsWith('/')) f += 'index.html';
@@ -22,13 +22,13 @@ const until = async (p, f, ms) => { const t0 = Date.now(); while (Date.now() - t
   await p.goto(U + '3d/?qa=1'); await sleep(400);
   check(await E(() => __bdp3d.visita), 'sin partida entra en modo visita');
   await E(() => __bdp3d.start()); await sleep(300); await E(() => __bdp3d.save());
-  check(await E(() => localStorage.getItem(__bdp3d.C.SAVE_KEY + (location.pathname.includes('/anima/') ? '-anima' : '')) === null), 'el modo visita no escribe partida');
+  check(await E(() => localStorage.getItem(__bdp3d.C.SAVE_KEY) === null), 'el modo visita no escribe partida');
   // 2) partida real creada con el núcleo y abierta en 3D
-  await E(() => { const C = __bdp3d.C, s = C.newState({ name: 'Bot3D', origin: 'discipulo', el: 'rayo', now: Date.now() }); s.oro = 5000; localStorage.setItem(C.SAVE_KEY + (location.pathname.includes('/anima/') ? '-anima' : ''), C.serialize(s)); });
+  await E(() => { const C = __bdp3d.C, s = C.newState({ name: 'Bot3D', origin: 'discipulo', el: 'rayo', now: Date.now() }); s.oro = 5000; localStorage.setItem(C.SAVE_KEY, C.serialize(s)); });
   await p.reload(); await sleep(400);
   check(!(await E(() => __bdp3d.visita)), 'con partida abre la misma partida');
   await E(() => { __bdp3d.quiet = true; __bdp3d.start(); const S = __bdp3d.S; S.niv.v = 100; __bdp3d.C.DECK.forEach(k => { S.dec[k] = 0; }); [2, 3, 4, 5, 6].forEach(n => { S.tips['acto' + n] = 1; }); }); await sleep(400);
-  if (SHOTS) await p.screenshot({ path: path.join(SHOTS, '3d-dojo-' + EDN + '.png') });
+  if (SHOTS) await p.screenshot({ path: path.join(SHOTS, '3d-dojo.png') });
   const px = await E(() => { const c = document.getElementById('cv'), g = c.getContext('webgl'), w = c.width, h = c.height, a = new Uint8Array(4 * 64), s = new Set(); for (let i = 0; i < 64; i++) { g.readPixels((i * 37) % w, (i * 53) % h, 1, 1, g.RGBA, g.UNSIGNED_BYTE, a.subarray(i * 4, i * 4 + 4)); s.add(a.slice(i * 4, i * 4 + 3).join(',')); } return s.size; });
   check(px > 4, 'el mundo se dibuja (' + px + ' colores muestreados)');
   check(await E(() => __bdp3d.draws > 20), 'llamadas de dibujo > 20');
@@ -50,13 +50,13 @@ const until = async (p, f, ms) => { const t0 = Date.now(); while (Date.now() - t
   const o0 = await E(() => __bdp3d.S.cnt.oroTot); await p.click('#bAct'); await sleep(100);
   check(await E(o0 => __bdp3d.S.cnt.oroTot > o0, o0), 'la mesa da oro');
   await p.click('#bBuy'); await sleep(200); check(await E(() => __bdp3d.S.tyc.pan > 0), 'compra el primer edificio');
-  if (SHOTS) { await E(() => { __bdp3d.CAM.tz = 0.1; }); await sleep(600); await p.screenshot({ path: path.join(SHOTS, '3d-forja-' + EDN + '.png') }); }
+  if (SHOTS) { await E(() => { __bdp3d.CAM.tz = 0.1; }); await sleep(600); await p.screenshot({ path: path.join(SHOTS, '3d-forja.png') }); }
   // tierras rotas: pelear con Ecos
   await E(() => { __bdp3d.S.stats.fue += 400; __bdp3d.tp(0, 36); }); const k0 = await E(() => __bdp3d.S.cnt.kills);
   check(await until(p, () => __bdp3d.foes.some(f => f.hp > 0), 8000), 'aparecen Ecos');
   for (let i = 0; i < 80 && !(await E(k0 => __bdp3d.S.cnt.kills > k0, k0)); i++) { await E(() => { const f = __bdp3d.foes.find(q => q.hp > 0 && q.t === 'eco'); if (f) __bdp3d.tp(f.x + 1, f.z); }); await p.click('#bHit'); await sleep(120); }
   check(await E(k0 => __bdp3d.S.cnt.kills > k0, k0), 'derrota un Eco con killReward');
-  if (SHOTS) { await E(() => { __bdp3d.CAM.tz = 0.9; }); await sleep(600); await p.screenshot({ path: path.join(SHOTS, '3d-tierras-' + EDN + '.png') }); }
+  if (SHOTS) { await E(() => { __bdp3d.CAM.tz = 0.9; }); await sleep(600); await p.screenshot({ path: path.join(SHOTS, '3d-tierras.png') }); }
   // Huertos: regar y cosechar con la granja real; comprar parcela
   await E(() => { __bdp3d.S.story.i = 10; __bdp3d.S.en = 100; __bdp3d.tp(34, -30); }); await sleep(150);
   check(await E(() => __bdp3d.near && __bdp3d.near.id === 'huerto'), 'llega a los Huertos');
@@ -74,19 +74,19 @@ const until = async (p, f, ms) => { const t0 = Date.now(); while (Date.now() - t
   check(await E(c0 => __bdp3d.S.cnt.chest === c0 + 1 && __bdp3d.bag.n === 0, c0), 'al salir con vida se cobra con bankBag');
   check(await E(() => __bdp3d.ct[0] > 0), 'el cofre abierto espera antes de llenarse');
   await E(() => __bdp3d.tp(34, 36)); check(await until(p, () => __bdp3d.foes.some(f => f.t === 'sombra' && f.hp > 0), 25000), 'aparecen Sombras en el Bosque');
-  if (SHOTS) { await E(() => { __bdp3d.CAM.tz = 0.5; }); await sleep(900); await p.screenshot({ path: path.join(SHOTS, '3d-bosque-' + EDN + '.png') }); }
-  // Ánima: una zona cerrada por la historia no deja entrar (se camina de verdad hacia ella)
-  if (EDN === 'anima') {
-    await E(() => { const S = __bdp3d.S; S.story.i = 0; S.zone = 'dojo'; __bdp3d.CAM.yaw = 0; __bdp3d.tp(-30, -18); });
+  if (SHOTS) { await E(() => { __bdp3d.CAM.tz = 0.5; }); await sleep(900); await p.screenshot({ path: path.join(SHOTS, '3d-bosque.png') }); }
+  // Modo guiado: una zona cerrada por la historia no deja entrar (se camina de verdad hacia ella)
+  {
+    await E(() => { const S = __bdp3d.S; S.cfg.guia = 1; S.story.i = 0; S.zone = 'dojo'; __bdp3d.CAM.yaw = 0; __bdp3d.tp(-30, -18); });
     await p.keyboard.down('w'); await sleep(2500); await p.keyboard.up('w');
-    check(await E(() => Math.hypot(__bdp3d.PL.x + 32, __bdp3d.PL.z + 32) > 10), 'Ánima: la Villa cerrada por la historia no deja entrar');
+    check(await E(() => Math.hypot(__bdp3d.PL.x + 32, __bdp3d.PL.z + 32) > 10), 'modo guiado: la Villa cerrada por la historia no deja entrar'); await E(() => { __bdp3d.S.cfg.guia = 0; });
   }
   // Historia y Crónicas en 3D: las mismas reglas del 2D, con diálogos y paneles reales
   const flush = async () => { for (let i = 0; i < 40 && await E(() => !!__bdp3d.dlg); i++) { await p.click('#dlg .dp'); await sleep(40); } };
   const tk = await E(() => { const C = __bdp3d.C, S = __bdp3d.S, W = __bdp3d.W; for (let i = 0; i < C.STORY.length; i++) { S.story.i = i; const o = C.stepObj(S); if (o && o.k === 'talk') { const k = C.who(S, o.who), e = W.ESTACIONES.find(q => q.npc === k); if (e) { S.story.n = 0; S.story.seen = C.STORY[i].id; __bdp3d.tp(e.x, e.z + 0.8); __bdp3d.quiet = false; return [i, k]; } } } return null; });
   check(!!tk, 'hay una misión de hablar con un NPC del mundo 3D'); await sleep(150);
   if (tk) { await p.click('#bAct'); await sleep(100); check(await E(() => !!__bdp3d.dlg), 'Historia: el diálogo en viñeta se abre (' + tk[1] + ')'); await flush(); await sleep(700); await flush(); check(await E(i => __bdp3d.S.story.i > i, tk[0]), 'Historia: hablar con ' + tk[1] + ' completa la misión'); }
-  if (EDN === 'anima') { await E(() => { const C = __bdp3d.C, S = __bdp3d.S; __bdp3d.closePan(); delete S.tips.acto3; S.story.i = C.STORY.findIndex(x => x.act === 3); S.story.seen = C.STORY[S.story.i].id; }); check(await until(p, () => __bdp3d.pan === 'acto', 3000), 'Ánima: las viñetas del acto se abren en 3D'); await E(() => __bdp3d.closePan()); }
+  { await E(() => { const C = __bdp3d.C, S = __bdp3d.S; __bdp3d.closePan(); delete S.tips.acto3; S.story.i = C.STORY.findIndex(x => x.act === 3); S.story.seen = C.STORY[S.story.i].id; }); check(await until(p, () => __bdp3d.pan === 'acto', 3000), 'las viñetas del acto se abren en 3D'); await E(() => __bdp3d.closePan()); }
   await E(() => { const S = __bdp3d.S; [2, 3, 4, 5, 6].forEach(n => { S.tips['acto' + n] = 1; }); });
   await E(() => { const C = __bdp3d.C, S = __bdp3d.S; S.story.i = C.STORY.length - 1; S.story.seen = C.STORY[S.story.i].id; S.ending = 'compartir'; __bdp3d.crw = 0; __bdp3d.closePan(); });
   check(await until(p, () => !!__bdp3d.dlg, 3000), 'Crónicas: nace una crónica con su diálogo'); await flush();
@@ -99,7 +99,7 @@ const until = async (p, f, ms) => { const t0 = Date.now(); while (Date.now() - t
   await p.click('#bMenu'); await sleep(100); check(await E(() => __bdp3d.pan === 'mision'), 'el menú abre la misión');
   await p.click('#pc [data-v=armario]'); await E(() => { __bdp3d.S.gemas = 500; __bdp3d.openPan('armario'); });
   await p.click('#pc [data-a=ruGem]'); await sleep(80); check(await E(() => !!(__bdp3d.S.vis.gorro || __bdp3d.S.vis.aura || __bdp3d.S.vis.rastro)), 'Armario: comprar un cosmético lo pone en el avatar');
-  if (SHOTS) { await p.screenshot({ path: path.join(SHOTS, '3d-armario-' + EDN + '.png') }); }
+  if (SHOTS) { await p.screenshot({ path: path.join(SHOTS, '3d-armario.png') }); }
   await p.keyboard.press('Escape'); check(await E(() => !__bdp3d.pan), 'Esc cierra el menú');
   // Pesca en la fuente (fishRoll/fishCatch) y cocina en el horno (cookRound), con los controles reales
   await E(() => { __bdp3d.quiet = true; __bdp3d.tp(0, 6.0); }); await sleep(150);
@@ -121,7 +121,7 @@ const until = async (p, f, ms) => { const t0 = Date.now(); while (Date.now() - t
     if (r === 0) await p.click('#pc [data-a=ckGo]');
   }
   check(await E(ck0 => (__bdp3d.S.cnt.cook || 0) === ck0 + 2, ck0), 'cocina dos recetas (cookRound)');
-  if (SHOTS) await p.screenshot({ path: path.join(SHOTS, '3d-cocina-' + EDN + '.png') });
+  if (SHOTS) await p.screenshot({ path: path.join(SHOTS, '3d-cocina.png') });
   await p.click('#pc [data-a=ckFin]');
   await E(() => __bdp3d.tp(34.8, -5.6)); await sleep(150); const y0 = await E(() => __bdp3d.S.cnt.oroTot); await p.click('#bAct');
   check(await E(y0 => __bdp3d.near && __bdp3d.near.k === 'yunque' && __bdp3d.S.cnt.oroTot > y0, y0), 'el yunque da oro');
@@ -158,7 +158,7 @@ const until = async (p, f, ms) => { const t0 = Date.now(); while (Date.now() - t
   const t0 = await E(() => __bdp3d.S.cnt.tours);
   await p.click('#pc [data-a=tourGo]'); await p.click('#pc [data-a=cineOk]');
   check(await until(p, () => __bdp3d.tr && __bdp3d.tr.sh.length > 0, 9000), 'la Noche: aparecen Sombras y cae la oscuridad');
-  if (SHOTS) await p.screenshot({ path: path.join(SHOTS, '3d-noche-' + EDN + '.png') });
+  if (SHOTS) await p.screenshot({ path: path.join(SHOTS, '3d-noche.png') });
   await E(() => { __bdp3d.tr.t = __bdp3d.tr.L.night - 0.3; }); check(await until(p, () => __bdp3d.pan === 'cine', 3000), 'sobrevive la Noche: top 32');
   await p.click('#pc [data-a=cineOk]'); check(await until(p, () => __bdp3d.tr.ph === 'cerco' && __bdp3d.tr.out >= 67, 3000), 'el Cerco empieza con 32');
   await E(() => { __bdp3d.tr.ct = 59.7; }); check(await until(p, () => __bdp3d.pan === 'strat', 3000), 'pasa el Cerco: duelos');
@@ -173,10 +173,10 @@ const until = async (p, f, ms) => { const t0 = Date.now(); while (Date.now() - t
   // NPC
   // guardar y abrir en 2D
   await E(() => __bdp3d.save()); const pw = await E(() => __bdp3d.C.poder(__bdp3d.S));
-  const valid = await E(() => { const C = __bdp3d.C, raw = localStorage.getItem(C.SAVE_KEY + (location.pathname.includes('/anima/') ? '-anima' : '')), s = C.deserialize(raw); return !!s && C.serialize(C.migrate(JSON.parse(raw))) === C.serialize(s); });
+  const valid = await E(() => { const C = __bdp3d.C, raw = localStorage.getItem(C.SAVE_KEY), s = C.deserialize(raw); return !!s && C.serialize(C.migrate(JSON.parse(raw))) === C.serialize(s); });
   check(valid, 'la partida guardada pasa migrate() sin cambios');
   await p.goto(U + '?qa=1'); await sleep(700);
-  const pw2 = await E(() => { const C = __bdp.C, raw = localStorage.getItem(C.SAVE_KEY + (location.pathname.includes('/anima/') ? '-anima' : '')); return C.poder(C.deserialize(raw)); });
+  const pw2 = await E(() => { const C = __bdp.C, raw = localStorage.getItem(C.SAVE_KEY); return C.poder(C.deserialize(raw)); });
   check(pw2 === pw, 'el 2D abre la misma partida (poder ' + pw + ')');
   check(await p.$('#cv3d') !== null, 'la portada 2D enlaza al 3D');
   // sin conexión: el service worker de la edición guarda también la vista 3D
@@ -190,6 +190,6 @@ const until = async (p, f, ms) => { const t0 = Date.now(); while (Date.now() - t
   await sleep(4000); const [fps, q] = await E(() => [__bdp3d.fps, __bdp3d.qual]); ok.push('CPU 4× y sin tarjeta gráfica: ' + fps.toFixed(0) + ' fps reales, calidad ' + q);
   await b.close(); srv.close();
   ok.forEach(m => console.log('  ✓ ' + m)); errs.forEach(m => console.error('  ✗ ' + m));
-  console.log(errs.length ? 'BOT3D ' + EDN + ': ' + errs.length + ' problema(s)' : 'BOT3D ' + EDN + ' OK · ' + ok.length + ' comprobaciones');
+  console.log(errs.length ? 'BOT3D: ' + errs.length + ' problema(s)' : 'BOT3D OK · ' + ok.length + ' comprobaciones');
   process.exit(errs.length ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });

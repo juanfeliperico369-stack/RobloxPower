@@ -1,8 +1,8 @@
 // Verifica el sitio publicado: carga, service worker activo, abre sin conexión, instalabilidad (Chrome) y archivos PWA.
-// Uso: node tools/verify.js [url]   (sin url verifica la Original y Ánima). Reintenta una vez por la propagación del CDN.
+// Uso: node tools/verify.js [url]   (sin url verifica el juego publicado). Reintenta una vez por la propagación del CDN.
 'use strict';
 const { chromium } = require('playwright');
-const BASE = 'https://juanfeliperico369-stack.github.io/RobloxPower/', URLS = process.argv[2] ? [process.argv[2]] : [BASE, BASE + 'anima/'];
+const BASE = 'https://juanfeliperico369-stack.github.io/RobloxPower/', URLS = process.argv[2] ? [process.argv[2]] : [BASE];
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 async function verify(URL) {
   const b = await chromium.launch(), ctx = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }), p = await ctx.newPage();
@@ -14,7 +14,7 @@ async function verify(URL) {
   const sw = await p.evaluate(async () => { const reg = await navigator.serviceWorker.ready; return { active: !!reg.active, state: reg.active && reg.active.state, scope: reg.scope }; });
   out.push(['Service worker activo (' + sw.state + ')', sw.active && sw.state === 'activated']);
   const keys = await p.evaluate(async () => (await caches.keys()));
-  out.push(['Caché propia: ' + keys.join(','), keys.some(k => /^bdp-(original|anima)-v/.test(k))]);
+  out.push(['Caché propia: ' + keys.join(','), keys.some(k => /^bdp-original-v/.test(k))]);
   out.push(['CSP activa y sin ganchos de prueba', await p.evaluate(() => !!document.querySelector('meta[http-equiv="Content-Security-Policy"]') && typeof window.__bdp === 'undefined')]);
   const cdp = await ctx.newCDPSession(p);
   const inst = await cdp.send('Page.getInstallabilityErrors');
@@ -24,7 +24,7 @@ async function verify(URL) {
   const meta = await p.evaluate(() => ({ og: document.querySelector('meta[property="og:image"]').content, ogu: document.querySelector('meta[property="og:url"]').content, cap: !!document.querySelector('meta[name="apple-mobile-web-app-capable"]'), tit: !!document.querySelector('meta[name="apple-mobile-web-app-title"]'), vp: document.querySelector('meta[name="viewport"]').content, ati: document.querySelector('link[rel="apple-touch-icon"]').getAttribute('href') }));
   out.push(['Open Graph absoluto (' + meta.og + ')', /^https:\/\//.test(meta.og) && /^https:\/\//.test(meta.ogu)]);
   out.push(['Metas iPhone + viewport-fit=cover', meta.cap && meta.tit && /viewport-fit=cover/.test(meta.vp) && !/^data:/.test(meta.ati)]);
-  for (const f of ['manifest.webmanifest', 'sw.js', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png', 'favicon.png', 'compartir.png'].concat(/\/(anima|en|pt)\/$/.test(URL) ? [] : ['.nojekyll'])) {
+  for (const f of ['manifest.webmanifest', 'sw.js', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png', 'favicon.png', 'compartir.png'].concat(/\/(en|pt|fr|ru|ja|zh)\/$/.test(URL) ? [] : ['.nojekyll'])) {
     const s = await p.evaluate(async u => (await fetch(u, { cache: 'no-store' })).status, URL + f); out.push(['Archivo ' + f + ' (' + s + ')', s === 200]);
   }
   await ctx.setOffline(true); await p.goto(URL + '?qa=1', { waitUntil: 'load' }).catch(() => { }); await sleep(800);

@@ -8,7 +8,7 @@ const ROL = { ren: 'Mentora del Dojo (origen Discípulo). Disciplina y respiraci
 const ZONA = { plaza: 'Hub social: fuente para pescar, tablón de misiones, Pip, Nima, Sol, chat y gestos.', dojo: 'Entrenamiento: saco (ritmo → Fuerza), katas (precisión → Técnica), cascada (respiración 4-4 → Espíritu), estilos marciales.', forja: 'Tycoon: 6 negocios que producen oro aunque no juegues (con tope de caja), yunque, forja de brazaletes, cocina.', tierras: 'Farmeo y peligro: 3 anillos de enemigos (Eco → Lobos/Bandidos → Gólem), jefes Rey Eco y Alfa de Ceniza, PvP con rivales.', coliseo: 'Torneo Mundial de 100: la Noche (supervivencia a oscuras con linterna), El Cerco (top 32 → 16) y duelos 1 contra 1.', bosque: 'Terror/supervivencia: linterna con combustible, cofres, susurros, Sombras Cazadoras; sales con vida o pierdes la bolsa.', huertos: 'Tycoon de granja: parcelas, riego, cosecha, mejoras y ayudantes automáticos.', villa: 'Roleplay/hogar: tu casa, 8 muebles con confort (acelera la energía), mascotas.' };
 let md = `# Biblia del proyecto · Brazaletes del Poder
 
-> Documento maestro del videojuego: visión, mundo, historia, personajes, sistemas, economía, ética, estética, tecnología y ediciones.
+> Documento maestro del videojuego: visión, mundo, historia, personajes, sistemas, economía, ética, estética, tecnología y versiones.
 > Las tablas de datos se generan del código real (\`src/core.js\`, versión de reglas **${C.VERSION}**) con \`node tools/biblia.js\`, así que no se desactualizan.
 > Autor y titular: el creador del proyecto (GitHub \`juanfeliperico369-stack\`). Desarrollo asistido por IA bajo su dirección (ver \`docs/DERECHOS-DE-AUTOR.md\`).
 
@@ -88,15 +88,15 @@ ${T(['Liga', 'Poder mínimo', 'Rivales', 'Premios', 'Título del campeón'], C.L
 
 ## 8. Tecnología
 - **Un solo núcleo de reglas** (\`src/core.js\`, sin DOM) usado por el juego, el simulador, el bot y la generación de datos para Roblox.
-- **Juego web:** \`src/game.js\` (motor, mapas, combate, torneo) + \`src/ui.js\` (interfaz) + \`src/style.css\` → un solo HTML offline por edición (\`tools/build.js\`), PWA con service worker y CSP por hash.
+- **Juego web:** \`src/game.js\` (motor, mapas, combate, torneo) + \`src/ui.js\` (interfaz) + \`src/style.css\` → un solo HTML offline (\`tools/build.js\`), PWA con service worker y CSP por hash.
 - **Crónicas de Ánima (v0.10):** historia procedural de 3 capítulos armada con fragmentos escritos a mano (${C.HILOS.length} hilos, ${C.TEMPS.length} temporadas narrativas, rival que recuerda, Anales con tu nombre) y armario de ${C.COSM.length} cosméticos que nunca dan poder. Detalle: \`docs/HISTORIA-VIVA.md\`; estilo: \`docs/ESTILO.md\`; reparto entre IA: \`docs/PLAN-UNICO.md\`.
 - **Vista 3D (v0.9; completa en 0.11):** \`src/3d/juego3d.js\`, un motor WebGL 1 propio y sin librerías (tonos de cómic + contorno de tinta), sobre el MISMO \`core.js\` y la MISMA partida. Desde la 0.11 trae las 8 zonas, la historia con diálogos, las Crónicas, el Armario visible, el Torneo completo, la pesca, la cocina y funciona sin conexión. El mundo 3D se describe una sola vez en \`src/mundo3d.js\` (${require('../src/mundo3d.js').PIEZAS.length} piezas, ${require('../src/mundo3d.js').ESTACIONES.length} estaciones) y se traduce a Roblox (\`Mundo.luau\` + \`ConstruirMundo\`). Detalle: \`docs/3D-Y-ROBLOX.md\`.
 - **Roblox:** \`roblox/\` (Rojo). \`Reglas.luau\` es la traducción del núcleo; \`Datos.luau\` y \`Golden.luau\` se generan desde JS; ${'3745'} casos verifican que Luau = JS.
 - **Calidad:** verificador estático, simulador (120 partidas), bot de navegador (todas las zonas y modos, sin conexión, celular modesto con CPU 4× más lenta), verificación del sitio publicado.
-- **Android:** Capacitor 6, dos apps con firmas distintas.
+- **Android:** Capacitor 9, una app.
 
-## 9. Ediciones
-${T(['', 'Original', 'Ánima'], [['Nombre', ED.original.name, ED.anima.name], ['Versión', C.VERSION, ED.anima.ver + ' (reglas ' + C.VERSION + ')'], ['Web', ED.original.site, ED.anima.site], ['Android', ED.original.appId, ED.anima.appId], ['Firma', 'Llave «bdp-original»', 'Llave «bdp-anima»'], ['Partida', 'Mismo formato (se puede exportar/importar entre ediciones)', 'Ídem; además «Traer de la Original»'], ['Vista 3D (beta)', ED.original.site + '3d/', ED.anima.site + '3d/'], ['Diferencias', 'La idea del autor tal cual', 'Dificultad, zonas guiadas por la historia, viñetas por acto, pausas saludables, otra identidad visual']])}
+## 9. Versiones
+${T(['', 'Para dispositivos', 'Para Roblox'], [['Nombre', ED.original.name, 'El mismo juego, sin la marca «Roblox» en el nombre'], ['Versión', C.VERSION, 'Reglas ' + C.VERSION], ['Dónde', 'Web 2D y 3D, Android, Windows, Mac y Linux', 'Roblox (proyecto Rojo en `roblox/`)'], ['Web', ED.original.site, '—'], ['Android', ED.original.appId + ' · llave «bdp-original»', '—'], ['Modos', 'Guiado (las zonas se abren con la historia) o libre · tres dificultades', 'Los del servidor']])}
 ### 9.1 El mundo en 3D (de \`src/mundo3d.js\`, el mismo en la web y en Roblox)
 ${T(['Estación', 'Zona', 'Qué hace', 'Regla que usa'], require('../src/mundo3d.js').ESTACIONES.map(e => [e.id, C.ZONES[e.zona].n, e.txt, ({ entrenar: 'train(' + (e.act || '') + ')', oro: 'tapOro + buyB', pelea: 'combat · foeStats · killReward', info: 'texto · stepObj/ev(talk)', torneo: 'makeField · nightOrder · aliveAt · duelP · rankLoss · applyTour', huerto: 'farmWater · farmHarvest · farmBuy', bosque: 'foeStats(sombra) · bankBag', cofre: 'chestLoot', pesca: 'fishRoll · fishCatch', cocina: 'cookRound', yunque: 'tapOro · ev(anvil)', casa: 'furnBuy · setLook · setPet · comfort', gato: 'ev(find) · sideReady' })[e.k]]))}
 ## 10. Hoja de ruta
