@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hZTx/Wfrv5LaeGkCsBhZrMZZ2YPsIttMYTiBUX2U3uo=' 'sha256-e9roixJpiCcrAzjP4fKbfesuQMMI2CWvcpPgWQGXjeM=' 'sha256-JZIST1Gk2aP/7GTY8hNza12J2SpVRORnC1rSAYGfrZQ='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FpKR6zPgp1da3NNuttPyun+ThSoVhncVnDv3//wvIN8=' 'sha256-e9roixJpiCcrAzjP4fKbfesuQMMI2CWvcpPgWQGXjeM=' 'sha256-UdqrGh3CS/0ENo2SmCBspxZ5E1ZjNaJQsTSswDR6VsY='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#0b0b0f"><meta name="color-scheme" content="dark">
@@ -231,7 +231,7 @@ body[data-marco] .panel,body[data-marco] .dp{border-color:var(--marco);outline:3
 }
 @media(max-width:359px){.bars{width:138px}#nivB{left:calc(152px + var(--sal))}#joy{width:108px;height:108px;left:12px}#joy i{left:29px;top:29px}.chip{font-size:13px;padding:2px 5px}#cover h1{font-size:31px}}
 @media(orientation:landscape) and (max-height:480px){
- :root{--t:58px}.top{right:calc(214px + var(--sar))}.zb{max-width:30vw}.zb b{font-size:15px}.chip{font-size:13px;padding:2px 6px}
+ :root{--t:58px}.top{right:calc(214px + var(--sar));flex-wrap:nowrap}.zb{max-width:30vw;flex:0 1 auto}.top .chip{flex:none}.zb b{font-size:15px}.chip{font-size:13px;padding:2px 6px}
  .side{top:calc(8px + var(--sat));grid-auto-flow:column}.acts{flex-direction:row;align-items:flex-end}#bAct,#bBuy{max-width:22vw;font-size:14px}
  #joy{width:108px;height:108px;bottom:calc(14px + var(--sab))}#joy i{left:29px;top:29px}#qc{padding:3px 8px}#qH{display:none}#meter{bottom:calc(96px + var(--sab));width:min(40vw,360px)}
  #tb{top:calc(var(--t) + var(--sat))}#toasts{top:calc(var(--t) + 44px + var(--sat));max-width:44vw}#msg{top:calc(62px + var(--sat));max-width:50vw}#dlg{bottom:calc(8px + var(--sab));padding:0 calc(10px + var(--sar)) 0 calc(10px + var(--sal))}.dp{max-width:680px}
@@ -266,7 +266,7 @@ body[data-marco] .panel,body[data-marco] .dp{border-color:var(--marco);outline:3
    Lo usan el juego (navegador) y tools/sim.js (Node). Todas las fórmulas viven aquí. */
 (function (root) {
 'use strict';
-var VERSION = '1.2.0';
+var VERSION = '1.2.1';
 var SAVE_KEY = 'bdp.save.v1';
 
 /* ---------- utilidades ---------- */
@@ -1830,7 +1830,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = M;
 </script>
 <script>
 (function(){'use strict';
-var ED = {"id":"original","ver":"1.2.0","core":"1.2.0","name":"Brazaletes del Poder","short":"Brazaletes","site":"https://juanfeliperico369-stack.github.io/RobloxPower/fr/","lang":"fr","canal":"web","neg":{"precio":"2,99 USD","propina":"0,99 USD","precios":{"rastro":"0,49 USD","golpe":"0,49 USD","marco":"0,49 USD","aura":"0,99 USD","gorro":"0,99 USD","mascara":"0,99 USD","tinta":"0,99 USD","capa":"1,49 USD"},"espera":45,"donar":"","adsense":""}};
+var ED = {"id":"original","ver":"1.2.1","core":"1.2.1","name":"Brazaletes del Poder","short":"Brazaletes","site":"https://juanfeliperico369-stack.github.io/RobloxPower/fr/","lang":"fr","canal":"web","neg":{"precio":"2,99 USD","propina":"0,99 USD","precios":{"rastro":"0,49 USD","golpe":"0,49 USD","marco":"0,49 USD","aura":"0,99 USD","gorro":"0,99 USD","mascara":"0,99 USD","tinta":"0,99 USD","capa":"1,49 USD"},"espera":45,"donar":"","adsense":""}};
 /* BRAZALETES DEL PODER · ruta.js — lo que comparten el juego 2D y la vista 3D:
    la Ruta de 100 niveles, tienda, «todo desbloqueado», anuncios por nivel, decisiones, tu novela y la partida en compañía.
    Se pega dentro del cierre de cada vista. La vista entrega un adaptador con RU.usar({...}); aquí no se dibuja el mundo. */
