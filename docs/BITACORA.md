@@ -2,6 +2,9 @@
 
 Formato: una entrada por sesión, la más reciente arriba. Máximo ~10 líneas: qué cambió, qué se probó, qué falta.
 
+## 2026-12-26 · v1.2.1 · ficha que saltaba de renglón
+- En el 3D horizontal de 568×320, con cifras anchas, una ficha tapaba la barra de vida. Lo encontró la prueba de pantallas en GitHub. Ahora la fila no se parte, y la prueba usa cifras largas.
+
 ## 2026-12-25 (f) · v1.2.0 · un solo juego en toda pantalla
 - **Decisión del autor:** un solo juego. Solo se separan la versión para dispositivos (web, Android, Windows, Mac, Linux) y la de Roblox.
 - **Lo que se conserva de Ánima:** dificultad, zonas guiadas por la historia (ahora «Modo guiado», que se puede apagar), viñetas y pausas saludables. Se retiran su nombre, su app, su paleta morada y sus íconos.

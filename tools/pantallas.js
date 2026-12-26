@@ -21,7 +21,8 @@ const MARGEN = (w, h) => h < 500 && w > 800 ? '--sal:44px;--sar:44px;--sab:21px'
   await new Promise(r => srv.listen(0, r)); const U = 'http://localhost:' + srv.address().port + '/', b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }); let mal = 0, n = 0;
   const HUD = ['.zbox', '.chip', '#bMenu', '#bChat', '.bars', '#nivB', '#mini', '#quest', '#tbar', '#bAct', '#bAtk', '#bSk', '#bDash', '#coach', '#joyHint'], HUD3 = ['.zb', '.top .chip', '.bars', '#nivB', '#bMenu', '#b2d', '#bZin', '#bZout', '#joy', '#bHit', '#bAct', '#bBuy', '#qc', '#tb', '#meter'];
   const una = async ([w, h]) => {
-    const ctx = await b.newContext({ viewport: { width: w, height: h }, isMobile: Math.min(w, h) < 900 && w < 1300, hasTouch: Math.min(w, h) < 900 && w < 1300, deviceScaleFactor: 1 });
+    const ctx = await b.newContext({ viewport: { width: w, height: h }, isMobile: Math.min(w, h) < 900 && w < 1300, hasTouch: Math.min(w, h) < 900 && w < 1300, deviceScaleFactor: 1 }); ctx.setDefaultTimeout(90000); // los equipos de GitHub dibujan el 3D sin tarjeta gráfica
+
     const ve = async (p, est, sels, libres, corr) => { n++; const r = await p.evaluate(MIDE, [sels, libres || [], corr || []]); if (SH) await p.screenshot({ path: path.join(SH, est + '-' + w + 'x' + h + '.png') }); if (r.length) { mal += r.length; console.log('✖ ' + w + '×' + h + ' ' + est + ': ' + r.slice(0, 7).join(' | ')); } };
     const muesca = (p, w, h) => p.evaluate(s => { const e = document.documentElement; for (const k of ['--sat', '--sab', '--sal', '--sar']) e.style.removeProperty(k); e.style.cssText += s; }, MARGEN(w, h));
     const abre = async u => { const p = await ctx.newPage(); p.on('pageerror', e => { mal++; console.log('✖ ' + w + '×' + h + ' error: ' + e.message); }); await p.goto(U + u); await muesca(p, w, h); await sleep(500); return p; };
@@ -38,13 +39,13 @@ const MARGEN = (w, h) => h < 500 && w > 800 ? '--sal:44px;--sar:44px;--sab:21px'
     }
     if (!QUE || QUE === '3d') {
       const p = await abre('3d/?qa=1'); await ve(p, '3d-portada', ['#cover .card'], [], ['#cover .card']);
-      await p.evaluate(() => { __bdp3d.start(); }); await sleep(500); await p.evaluate(() => { for (let i = 0; i < 30 && __bdp3d.dlg; i++) __bdp3d.dlgNext(); __bdp3d.S.oro = 123456789; for (const [i, t] of [['bAct', 'Hablar con Maestra Ren'], ['bBuy', 'Mejorar Yunque · ● 12.5K']]) { const a = document.getElementById(i); a.hidden = false; a.textContent = t; } document.getElementById('meter').hidden = false; document.getElementById('cB').hidden = false; document.getElementById('cB').textContent = '🎒 12'; }); await ve(p, '3d-mundo', HUD3, [['#tb', '#qc'], ['#bBuy', '#meter']]);
+      await p.evaluate(() => { __bdp3d.start(); }); await sleep(500); await p.evaluate(() => { for (let i = 0; i < 30 && __bdp3d.dlg; i++) __bdp3d.dlgNext(); __bdp3d.S.oro = 123456789; for (const [i, t] of [['bAct', 'Hablar con Maestra Ren'], ['bBuy', 'Mejorar Yunque · ● 12.5K']]) { const a = document.getElementById(i); a.hidden = false; a.textContent = t; } document.getElementById('meter').hidden = false; document.getElementById('cB').hidden = false; document.getElementById('cB').textContent = '🎒 128'; document.getElementById('cP').textContent = '999.9M'; document.getElementById('cO').textContent = '123.4M'; }); await ve(p, '3d-mundo', HUD3, [['#tb', '#qc'], ['#bBuy', '#meter']]);
       await p.evaluate(() => { document.getElementById('dlg').hidden = false; document.getElementById('dW').textContent = 'Maestra Ren'; document.getElementById('dT').textContent = 'El poder no se pide prestado: se entrena. Golpea el tronco cuando la marca esté en lo verde y vuelve a contarme qué sentiste.'; }); await ve(p, '3d-dialogo', ['.dp', '#bMenu'], [], ['.dp']);
       await p.evaluate(() => { document.getElementById('dlg').hidden = true; }); await p.click('#bMenu', { force: true }).catch(() => { }); await sleep(200); await ve(p, '3d-menu', ['.pc'], [], ['.pc']); await p.close();
     }
     if (!QUE || QUE === 'oficial') { const p = await abre('oficial/'); await ve(p, 'oficial', [], [], ['html', 'body', 'nav', 'header', '.ed', 'section']); if (SH) await p.screenshot({ path: path.join(SH, 'oficialT-' + w + 'x' + h + '.png'), fullPage: true }); await p.close(); }
     await ctx.close();
   };
-  const cola = TAM.slice(); await Promise.all([0, 1, 2].map(async () => { while (cola.length) await una(cola.shift()); }));
+  const cola = TAM.slice(); await Promise.all((process.env.CI ? [0, 1] : [0, 1, 2]).map(async () => { while (cola.length) await una(cola.shift()); }));
   await b.close(); srv.close(); console.log(mal ? 'PANTALLAS: ' + mal + ' problema(s) en ' + n + ' vistas' : 'PANTALLAS OK · ' + TAM.length + ' tamaños, ' + n + ' vistas'); process.exit(mal ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });

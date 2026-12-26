@@ -1,26 +1,26 @@
 # Evidencia de autoría · Brazaletes del Poder
 
-Generado: 2026-12-26T00:01:15.042Z · reglas 1.2.0
+Generado: 2026-12-26T00:34:35.125Z · reglas 1.2.1
 
 Cada línea es la huella SHA-256 de un archivo. Cualquier cambio en el archivo cambia la huella: sirve para demostrar qué versión existía en esta fecha.
 
 ## Archivos publicados (APK/AAB/web)
 ```
-b4f8e883219d9e42b936fd6aee7a9460dc2a7d3792f8ec6f738d9c82afd42c79  brazaletes-del-poder-v1.2.0.apk
-3357ce06d9287fa649b99a8b7c26b65d71f04b67c73216cab21da3bacaf5004e  brazaletes-del-poder-v1.2.0.aab
-83c82b40f28ab55f5903a376bcf8d90beb6495d2afd960a788176b5db0895a54  brazaletes-del-poder-para-roblox.rbxl
+504e460c20afb038d12ee012a82f0630b25c57b253690c1e8e583012f0147f38  brazaletes-del-poder-v1.2.1.apk
+cdfc531d1c468e1109b1b14eb92d0afe9e3c567396c5b58acb6c5768d78e7861  brazaletes-del-poder-v1.2.1.aab
+61909efd0f1b8b11088814624f9dc85e514fb4ca195d30ebb022cb48bd82ba11  brazaletes-del-poder-para-roblox.rbxl
 ```
 
 ## Archivos del proyecto
 ```
 c110d36eadcbf0b563e3f1d9e26f597ab555796a94cf4323e67ba118685a4c91  src/3d/juego3d.js
 ea44da1d9dac4144035dd86cb8a7cecc8a3c0c91e09ef7da86657f48ac9f75fe  src/3d/malla3d.js
-78456ac3a564ef73cae7007ec470f098cf35449e9802e3e7335ba3f6c1e8d3b0  src/3d/pantallas3d.css
+abc0a2c6947b1f8a48552e354ef73c34629899d54e2c3b25532fb9ca1c552dd2  src/3d/pantallas3d.css
 c98ac648768946ce75ebf762f417730f3e032c73379ee318e021ff5ece05a355  src/3d/shell.html
 9717d46164bd0a92c1bcd7ed046726ac25f529df3847279a69d647051755a868  src/3d/vida3d.js
 5773a489d866b8ba2bdf5199be1541edbdb95234b2125c3c6e53429eec576893  src/arte2d.js
 e4ea8fceafdcad86433076811a18749ae35f454cdeedd6a91883285e075d4901  src/coop.js
-0e8fcba4ba6e2222847afd40350f1dcba16c6dfbb762bf259893f80365dd6b34  src/core.js
+58b285fb3bba881ec8eb0cc3a91498c9902cc3808a0c8bf8776831addd2c4607  src/core.js
 e8091c1b5f7ecb52526c130f317cd532eccd7c61382f08f4d0bfd44cfe1071ee  src/fonts/LICENCIAS.txt
 f2cd11ef1b180be613fa520e11368272651c85ce0cf9a6e073a980835b655aa5  src/fonts/cuerpo-ru.woff2
 eec5c0c8ca8e78e596dd2c04cd1979c99143a1f949ccd6270f3cb21d07a4b79b  src/fonts/cuerpo.woff2
@@ -62,7 +62,7 @@ c86ed581e8a915038c8dee4d1cff6c7a2ebfda59e4804b6df86fa4c8e6b02b93  tools/gen-robl
 ae8be7192e7abaf323ee9ac17f6b47144434ef73ac6f78b4f0d88f6b56530aae  tools/luacheck.js
 36f3efac40547ff444e5e8d33a9d6d0116af86426953bf41d23125a3272231e9  tools/mercado.js
 17b11cd707a838a43f01ef13f428fff82ef9cb3e0dfda255ef28a2ec9362c4a8  tools/negocio.js
-fe1954532774478377e63e6334cbedc645a0c53fec3b110de258c8787cfa1e7a  tools/pantallas.js
+e6360e33dffe78a41f0a96227a5971cba5bbeeb39a55e65fbb6c6dbacb7f0b1d  tools/pantallas.js
 e20c25ccccf2c0e8ad739ccc4ea0a9173902d0e58086a7194531217dbbbbfafb  tools/pc.js
 a425a0ffd99ea7f690a6b458039fd27cfda219c2e6ead322d2b5b636d061ea82  tools/productos.js
 0ba9ead103551a3c2cfc2847ee4e8366b00c427c9f4cc84efa9743c7fa891ac1  tools/roblox-archivo.sh
@@ -78,14 +78,14 @@ ff4a097e96254fd0b99b447f49247d521586a64efb204426a8ac3c46d2a2c880  roblox/README.
 2a2f224edddbe29d2e9ed866c3a8c40a892f587a2ce525c502d9bbc30dce095c  roblox/src/server/Combate.luau
 786a81e21891019ad4db911c5105ec345e48b666cd97b9a540fc574dd802fbef  roblox/src/server/ConstruirMundo.server.luau
 5dba180946061ed901613c898eabb97d17808a6488c9d0f33c693ab88da57dac  roblox/src/server/Gemas.luau
-b03107c9b5695283bf7bca18207d1d32493d29f313192ad8ae59e3ffdda945cc  roblox/src/server/Golden.luau
+5a3959ecda0949370b282211dc938e44661b7491563d8518c1a9193bf3646aaa  roblox/src/server/Golden.luau
 3db1e80febeccee381e8ca96c4ec5f518baf55d762ff3b2c9be2bb443790436d  roblox/src/server/Medicion.luau
 7e0f472198c6e13ed6fd186e0aeb7dc990b9f8304d6af317650ae463007bb9c6  roblox/src/server/Pruebas.server.luau
 0aeed574a48d171677335a824d7c9f57191397fbeb5b03194ef3a666d89f9e9c  roblox/src/server/PruebasNucleo.luau
 c60028a0695ba592b0f34862fcadd0c9947f89ef1d82f1a62d6372d39b860327  roblox/src/server/Sala.luau
 9a046b025a5693d2b441016313648316ac5980f77a61334077e5980bacbd4971  roblox/src/server/Servidor.server.luau
 a85a3b9f09725acab4d4ee4f138bdcfac39547f14d39fb6daa4b484af59c920d  roblox/src/server/Torneo.luau
-140043da1cbf6d41a2b3321d83512e9703f2a8f10bc9012fefc313da3bb2cfe9  roblox/src/shared/Datos.luau
+6ed21c9a199a0c3c0a49a6156357e7e35e2a1210382d89b0ecaab8b3dfd56c29  roblox/src/shared/Datos.luau
 be416f7cb8d91db1506c81d98631561d465d02b881ca325fc077313e4ea587c7  roblox/src/shared/Figuras.luau
 3ea1e78a6792cb1d43587282ecc25176e0498b55aa8209a76f21d77b23d06c40  roblox/src/shared/Mundo.luau
 15f48aac4d501c060c8d7bcb40fe3e82ebf2f49b78ead6620c5966672e266450  roblox/src/shared/Reglas.luau
@@ -126,12 +126,12 @@ fcaba9cb551e7cdcccbb567670a52274a6ef3254728aadbc8cb0a1f5eb09f117  pwa/oficial/sa
 9aab4d8f417625154bf31125ac229e04aa2b3d5d5b365ff4a543bf7315086ff0  pwa/oficial/tierras.webp
 fa6fd2c0f74d374af1d937bc91586a0a894ba7f417f96f006401553ebb6b8626  pwa/oficial/tres.webp
 e39fe99308ddb1340006114d187f06b3e8a1a458391db7ba0f1750d2a3e29e40  pwa/sw.js
-a3bf91cfb70c0c7c1928483611432c02ec1a244af0ce89a5d1f6d186bc12c1c5  dist/index.html
-cf870c48a4f5f7fc0164af159deedd6f31f1a1bca8a2c6e96e89c799db1f1ef1  dist/3d/index.html
-d511a2b20d6cf02a3910d06f3e09eb39b72d752af5a23e9a2f9996d3ac71fcf7  docs/BIBLIA.md
-33652fca5bea427ee7c2b6a483d504b8dcc868256b11d6c3201e74b91681ca90  docs/BIBLIA.pdf
+3fb66ef5ebeaa44944e979b45e0305a745934b0a6a9019414a2cbaabf8b120cd  dist/index.html
+2916106f0299602fb665e08fcb60b741909f86a652f6e7dd5ec549b71d973bb6  dist/3d/index.html
+a8fba934e9cc244809510890d1ddedec9c6859ade37ba1f9bb0145f031079b55  docs/BIBLIA.md
+a2fa5ca16f9eabcd364b4faeb089fa7994f6c7e4b60c8a13d9117e9b541b617b  docs/BIBLIA.pdf
 1bd40f99a137f666432e59aa5c32a0eeeca17255c39036b6edbdd73b9e5f5ceb  LICENSE
-021b66919cedfb940f415b354ba7485c3deb93fad89686a48674932e9c3c4726  README.md
+74f6981b4e6c8458420634a6919da071f60f6b05a0612de7aebae1763c60bfa1  README.md
 ```
 
 ## Historial (commits)
@@ -226,6 +226,7 @@ d7fac58 2026-12-25T07:49:28+00:00 _headers completo y el robot 3D espera los cap
 b41b187 2026-12-25T18:10:01+00:00 v1.1.0 / Ánima 2.1.0: estilo propio, letras nuevas y 3D más ligero
 062f4ca 2026-12-25T22:29:44+00:00 v1.1.1 / Ánima 2.1.1: vértices compartidos en el 3D
 6519b42 2026-12-25T22:36:49+00:00 Evidencia de la 1.1.1 / Ánima 2.1.1
+1cb9230 2026-12-26T00:01:15+00:00 v1.2.0: un solo juego, adaptado a toda pantalla, y versión para Roblox en un archivo
 ```
 
-Huella de este listado (sin esta línea): 600fa3ef652c5c31203edc646e347971127c5dca418dc030663b00a80a0482ec
+Huella de este listado (sin esta línea): 6645da77fce9fb665c52ea356b08f6b6140f2e69f02f07b0dc3587f75ede7fc2

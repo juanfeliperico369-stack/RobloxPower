@@ -40,4 +40,4 @@ jobs:
       - run: node tools/build.js
       - run: node tools/bot3d.js
       - name: Todas las pantallas, en vertical y horizontal
-        run: node tools/pantallas.js
+        run: node tools/pantallas.js 2d && node tools/pantallas.js 3d && node tools/pantallas.js oficial

@@ -1,6 +1,6 @@
 # Negocio, mercado, lanzamiento y comunidad · Brazaletes del Poder
 
-> Diciembre de 2026 · versión 1.2.0. Las cifras de la simulación son **escenarios con supuestos a la vista**, no promesas. Se recalculan con `node tools/ganancias.js` y `node tools/mercado.js`.
+> Diciembre de 2026 · versión 1.2.1. Las cifras de la simulación son **escenarios con supuestos a la vista**, no promesas. Se recalculan con `node tools/ganancias.js` y `node tools/mercado.js`.
 
 ## 1. Las dos versiones
 | | Versión Normal (gratis) | Versión de Pago (2,99 USD) |
