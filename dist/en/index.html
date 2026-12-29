@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-y8TvdI1kENZzGSMnHVBb5+19QiBL1/X25ErhV+l7pu8=' 'sha256-yquv50jam5+kVGJ7MaVJdggi7qCDNqNuOUDfkGuw2WU='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; media-src 'self' data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-UVVoDWRWYB29PGTtvy8qw5fsLriPceAR1hI/3x5y9Ys=' 'sha256-1/UntY1nwnYEuIj/TcfmvG02LhY1hQplH1fQhD9t3pI='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; media-src 'self' data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#0b0b0f"><meta name="color-scheme" content="dark">
@@ -343,6 +343,10 @@ body[data-marco] .panel,body[data-marco] .dp{border-color:var(--marco);outline:3
 .panel{clip-path:none!important}.panel.vil{border-color:var(--pur)}
 .cband>div{white-space:nowrap}:is(html:lang(ja),html:lang(zh)) .cband>div{font-size:13.5px}
 .card .bad{color:#ff7a70}
+#cedida{position:fixed;inset:0;z-index:99;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(11,11,15,.82)}
+#cedida>div{max-width:430px;background:var(--pap,#f2e8d5);color:#0b0b0f;border:4px solid #0b0b0f;border-radius:14px 6px 16px 8px;box-shadow:7px 7px 0 #e0262f;padding:18px 20px;text-align:center}
+#cedida b{font-family:Titulos,Impact,sans-serif;font-size:26px;line-height:1.05}#cedida p{font-size:16px;margin:10px 0 14px}
+.danada{border:3px solid #0b0b0f;background:#f0b429;color:#0b0b0f;border-radius:10px 4px 12px 6px;padding:9px 12px;margin:4px auto 10px;max-width:460px;font-size:14.5px;line-height:1.3}
 
 /* ---------- pantallas: vertical, horizontal, plegables, tabletas y monitores (se revisa con tools/pantallas.js) ---------- */
 .ov{padding:calc(10px + var(--sat)) calc(10px + var(--sar)) calc(10px + var(--sab)) calc(10px + var(--sal))}
@@ -378,6 +382,8 @@ body[data-marco] .panel,body[data-marco] .dp{border-color:var(--marco);outline:3
  #banner{top:40%}#banner .mega{font-size:clamp(34px,7vw,60px)}#quest{max-width:236px}
  .sheet h2.mega{font-size:34px}.mgtop{padding-top:calc(4px + var(--sat));padding-bottom:16px}.mgbot{padding-top:6px;padding-bottom:calc(6px + var(--sab))}.panel{width:min(100%,720px)}.panel .say{min-height:0}
 }
+/* en teléfonos anchos el consejo sube a la franja de arriba: nunca tapa a tu personaje */
+@media(orientation:landscape) and (max-height:480px) and (min-width:840px){#coach{top:calc(6px + var(--sat));left:calc(500px + var(--sal));font-size:12px;padding-bottom:4px}}
 /* portada en horizontal: el dibujo a un lado y los botones al otro, siempre a la vista */
 @media(orientation:landscape) and (min-width:560px){
  .cbody.port{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(14px,4vw,64px);align-items:center;max-width:1180px;padding-top:4px}
@@ -431,7 +437,7 @@ body[data-marco] .panel,body[data-marco] .dp{border-color:var(--marco);outline:3
    Lo usan el juego (navegador) y tools/sim.js (Node). Todas las fórmulas viven aquí. */
 (function (root) {
 'use strict';
-var VERSION = '1.2.2';
+var VERSION = '2.0.0';
 var SAVE_KEY = 'bdp.save.v1';
 
 /* ---------- utilidades ---------- */
@@ -552,6 +558,8 @@ var BOTCHAT = {
 };
 var REPLY = ['hi!', 'haha yes', 'let\'s go!!', 'thanks :)', 'gg', 'sure thing', 'you too 💪', 'friends ✋'];
 
+/* dificultad: [daño que recibes, daño que haces]; la usan el 2D y el 3D */
+var DIFM = [[0.6, 1.25], [1, 1], [1.35, 0.9]];
 /* ---------- nombres de jugadores-bot ---------- */
 var NA = ['Neo', 'Kai', 'Luna', 'Dragon', 'Sofi', 'Mati', 'Zero', 'Nova', 'Pixel', 'Rex', 'Mia', 'Leo', 'Vale', 'Juli', 'Thiago', 'Emi', 'Lucas', 'Sami', 'Ghost', 'Blaze', 'Storm', 'Frost', 'Ninja', 'Crystal', 'Moon', 'Star', 'Turbo', 'Mega', 'Cami', 'Nico', 'Isa', 'Bruno', 'Ari', 'Dani', 'Ozzy', 'Kira', 'Yuki', 'Toto', 'Pau', 'Gabo'];
 var NB = ['', 'Pro', 'YT', '_x', 'XD', 'Gamer', '777', '_RBX', 'Kun', 'Chan', 'Master', '99', 'Crack', 'Real', 'Sama', '2014', '_Oficial', 'Dark', 'Kid', 'Max'];
@@ -560,13 +568,25 @@ function botName(R, used) {
     var a = pick(R, NA), b = pick(R, NB), n = R() < .18 ? 'xX' + a + 'Xx' : a + b + (R() < .35 ? Math.floor(R() * 99) : '');
     if (!used[n]) { used[n] = 1; return n; }
   }
-  var m = 'Player' + Math.floor(R() * 99999); used[m] = 1; return m;
+  var m = 'Rival' + Math.floor(R() * 99999); used[m] = 1; return m;
 }
-var BAD = ['puta', 'mierda', 'idiota', 'estupid', 'fuck', 'shit', 'pendej', 'marica', 'culo', 'verga', 'nazi', 'sex', 'caralho', 'porra', 'putain', 'merde', 'хуй', 'пизд', 'бляд', '操你', '傻逼', '死ね'];
+/* BAD: raíces que no salen en nombres normales (se buscan en cualquier parte). BADW: palabras que sí salen dentro de otras
+   (Sexto, Essex, Cálculo, Maricarmen, Vergara): solo cuentan si son la palabra entera, también escrita con espacios o números. */
+var BAD = ['mierda', 'idiota', 'estupid', 'fuck', 'pendej', 'hitler', 'caralho', 'putain', 'nigger', 'faggot', 'хуй', 'пизд', 'бляд', '操你', '傻逼', '死ね'];
+var BADW = ['puta', 'putas', 'puto', 'putos', 'marica', 'maricas', 'maricon', 'culo', 'culos', 'verga', 'vergas', 'nazi', 'nazis', 'sex', 'sexo', 'sexy', 'porra', 'merde', 'shit', 'bitch', 'porn', 'porno'];
+var LEET = { '0': 'o', '1': 'i', '3': 'e', '4': 'a', '5': 's', '7': 't', 'á': 'a', 'à': 'a', 'ä': 'a', 'â': 'a', 'é': 'e', 'è': 'e', 'ë': 'e', 'ê': 'e', 'í': 'i', 'ì': 'i', 'ï': 'i', 'î': 'i', 'ó': 'o', 'ò': 'o', 'ö': 'o', 'ô': 'o', 'ú': 'u', 'ù': 'u', 'ü': 'u', 'û': 'u' };
+function badName(n) {
+  var l = '', c = '', p = '', ant = '', i, k, T = [], solo = n.toLowerCase().split(/[ _-]+/);
+  solo.forEach(function (w) { T.push(w, w.replace(/^[0-9]+|[0-9]+$/g, '')); }); T.push(solo.join(''));
+  function llano(w) { var o = ''; for (var j = 0; j < w.length; j++) o += LEET[w[j]] || w[j]; return o; }
+  l = llano(solo.join('')); for (i = 0; i < l.length; i++) { if (l[i] !== ant) c += l[i]; ant = l[i]; }
+  for (i = 0; i < BAD.length; i++) if (l.indexOf(BAD[i]) >= 0 || c.indexOf(BAD[i]) >= 0) return true;
+  for (k = 0; k < T.length; k++) { p = llano(T[k]); if (BADW.indexOf(p) >= 0) return true; }
+  return false;
+}
 function cleanName(n) {
   n = String(n || '').replace(/[^\p{L}\p{M}\p{N} _-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 14);
-  var l = n.toLowerCase(); for (var i = 0; i < BAD.length; i++) if (l.indexOf(BAD[i]) >= 0) return '';
-  return n;
+  return badName(n) ? '' : n;
 }
 
 /* ---------- historia (3 actos) ---------- */
@@ -575,7 +595,7 @@ var STORY = [
   { id: 'p0', act: 1, t: 'Awakening', o: { k: 'talk', who: M }, r: { oro: 20 },
     d: {
       discipulo: [['ren', 'You\'re late, but you\'re here. That already says something about you.'], ['ren', 'That bracelet on your wrist isn\'t jewelry. It answers to what you train, not to what you wish.'], ['ren', 'Hit the bag thirty times. With rhythm, not rage.']],
-      mercader: [['tobias', 'Finally! Here it doesn\'t matter where you come from: it matters what you build.'], ['tobias', 'In Ánima, power is magic. And magic used well becomes bread, tools and gold.'], ['tobias', 'Build your first Bread Stall at the Tycoon table. A small business feeds big dreams.']],
+      mercader: [['tobias', 'Finally! Here it doesn\'t matter where you come from: it matters what you build.'], ['tobias', 'In Ánima, power is magic. And magic that doesn\'t put food on the table is just noise.'], ['tobias', 'Build your first Bread Stall at the Tycoon table. A small business feeds big dreams.']],
       superviviente: [['kira', 'Shh. Get down. In the Broken Lands, noise draws Echoes.'], ['kira', 'Your bracelet barely glows. That changes by fighting… and surviving.'], ['kira', 'Defeat three Echoes. If they knock you down, you get up. That\'s how you learn here.']]
     } },
   { id: 'p1', act: 1, t: 'First step', r: { oro: 40, gemas: 5 },
@@ -585,15 +605,15 @@ var STORY = [
     i: [['nar', 'Every road in Ánima crosses at Agora Square. Find the portal.']],
     d: [['pip', 'Hi! I\'m Pip, the Square\'s guide. Well, not official… but I know everything.'], ['pip', 'There are three paths to grow: the Dojo trains your body, Forge City turns magic into gold, and in the Broken Lands… you fight.'], ['pip', 'To the north is the Eclipse Coliseum. Everyone dreams of its tournament. I\'d rather watch from afar.'], ['pip', 'Here, my lucky charm: in your first tournament you won\'t lose more than 25% of your power. Don\'t tell anyone!']] },
   { id: 'a1', act: 1, t: 'Three paths', o: { k: 'power', n: 60 }, r: { oro: 80 }, h: 'Reach 60 Power (Apprentice rank)',
-    i: [['pip', 'Train, fight or invest. Any path works. What matters is not giving up.']] },
+    i: [['pip', 'Train, fight or invest: any of them counts. I tried all three and fell on my face in all three.']] },
   { id: 'a2', act: 1, t: 'Breathe', o: { k: 'train', st: 'esp', n: 3 }, r: { gemas: 5 }, h: 'Complete 3 breaths at the Waterfall (Dojo)',
-    i: [['ren', 'Power without calm overflows. Come to the waterfall and breathe with me.'], ['ren', 'Breathe in for four seconds. Breathe out for four. This works outside the game too.']] },
+    i: [['ren', 'Power without calm overflows. Come to the waterfall and breathe with me.'], ['ren', 'Breathe in for four seconds. Out for four. It also works when what you fear isn\'t a shadow.']] },
   { id: 'a3', act: 1, t: 'Gold with purpose', o: { k: 'oro', n: 300 }, r: { gemas: 5 }, h: 'Earn 300 gold',
     i: [['tobias', 'Your Spirit makes your businesses produce more. Tangible magic, see? Earn 300 gold.']] },
   { id: 'a4', act: 1, t: 'Echoes in the dust', o: { k: 'kill', n: 10 }, r: { oro: 100, gemas: 5 }, h: 'Defeat 10 enemies in the Broken Lands',
     i: [['kira', 'Echoes are leftover power with no owner. Clear ten and come back alive.']] },
   { id: 'a5', act: 1, t: 'The invitation', o: { k: 'talk', who: 'heraldo' }, r: { gemas: 10 }, h: 'Visit the Coliseum and talk to the Herald',
-    d: [['heraldo', 'Welcome, welcome, to the Eclipse Coliseum!'], ['vant', 'A hundred enter. One wins. Everyone learns what they\'re worth.'], ['vant', 'Don\'t fear losing. The power you lose… will find a good home.'], ['heraldo', 'To sign up you need 120 Power. And courage!']] },
+    d: [['heraldo', 'Welcome, welcome, to the Eclipse Coliseum!'], ['vant', 'A hundred enter. One wins. Everyone learns what they\'re worth.'], ['vant', 'Don\'t fear losing. The power you lose… will find a good home.'], ['heraldo', 'You need 120 Power to sign up. We don\'t measure courage: it shows on its own.']] },
   { id: 'a6', act: 1, t: 'Ready for the Eclipse', o: { k: 'power', n: 120 }, r: { oro: 150 }, h: 'Reach 120 Power' },
   { id: 'a7', act: 1, t: 'The World Tournament', o: { k: 'tourney', r: 100 }, r: { gemas: 15 }, h: 'Take part in the World Tournament (Coliseum)',
     i: [['heraldo', 'Sign-ups are open. The first trial is the Night: survive the shadows.']],
@@ -604,7 +624,11 @@ var STORY = [
   { id: 'b2', act: 2, t: 'The golem that never sleeps', o: { k: 'kill', type: 'golem', n: 1 }, r: { chispas: 10, gemas: 10 }, h: 'Defeat the Obsidian Golem (ring 3)',
     i: [['kira', 'If Dax is right, the Golem at the far end holds traces of that power. Be careful: I recommend 400 Power.']] },
   { id: 'b3', act: 2, t: 'A fragment', o: { k: 'talk', who: M }, r: { oro: 500 }, h: 'Take the fragment to your mentor',
-    d: [[M, 'This is a fragment of the Origin Bracelet. Centuries ago it shared power among everyone.'], [M, 'If someone gathered the fragments with the power of a hundred defeats each tournament…'], [M, 'Train. But not to be cruel. Train so that no one has to lose everything.']] },
+    d: {
+      discipulo: [['ren', 'A fragment of the Origin Bracelet. My teacher told me about it: centuries ago it shared power among everyone.'], ['ren', 'If someone joins the fragments with the strength of a hundred defeats per tournament, they\'ll have everyone\'s.'], ['ren', 'Train calmly. Those who strike in fear strike twice and miss both times.']],
+      mercader: [['tobias', 'Let me hold it to the light… It\'s from the Origin Bracelet. The one that shared out power back when nobody charged for it.'], ['tobias', 'Do the math: a hundred defeats per tournament, one tournament after another. Someone\'s been filling a storeroom that isn\'t theirs for years.'], ['tobias', 'Save your strength, because we\'re going to collect that debt in full. And everyone gets back what\'s theirs.']],
+      superviviente: [['kira', 'Keep your voice down. That\'s from the Origin Bracelet, the one that shared power among everyone.'], ['kira', 'A hundred fall in every tournament. Whoever picks up what they drop isn\'t a host: he\'s a hunter.'], ['kira', 'Hit hard. And when someone falls, don\'t walk past them.']]
+    } },
   { id: 'b4', act: 2, t: 'Forge your will', o: { k: 'forge', t: 1 }, r: { gemas: 10 }, h: 'Get a Silver bracelet or better (Forge)',
     i: [['tobias', 'A Silver bracelet multiplies your power and is never lost. Forging it costs gold and sparks.']] },
   { id: 'b5', act: 2, t: 'Warrior', o: { k: 'power', n: 1500 }, r: { oro: 2000 }, h: 'Reach 1,500 Power (Warrior rank)' },
@@ -612,13 +636,13 @@ var STORY = [
     e: [['vant', 'You survived my shadows. Do you know where they come from? From all of you.'], ['nar', 'Unlocked: SHADOW element at the Forge.'], ['nar', 'END OF ACT II']] },
   { id: 'c1', act: 3, t: 'The oracle', o: { k: 'talk', who: 'nima' }, r: { gemas: 10 }, h: 'Talk to Oracle Nima (Square)',
     i: [['nar', 'ACT III · THE ORIGIN BRACELET']],
-    d: [['nima', 'Let me tell you about Vant. He was born without a bracelet, in a world where power was everything.'], ['nima', 'They laughed at him. He swore he would never again be “the one who\'s worth nothing”.'], ['nima', 'He created the tournament. Today he\'s worth more than anyone… and still feels empty.'], ['nima', 'Power doesn\'t define your worth. He never learned that. Will you?']] },
+    d: [['nima', 'Let me tell you about Vant. He was born without a bracelet, in a world where power was everything.'], ['nima', 'They laughed at him. He swore he would never again be “the one who\'s worth nothing”.'], ['nima', 'He took the tournament from its first owner and made it his. No one even remembers that owner\'s name.'], ['nima', 'Vant has the power of thousands and still scans the stands to see who\'s laughing.']] },
   { id: 'c2', act: 3, t: 'A hand', o: { k: 'give', who: 'dax', oro: 500 }, r: { gemas: 15 }, h: 'Help Dax with 500 gold (Broken Lands)',
-    d: [['dax', 'Why are you helping me? Nobody helps in Ánima…'], ['dax', 'Thanks. I\'m going to rebuild my workshop. This time to teach, not to show off.']] },
+    d: [['dax', 'Five hundred gold. And what do you want in return? …Nothing? That scares me more.'], ['dax', 'I\'m going to rebuild my workshop. This time to teach, not to show off.']] },
   { id: 'c3', act: 3, t: 'Elite', o: { k: 'power', n: 8000 }, r: { oro: 20000 }, h: 'Reach 8,000 Power (Elite rank)' },
   { id: 'c4', act: 3, t: 'The top ten', o: { k: 'tourney', r: 10 }, r: { gemas: 25 }, u: 'act3', h: 'Finish in the tournament\'s Top 10',
-    e: [['nar', 'Unlocked: LIGHT element at the Forge.'], ['vant', 'Ten. Almost there. When you win, you\'ll come up to my box. Alone.']] },
-  { id: 'c5', act: 3, t: 'The Eclipse champion', o: { k: 'boss', who: 'vant' }, r: { gemas: 50 }, h: 'Win the tournament and defeat Vant',
+    e: [['nar', 'Unlocked: LIGHT element at the Forge.'], ['vant', 'Ten. Next time you make it this far, come up to my box. There\'s no room for anyone else up there.']] },
+  { id: 'c5', act: 3, t: 'The Eclipse champion', o: { k: 'boss', who: 'vant' }, r: { gemas: 50 }, h: 'Reach the tournament\'s Top 10 and beat Vant in a duel',
     e: [['vant', 'How…? I had the power of thousands…'], ['vant', 'Take it. Take the Origin Bracelet. Now you decide who is worth something.']] },
   { id: 'c6', act: 3, t: 'The decision', o: { k: 'choice' }, r: { gemas: 30 }, h: 'Decide what to do with the Origin Bracelet' },
   { id: 'd1', act: 4, t: 'Ownerless lights', o: { k: 'talk', who: 'nima' }, r: { gemas: 10 }, h: 'Talk to Oracle Nima (Square)',
@@ -626,18 +650,25 @@ var STORY = [
     d: { compartir: [['nima', 'You broke the Bracelet and the power went back to the people… but not all of it found its way.'], ['nima', 'The jars in the box held the lights of people who no longer live in Ánima. Those lights have nowhere to return to.']],
       corona: [['nima', 'You carry the Origin Bracelet. Do you feel its weight? It\'s thousands of other people\'s lights.'], ['nima', 'Some no longer have an owner to return to. They wander. And if no one looks after them, they become Echoes.']] } },
   { id: 'd2', act: 4, t: 'The empty box', o: { k: 'talk', who: 'vant' }, r: { gemas: 10 }, h: 'Find Vant at the Coliseum',
-    d: [['vant', 'You came. I thought no one would ever speak to me again.'], ['vant', 'Every light in those jars had a name. I know them all. I repeat them at night.'], ['vant', 'I\'m not asking you to forgive me. I\'m asking for help to do something right, for once.']] },
+    d: { compartir: [['vant', 'You came. I thought no one would ever speak to me again.'], ['vant', 'Every light in those jars had a name. I know them all. I repeat them at night.'], ['vant', 'Don\'t forgive me. Hold this jar: my hands are shaking.']],
+      corona: [['vant', 'Host. It\'s strange to say that to someone else.'], ['vant', 'I left full jars in the box that\'s now yours. Every light has a name, and I know them all.'], ['vant', 'You have the keys and I have the list. Open the door for me one night. Just one.']] } },
   { id: 'd3', act: 4, t: 'Kings of the lost', o: { k: 'kill', type: 'reyeco', n: 2 }, r: { chispas: 15 }, h: 'Free 2 Echo Kings (Broken Lands, ring 1)',
     i: [['kira', 'Echo Kings are lights that grew tired of searching. Freeing them isn\'t destroying them: it\'s letting them rest.']] },
   { id: 'd4', act: 4, t: 'Lights in the water', o: { k: 'fish', n: 5 }, r: { oro: 3000, gemas: 10 }, h: 'Catch 5 fish in the Square\'s fountain',
     i: [['nima', 'The shyest lights hide in the water. Fishing them patiently calms them.'], ['pip', 'I\'ll teach you to fish! Cast, wait for the bite and don\'t pull too hard.']] },
   { id: 'd5', act: 4, t: 'What isn\'t forgotten', o: { k: 'talk', who: M }, r: { gemas: 10 }, h: 'Talk to your mentor about forgiveness',
-    d: [[M, 'Forgive Vant? Forgiving isn\'t forgetting what he did.'], [M, 'It\'s deciding that the harm won\'t decide who you are.'], [M, 'And sometimes, it\'s giving someone the chance to fix what they broke.']] },
+    d: {
+      discipulo: [['ren', 'Vant? Forget, I haven\'t. But today I saved him a plate.'], ['ren', 'You stop a blow twice: first with your arm, then with your head. The second one is harder.'], ['ren', 'I\'m not asking you to love him. I\'m asking you not to end up like what hurt you.']],
+      mercader: [['tobias', 'Some debts aren\'t collected because the one who owes has nothing left to pay with.'], ['tobias', 'I wrote down Vant\'s. Next to it I put: “pays with work”. He started yesterday, sweeping.'], ['tobias', 'Forgiving isn\'t tearing up the bill. It\'s letting him pay it.']],
+      superviviente: [['kira', 'That tournament took three of my friends. Don\'t ask me to smile.'], ['kira', 'But last night I saw Vant in the Lands, letting lights go one by one. All alone. Afraid.'], ['kira', 'I didn\'t forgive him. I lent him my lantern. I think that\'s where it starts.']]
+    } },
   { id: 'd6', act: 4, t: 'Mastery', o: { k: 'power', n: 40000 }, r: { oro: 50000 }, h: 'Reach 40,000 Power (Master rank)' },
-  { id: 'd7', act: 4, t: 'The Origin Festival', o: { k: 'tourney', r: 3 }, r: { gemas: 40 }, h: 'Finish in the tournament\'s Top 3 (Origin Festival)',
-    i: [['heraldo', 'This year the people run the tournament. It\'s called the Origin Festival. And the box… is open to everyone.']] },
+  { id: 'd7', act: 4, t: 'The Origin Festival', o: { k: 'tourney', r: 16 }, r: { gemas: 40 }, h: 'Finish in the tournament\'s top 16 (Origin Festival)',
+    i: { compartir: [['heraldo', 'This year the people run the tournament. It\'s called the Origin Festival. And the box… is open to everyone.']],
+      corona: [['heraldo', 'The people asked for a tournament with no box. They call it the Origin Festival. They want to see if their new Host will forbid it.'], ['pip', 'You\'re not going to forbid it… right? We already hung the garlands.']] } },
   { id: 'd8', act: 4, t: 'A new name', o: { k: 'talk', who: 'vant' }, r: { gemas: 50 }, h: 'Talk to Vant after the Festival',
-    d: [['vant', 'I watched you fight. Not to take anything from anyone. To prove something to yourself.'], ['vant', 'I returned the last light this morning. It belonged to a girl who smiled at me once, when no one else did.'], ['vant', 'I don\'t want to be called the Host anymore. Call me Vant. Just Vant.'], ['nar', 'END OF ACT IV · That night, in the Codex, one letter began to fade.']] },
+    d: { compartir: [['vant', 'I saw you fight. You didn\'t take anything from anyone. I didn\'t know that was possible.'], ['vant', 'I returned the last light this morning. It belonged to a girl who smiled at me once, when no one else did.'], ['vant', 'I don\'t want to be called the Host anymore. Call me Vant. Just Vant.'], ['nar', 'END OF ACT IV · That night, in the Codex, one letter began to fade.']],
+      corona: [['vant', 'I saw you in the arena, among the people. The Host\'s chair stayed empty all day.'], ['vant', 'With your keys, I gave back the last light this morning. It belonged to a girl who smiled at me once, when nobody else did.'], ['vant', 'The Bracelet is heavy, isn\'t it? The day you want to let it go, I\'ll help you carry it. Call me Vant. Just Vant.'], ['nar', 'END OF ACT IV · That night, in the Codex, one letter began to fade.']] } },
   { id: 'e1', act: 5, t: 'The missing page', o: { k: 'talk', who: 'nima' }, r: { gemas: 10 }, h: 'Talk to Oracle Nima (Square)',
     i: [['nar', 'ACT V · THE HUNDREDTH PAGE'], ['pip', 'Hey… what did people call me when I was little? It was on the tip of my tongue. And now it\'s gone.']],
     d: [['nima', 'The Codex is missing a page. Nobody tore it out: it faded away on its own.'], ['nima', 'Whatever was written there, people forget. Today it was a nickname. Tomorrow it could be a name.'], ['nima', 'Power can be given back. A story nobody remembers can\'t. Someone has to tell it again.']] },
@@ -649,14 +680,14 @@ var STORY = [
     e: [['nadie', '…you… still… remember… me…'], ['nar', 'The Echo crumbles into paper. An empty page is left in your hand. It\'s warm.']] },
   { id: 'e4', act: 5, t: 'A full workshop', o: { k: 'talk', who: 'dax' }, r: { oro: 80000 }, h: 'Visit Dax in the Broken Lands',
     d: [['dax', 'Look at this: twelve apprentices. And I thought nobody would come.'], ['dax', 'Yesterday one of them forgot his grandmother\'s name. He cried without knowing why.'], ['dax', 'Something is eating the stories. And Vant knows who it is: it\'s written all over his face.']] },
-  { id: 'e5', act: 5, t: 'The weight of a story', o: { k: 'nivel', n: 80 }, r: { gemas: 30 }, h: 'Reach level 80 on your Path',
+  { id: 'e5', act: 5, t: 'The weight of a story', o: { k: 'nivel', n: 40 }, r: { gemas: 30 }, h: 'Reach level 40 on your Path',
     i: [[M, 'To face oblivion you need a life that\'s hard to forget. Keep writing yours.']] },
   { id: 'e6', act: 5, t: 'The first Host', o: { k: 'talk', who: 'vant' }, r: { gemas: 20 }, h: 'Ask Vant who came before him (Coliseum)',
     d: [['vant', 'There was another Host before me. The first one. He was so afraid of losing that he erased his own name.'], ['vant', 'He thought: “if nobody knows who I am, nobody can take anything from me”. And it worked. He lost everything all by himself.'], ['vant', 'I stole power so people would look at me. He steals stories so nobody exists more than he does. We call him the Nameless One.'], ['vant', 'He\'ll come to the tournament final. He always does. Nobody remembers afterwards.']] },
-  { id: 'e7', act: 5, t: 'The Nameless One', o: { k: 'boss', who: 'nadie' }, r: { gemas: 60, chispas: 40 }, h: 'Win the tournament and face the Nameless One',
+  { id: 'e7', act: 5, t: 'The Nameless One', o: { k: 'boss', who: 'nadie' }, r: { gemas: 60, chispas: 40 }, h: 'Reach the tournament\'s Top 10 and face the Nameless One',
     e: [['nadie', 'No… you can\'t beat me. Nobody can beat nobody.'], ['nar', 'You hold out the empty page. He looks at it for a long time. His hands are shaking.'], ['nadie', 'What if I can\'t remember what my name was?'], ['nar', 'Then start with what you did today. Names come later.']] },
-  { id: 'e8', act: 5, t: 'The hundredth page', o: { k: 'nivel', n: 100 }, r: { gemas: 100 }, h: 'Reach level 100 on your Path',
-    i: [['nima', 'The page is back in the Codex, but it\'s still blank. It belongs to someone who has lived a hundred.']],
+  { id: 'e8', act: 5, t: 'The hundredth page', o: { k: 'cron', n: 1 }, r: { gemas: 100 }, h: 'Finish 1 more Chronicle: it will be the hundredth page',
+    i: [['nima', 'The page is back in the Codex, but it\'s still blank. The strongest don\'t get to write it: it\'s written by whoever lived something more and comes back to tell it.']],
     e: [['nima', 'It is written. Listen… Can you hear them? They\'re telling your story in the Plaza.'], ['nadie', 'Today I helped a kid carry water. I think… my name is Aurel.'], ['nar', 'END OF ACT V · A Codex is never finished. It\'s lent.']] },
   { id: 'ep', act: 6, t: 'Epilogue: Ánima set free', o: { k: 'none' }, r: {}, h: 'Free play: keep improving, the tournament goes on' }
 ];
@@ -965,6 +996,10 @@ function tourneySim(s, R, sk, lg) {
   return 1;
 }
 function setPend(s, rk) { s.pend = { r: clamp(Math.round(rk), 1, 100), t: Date.now() }; }
+/* cerrar el juego, quedarse sin batería o sin internet en pleno torneo: se anula, sin castigo ni premio */
+function annulTour(s) { var h = !!s.pend; s.pend = null; return h; }
+/* con la misión de Vant o del Sin Nombre activa, basta llegar al Top 10 para subir al palco */
+function palco(s, rk) { var o = stepObj(s); return o && o.k === 'boss' && rk <= 10 ? o.who : ''; }
 function applyTour(s, rk, lg) {
   var L = league(lg);
   rk = clamp(Math.round(rk), 1, 100);
@@ -1103,7 +1138,7 @@ var FRAG = [
   { id: 'f3', z: 'forja', x: 31, y: 24, t: 'Gold and magic', p: ['One day someone discovered that magic could become bread, tools and gold.', 'It was a great invention. There was food for everyone.', 'But some began to keep more than they needed.'] },
   { id: 'f4', z: 'tierras', x: 9, y: 33, t: 'The Echoes', p: ['When someone abandons their power out of fear or sadness, an Echo remains.', 'Echoes aren\'t evil: they\'re lost. They\'re looking for who they used to be.', 'Defeating them sets them free. That\'s why they shine as they vanish.'] },
   { id: 'f5', z: 'tierras', x: 24, y: 3, t: 'The boy without light', p: ['One night a baby was born without a bracelet. His name was Vant.', 'The other families kept their children away from him, as if he were contagious.', 'Vant learned to smile without the smile reaching his eyes.'] },
-  { id: 'f6', z: 'tierras', x: 42, y: 32, t: 'The rule of a hundred', p: ['As an adult, Vant offered the Council a grand tournament: a hundred enter, one wins.', 'Everyone applauded. No one read the fine print:', '“Lost power shall be kept by the Host”.'] },
+  { id: 'f6', z: 'tierras', x: 42, y: 32, t: 'The rule of a hundred', p: ['As an adult, Vant took over another man\'s tournament and gave it a new rule: a hundred enter, one wins.', 'The Council applauded. Nobody read the fine print:', '“Lost power shall be kept by the Host”.'] },
   { id: 'f7', z: 'coliseo', x: 27, y: 21, t: 'What goes untold', p: ['In his box, Vant keeps jars of light with handwritten names.', 'Each jar is a piece of someone who trusted him.', 'Sometimes, at night, he talks to them. He asks for forgiveness. And starts over.'] }
 ];
 var FRAGI = {}; FRAG.forEach(function (f) { FRAGI[f.id] = f; });
@@ -1739,12 +1774,12 @@ var API = {
   BLD: BLD, BLDI: BLDI, ACT: ACT, GEAR: GEAR, SHOP: SHOP, TOUR: TOUR, tourneySim: tourneySim, LOOK: LOOK, CHAT: CHAT, BOTCHAT: BOTCHAT, REPLY: REPLY, STORY: STORY, STI: STI, FORGE: FORGE, NEWB: NEWB,
   mulberry: mulberry, gauss: gauss, clamp: clamp, pick: pick, fmt: fmt, today: today, botName: botName, cleanName: cleanName,
   newState: newState, migrate: migrate, validate: validate, serialize: serialize, deserialize: deserialize,
-  base: base, eqB: eqB, mBr: mBr, mLeg: mLeg, poder: poder, rankOf: rankOf, enMax: enMax, fighter: fighter, combat: combat, statsOfPower: statsOfPower, foeStats: foeStats, ringPower: ringPower, killReward: killReward,
+  DIFM: DIFM, base: base, eqB: eqB, mBr: mBr, mLeg: mLeg, poder: poder, rankOf: rankOf, enMax: enMax, fighter: fighter, combat: combat, statsOfPower: statsOfPower, foeStats: foeStats, ringPower: ringPower, killReward: killReward,
   addOro: addOro, gearMul: gearMul, gearCost: gearCost, trainGain: trainGain, train: train, buyGear: buyGear, elixCost: elixCost, elixGain: elixGain, buyElix: buyElix, foodCost: foodCost, eat: eat,
   bCost: bCost, bMile: bMile, magia: magia, bProd: bProd, prod: prod, bUnlocked: bUnlocked, buyB: buyB, tapOro: tapOro, cajaH: cajaH, cajaCost: cajaCost, buyCaja: buyCaja,
   elLocked: elLocked, brzOf: brzOf, forgeNew: forgeNew, forgeUp: forgeUp, equip: equip, shopBuy: shopBuy,
   botsTick: botsTick, board: board,
-  lossPct: lossPct, makeField: makeField, nightOrder: nightOrder, aliveAt: aliveAt, duelP: duelP, rankLoss: rankLoss, setPend: setPend, applyTour: applyTour,
+  lossPct: lossPct, makeField: makeField, nightOrder: nightOrder, aliveAt: aliveAt, duelP: duelP, rankLoss: rankLoss, setPend: setPend, annulTour: annulTour, palco: palco, applyTour: applyTour,
   mentor: mentor, stepObj: stepObj, stepHint: stepHint, stepDialog: stepDialog, ev: ev, stepProg: stepProg, stepDone: stepDone, advance: advance, choose: choose, who: who,
   dailyCheck: dailyCheck, dailyClaim: dailyClaim, tick: tick, offline: offline,
   TEMPS: TEMPS, TEMPI: TEMPI, TEMPSEL: TEMPSEL, tempOf: tempOf, tempSync: tempSync, ZOBJ: ZOBJ, COSAS: COSAS, FALL: FALL, HILOS: HILOS, HILOI: HILOI, CRONLV: CRONLV, COSM: COSM, COSMI: COSMI, VISK: VISK, KPL: KPL,
@@ -1752,7 +1787,7 @@ var API = {
   cronText: cronText, cronOpts: cronOpts, cronAnal: cronAnal, cronStep: cronStep, cronFinish: cronFinish, cleanCron: cleanCron,
   SIDE: SIDE, SIDEI: SIDEI, sideFor: sideFor, sideAccept: sideAccept, sideReady: sideReady, sideFinish: sideFinish, giveChispas: giveChispas,
   addFriend: addFriend, friendXP: friendXP, setParty: setParty,
-  NA: NA, NB: NB, BAD: BAD, DQ: DQ, M: M, SHOPL: SHOP,
+  NA: NA, NB: NB, BAD: BAD, BADW: BADW, LEET: LEET, DQ: DQ, M: M, SHOPL: SHOP,
   CYCLE: CYCLE, FOE_EL: FOE_EL, afin: afin, strongVs: strongVs, weakVs: weakVs, FRAG: FRAG, FRAGI: FRAGI, fragCount: fragCount, fragTake: fragTake,
   CLANS: CLANS, CLANI: CLANI, CLANPTS: CLANPTS, weekKey: weekKey, clanMul: clanMul, clanBase: clanBase, clanStand: clanStand, clanJoin: clanJoin, clanWeek: clanWeek,
   EVENTS: EVENTS, EVENTI: EVENTI, eventOf: eventOf, eventSync: eventSync, evMul: evMul, ACH: ACH, ACHI: ACHI, achVal: achVal, achCheck: achCheck,
@@ -1771,7 +1806,41 @@ if (typeof module !== 'undefined' && module.exports) module.exports = API;
 </script>
 <script>
 (function(){'use strict';
-var ED = {"id":"original","ver":"1.2.2","core":"1.2.2","name":"Brazaletes del Poder","short":"Brazaletes","site":"https://juanfeliperico369-stack.github.io/RobloxPower/en/","lang":"en","langs":{"es":"../","en":"./","pt":"../pt/","fr":"../fr/","ru":"../ru/","ja":"../ja/","zh":"../zh/"},"langN":{"es":"Español","en":"English","pt":"Português","fr":"Français","ru":"Русский","ja":"日本語","zh":"简体中文"},"canal":"web","neg":{"precio":"2,99 USD","propina":"0,99 USD","precios":{"rastro":"0,49 USD","golpe":"0,49 USD","marco":"0,49 USD","aura":"0,99 USD","gorro":"0,99 USD","mascara":"0,99 USD","tinta":"0,99 USD","capa":"1,49 USD"},"espera":45,"donar":"","adsense":""}};
+var ED = {"id":"original","ver":"2.0.0","core":"2.0.0","name":"Brazaletes del Poder","short":"Brazaletes","site":"https://juanfeliperico369-stack.github.io/RobloxPower/en/","lang":"en","langs":{"es":"../","en":"./","pt":"../pt/","fr":"../fr/","ru":"../ru/","ja":"../ja/","zh":"../zh/"},"langN":{"es":"Español","en":"English","pt":"Português","fr":"Français","ru":"Русский","ja":"日本語","zh":"简体中文"},"canal":"web","neg":{"precio":"2,99 USD","propina":"0,99 USD","precios":{"rastro":"0,49 USD","golpe":"0,49 USD","marco":"0,49 USD","aura":"0,99 USD","gorro":"0,99 USD","mascara":"0,99 USD","tinta":"0,99 USD","capa":"1,49 USD"},"espera":45,"donar":"","adsense":""}};
+/* BRAZALETES DEL PODER · guardia.js — cuida la partida (2D y 3D):
+   una partida que no se puede leer nunca se pisa (se aparta una copia), si el dispositivo no deja guardar se avisa,
+   y si el juego se abre en otra pestaña manda la última: la anterior deja de escribir. */
+var GUA = (function () {
+  var C = window.BDP, K = C.SAVE_KEY, KD = 'bdp.danada', A = { cedida: 0, ult: 0, avisa: null, cede: null };
+  function copia() { try { return localStorage.getItem(KD) || A.mala || ''; } catch (e) { return A.mala || ''; } }
+  function lee() {
+    var raw = null, st = null; try { raw = localStorage.getItem(K); } catch (e) { } if (raw) st = C.deserialize(raw);
+    A.mala = raw && !st ? raw : ''; if (A.mala) try { localStorage.setItem(KD, raw); } catch (e2) { }
+    return st;
+  }
+  function escribe(s) {
+    if (A.cedida) return false;
+    try { localStorage.setItem(K, C.serialize(s)); A.ult = 0; return true; }
+    catch (e) { if (A.avisa && Date.now() - A.ult > 120000) { A.ult = Date.now(); A.avisa('Couldn\'t save: this device is out of space or doesn\'t allow it. Export your save from Settings.'); } return false; }
+  }
+  /* un archivo no trae compras: lo comprado vuelve con la cuenta de la tienda, no con la partida de otra persona */
+  function importa(txt) {
+    var st = C.deserialize(txt), yo = lee(), can = ED.canal; if (!st) return null;
+    Object.keys(st.compras).forEach(function (k) { if (k.indexOf('cos_') === 0) { delete st.cos[k.slice(4)]; C.VISK.forEach(function (v) { if (st.vis[v] === k.slice(4)) st.vis[v] = ''; }); } });
+    if (can === 'android' || can === 'ios') st.tod = 0;
+    st.compras = yo ? yo.compras : {}; if (st.compras.completo) C.unlockAll(st);
+    Object.keys(st.compras).forEach(function (k) { if (k.indexOf('cos_') === 0) st.cos[k.slice(4)] = 1; });
+    return st;
+  }
+  function tapa() { /* aviso a pantalla completa en la pestaña que cede */
+    A.cedida = 1; if (document.getElementById('cedida')) return; var d = document.createElement('div'); d.id = 'cedida'; d.setAttribute('role', 'alertdialog');
+    d.innerHTML = '<div><b>Your game is open in another tab</b><p>So nothing gets lost, this one is paused. The other tab is the one saving.</p><button class="btn red">Continue here</button></div>';
+    d.querySelector('button').onclick = function () { location.reload(); }; document.body.appendChild(d);
+  }
+  window.addEventListener('storage', function (e) { if (e.key === K && A.cede) A.cede(); });
+  return { lee: lee, escribe: escribe, importa: importa, copia: copia, tapa: tapa, get cedida() { return A.cedida; }, get mala() { return !!A.mala; }, usar: function (avisa, cede) { A.avisa = avisa; A.cede = cede; } };
+})();
+
 /* BRAZALETES DEL PODER · ruta.js — lo que comparten el juego 2D y la vista 3D:
    la Ruta de 100 niveles, tienda, «todo desbloqueado», anuncios por nivel, decisiones, tu novela y la partida en compañía.
    Se pega dentro del cierre de cada vista. La vista entrega un adaptador con RU.usar({...}); aquí no se dibuja el mundo. */
@@ -1856,7 +1925,7 @@ var RU = (function () {
   var PR = {}; /* precios reales de la tienda, si responde */
   function precio(id, d) { return PR[id] || d || ''; }
   function tienda() {
-    st(); var h = '<div class="ru">' + cinta('#e0262f', 'ÁNIMA SHOP', S.tod ? 'It\'s all yours' : 'It\'s all earned', 'Nothing here makes you stronger.');
+    st(); var h = '<div class="ru">' + cinta('#e0262f', 'ÁNIMA SHOP', S.tod ? 'It\'s all yours' : 'It\'s all earned', 'What costs real money never makes you stronger.');
     if (S.tod) h += '<div class="ruV"><b>✔ Everything unlocked</b>Cosmetics, elements, leagues, zones, pets and furniture. Your power and level are still your own. In Quests you can skip the story whenever you like, or live it step by step.</div>';
     else if (CANAL === 'web' || CANAL === 'pc') h += '<div class="ruV"><b>Unlock everything · free here</b>On the official page everything is already included: the rewards of all 100 levels, the 5 seasons, every zone and the option to skip the story. You choose whether to open it now or earn it.<div class="ruR">' + b('ruTodo', '', 'Unlock everything', 'red') + '</div></div>';
     else h += '<div class="ruV"><b>Full version · ' + precio('completo', N.precio) + '</b>One payment, forever: no ads, the rewards of all 100 levels, the 5 seasons, every zone and the option to skip the story whenever you want. Future seasons too.<div class="ruR">' + b('ruComprar', 'completo', 'Buy the full version', 'red') + '</div><span class="ruf">If you are a minor, ask the adult who takes care of you for permission.</span></div>';
@@ -1922,7 +1991,7 @@ var RU = (function () {
     ['💛', 'Made by one person', 'With the help of four artificial intelligences and many long nights.', 'ruDonar', 'Support']
   ];
   function casa(a) {
-    var L = CASA.filter(function (x) { return x[3] !== 'ruDonar' || N.donar; }), x = L[a.n % L.length], q = Math.ceil((a.t - Date.now()) / 1000), v = x[3].split(':');
+    var L = CASA.filter(function (x) { return x[3] !== 'ruDonar' || N.donar; }), x = L[(a.n + 1) % L.length], /* primero lo que hay en el juego; invitar viene después */ q = Math.ceil((a.t - Date.now()) / 1000), v = x[3].split(':');
     if (q > 0) setTimeout(function () { H.re('ruAd'); }, 1000);
     return '<div class="ru ruAd"><small>BACK COVER · HOUSE AD</small><div style="font-size:84px;line-height:1">' + x[0] + '</div>' + cinta('#a42cff', 'BRACELETS OF POWER', x[1], '') + '<div class="ruV">' + x[2] + '</div>' + (q > 0 ? '<span class="tag">Continue in ' + q + '…</span>' : '<div class="ruR">' + b('ruAdOk', '', 'Keep playing', 'red') + b(v[0] === 'ruVer' ? 'ruAdVer' : v[0], v[1] || '', x[4], 'pap') + '</div>') + '</div>';
   }
@@ -1958,8 +2027,15 @@ var RU = (function () {
 
   /* se llama cada medio segundo en un momento tranquilo; true = abrió algo */
   var act0 = 0, sk = 0;
+  /* el menú crece con la historia: al empezar solo está lo que ya puedes usar */
+  var ABRE = { ruta: 'The Path', armario: 'Wardrobe', shop: 'Shop', coop: 'Together', amigos: 'Friends', novela: 'Novel', logros: 'Achievements', codice: 'Codex', rank: 'Ranking', clan: 'Clan', cron: 'Chronicles' };
+  function abre(id) {
+    if (id === 'tienda') id = 'shop'; if (!st() || !ABRE[id] || H.visita() || S.tod || !S.cfg.guia) return true; var i = S.story.i;
+    return id === 'ruta' ? S.niv.l > 1 : id === 'armario' || id === 'shop' ? i > 1 : id === 'coop' || id === 'amigos' ? i > 2 || S.friends.length > 0 : id === 'novela' ? i > 3 || Object.keys(S.dec).length > 0 : id === 'logros' ? i > 3 : id === 'codice' ? i > 5 || C.fragCount(S) > 0 : id === 'rank' ? i > 4 : id === 'clan' ? i > 5 || !!S.clan.id : C.cronOpen(S);
+  }
+  function nuevas() { var n = []; Object.keys(ABRE).forEach(function (k) { if (!S.tips['m_' + k] && abre(k)) { S.tips['m_' + k] = 1; n.push(ABRE[k]); } }); if (n.length && n.length < 4) H.toast('New in your MENU: ' + n.join(' · ')); }
   function tic() {
-    if (!st() || H.visita()) return false; if (C.STORY[S.story.i].act !== act0) { act0 = C.STORY[S.story.i].act; aplicar(); }
+    if (!st() || H.visita()) return false; nuevas(); if (C.STORY[S.story.i].act !== act0) { act0 = C.STORY[S.story.i].act; aplicar(); }
     if (S.niv.v < S.niv.l) { var d = S.niv.v; H.sfx('win'); H.open('ruNiv', { d: d, l: S.niv.l }); return true; }
     return false;
   }
@@ -1987,7 +2063,7 @@ var RU = (function () {
   }
   function empezar() { if (!st()) return; if (PAGO && !S.tod) { S.compras.completo = 1; C.unlockAll(S); H.save(); } act0 = 0; aplicar(); iniciarTienda(); web(); }
   function salta() { st(); if (!S.tod) return ''; var id = C.STORY[S.story.i].id; return id === 'ep' || id === 'c6' ? '' : '<div class="ruR">' + b('ruSalta', '', '⏭ Skip this quest', 'pap') + '</div>'; }
-  return { bajar: bajar, usar: usar, empezar: empezar, tic: tic, hud: hud, aplicar: aplicar, golpe: golpe, salta: salta, canal: CANAL, abierto: sinAnuncios, entregar: entregar, ad: AD, panel: { ruta: 'ruta', novela: 'novela', armario: 'armario', tiendaR: 'tiendaR', coop: 'coop' } };
+  return { bajar: bajar, usar: usar, empezar: empezar, tic: tic, hud: hud, aplicar: aplicar, golpe: golpe, salta: salta, abre: abre, canal: CANAL, abierto: sinAnuncios, entregar: entregar, ad: AD, panel: { ruta: 'ruta', novela: 'novela', armario: 'armario', tiendaR: 'tiendaR', coop: 'coop' } };
 })();
 
 /* BRAZALETES DEL PODER · coop.js — tu partida en compañía (hasta 4 personas), sin servidores del juego:
@@ -2075,7 +2151,8 @@ var COOP = (function () {
     if (m.k === 'pos' && gg) { if (typeof m.z !== 'string' || m.z.length > 16) return; var P = { z: m.z, w: m.w === 3 ? 3 : 2, x: num(m.x, 1e5), y: num(m.y, 1e5), d: num(m.d, 10), a: m.a ? 1 : 0, t: Date.now() }; gg.pos = P; if (!gg.dib || gg.dib.z !== P.z || gg.dib.w !== P.w || Math.hypot(gg.dib.x - P.x, gg.dib.y - P.y) > (P.w === 3 ? 12 : 400)) gg.dib = { z: P.z, w: P.w, x: P.x, y: P.y, d: P.d, walk: 0, mv: 0, atk: 0 }; if (host) todos({ k: 'pos', i: id, z: P.z, w: P.w, x: P.x, y: P.y, d: P.d, a: P.a }, de); return; }
     if (m.k === 'di' && gg) { if (!ent(m.c, 0, C.CHAT.length - 1)) return; gg.bub = { t: C.CHAT[m.c], life: 4 }; H.toast(gg.n + ': ' + C.CHAT[m.c]); if (host) todos({ k: 'di', i: id, c: m.c }, de); return; }
     if (m.k === 'fuera' && !host) { quita(id); H.re(); return; }
-    if (m.k === 'ap' && host && gg && Array.isArray(m.e)) { m.e.slice(0, 12).forEach(function (x) { if (!x || !OKEV[x.t] || !ent(x.n, 1, 60)) return; aporta(x.t, { st: typeof x.s === 'string' ? x.s : undefined, type: typeof x.y === 'string' ? x.y : undefined }, x.n, 1); }); return; }
+    if (m.k === 'ap' && host && gg && Array.isArray(m.e)) { var ah = Date.now(), cupo = 40; if (ah - (q.ap || 0) < 700) return; q.ap = ah; /* una entrega por segundo y con tope: nadie termina la misión de otro de golpe */
+      m.e.slice(0, 12).forEach(function (x) { if (!x || !OKEV[x.t] || !ent(x.n, 1, 60) || (cupo -= x.n) < 0) return; aporta(x.t, { st: typeof x.s === 'string' ? x.s : undefined, type: typeof x.y === 'string' ? x.y : undefined }, x.n, 1); }); return; }
     if (m.k === 'est' && !host) {
       var r = m.r && ent(m.r.i, 0, C.RETOS.length - 1) ? m.r : null; X.reto = r ? { i: r.i, n: Math.max(0, num(r.n, 1e6)), f: Date.now() + Math.max(0, num(r.t, 3600)) * 1000 } : null;
       X.mis = m.m && ent(m.m.i, 0, C.STORY.length - 1) ? { t: C.STORY[m.m.i].t, a: num(m.m.a, 1e12), b: num(m.m.b, 1e12) } : null; H.re('coop'); return;
@@ -2113,13 +2190,13 @@ var COOP = (function () {
     if (X.rol === 'guest' && X.mis) h += '<div class="ruV"><b>Room quest: ' + X.mis.t + '</b>What you do also helps this quest.' + (X.mis.b > 1 ? ' ' + C.fmt(X.mis.a) + ' / ' + C.fmt(X.mis.b) : '') + '</div>';
     if (X.paso === 'espera') h += '<div class="ruV">Preparing the code…</div>';
     if (X.paso === 'uniendo') h += '<div class="ruV">Connecting… it may take a few seconds.</div>';
-    if (X.paso === 'invita') h += '<div class="ruV"><b>1 · Send this invitation</b><textarea class="ruTa" readonly>' + X.codigo + '</textarea><div class="ruR">' + U.b('coCopia', '', 'Copy', 'tea') + U.b('coEnvia', '', 'Send', 'pap') + '</div><b>2 · Paste your friend\'s reply</b><textarea class="ruTa" id="coIn" placeholder="Código de respuesta"></textarea>' + U.b('coAcepta', '', 'Connect', 'red') + '</div>';
+    if (X.paso === 'invita') h += '<div class="ruV"><b>1 · Send this invitation</b><textarea class="ruTa" readonly>' + X.codigo + '</textarea><span class="ruf">The code includes your device\'s network address. Send it only to someone you know.</span><div class="ruR">' + U.b('coCopia', '', 'Copy', 'tea') + U.b('coEnvia', '', 'Send', 'pap') + '</div><b>2 · Paste your friend\'s reply</b><textarea class="ruTa" id="coIn" placeholder="Código de respuesta"></textarea>' + U.b('coAcepta', '', 'Connect', 'red') + '</div>';
     if (X.paso === 'responde') h += '<div class="ruV"><b>Send this reply to the person who invited you</b><textarea class="ruTa" readonly>' + X.codigo + '</textarea><div class="ruR">' + U.b('coCopia', '', 'Copy', 'tea') + U.b('coEnvia', '', 'Send', 'pap') + '</div>Once they paste it, you\'ll join automatically. Don\'t close the game.</div>';
     if (X.rol === 'host' && L.length) h += '<div class="ruV"><b>Room challenges</b>Whatever anyone does counts. Reward for each player: 500 experience, 10 ◆ and gold.<div class="ruP">' + C.RETOS.map(function (r, i) { return '<div class="ruC"><b>' + r.ic + ' ' + r.t + '</b><span>' + r.d + '</span>' + U.b('coReto', i, 'Start', 'tea', !!X.reto) + '</div>'; }).join('') + '</div></div>';
     if (!X.paso && X.rol !== 'guest' && L.length < MAXP) h += '<div class="ruV"><b>Invite someone</b>Your game becomes the room: your story quests also advance with what your team does.<div class="ruR">' + U.b('coInv', '', 'Create invitation', 'red') + U.b('coInter', '', X.inter ? '🌐 Over the internet: yes' : '🏠 Only on my network', 'pap') + '</div><span class="ruf">“Only on my network” works without internet, on the same Wi-Fi or by sharing the phone\'s connection over Wi-Fi or Bluetooth. “Over the internet” uses a public server so both devices can find each other; each will see the other\'s internet address, so play only with people you know.</span></div>';
     if (!X.paso && !X.rol) h += '<div class="ruV"><b>Were you invited?</b><textarea class="ruTa" id="coIn" placeholder="Pega aquí el código de invitación"></textarea>' + U.b('coUne', '', 'Join', 'tea') + '</div>';
     if (X.rol) h += '<div class="ruR">' + U.b('coSal', '', X.rol === 'host' ? 'Close the room' : 'Leave the room', 'blk') + '</div>';
-    return h + '<p>Safe phrases only: there is no open chat and no personal data is shared.</p></div>';
+    return h + '<p>Safe phrases only: there\'s no open chat.</p></div>';
   }
   function val() { var i = document.getElementById('coIn'); return i ? i.value : ''; }
   function usar(h, u) {
@@ -2764,7 +2841,7 @@ function buildPlaza() {
   npc(m, 'pip', 13, 10); npc(m, 'sol', 24, 11);
   inter(m, 'pesca', 17.5 * T, 17.4 * T, 'FISH AT THE FOUNTAIN', function () { mgStart('pesca'); }); deco(m, 'sign', 14, 17, { txt: '🎣 FISH HERE' });
   block(m, 20, 9, 2, 1, 30, ['#f2e8d5', '#b8a583'], { sign: 'BOARD' }); inter(m, 'board', 21 * T, 10.6 * T, 'BOARD · DAILY QUESTS', function () { openPanel('board'); });
-  block(m, 12, 18, 2, 1, 44, ['#e0262f', '#8a1219'], { sign: 'RANKING' }); inter(m, 'rank', 13 * T, 19.6 * T, 'WORLD RANKING', function () { openPanel('rank'); });
+  block(m, 12, 18, 2, 1, 44, ['#e0262f', '#8a1219'], { sign: 'RANKING' }); inter(m, 'rank', 13 * T, 19.6 * T, 'ÁNIMA RANKING', function () { openPanel('rank'); });
   block(m, 20, 18, 3, 1, 34, ['#a42cff', '#4d1785'], { sign: 'SHOP' }); inter(m, 'shop', 21.5 * T, 19.6 * T, 'GEM SHOP', function () { openPanel('shop'); });
   npc(m, 'nima', 17, 21, function () { return S.story.i >= C.STI.c1; });
   [[6, 11], [28, 11], [6, 17], [28, 17], [14, 4], [20, 4], [14, 24], [20, 24]].forEach(function (p) { deco(m, 'lamp', p[0], p[1]); });
@@ -2965,7 +3042,7 @@ function dmgFoe(f, d, big, kx, ky, kb) {
   var kf = f.boss ? .25 : f.pvp ? (f.st === 'wind' ? 0 : .4) : 1; /* los rivales no se interrumpen al cargar su golpe */
   var af = C.afin(C.eqB(S).el, f.el); d *= af;
   if (af !== 1 && time - (f.afT || -9) > 1.2) { f.afT = time; txt(f.x + 26, f.y - 88, af > 1 ? 'EFFECTIVE!' : 'RESISTS', af > 1 ? '#2dffb3' : '#9b917c', 15, .8); }
-  d = Math.max(1, d * difM().o); f.hp -= d; f.flash = .12; f.kbx = kx * kb * kf; f.kby = ky * kb * kf; f.kbT = kf ? .12 : 0;
+  d = Math.max(1, d * difM()[1]); f.hp -= d; f.flash = .12; f.kbx = kx * kb * kf; f.kby = ky * kb * kf; f.kbT = kf ? .12 : 0;
   if (f.st === 'idle' || f.st === 'home') f.st = 'chase';
   txt(f.x, f.y - 50, C.fmt(d), big ? '#f0b429' : '#fff', big ? 24 : 17);
   burst(f.x + rnd(-6, 6), f.y - 22, big ? '#f0b429' : '#fff', big);
@@ -2983,7 +3060,7 @@ function killFoe(f) {
       if (r.ch) txt(f.x - 30, f.y - 60, '+' + r.ch + ' ✧', '#39c8ff', 16, 1.2); if (r.gem) toast('You found 1 gem! ◆', 'gold');
       sfx('coin'); orbs(f.x, f.y, '#2dffb3', 4); orbs(f.x, f.y, '#f0b429', 3); if (r.ch) orbs(f.x, f.y, '#39c8ff', 2);
       refreshCombat(); if (f.type === 'rival' && f.bi >= 0 && S.bots[f.bi]) S.bots[f.bi].p *= .97;
-      if (f.type === 'rival') feed('<b>' + esc(S.name) + '</b> beat ' + esc(f.name) + ' in PvP');
+      if (f.type === 'rival') feed('<b>' + esc(S.name) + '</b> beat ' + esc(f.name) + ' in a duel');
     }
     if (f.type === 'golem') MAP.golemT = 60;
     if (f.type === 'reyeco' || f.type === 'alfa') { MAP.bossT[f.type] = 90; banner('¡' + C.FOES[f.type].n.toUpperCase() + ' DOWN!', '+guaranteed sparks'); }
@@ -2994,7 +3071,7 @@ function hurtP(d, src) {
   if (P.dead || mode === 'off') return;
   if (P.iT > 0) { if (P.dashT > 0) txt(P.x, P.y - 60, 'DODGE!', '#2dffb3', 18, .6); return; }
   d = d * (1 - P.cs.def) * (P.shieldT > 0 ? .4 : 1) * (src && src.el ? C.afin(src.el, C.eqB(S).el) : 1); tip('esquiva', 'RED zones warn of an attack. Tap » DODGE: you\'re invulnerable for an instant.');
-  d *= difM().i; P.hp -= d; P.iT = .35; P.flash = .15; P.lastHurt = time; shake(6); vib(30); sfx('hurt');
+  d *= difM()[0]; P.hp -= d; P.iT = .35; P.flash = .15; P.lastHurt = time; shake(6); vib(30); sfx('hurt');
   txt(P.x, P.y - 56, '-' + C.fmt(d), '#e0262f', 19);
   if (src) { var dx = P.x - src.x, dy = P.y - src.y, l = Math.hypot(dx, dy) || 1; P.kbx = dx / l * 220; P.kby = dy / l * 220; P.kbT = .12; }
   if (P.hp <= 0) playerDown();
@@ -3288,8 +3365,8 @@ function interact() { if (curInter && !P.dead && mode === 'world') { sfx('ui'); 
 /* ---------- objetivo (flecha guía) ---------- */
 var ZG = { plaza: ['coliseo', 'tierras', 'dojo', 'forja', 'villa'], dojo: ['plaza'], forja: ['plaza', 'huertos'], tierras: ['plaza', 'bosque'], coliseo: ['plaza'], huertos: ['forja'], bosque: ['tierras'], villa: ['plaza'] };
 /* ---------- dificultad y modo guiado (cfg.guia: las zonas se abren con la historia) ---------- */
-var DIFS = [{ n: 'Relaxed', d: 'You take less damage and hit harder. Ideal for enjoying the story.', i: .6, o: 1.25 }, { n: 'Normal', d: 'The experience designed for everyone.', i: 1, o: 1 }, { n: 'Challenge', d: 'Enemies hit harder and last longer. For experts.', i: 1.35, o: .9 }];
-function difM() { return S ? DIFS[S.cfg.dif] || DIFS[1] : DIFS[1]; }
+var DIFS = [{ n: 'Relaxed', d: 'You take less damage and hit harder. Ideal for enjoying the story.' }, { n: 'Normal', d: 'The experience designed for everyone.', }, { n: 'Challenge', d: 'Enemies hit harder and last longer. For experts.', }];
+function difM() { return S && C.DIFM[S.cfg.dif] || C.DIFM[1]; }
 var ZREQ = { tierras: 3, huertos: 5, coliseo: 7, bosque: 7, villa: 8 }; /* índice de la misión de historia que abre cada zona */
 function zoneOpen(z) { if (!S || !S.cfg.guia || S.tod || !(z in ZREQ)) return true; return S.story.i >= ZREQ[z] || C.ORIG[S.origin].z === z || S.zone === z; }
 var lockMsgT = -9;
@@ -3651,8 +3728,9 @@ function finishTour(rk) {
   S.bots.forEach(function (b) { if (Math.random() < .3) b.p *= 1 - Math.random() * .3; });
   showResults(res, function () {
     var go2 = function () { TR = null; P.buf = { atk: 1, hp: 1, au: 1 }; refreshCombat(); P.hp = P.cs.maxHp; loadZone('coliseo', 'arena'); storyCheck(true); };
-    if (rk === 1 && C.STORY[S.story.i].id === 'c5') { dialog([['vant', 'Congratulations, champion. Come up to my box… and let\'s see what your power is worth against that of thousands.']], function () { startVant(); }); }
-    else if (rk === 1 && C.STORY[S.story.i].id === 'e7') dialog([['nar', 'The stadium falls silent. Nobody remembers who the last champion was. Nobody remembers… anything.'], ['nadie', 'Congratulations. In a while they won\'t remember you either.']], function () { startVant('nadie'); });
+    var pal = C.palco(S, rk);
+    if (pal === 'vant') { dialog([['vant', 'Good tournament. You\'re now one of the ten I remember. Come up to my box… and let\'s see what your power is worth against that of thousands.']], function () { startVant(); }); }
+    else if (pal === 'nadie') dialog([['nar', 'The stadium falls silent. Nobody remembers who the last champion was. Nobody remembers… anything.'], ['nadie', 'Congratulations. In a while they won\'t remember you either.']], function () { startVant('nadie'); });
     else go2();
   });
 }
@@ -3665,7 +3743,7 @@ function startVant(q) {
 function vantEnd(won) {
   var w = TR && TR.who === 'nadie' ? 'nadie' : 'vant';
   if (won) { C.ev(S, 'boss', { who: w }); save(); TR = null; loadZone('coliseo', 'arena'); storyCheck(true); }
-  else { TR = null; toast(C.NPC[w].n + ' defeated you. Win another tournament to face them again.', 'bad'); loadZone('coliseo', 'arena'); }
+  else { TR = null; toast(C.NPC[w].n + ' beat you. Reach the Top 10 again and you\'ll get a rematch.', 'bad'); loadZone('coliseo', 'arena'); }
 }
 
 /* BRAZALETES DEL PODER · interfaz: portada, creación, HUD, diálogos, paneles, minijuegos, guardado, entrada. */
@@ -3753,8 +3831,8 @@ $('dlg').addEventListener('pointerdown', function (e) { e.preventDefault(); dlgN
 var FLAV = {
   ren: [['ren', 'Technique beats brute force. Strike with rhythm: not too slow, not wildly.'], ['ren', 'If you get tired, meditate. Your energy comes back with every breath.'], ['ren', 'Upgrading the Dojo\'s gear multiplies all your training.']],
   tobias: [['tobias', 'A better bracelet is never lost, not even in the tournament. It\'s the one thing you always keep.'], ['tobias', 'Spirit is tangible magic: the higher it is, the more your business produces.'], ['tobias', 'Sparks come from the Broken Lands. No sparks, no forging.']],
-  kira: [['kira', 'Ring 1: Echoes and wolves. Ring 2: bandits. Ring 3: rivals and the Golem. Choose by your power.'], ['kira', 'If you see a red circle on the ground, get out of it. Use the dodge: it makes you invulnerable for an instant.'], ['kira', 'Rivals are players. They fight well and dodge. Respect them.']],
-  pip: [['pip', 'Hi, {n}! Did you know the board has new quests every day?'], ['pip', 'The ranking shows every player in Ánima. Someday you\'ll be at the top!'], ['pip', 'If you lose in the tournament, part of your power comes back as Legacy. Nothing is ever lost completely.']],
+  kira: [['kira', 'Ring 1: Echoes and wolves. Ring 2: bandits. Ring 3: rivals and the Golem. Choose by your power.'], ['kira', 'If you see a red circle on the ground, get out of it. Use the dodge: it makes you invulnerable for an instant.'], ['kira', 'Rivals train too. They fight well and dodge. Respect them.']],
+  pip: [['pip', 'Hi, {n}! Did you know the board has new quests every day?'], ['pip', 'The ranking shows the best hundred in Ánima. Someday you\'ll be at the top!'], ['pip', 'If you lose in the tournament, part of your power comes back as Legacy. Nothing is ever lost completely.']],
   heraldo: [['heraldo', 'The World Tournament awaits! A hundred enter, one wins.']],
   dax: [['dax', 'I\'m training from scratch. It\'s strange… but it feels honest.'], ['dax', 'If you do badly in the tournament, don\'t give up. I almost did.']],
   nima: [['nima', 'A person\'s worth doesn\'t fit in a number, {n}.'], ['nima', 'Helping others makes you strong too. It just doesn\'t show up in the ranking.']],
@@ -3907,7 +3985,7 @@ var PANELS = {
   },
   rank: function () {
     var b = C.board(S), me = 0; b.forEach(function (x, i) { if (x.me) me = i; });
-    var h = head('WORLD RANKING', 'Top of Ánima', 'Your place: #' + (me + 1) + ' of 100') + '<table class="tb">';
+    var h = head('ÁNIMA RANKING', 'Top of Ánima', 'Your place: #' + (me + 1) + ' of 100. The other 99 are the game\'s own rivals: they grow with you and aren\'t real people online.') + '<table class="tb">';
     b.forEach(function (x, i) { if (i < 30 || Math.abs(i - me) < 3) h += '<tr class="' + (x.me ? 'me' : '') + '"><td>#' + (i + 1) + '</td><td>' + C.EL[x.el].ic + ' ' + (x.me ? (C.CLANI[S.clan.id] ? C.CLANI[S.clan.id].ic + ' ' : '') : C.CLANS[i0(x)].ic + ' ') + esc(x.n) + '</td><td style="text-align:right">' + C.fmt(x.p) + ' ⚡</td></tr>'; });
     return h + '</table>';
   },
@@ -4003,7 +4081,7 @@ var PANELS = {
   },
   chat: function () { var h = '<h2 class="mega">Quick chat</h2><p class="m">Roleplay gestures:</p><div class="row">' + bt('emote', 'saludo', '👋 Wave', undefined, '', 'tea') + bt('emote', 'baile', '💃 Dance', undefined, '', 'tea') + bt('emote', 'sentar', '🪑 Sit', undefined, '', 'tea') + '</div><p class="m">Safe phrases to greet people and make friends.</p><div class="row">'; C.CHAT.forEach(function (t, i) { h += bt('say', i, esc(t), undefined, '', 'pap'); }); return h + '</div>'; },
   menu: function () {
-    var tabs = [['perfil', 'Profile'], ['ruta', 'The Path'], ['mis', 'Quests'], ['novela', 'Novel'], ['armario', 'Wardrobe'], ['coop', 'Together'], ['amigos', 'Friends'], ['clan', 'Clan'], ['logros', 'Achievements'], ['codice', 'Codex'], ['brz', 'Bracelets'], ['rank', 'Ranking'], ['shop', 'Shop'], ['cron', 'Chronicles'], ['cfg', 'Settings'], ['guia', 'Guide']], t = PANEL.tab || 'perfil';
+    var tabs = [['perfil', 'Profile'], ['ruta', 'The Path'], ['mis', 'Quests'], ['novela', 'Novel'], ['armario', 'Wardrobe'], ['coop', 'Together'], ['amigos', 'Friends'], ['clan', 'Clan'], ['logros', 'Achievements'], ['codice', 'Codex'], ['brz', 'Bracelets'], ['rank', 'Ranking'], ['shop', 'Shop'], ['cron', 'Chronicles'], ['cfg', 'Settings'], ['guia', 'Guide']], t = PANEL.tab || 'perfil'; tabs = tabs.filter(function (x) { return x[0] === t || RU.abre(x[0]); });
     var h = '<div class="tabs">' + tabs.map(function (x) { return '<button class="' + (x[0] === t ? 'on' : '') + '" data-a="tab" data-v="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>';
     if (t === 'rank') return h + PANELS.rank(); if (t === 'shop') return h + PANELS.tiendaR() + PANELS.shop(); if (t === 'ruta' || t === 'novela' || t === 'coop') return h + PANELS[t](); if (t === 'armario') return h + PANELS.armario(PANEL.cat); if (t === 'brz') return h + PANELS.forge().replace(/data-a="(up|newb)"[^>]*>/g, 'disabled>');
     if (t === 'perfil') {
@@ -4023,7 +4101,7 @@ var PANELS = {
       return h + '<div style="margin-top:12px">' + PANELS.board().replace(/<div class="band">.*?<\/div>/, '') + '</div>';
     }
     if (t === 'amigos') {
-      h += '<h2 class="mega">Friends</h2><p class="m">Near other players, open 💬 and say «Friends?». Up to 2 friends can join your group: they follow you and fight with you in the Broken Lands. Every 25 friendship they give you 3 ◆.</p><div class="list">';
+      h += '<h2 class="mega">Friends</h2><p class="m">Near other apprentices of Ánima, open 💬 and say «Friends?». Up to 2 friends can join your group: they follow you and fight with you in the Broken Lands. Every 25 friendship they give you 3 ◆.</p><div class="list">';
       if (!S.friends.length) h += '<p class="kick">You don\'t have friends yet. Go to the Square and say hi!</p>';
       S.friends.forEach(function (f) { var b = S.bots[f.bi], inP = S.party.indexOf(f.bi) >= 0; h += item(C.EL[b.el].ic, esc(b.n) + (inP ? ' · in your group' : ''), '⚡ ' + C.fmt(b.p) + ' · friendship ' + Math.floor(f.af) + '/100 ' + '❤'.repeat(Math.floor(f.af / 25)), bt('party', f.bi, inP ? 'Remove' : 'Invite', undefined, '', inP ? 'pap' : 'tea', !inP && S.party.length >= 2)); });
       return h + '</div>';
@@ -4045,7 +4123,7 @@ var PANELS = {
       var on = function (k) { return S.cfg[k] ? 'Yes' : 'No'; };
       h += '<h2 class="mega">Settings</h2><p class="m">' + esc(ED.name) + ' · v' + ED.ver + (ED.ver !== ED.core ? ' · rules ' + ED.core : '') + '</p><div class="list">' + item('🔊', 'Sound', 'Synthesized effects', bt('cfg', 'snd', on('snd'))) + item('🎵', 'Music', 'Melodies for each zone', bt('cfg', 'mus', on('mus'))) + item('📱', 'High quality', 'Turn it off on modest phones', bt('cfg', 'q', on('q'))) + item('👾', 'Pixel style', 'Draws the world as pixel art; turn it off to go back to the comic look', bt('cfg', 'px', on('px'))) + item('📳', 'Vibration', 'On hits and damage', bt('cfg', 'vib', on('vib'))) + item('🔠', 'Large text', 'Bigger dialogues, quests and notices', bt('cfg', 'big', on('big'))) + item('🕊', 'Calm mode', 'No flashes or screen shake (photosensitivity)', bt('cfg', 'calm', on('calm'))) + '</div>';
       h += '<div class="spaced gold" style="margin:14px 0 6px">Difficulty</div><div class="list">' + DIFS.map(function (d, i) { return item(['🌱', '⚔', '🔥'][i], d.n, d.d, S.cfg.dif === i ? '<span class="tag ok">Active</span>' : bt('dif', i, 'Choose', undefined, '', 'pap')); }).join('') + (S.tod ? '' : item('🧭', 'Guided mode', 'Areas open with the story; turn it off to go anywhere', bt('cfg', 'guia', on('guia')))) + '</div><div class="spaced gold" style="margin:14px 0 6px">Your session</div>' + sessHTML();
-      h += '<div class="spaced gold" style="margin:14px 0 6px">Your save</div><div class="row">' + (VIEJA.lee() ? bt('deAnima', '', '⇄ Bring my Ánima save', undefined, '', 'blk') : '') + bt('exp', '', '⬇ Export save', undefined, '', 'tea') + bt('imp', '', '⬆ Import', undefined, '', 'pap') + bt('reset', '', 'Delete save', undefined, '', 'red') + '</div><p class="m">It saves itself on this device. Export a file to back it up or move it to another phone.</p><p class="pag">Version ' + C.VERSION + '</p>';
+      h += '<div class="spaced gold" style="margin:14px 0 6px">Your save</div><div class="row">' + (VIEJA.lee() ? bt('deAnima', '', '⇄ Bring my Ánima save', undefined, '', 'blk') : '') + bt('exp', '', '⬇ Export save', undefined, '', 'tea') + bt('imp', '', '⬆ Import', undefined, '', 'pap') + (GUA.copia() ? bt('expDan', '', '⬇ Copy of the damaged save', undefined, '', 'blk') : '') + bt('reset', '', 'Delete save', undefined, '', 'red') + '</div><p class="m">It saves itself on this device. Export a file to back it up or move it to another phone.</p><p class="pag">Version ' + C.VERSION + '</p>';
       h += '<div class="spaced gold" style="margin:14px 0 6px">Language · Idioma</div>' + idiomas();
       var mm = med(S); h += '<div class="spaced gold" style="margin:14px 0 6px">Beta measurement</div><p class="m">Stored only on this device, without your name or any data about you, and it never leaves here. If you\'re testing the game, copy the code and send it to the author if you want.</p>' + (mm ? '<div class="film">' + esc(C.medCode(mm, ED.id)) + '</div>' : '') + '<div class="row">' + bt('medCopy', '', '📋 Copy code', undefined, '', 'pap') + '</div>';
       return h;
@@ -4095,7 +4173,7 @@ var ACTS = {
   say: function (v) { closePanel(); quickChat(C.CHAT[+v]); COOP.di(+v); },
   party: function (v) { var bi = +v, on = S.party.indexOf(bi) < 0; if (C.setParty(S, bi, on)) { toast(on ? S.bots[bi].n + ' joins your group 🤝' : S.bots[bi].n + ' left the group', 'ok'); if (mode === 'world') { ents = ents.filter(function (e) { return e.k !== 'ally'; }); spawnParty(); } save(); } renderPanel(); },
   cfg: function (v) { S.cfg[v] = S.cfg[v] ? 0 : 1; applyA11y(); if (v === 'q') { MAPS = {}; resize(); document.body.classList.toggle('low', !S.cfg.q); if (mode === 'world') { var z = MAP.id; MAP = null; loadZone(z); } } save(); renderPanel(); },
-  exp: function () { exportSave(); },
+  exp: function () { exportSave(); }, expDan: function () { bajaCopia(); },
   medCopy: function () { var m = med(S), t = m ? C.medCode(m, ED.id) : ''; var ok = function () { toast('Code copied. Send it only if you want to.'); }, no = function () { toast('Press and hold the code above to copy it'); }; if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, no); else no(); },
   imp: function () { $('fileIn').click(); },
   reset: function () { if (confirm('Delete your save? Export it first if you want to keep it.') && confirm('Are you sure? This can\'t be undone.')) { BORRADA = true; try { localStorage.removeItem(SKEY); } catch (e) { } location.reload(); } }
@@ -4120,7 +4198,8 @@ function idiomas() { var L = ED.langs || {}, n = ED.langN || {}; return '<nav cl
 var MKEY = 'bdp.med';
 function med(s) { try { var m = null; try { m = JSON.parse(localStorage.getItem(MKEY)); } catch (e) { } m = C.medNote(m, s, Date.now(), '2d'); localStorage.setItem(MKEY, JSON.stringify(m)); return m; } catch (e) { return null; } }
 var BORRADA = false; /* al borrar, el guardado de cierre no debe volver a escribir la partida */
-function save() { if (!S || BORRADA) return; med(S); S.last = Date.now(); if (P && mode === 'world') S.hp = P.hp; try { localStorage.setItem(SKEY, C.serialize(S)); } catch (e) { } }
+function save() { if (!S || BORRADA || GUA.cedida) return; med(S); S.last = Date.now(); if (P && mode === 'world') S.hp = P.hp; GUA.escribe(S); }
+GUA.usar(function (t) { toast(t, 'bad'); }, function () { if (BORRADA) return; if (mode === 'off') { if ($('cvNew')) showCover(GUA.lee()); return; } paused++; GUA.tapa(); });
 function exportSave() {
   save(); var d = new Date(), name = 'brazaletes-' + S.name.replace(/[^\p{L}\p{N}]+/gu, '') + '-' + d.getFullYear() + (d.getMonth() + 1) + d.getDate() + '.json';
   RU.bajar(name, C.serialize(S), 'application/json');
@@ -4128,7 +4207,7 @@ function exportSave() {
 }
 $('fileIn').addEventListener('change', function () {
   var f = this.files && this.files[0]; if (!f) return; if (f.size > 524288) { toast('File too large (max. 512 KB)', 'bad'); this.value = ''; return; } var rd = new FileReader();
-  rd.onload = function () { var st = C.deserialize(String(rd.result)); if (!st) { toast('Invalid file', 'bad'); return; } if (S && !confirm('Replace the current save with the one of ' + st.name + '?')) return; S = st; save(); location.reload(); };
+  rd.onload = function () { var st = GUA.importa(String(rd.result)); if (!st) { toast('Invalid file', 'bad'); return; } if (S && !confirm('Replace the current save with the one of ' + st.name + '?')) return; S = st; save(); location.reload(); };
   rd.readAsText(f); this.value = '';
 });
 document.addEventListener('visibilitychange', function () { if (document.hidden) save(); });
@@ -4343,6 +4422,7 @@ function coverHTML(st) {
     '<h1 class="mega t1">' + ED.name.split(' ')[0] + '</h1><canvas id="coverCv" width="560" height="560"></canvas><div class="mega t2">del Poder</div></div><div class="cR">' +
     '<p class="kick" style="font-size:19px;color:#ff2fb3;margin:6px 0">What is your power worth?</p>' +
     '<div class="ctag">Train. Forge. <br>Survive the Night.</div><div class="cbtns">' +
+    (GUA.mala ? '<div class="danada"><b>Your save is damaged and couldn\'t be opened.</b> It wasn\'t deleted: we set a copy aside. Download it before starting another; it may be repairable.<br><button class="btn blk" id="cvDan">Download the copy</button></div>' : '') +
     (st ? '<button class="btn red" id="cvCont">Continue · ' + esc(st.name) + ' · ⚡' + C.fmt(C.poder(st)) + '</button>' : '') +
     '<button class="btn" id="cvNew">' + (st ? 'New game' : 'Play!') + '</button><button class="btn pap" id="cvImp">Import save</button><a class="btn tea" id="cv3d" href="3d/index.html">Try it in 3D</a>' +
     '<button class="btn blk" id="cvInst" hidden>Install app</button></div>' + idiomas() + '</div></div>' +
@@ -4350,11 +4430,13 @@ function coverHTML(st) {
 }
 function showCover(st) {
   mode = 'off'; var c = $('cover'); c.hidden = false; c.innerHTML = coverHTML(st); coverAnim = 1;
-  if (st) $('cvCont').onclick = function () { au(); sfx('ui'); startGame(st, false); };
+  if (st) $('cvCont').onclick = function () { au(); sfx('ui'); startGame(GUA.lee() || st, false); };
+  if ($('cvDan')) $('cvDan').onclick = function () { bajaCopia(); };
   $('cvNew').onclick = function () { au(); sfx('ui'); if (st && !confirm('Starting a new game will erase the current one on this device (you can export it first from Settings). Continue?')) return; showCreate(); };
   $('cvImp').onclick = function () { au(); $('fileIn').click(); };
   var bi = $('cvInst'); if (installEv) bi.hidden = false; bi.onclick = function () { if (installEv) { installEv.prompt(); installEv = null; bi.hidden = true; } };
 }
+function bajaCopia() { RU.bajar('partida-danada.json', GUA.copia(), 'application/json'); toast('Copy downloaded', 'ok'); }
 function drawCover() {
   var c = $('coverCv'); if (!c) { coverAnim = 0; return; } var g = c.getContext('2d'), L = CR ? lookOf(CR) : { skin: '#e0ac69', shirt: '#e0262f', pants: '#1b1b22', hair: '#1b1b22' }, el = CR ? C.EL[CR.el].c : '#39c8ff';
   g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height);
@@ -4368,7 +4450,7 @@ function showCreate() {
   var c = $('cover'), sw = function (k, arr) { return '<div class="sw">' + arr.map(function (col, i) { return '<button style="background:' + col + '" class="' + (CR[k] === i ? 'on' : '') + '" data-k="' + k + '" data-i="' + i + '" aria-label="color"></button>'; }).join('') + '</div>'; };
   var h = '<div class="cband"><div>Create your character</div><div>Page 2</div></div><div class="cbody" style="text-align:left;align-items:stretch;max-width:640px">';
   h += '<canvas id="coverCv" width="560" height="560" style="width:min(48vw,200px);height:min(48vw,200px);margin:0 auto"></canvas>';
-  h += '<div class="spaced gold">Your name</div><input class="inp" id="crName" maxlength="14" placeholder="Nova" value="' + esc(CR.name) + '" autocomplete="off">';
+  h += '<div class="spaced gold">Your name</div><input class="inp" id="crName" maxlength="14" placeholder="Escribe tu nombre" value="' + esc(CR.name) + '" autocomplete="off">';
   h += '<div class="spaced gold" style="margin-top:14px">Where does your story begin?</div><div class="opts">' + Object.keys(C.ORIG).map(function (k) { var o = C.ORIG[k]; return '<button class="card' + (CR.origin === k ? ' on' : '') + '" data-o="' + k + '"><div class="nm">' + o.ic + ' ' + o.n + '</div><div class="ds">' + o.d + '</div><div class="ds gold">You start in: ' + C.ZONES[o.z].n + '</div></button>'; }).join('') + '</div>';
   h += '<div class="spaced gold" style="margin-top:14px">Your first bracelet</div><div class="opts">' + C.ELK5.map(function (k) { var e = C.EL[k]; return '<button class="card' + (CR.el === k ? ' on' : '') + '" data-e="' + k + '"><div class="nm" style="color:' + e.c + '">' + e.ic + ' ' + e.n + '</div><div class="ds">' + e.sk + ': ' + e.d + afTxt(k) + '</div></button>'; }).join('') + '</div>';
   h += '<div class="spaced gold" style="margin-top:14px">Skin</div>' + sw('skin', C.LOOK.skin) + '<div class="spaced gold" style="margin-top:10px">Clothes</div>' + sw('shirt', C.LOOK.shirt) + '<div class="spaced gold" style="margin-top:10px">Hair</div>' + sw('hair', C.LOOK.hair);
@@ -4380,7 +4462,7 @@ function showCreate() {
   c.onclick = function (e) {
     var b = e.target.closest('button'); if (!b) return; sfx('ui');
     if (b.dataset.o) CR.origin = b.dataset.o; else if (b.dataset.d) CR.dif = +b.dataset.d; else if (b.dataset.g) CR.guia = +b.dataset.g; else if (b.dataset.e) CR.el = b.dataset.e; else if (b.dataset.k) CR[b.dataset.k] = +b.dataset.i;
-    else if (b.id === 'crGo') { var n = C.cleanName(CR.name); if (!n) { toast('Write a name (no rude words)', 'bad'); return; } CR.name = n; c.onclick = null; var st = C.newState({ name: n, origin: CR.origin, el: CR.el, skin: CR.skin, shirt: CR.shirt, hair: CR.hair }); st.cfg.dif = CR.dif; st.cfg.guia = CR.guia; startGame(st, true); return; }
+    else if (b.id === 'crGo') { var n = C.cleanName(CR.name); if (!n) { toast(/[\p{L}\p{N}]/u.test(CR.name) ? 'That name isn\'t allowed. Try another one.' : 'Type your name to begin.', 'bad'); $('crName').scrollIntoView({ block: 'center' }); $('crName').focus(); return; } CR.name = n; c.onclick = null; var st = C.newState({ name: n, origin: CR.origin, el: CR.el, skin: CR.skin, shirt: CR.shirt, hair: CR.hair }); st.cfg.dif = CR.dif; st.cfg.guia = CR.guia; startGame(st, true); return; }
     else if (b.id === 'crBack') { c.onclick = null; boot2(); return; }
     else return;
     var sc = c.scrollTop; showCreate(); c.scrollTop = sc;
@@ -4400,9 +4482,10 @@ function startGame(st, isNew) {
   $('hud').hidden = false; $('ctl').hidden = false;
   if (!matchMedia('(pointer:coarse)').matches) document.body.classList.add('nomob');
   loadZone(S.zone); save(); sessStart();
-  if (S.pend) { var r = C.applyTour(S, S.pend.r); refreshCombat(); save(); toast('You abandoned the tournament: place #' + r.rank + ' (−' + r.pct + '% power)', 'bad'); }
+  if (C.annulTour(S)) { save(); toast('The tournament was cut off when the game closed: it was cancelled and you lost no power.', 'gold'); }
   if (off && off.oro > 1) toast('While you were away your business earned ' + C.fmt(off.oro) + ' gold' + (off.capped ? ' (safe full)' : ''), 'gold');
-  if (gift) toast('Daily gift! +5 ◆ · New quests on the board', 'gold');
+  if (isNew) C.eventSync(S, Date.now()); /* la primera vez, menos avisos juntos */
+  if (gift && !isNew) toast('Daily gift! +5 ◆ · New quests on the board', 'gold');
   clanCheck();
   if (isNew) setTimeout(function () { tip('mover', 'Move with the joystick (left side of the screen) or with WASD.'); tip('flecha', 'Follow the yellow arrow and the «!»: they take you to your quest.'); }, 9000);
   if (isNew) dialog([['nar', 'In Ánima everyone is born with a bracelet. It doesn\'t answer to what you wish: it answers to what you do.'], ['nar', 'Every season, the Host organizes the World Tournament. A hundred enter. One wins. The rest lose power according to their place.'], ['nar', 'Today your story begins, ' + S.name + '. ' + C.ORIG[S.origin].d]], function () { storyCheck(); });
@@ -4418,7 +4501,7 @@ function idiomaAuto() {
 }
 function ponIdioma(k) { try { localStorage.setItem('bdp_lang', k); } catch (e) { } }
 document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('.langs a'); if (a) ponIdioma(a.getAttribute('hreflang')); }, true);
-function boot2() { if (idiomaAuto()) return; var raw = null; try { raw = localStorage.getItem(SKEY); } catch (e) { } var st = raw ? C.deserialize(raw) : null; med(st); showCover(st); try { if (localStorage.getItem('bdp.unida') === 'aviso') { localStorage.setItem('bdp.unida', '1'); toast('Your Ánima save is here. It’s all one game now.', 'gold'); } } catch (e) { } }
+function boot2() { if (idiomaAuto()) return; var st = GUA.lee(); med(st); showCover(st); try { if (localStorage.getItem('bdp.unida') === 'aviso') { localStorage.setItem('bdp.unida', '1'); toast('Your Ánima save is here. It’s all one game now.', 'gold'); } } catch (e) { } }
 
 /* ---------- bucle principal ---------- */
 var RSCALE = 1, TSCALE = 1, hudT = 0, scT = 0, saveT = 0, fpsE = 60, slowT = 0;

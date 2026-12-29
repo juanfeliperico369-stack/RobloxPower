@@ -82,7 +82,7 @@ var RU = (function () {
   var PR = {}; /* precios reales de la tienda, si responde */
   function precio(id, d) { return PR[id] || d || ''; }
   function tienda() {
-    st(); var h = '<div class="ru">' + cinta('#e0262f', 'TIENDA DE ÁNIMA', S.tod ? 'Todo es tuyo' : 'Todo se gana', 'Nada de lo que hay aquí te hace más fuerte.');
+    st(); var h = '<div class="ru">' + cinta('#e0262f', 'TIENDA DE ÁNIMA', S.tod ? 'Todo es tuyo' : 'Todo se gana', 'Lo que se paga con dinero nunca te hace más fuerte.');
     if (S.tod) h += '<div class="ruV"><b>✔ Todo desbloqueado</b>Cosméticos, elementos, ligas, zonas, mascotas y muebles. Tu poder y tu nivel siguen siendo los tuyos. En Misiones puedes saltar la historia cuando quieras, o vivirla paso a paso.</div>';
     else if (CANAL === 'web' || CANAL === 'pc') h += '<div class="ruV"><b>Desbloquear todo · gratis aquí</b>En la página oficial ya está todo incluido: los 100 niveles de premios, las 5 temporadas, todas las zonas y poder saltar la historia. Tú eliges si lo abres ahora o prefieres ganarlo.<div class="ruR">' + b('ruTodo', '', 'Desbloquear todo', 'red') + '</div></div>';
     else h += '<div class="ruV"><b>Versión completa · ' + precio('completo', N.precio) + '</b>Un solo pago, para siempre: sin anuncios, los 100 niveles de premios, las 5 temporadas, todas las zonas y poder saltar la historia cuando quieras. Las temporadas que vengan también.<div class="ruR">' + b('ruComprar', 'completo', 'Comprar la versión completa', 'red') + '</div><span class="ruf">Si eres menor de edad, pídele permiso a la persona adulta que te cuida.</span></div>';
@@ -148,7 +148,7 @@ var RU = (function () {
     ['💛', 'Hecho por una sola persona', 'Con ayuda de cuatro inteligencias artificiales y muchas noches largas.', 'ruDonar', 'Apoyar']
   ];
   function casa(a) {
-    var L = CASA.filter(function (x) { return x[3] !== 'ruDonar' || N.donar; }), x = L[a.n % L.length], q = Math.ceil((a.t - Date.now()) / 1000), v = x[3].split(':');
+    var L = CASA.filter(function (x) { return x[3] !== 'ruDonar' || N.donar; }), x = L[(a.n + 1) % L.length], /* primero lo que hay en el juego; invitar viene después */ q = Math.ceil((a.t - Date.now()) / 1000), v = x[3].split(':');
     if (q > 0) setTimeout(function () { H.re('ruAd'); }, 1000);
     return '<div class="ru ruAd"><small>CONTRAPORTADA · ANUNCIO DE LA CASA</small><div style="font-size:84px;line-height:1">' + x[0] + '</div>' + cinta('#a42cff', 'BRAZALETES DEL PODER', x[1], '') + '<div class="ruV">' + x[2] + '</div>' + (q > 0 ? '<span class="tag">Sigues en ' + q + '…</span>' : '<div class="ruR">' + b('ruAdOk', '', 'Seguir jugando', 'red') + b(v[0] === 'ruVer' ? 'ruAdVer' : v[0], v[1] || '', x[4], 'pap') + '</div>') + '</div>';
   }
@@ -184,8 +184,15 @@ var RU = (function () {
 
   /* se llama cada medio segundo en un momento tranquilo; true = abrió algo */
   var act0 = 0, sk = 0;
+  /* el menú crece con la historia: al empezar solo está lo que ya puedes usar */
+  var ABRE = { ruta: 'La Ruta', armario: 'Armario', shop: 'Tienda', coop: 'En compañía', amigos: 'Amigos', novela: 'Novela', logros: 'Logros', codice: 'Códice', rank: 'Ranking', clan: 'Clan', cron: 'Crónicas' };
+  function abre(id) {
+    if (id === 'tienda') id = 'shop'; if (!st() || !ABRE[id] || H.visita() || S.tod || !S.cfg.guia) return true; var i = S.story.i;
+    return id === 'ruta' ? S.niv.l > 1 : id === 'armario' || id === 'shop' ? i > 1 : id === 'coop' || id === 'amigos' ? i > 2 || S.friends.length > 0 : id === 'novela' ? i > 3 || Object.keys(S.dec).length > 0 : id === 'logros' ? i > 3 : id === 'codice' ? i > 5 || C.fragCount(S) > 0 : id === 'rank' ? i > 4 : id === 'clan' ? i > 5 || !!S.clan.id : C.cronOpen(S);
+  }
+  function nuevas() { var n = []; Object.keys(ABRE).forEach(function (k) { if (!S.tips['m_' + k] && abre(k)) { S.tips['m_' + k] = 1; n.push(ABRE[k]); } }); if (n.length && n.length < 4) H.toast('Nuevo en tu MENÚ: ' + n.join(' · ')); }
   function tic() {
-    if (!st() || H.visita()) return false; if (C.STORY[S.story.i].act !== act0) { act0 = C.STORY[S.story.i].act; aplicar(); }
+    if (!st() || H.visita()) return false; nuevas(); if (C.STORY[S.story.i].act !== act0) { act0 = C.STORY[S.story.i].act; aplicar(); }
     if (S.niv.v < S.niv.l) { var d = S.niv.v; H.sfx('win'); H.open('ruNiv', { d: d, l: S.niv.l }); return true; }
     return false;
   }
@@ -213,5 +220,5 @@ var RU = (function () {
   }
   function empezar() { if (!st()) return; if (PAGO && !S.tod) { S.compras.completo = 1; C.unlockAll(S); H.save(); } act0 = 0; aplicar(); iniciarTienda(); web(); }
   function salta() { st(); if (!S.tod) return ''; var id = C.STORY[S.story.i].id; return id === 'ep' || id === 'c6' ? '' : '<div class="ruR">' + b('ruSalta', '', '⏭ Saltar esta misión', 'pap') + '</div>'; }
-  return { bajar: bajar, usar: usar, empezar: empezar, tic: tic, hud: hud, aplicar: aplicar, golpe: golpe, salta: salta, canal: CANAL, abierto: sinAnuncios, entregar: entregar, ad: AD, panel: { ruta: 'ruta', novela: 'novela', armario: 'armario', tiendaR: 'tiendaR', coop: 'coop' } };
+  return { bajar: bajar, usar: usar, empezar: empezar, tic: tic, hud: hud, aplicar: aplicar, golpe: golpe, salta: salta, abre: abre, canal: CANAL, abierto: sinAnuncios, entregar: entregar, ad: AD, panel: { ruta: 'ruta', novela: 'novela', armario: 'armario', tiendaR: 'tiendaR', coop: 'coop' } };
 })();

@@ -1,0 +1,4 @@
+min 0 heapMB 2.5 nodos 433 listeners 55 errores 0
+min 5 heapMB 4.2 nodos 849 listeners 55 errores 0
+min 10 heapMB 4.3 nodos 823 listeners 55 errores 0
+min 15 heapMB 4.5 nodos 847 listeners 55 errores 0

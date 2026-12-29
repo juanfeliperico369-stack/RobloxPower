@@ -1,0 +1,9 @@
+const { chromium } = require('playwright'), http=require('http'), fs=require('fs'), path=require('path');
+const DIST='/home/claude/correr/dist';const zz=ms=>new Promise(r=>setTimeout(r,ms));
+const srv=http.createServer((q,r)=>{let f=path.join(DIST,decodeURIComponent(q.url.split('?')[0]));if(f.endsWith('/'))f+='index.html';fs.readFile(f,(e,d)=>{if(e){r.writeHead(404);r.end();return}r.writeHead(200,{'Content-Type':f.endsWith('.html')?'text/html; charset=utf-8':'application/octet-stream'});r.end(d)})});
+(async()=>{await new Promise(r=>srv.listen(0,r));const b=await chromium.launch();const p=await (await b.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true})).newPage();const s=await p.context().newCDPSession(p);await s.send('Performance.enable');let errs=0;p.on('pageerror',()=>errs++);
+await p.goto('http://localhost:'+srv.address().port+'/?qa=1');await p.click('#cvNew');await p.fill('#crName','Mem');await p.click('#crGo');await zz(600);await p.evaluate(()=>{while(__bdp.dlg)__bdp.dlgNext();__bdp.S.niv.v=100;for(let i=1;i<7;i++)__bdp.S.tips['acto'+i]=1;__bdp.S.stats.fue+=2000});
+const zones=['plaza','villa','dojo','forja','huertos','tierras','bosque','coliseo'];const t0=Date.now();let i=0,next=0;
+while(Date.now()-t0<=20*60e3+1000){ if(Date.now()-t0>=next){await s.send('HeapProfiler.collectGarbage');const m=(await s.send('Performance.getMetrics')).metrics;const g=n=>m.find(x=>x.name===n).value;console.log('min',Math.round((Date.now()-t0)/60e3),'heapMB',(g('JSHeapUsedSize')/1048576).toFixed(1),'nodos',g('Nodes'),'listeners',g('JSEventListeners'),'errores',errs);next+=5*60e3}
+ await p.evaluate(z=>{while(__bdp.dlg)__bdp.dlgNext();if(!document.getElementById('ov').hidden)__bdp.close();__bdp.go(z)},zones[i++%8]);await p.keyboard.down('d');await zz(2500);await p.keyboard.press('j');await p.keyboard.up('d');await p.evaluate(()=>{__bdp.panel('menu','perfil');__bdp.close()});await zz(2000)}
+await b.close();srv.close()})();

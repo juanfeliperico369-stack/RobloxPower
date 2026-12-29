@@ -24,6 +24,7 @@ jobs:
       - run: node tools/check.js
       - run: node tools/i18n.js --comprobar
       - run: node tools/sim.js
+      - run: node tools/sim.js 40 600   # 10 horas: la historia se tiene que poder terminar
       - run: sh tools/roblox-test.sh
   # El robot que juega la vista 3D en Chromium (el juego y su modo guiado). Así un cambio no rompe el 3D sin que se note.
   bot3d:
@@ -39,5 +40,6 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: node tools/build.js
       - run: node tools/bot3d.js
+      - run: node tools/bot-guardado.js
       - name: Todas las pantallas, en vertical y horizontal
         run: node tools/pantallas.js 2d && node tools/pantallas.js 3d && node tools/pantallas.js oficial

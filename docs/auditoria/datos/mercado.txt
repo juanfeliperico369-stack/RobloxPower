@@ -1,0 +1,10 @@
+Simulación de mercado · 4000 corridas × 24 meses · DevEx 0.0038 USD/Robux · creador recibe 70%
+
+| Escenario | Ingreso neto 24 m (P10 · P50 · P90, USD) | MAU pico (P50) | Robux al creador (P50) | Mes en que supera 1.000 USD/mes (P50) |
+|---|---|---|---|---|
+| conservador | 20 · **57** · 167 | 879 | 15.032 | no llega |
+| base | 201 · **3.376** · 12.978 | 20.439 | 1.267.387 | no llega |
+| base_3d | 536 · **4.517** · 16.275 | 23.005 | 1.567.740 | no llega |
+| optimista | 85.404 · **282.335** · 831.351 | 685.084 | 76.825.089 | 2 |
+
+Supuestos: conservador = 400 nuevos/mes, +6%/mes, D1 18%, D30 2.5%, pagan 0.6%, gasto medio 250 R$, anuncios 0 USD/mes (solo descubrimiento orgánico, sin comunidad previa); base = 4000 nuevos/mes, +12%/mes, D1 26%, D30 5%, pagan 1.5%, gasto medio 380 R$, anuncios 60 USD/mes (TikTok/Shorts constantes + anuncios patrocinados pequeños + actualizaciones cada 2 semanas); base_3d = 4000 nuevos/mes, +12%/mes, D1 28%, D30 6%, pagan 1.6%, gasto medio 400 R$, anuncios 60 USD/mes (HIPÓTESIS (v0.9): como «base» pero con el mundo 3D propio en Roblox; +2 pts D1 y +1 pt D30 por presentación, sin evidencia todavía); optimista = 40000 nuevos/mes, +20%/mes, D1 32%, D30 9%, pagan 2.5%, gasto medio 480 R$, anuncios 400 USD/mes (un video o creador grande lo empuja y el algoritmo de Roblox lo recomienda)

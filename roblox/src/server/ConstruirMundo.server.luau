@@ -3,7 +3,7 @@
 	CONSTRUIR MUNDO · levanta en Roblox el MISMO mundo 3D de la vista web.
 	- Lee Shared.Mundo (generado desde src/mundo3d.js): zonas, piezas, estaciones e inicio.
 	- Estilo propio, no el genérico de Roblox: paleta de la marca, plástico liso (sin texturas de fábrica),
-	  contorno de tinta con Highlight (uno por zona: Roblox dibuja hasta 31 a la vez), luz de tarde, bruma de papel
+	  contorno de tinta con Highlight (uno por zona: Roblox dibuja hasta 31 a la vez), día y noche, bruma de papel
 	  y corrección de color de cómic. Las mismas 13 formas de la web, hechas con partes propias: los elipsoides usan
 	  SpecialMesh de esfera, los conos y tejados van por pisos y los aros son un anillo de bloques. El pasto suelto (mata) es solo de la web.
 	- Los personajes salen de Shared.Figuras con el mismo aspecto que en la web (Datos.MODA).
@@ -70,7 +70,10 @@ for i, p in M.PIEZAS do
 	local solido = p.sol == 1 or (h <= 0.15 and p.f ~= "aro" and not p.rx and not p.rz and w > 1) -- los pisos también sostienen
 	if p.f == "caja" then
 		local alto = math.max(h * K, 0.2)
-		parte("Pieza" .. i, Vector3.new(w * K, alto, d * K), cf * CFrame.new(0, alto / 2, 0), p.c, solido, g, mt)
+		local pz = parte("Pieza" .. i, Vector3.new(w * K, alto, d * K), cf * CFrame.new(0, alto / 2, 0), p.c, solido, g, mt)
+		if mt == "neon" and w == 0.36 and h == 0.46 then -- farol: su luz se enciende al caer la noche (la sube cada cliente)
+			local l = Instance.new("PointLight"); l.Range = 22; l.Brightness = 0; l.Enabled = false; l.Shadows = false; l.Color = color(p.c); l:AddTag("Farol"); l.Parent = pz
+		end
 	elseif p.f == "cuna" then
 		parte("Pieza" .. i, Vector3.new(w * K, h * K, d * K), cf * CFrame.new(0, h * K / 2, 0), p.c, solido, g, mt, "WedgePart")
 	elseif p.f == "cil" then
@@ -169,10 +172,15 @@ end
 raiz.Parent = workspace
 local base = workspace:FindFirstChild("Baseplate"); if base then base:Destroy() end
 
--- luz de tarde, bruma de papel y color de cómic (la misma intención que el sombreado de la web)
+-- luz, bruma de papel y color de cómic (la misma intención que el taller de luz de la web). La hora la mueve cada cliente.
 Lighting.ClockTime = 16.6; Lighting.Brightness = 2.4; Lighting.GlobalShadows = true
 Lighting.Ambient = Color3.fromHex("5a4a3a"); Lighting.OutdoorAmbient = Color3.fromHex("b8a07a")
 local atm = Instance.new("Atmosphere"); atm.Density = 0.3; atm.Haze = 1.2; atm.Color = Color3.fromHex("f2e8d5"); atm.Decay = Color3.fromHex("f0b429"); atm.Parent = Lighting
 local cc = Instance.new("ColorCorrectionEffect"); cc.Contrast = 0.12; cc.Saturation = 0.18; cc.TintColor = Color3.fromHex("fff4e0"); cc.Parent = Lighting
+pcall(function() Lighting.EnvironmentDiffuseScale = 0.6; Lighting.EnvironmentSpecularScale = 0.8; Lighting.ShadowSoftness = 0.35 end)
+local sr = Instance.new("SunRaysEffect"); sr.Intensity = 0.09; sr.Spread = 0.7; sr.Parent = Lighting
+local df = Instance.new("DepthOfFieldEffect"); df.FarIntensity = 0.18; df.NearIntensity = 0; df.FocusDistance = 60; df.InFocusRadius = 90; df.Parent = Lighting
+local ter = workspace:FindFirstChildOfClass("Terrain")
+if ter then local nu = Instance.new("Clouds"); nu.Cover = 0.52; nu.Density = 0.55; nu.Color = Color3.fromHex("fff4e6"); nu.Parent = ter end
 local bl = Instance.new("BloomEffect"); bl.Intensity = 0.4; bl.Size = 18; bl.Threshold = 0.92; bl.Parent = Lighting
 print(("🌍 Mundo 3D construido: %d piezas, %d estaciones (mismo mundo que la vista 3D web)"):format(#M.PIEZAS, #M.ESTACIONES))

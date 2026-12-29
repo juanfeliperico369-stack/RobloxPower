@@ -32,6 +32,8 @@
  #banner{top:40%}#banner .mega{font-size:clamp(34px,7vw,60px)}#quest{max-width:236px}
  .sheet h2.mega{font-size:34px}.mgtop{padding-top:calc(4px + var(--sat));padding-bottom:16px}.mgbot{padding-top:6px;padding-bottom:calc(6px + var(--sab))}.panel{width:min(100%,720px)}.panel .say{min-height:0}
 }
+/* en teléfonos anchos el consejo sube a la franja de arriba: nunca tapa a tu personaje */
+@media(orientation:landscape) and (max-height:480px) and (min-width:840px){#coach{top:calc(6px + var(--sat));left:calc(500px + var(--sal));font-size:12px;padding-bottom:4px}}
 /* portada en horizontal: el dibujo a un lado y los botones al otro, siempre a la vista */
 @media(orientation:landscape) and (min-width:560px){
  .cbody.port{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(14px,4vw,64px);align-items:center;max-width:1180px;padding-top:4px}

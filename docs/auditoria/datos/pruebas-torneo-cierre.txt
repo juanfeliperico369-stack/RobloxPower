@@ -1,0 +1,4 @@
+cierre a los 3 s de la Noche ( night ) poder 9000 → 127 (pierde 99 %)
+cierre a los 16 s de la Noche ( night ) poder 9000 → 1389 (pierde 85 %)
+cierre a los 35 s de la Noche ( night ) poder 9000 → 3479 (pierde 61 %)
+cierre a los 66 s de la Noche ( night ) poder 9000 → 6915 (pierde 23 %)

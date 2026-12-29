@@ -33,8 +33,8 @@ El autor no quiere lucrar con el descuido de los niños. Reglas de diseño que s
 **Objeto:** el Brazalete del Origen (repartió el poder entre todos hace siglos; fragmentos ocultos).
 **Personajes:** Maestra Ren (Dojo), Don Tobías (Forja), Kira (Tierras Rotas), Pip (guía de la Plaza, niño alegre), El Heraldo (Coliseo), Dax (ex Top 10 que lo perdió todo), Oráculo Nima (lore, Acto III), Vant.
 **Orígenes (eligen zona de inicio y mentor):** Discípulo → Dojo/Ren · Mercader → Forja/Tobías · Superviviente → Tierras Rotas/Kira.
-**Pasos de historia:** 23 pasos en `src/core.js → STORY` (Prólogo + Acto I “La Chispa”, Acto II “La Sombra del Torneo”, Acto III “El Brazalete del Origen”, Epílogo). Tipos de objetivo: `talk, train, kill, build, oro, power, forge, tourney, give, boss, choice, none`. Diálogos: `i` (al empezar el paso), `d` (al hablar con el NPC objetivo), `e` (al completar). `@m` = mentor según origen.
-**Misiones secundarias (7, `SIDE` en core.js):** pequeñas historias con lección: El gato de Pip (Plaza, buscar a Bigotes), Disciplina (Ren, 10 katas perfectas), Pedido urgente (Tobías, 40 martillazos), Patrulla (Kira, 8 lobos), Leyendas del Coliseo (Heraldo, top 50), Herramientas para Dax (15 chispas), El espejo del agua (Nima, 5 respiraciones perfectas → título “Alma Serena”). Marcadores sobre el NPC: `!` historia, `?` secundaria disponible, `✓` lista para entregar.
+**Pasos de historia:** 39 pasos en `src/core.js → STORY` (Prólogo, 5 actos y Epílogo). Los pasos c4, d2, d5, d7 y d8 cambian según tu final o tu mentor; a Vant y al Sin Nombre se les reta desde el Top 10 (`palco`). Tipos de objetivo: `talk, train, kill, build, oro, power, forge, tourney, give, boss, choice, none`. Diálogos: `i` (al empezar el paso), `d` (al hablar con el NPC objetivo), `e` (al completar). `@m` = mentor según origen.
+**Misiones secundarias (10, `SIDE` en core.js), entre ellas:** pequeñas historias con lección: El gato de Pip (Plaza, buscar a Bigotes), Disciplina (Ren, 10 katas perfectas), Pedido urgente (Tobías, 40 martillazos), Patrulla (Kira, 8 lobos), Leyendas del Coliseo (Heraldo, top 50), Herramientas para Dax (15 chispas), El espejo del agua (Nima, 5 respiraciones perfectas → título “Alma Serena”). Marcadores sobre el NPC: `!` historia, `?` secundaria disponible, `✓` lista para entregar.
 **Finales:** *Compartir* (romper el brazalete, gran Legado, título “Corazón de Ánima”) o *Corona* (brazalete Origen ×4.5, título “Nuevo Anfitrión”).
 
 ## 5. Zonas (mapas en `src/game.js → build*`)
@@ -106,12 +106,14 @@ tools/sim.js    Pruebas unitarias + 120 partidas simuladas con invariantes y mé
 src/mundo3d.js  Mundo 3D único (zonas, piezas, estaciones): lo dibuja la vista 3D y se traduce a Roblox (Mundo.luau).
 src/3d/         Vista 3D (beta): shell.html + juego3d.js (motor WebGL 1 propio, mismo core.js, misma partida) → dist/3d/.
 tools/bot3d.js  Bot QA de la vista 3D: camina, entrena, gana oro, construye, pelea, guarda y comprueba que el 2D abre la misma partida.
+src/guardia.js  Cuida la partida: datos dañados, dos pestañas, memoria llena e importar sin compras. Prueba: tools/bot-guardado.js.
+src/3d/luz3d.js Taller de luz del 3D: sombras, cielo, agua, niebla, brillo y revelado, con tres calidades (docs/ESTILO.md §9).
 tools/bot.js    Bot QA en Chromium: juega el HTML real (todas las zonas, paneles, minijuegos, torneo, guardar/cargar, exportar, modo sin conexión).
 tools/assets.js Genera íconos y compartir.png con el propio motor de dibujo.
 tools/gen-roblox.js Genera roblox/src/shared/Datos.luau y roblox/src/server/Golden.luau desde core.js (verifica releyendo el literal).
 tools/luacheck.js Revisión estática de los .luau (bloques, paréntesis, JS colado, funciones faltantes).
 tools/verify.js Verifica el sitio publicado (carga, service worker, sin conexión, instalabilidad en Chrome, metas y archivos PWA). Uso: node tools/verify.js [url].
-tools/mercado.js Simulación Monte Carlo de mercado (3 escenarios × 24 meses). tools/biblia.js genera docs/BIBLIA.md/.pdf desde core.js.
+tools/mercado.js Retirado como pronóstico (era optimista): solo presta su modelo de Roblox a tools/ganancias.js. tools/biblia.js genera docs/BIBLIA.md/.pdf desde core.js.
 tools/evidencia.js Huellas SHA-256 para derechos de autor (docs/EVIDENCIA.md). tools/firmar.sh firma APK/AAB con apksigner/jarsigner.
 .github/workflows/paquetes.yml  Android, Windows, macOS y Linux en una sola Release; firma Android si hay secretos.
 tools/negocio.js Precios, cuentas de anuncios, donación y enlaces de tiendas. Es lo único que cambia el autor.
@@ -171,7 +173,7 @@ node tools/assets.js   # (si cambia el arte) íconos → luego build otra vez
 | Gancho: pierdes el % de poder de tu puesto entre 100 | ✅ regla exacta + Legado + tope del primer torneo |
 | Poder al gastar Robux en mejores brazaletes | ✅ tienda de gemas simulada (sin cajas aleatorias); en Roblox: Developer Products |
 | Terror y supervivencia como géneros | ✅ la Noche + Bosque de la Niebla |
-| Historia seria que madura; villano central | ✅ 4 actos, 2 finales, Códice, 10 secundarias; Vant |
+| Historia seria que madura; villano central | ✅ 5 actos, 2 finales, Códice, 10 secundarias; Vant |
 | Mapa extenso por zonas según el origen | ✅ 8 zonas, 3 orígenes |
 | HTML sin internet, PWA, exportar partida, APK, bot de pruebas, bitácora, guía | ✅ (+ APK/AAB release firmados, Biblia, seguridad) |
 | Versión Roblox | ⏳ reglas portadas y verificadas (Luau = JS); falta construir en Studio mapas 3D, combate e interfaz |

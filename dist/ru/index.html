@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-16vGkeFJychWbgc1reET2Umih0dtUxM0pA1ZX6/Timw=' 'sha256-4rL0eJY6q6SwOED5XQwcPjJHVI6Sb1vESDnEuyQZyRk='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; media-src 'self' data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-n4pIdXCw20WfIzwafoPhQ9LaAMrPEjhO0byklsq4vU0=' 'sha256-gX/Lku3bAoPVXcFAp8LFGFdiwdozDGS/WpOcj1XNIbs='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; media-src 'self' data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#0b0b0f"><meta name="color-scheme" content="dark">
@@ -345,6 +345,10 @@ body[data-marco] .panel,body[data-marco] .dp{border-color:var(--marco);outline:3
 .panel{clip-path:none!important}.panel.vil{border-color:var(--pur)}
 .cband>div{white-space:nowrap}:is(html:lang(ja),html:lang(zh)) .cband>div{font-size:13.5px}
 .card .bad{color:#ff7a70}
+#cedida{position:fixed;inset:0;z-index:99;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(11,11,15,.82)}
+#cedida>div{max-width:430px;background:var(--pap,#f2e8d5);color:#0b0b0f;border:4px solid #0b0b0f;border-radius:14px 6px 16px 8px;box-shadow:7px 7px 0 #e0262f;padding:18px 20px;text-align:center}
+#cedida b{font-family:Titulos,Impact,sans-serif;font-size:26px;line-height:1.05}#cedida p{font-size:16px;margin:10px 0 14px}
+.danada{border:3px solid #0b0b0f;background:#f0b429;color:#0b0b0f;border-radius:10px 4px 12px 6px;padding:9px 12px;margin:4px auto 10px;max-width:460px;font-size:14.5px;line-height:1.3}
 
 /* ---------- pantallas: vertical, horizontal, plegables, tabletas y monitores (se revisa con tools/pantallas.js) ---------- */
 .ov{padding:calc(10px + var(--sat)) calc(10px + var(--sar)) calc(10px + var(--sab)) calc(10px + var(--sal))}
@@ -380,6 +384,8 @@ body[data-marco] .panel,body[data-marco] .dp{border-color:var(--marco);outline:3
  #banner{top:40%}#banner .mega{font-size:clamp(34px,7vw,60px)}#quest{max-width:236px}
  .sheet h2.mega{font-size:34px}.mgtop{padding-top:calc(4px + var(--sat));padding-bottom:16px}.mgbot{padding-top:6px;padding-bottom:calc(6px + var(--sab))}.panel{width:min(100%,720px)}.panel .say{min-height:0}
 }
+/* en teléfonos anchos el consejo sube a la franja de arriba: nunca tapa a tu personaje */
+@media(orientation:landscape) and (max-height:480px) and (min-width:840px){#coach{top:calc(6px + var(--sat));left:calc(500px + var(--sal));font-size:12px;padding-bottom:4px}}
 /* portada en horizontal: el dibujo a un lado y los botones al otro, siempre a la vista */
 @media(orientation:landscape) and (min-width:560px){
  .cbody.port{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(14px,4vw,64px);align-items:center;max-width:1180px;padding-top:4px}
@@ -433,7 +439,7 @@ body[data-marco] .panel,body[data-marco] .dp{border-color:var(--marco);outline:3
    Lo usan el juego (navegador) y tools/sim.js (Node). Todas las fórmulas viven aquí. */
 (function (root) {
 'use strict';
-var VERSION = '1.2.2';
+var VERSION = '2.0.0';
 var SAVE_KEY = 'bdp.save.v1';
 
 /* ---------- utilidades ---------- */
@@ -554,6 +560,8 @@ var BOTCHAT = {
 };
 var REPLY = ['привет!', 'ахах да', 'погнали!!', 'спасибо :)', 'gg', 'конечно', 'ты тоже 💪', 'друзья ✋'];
 
+/* dificultad: [daño que recibes, daño que haces]; la usan el 2D y el 3D */
+var DIFM = [[0.6, 1.25], [1, 1], [1.35, 0.9]];
 /* ---------- nombres de jugadores-bot ---------- */
 var NA = ['Neo', 'Kai', 'Luna', 'Dragon', 'Sofi', 'Mati', 'Zero', 'Nova', 'Pixel', 'Rex', 'Mia', 'Leo', 'Vale', 'Juli', 'Thiago', 'Emi', 'Lucas', 'Sami', 'Ghost', 'Blaze', 'Storm', 'Frost', 'Ninja', 'Crystal', 'Moon', 'Star', 'Turbo', 'Mega', 'Cami', 'Nico', 'Isa', 'Bruno', 'Ari', 'Dani', 'Ozzy', 'Кира', 'Yuki', 'Toto', 'Pau', 'Gabo'];
 var NB = ['', 'Pro', 'YT', '_x', 'XD', 'Gamer', '777', '_RBX', 'Kun', 'Chan', 'Master', '99', 'Crack', 'Real', 'Sama', '2014', '_Oficial', 'Dark', 'Kid', 'Max'];
@@ -562,13 +570,25 @@ function botName(R, used) {
     var a = pick(R, NA), b = pick(R, NB), n = R() < .18 ? 'xX' + a + 'Xx' : a + b + (R() < .35 ? Math.floor(R() * 99) : '');
     if (!used[n]) { used[n] = 1; return n; }
   }
-  var m = 'Игрок' + Math.floor(R() * 99999); used[m] = 1; return m;
+  var m = 'Соперник' + Math.floor(R() * 99999); used[m] = 1; return m;
 }
-var BAD = ['puta', 'mierda', 'idiota', 'estupid', 'fuck', 'shit', 'pendej', 'marica', 'culo', 'verga', 'nazi', 'sex', 'caralho', 'porra', 'putain', 'merde', 'хуй', 'пизд', 'бляд', '操你', '傻逼', '死ね'];
+/* BAD: raíces que no salen en nombres normales (se buscan en cualquier parte). BADW: palabras que sí salen dentro de otras
+   (Sexto, Essex, Cálculo, Maricarmen, Vergara): solo cuentan si son la palabra entera, también escrita con espacios o números. */
+var BAD = ['mierda', 'idiota', 'estupid', 'fuck', 'pendej', 'hitler', 'caralho', 'putain', 'nigger', 'faggot', 'хуй', 'пизд', 'бляд', '操你', '傻逼', '死ね'];
+var BADW = ['puta', 'putas', 'puto', 'putos', 'marica', 'maricas', 'maricon', 'culo', 'culos', 'verga', 'vergas', 'nazi', 'nazis', 'sex', 'sexo', 'sexy', 'porra', 'merde', 'shit', 'bitch', 'porn', 'porno'];
+var LEET = { '0': 'o', '1': 'i', '3': 'e', '4': 'a', '5': 's', '7': 't', 'á': 'a', 'à': 'a', 'ä': 'a', 'â': 'a', 'é': 'e', 'è': 'e', 'ë': 'e', 'ê': 'e', 'í': 'i', 'ì': 'i', 'ï': 'i', 'î': 'i', 'ó': 'o', 'ò': 'o', 'ö': 'o', 'ô': 'o', 'ú': 'u', 'ù': 'u', 'ü': 'u', 'û': 'u' };
+function badName(n) {
+  var l = '', c = '', p = '', ant = '', i, k, T = [], solo = n.toLowerCase().split(/[ _-]+/);
+  solo.forEach(function (w) { T.push(w, w.replace(/^[0-9]+|[0-9]+$/g, '')); }); T.push(solo.join(''));
+  function llano(w) { var o = ''; for (var j = 0; j < w.length; j++) o += LEET[w[j]] || w[j]; return o; }
+  l = llano(solo.join('')); for (i = 0; i < l.length; i++) { if (l[i] !== ant) c += l[i]; ant = l[i]; }
+  for (i = 0; i < BAD.length; i++) if (l.indexOf(BAD[i]) >= 0 || c.indexOf(BAD[i]) >= 0) return true;
+  for (k = 0; k < T.length; k++) { p = llano(T[k]); if (BADW.indexOf(p) >= 0) return true; }
+  return false;
+}
 function cleanName(n) {
   n = String(n || '').replace(/[^\p{L}\p{M}\p{N} _-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 14);
-  var l = n.toLowerCase(); for (var i = 0; i < BAD.length; i++) if (l.indexOf(BAD[i]) >= 0) return '';
-  return n;
+  return badName(n) ? '' : n;
 }
 
 /* ---------- historia (3 actos) ---------- */
@@ -577,7 +597,7 @@ var STORY = [
   { id: 'p0', act: 1, t: 'Пробуждение', o: { k: 'talk', who: M }, r: { oro: 20 },
     d: {
       discipulo: [['ren', 'Поздно, но ты здесь. Это уже о чём-то говорит.'], ['ren', 'Браслет на твоей руке не украшение. Он отвечает на то, что ты тренируешь, а не на то, чего желаешь.'], ['ren', 'Ударь по мешку тридцать раз. С ритмом, а не со злостью.']],
-      mercader: [['tobias', 'Ну наконец-то! Здесь неважно, откуда ты: важно, что ты строишь.'], ['tobias', 'В Аниме сила — это магия. А магия в хороших руках становится хлебом, инструментами и золотом.'], ['tobias', 'Построй свой первый Хлебный ларёк за столом тайкуна. Маленькое дело кормит большие мечты.']],
+      mercader: [['tobias', 'Ну наконец-то! Здесь неважно, откуда ты: важно, что ты строишь.'], ['tobias', 'В Аниме сила — это магия. А магия, которая не кормит, — пустой шум.'], ['tobias', 'Построй свой первый Хлебный ларёк за столом тайкуна. Маленькое дело кормит большие мечты.']],
       superviviente: [['kira', 'Тсс. Пригнись. В Расколотых землях шум привлекает Эхо.'], ['kira', 'Твой браслет едва светит. Это меняется в бою… и когда выживаешь.'], ['kira', 'Победи троих Эхо. Если собьют с ног — вставай. Здесь так и учатся.']]
     } },
   { id: 'p1', act: 1, t: 'Первый шаг', r: { oro: 40, gemas: 5 },
@@ -587,15 +607,15 @@ var STORY = [
     i: [['nar', 'Все дороги Анимы сходятся на Площади Агора. Найди портал.']],
     d: [['pip', 'Привет! Я Пип, проводник по Площади. Ну, неофициальный… зато знаю всё.'], ['pip', 'Есть три пути к росту: Додзё тренирует тело, Город-Кузница превращает магию в золото, а в Расколотых землях… дерутся.'], ['pip', 'На севере Колизей Затмения. Все мечтают о его турнире. А я лучше посмотрю издалека.'], ['pip', 'Держи мой амулет удачи: на первом турнире ты потеряешь не больше 25% силы. Никому не говори!']] },
   { id: 'a1', act: 1, t: 'Три пути', o: { k: 'power', n: 60 }, r: { oro: 80 }, h: 'Набери 60 Силы (ранг Ученик)',
-    i: [['pip', 'Тренируйся, дерись или вкладывай. Подойдёт любой путь. Главное — не сдаваться.']] },
+    i: [['pip', 'Тренируйся, дерись или вкладывай: всё идёт в счёт. Я пробовал всё три — и три раза шлёпнулся.']] },
   { id: 'a2', act: 1, t: 'Дыши', o: { k: 'train', st: 'esp', n: 3 }, r: { gemas: 5 }, h: 'Сделай 3 дыхания у Водопада (Додзё)',
-    i: [['ren', 'Сила без покоя переливается через край. Приходи к водопаду и подыши со мной.'], ['ren', 'Вдох четыре секунды. Выдох четыре. Это помогает и вне игры.']] },
+    i: [['ren', 'Сила без покоя переливается через край. Приходи к водопаду и подыши со мной.'], ['ren', 'Вдох — четыре секунды. Выдох — четыре. Помогает и тогда, когда страшна вовсе не тень.']] },
   { id: 'a3', act: 1, t: 'Золото со смыслом', o: { k: 'oro', n: 300 }, r: { gemas: 5 }, h: 'Заработай 300 золота',
     i: [['tobias', 'Твой Дух помогает делу приносить больше. Осязаемая магия, видишь? Заработай 300 золота.']] },
   { id: 'a4', act: 1, t: 'Эхо в пыли', o: { k: 'kill', n: 10 }, r: { oro: 100, gemas: 5 }, h: 'Победи 10 врагов в Расколотых землях',
     i: [['kira', 'Эхо — остатки силы без хозяина. Разберись с десятком и вернись живым.']] },
   { id: 'a5', act: 1, t: 'Приглашение', o: { k: 'talk', who: 'heraldo' }, r: { gemas: 10 }, h: 'Приди в Колизей и поговори с Глашатаем',
-    d: [['heraldo', 'Добро пожаловать в Колизей Затмения!'], ['vant', 'Сто входят. Один побеждает. Все узнают, чего стоят.'], ['vant', 'Не бойся проиграть. Потерянная сила… найдёт хороший дом.'], ['heraldo', 'Для записи нужно 120 Силы. И отвага!']] },
+    d: [['heraldo', 'Добро пожаловать в Колизей Затмения!'], ['vant', 'Сто входят. Один побеждает. Все узнают, чего стоят.'], ['vant', 'Не бойся проиграть. Потерянная сила… найдёт хороший дом.'], ['heraldo', 'Для записи нужно 120 Силы. Храбрость мы не измеряем: её и так видно.']] },
   { id: 'a6', act: 1, t: 'К Затмению готов', o: { k: 'power', n: 120 }, r: { oro: 150 }, h: 'Набери 120 Силы' },
   { id: 'a7', act: 1, t: 'Мировой турнир', o: { k: 'tourney', r: 100 }, r: { gemas: 15 }, h: 'Прими участие в Мировом турнире (Колизей)',
     i: [['heraldo', 'Запись открыта. Первое испытание — Ночь: переживи тени.']],
@@ -606,7 +626,11 @@ var STORY = [
   { id: 'b2', act: 2, t: 'Голем, который не спит', o: { k: 'kill', type: 'golem', n: 1 }, r: { chispas: 10, gemas: 10 }, h: 'Победи Обсидианового голема (кольцо 3)',
     i: [['kira', 'Если Дакс прав, Голем в глубине хранит остатки той силы. Осторожно: советую 400 Силы.']] },
   { id: 'b3', act: 2, t: 'Осколок', o: { k: 'talk', who: M }, r: { oro: 500 }, h: 'Отнеси осколок наставнику',
-    d: [[M, 'Это осколок Браслета Истока. Века назад он разделил силу между всеми.'], [M, 'Если бы кто-то собрал осколки и силу сотни поражений с каждого турнира…'], [M, 'Тренируйся. Но не ради жестокости. Тренируйся, чтобы никому не пришлось терять всё.']] },
+    d: {
+      discipulo: [['ren', 'Осколок Браслета Истока. О нём мне говорила моя наставница: века назад он разделил силу между всеми.'], ['ren', 'Если кто-то соединит осколки с силой ста поражений за турнир, у него будет сила всех.'], ['ren', 'Тренируйся спокойно. Кто бьёт со страхом, бьёт дважды и оба раза мимо.']],
+      mercader: [['tobias', 'Дай-ка на свет гляну… Это от Браслета Истока. Он раздавал силу, когда за это ещё никто не брал денег.'], ['tobias', 'Посчитай: сто поражений за турнир, турнир за турниром. Кто-то годами набивает чужой склад.'], ['tobias', 'Береги силы: этот счёт мы взыщем полностью. И каждому вернём своё.']],
+      superviviente: [['kira', 'Говори тише. Это от Браслета Истока, что делил силу между всеми.'], ['kira', 'Сотня падает на каждом турнире. Кто подбирает то, что они роняют, — не хозяин, а охотник.'], ['kira', 'Бей сильно. А когда кто-то упадёт, не проходи мимо.']]
+    } },
   { id: 'b4', act: 2, t: 'Выкуй свою волю', o: { k: 'forge', t: 1 }, r: { gemas: 10 }, h: 'Получи Серебряный браслет или лучше (Кузница)',
     i: [['tobias', 'Серебряный браслет умножает силу и никогда не теряется. Ковка стоит золота и искр.']] },
   { id: 'b5', act: 2, t: 'Воин', o: { k: 'power', n: 1500 }, r: { oro: 2000 }, h: 'Набери 1.500 Силы (ранг Воин)' },
@@ -614,13 +638,13 @@ var STORY = [
     e: [['vant', 'Мои тени тебя не взяли. Знаешь, откуда они? Из вас самих.'], ['nar', 'Открыто: стихия ТЕНИ в Кузнице.'], ['nar', 'КОНЕЦ АКТА II']] },
   { id: 'c1', act: 3, t: 'Оракул', o: { k: 'talk', who: 'nima' }, r: { gemas: 10 }, h: 'Поговори с Оракулом Нимой (Площадь)',
     i: [['nar', 'АКТ III · БРАСЛЕТ ИСТОКА']],
-    d: [['nima', 'Я расскажу о Ванте. Он родился без браслета в мире, где сила была всем.'], ['nima', 'Над ним смеялись. Он поклялся, что больше никогда не будет «тем, кто ничего не стоит».'], ['nima', 'Он создал турнир. Сегодня он сильнее всех… и всё так же пуст внутри.'], ['nima', 'Сила не определяет твою ценность. Он этого так и не понял. А ты поймёшь?']] },
+    d: [['nima', 'Я расскажу о Ванте. Он родился без браслета в мире, где сила была всем.'], ['nima', 'Над ним смеялись. Он поклялся, что больше никогда не будет «тем, кто ничего не стоит».'], ['nima', 'Он отнял турнир у первого владельца и сделал своим. Имени того владельца никто уже не помнит.'], ['nima', 'У Ванта сила тысяч, а он всё ещё смотрит на трибуны: не смеётся ли кто.']] },
   { id: 'c2', act: 3, t: 'Рука помощи', o: { k: 'give', who: 'dax', oro: 500 }, r: { gemas: 15 }, h: 'Помоги Даксу: 500 золота (Расколотые земли)',
-    d: [['dax', 'Зачем ты мне помогаешь? В Аниме никто никому не помогает…'], ['dax', 'Спасибо. Отстрою мастерскую. На этот раз чтобы учить, а не хвастаться.']] },
+    d: [['dax', 'Пятьсот золотых. И что ты хочешь взамен? …Ничего? Это пугает меня ещё больше.'], ['dax', 'Отстрою мастерскую. На этот раз чтобы учить, а не хвастаться.']] },
   { id: 'c3', act: 3, t: 'Элита', o: { k: 'power', n: 8000 }, r: { oro: 20000 }, h: 'Набери 8.000 Силы (ранг Элита)' },
   { id: 'c4', act: 3, t: 'Десять лучших', o: { k: 'tourney', r: 10 }, r: { gemas: 25 }, u: 'act3', h: 'Войди в Топ-10 турнира',
-    e: [['nar', 'Открыто: стихия СВЕТА в Кузнице.'], ['vant', 'Десятка. Почти. Когда победишь, поднимешься в мою ложу. В одиночку.']] },
-  { id: 'c5', act: 3, t: 'Чемпион Затмения', o: { k: 'boss', who: 'vant' }, r: { gemas: 50 }, h: 'Победи в турнире и одолей Ванта',
+    e: [['nar', 'Открыто: стихия СВЕТА в Кузнице.'], ['vant', 'Десять. Когда снова дойдёшь сюда, поднимайся в мою ложу. Наверху больше ни для кого нет места.']] },
+  { id: 'c5', act: 3, t: 'Чемпион Затмения', o: { k: 'boss', who: 'vant' }, r: { gemas: 50 }, h: 'Войди в Топ-10 турнира и победи Ванта в дуэли',
     e: [['vant', 'Как…? У меня была сила тысяч…'], ['vant', 'Бери. Бери Браслет Истока. Теперь тебе решать, кто чего стоит.']] },
   { id: 'c6', act: 3, t: 'Решение', o: { k: 'choice' }, r: { gemas: 30 }, h: 'Реши, что делать с Браслетом Истока' },
   { id: 'd1', act: 4, t: 'Ничейные огни', o: { k: 'talk', who: 'nima' }, r: { gemas: 10 }, h: 'Поговори с Оракулом Нимой (Площадь)',
@@ -628,18 +652,25 @@ var STORY = [
     d: { compartir: [['nima', 'Браслет разбит, и сила вернулась к людям… но не вся нашла дорогу.'], ['nima', 'В склянках ложи хранились огни тех, кто больше не живёт в Аниме. Этим огням некуда вернуться.']],
       corona: [['nima', 'На тебе Браслет Истока. Чувствуешь его вес? Это тысячи чужих огней.'], ['nima', 'Некоторым уже не к кому вернуться. Они блуждают. И если о них не заботиться, становятся Эхом.']] } },
   { id: 'd2', act: 4, t: 'Пустая ложа', o: { k: 'talk', who: 'vant' }, r: { gemas: 10 }, h: 'Найди Ванта в Колизее',
-    d: [['vant', 'Ты здесь. Я думал, со мной больше никто не заговорит.'], ['vant', 'У каждого огня в этих склянках было имя. Я знаю их все. Повторяю по ночам.'], ['vant', 'Я не прошу прощения. Прошу помочь мне хоть раз сделать что-то хорошее.']] },
+    d: { compartir: [['vant', 'Ты здесь. Я думал, со мной больше никто не заговорит.'], ['vant', 'У каждого огня в этих склянках было имя. Я знаю их все. Повторяю по ночам.'], ['vant', 'Не прощай меня. Подержи эту склянку: руки дрожат.']],
+      corona: [['vant', 'Хозяин. Странно говорить это кому-то другому.'], ['vant', 'В ложе, что теперь твоя, остались полные склянки. У каждого огня есть имя, и я знаю их все.'], ['vant', 'У тебя ключи, у меня список. Открой мне дверь на одну ночь. Всего на одну.']] } },
   { id: 'd3', act: 4, t: 'Короли потерянного', o: { k: 'kill', type: 'reyeco', n: 2 }, r: { chispas: 15 }, h: 'Освободи 2 Королей Эхо (Расколотые земли, кольцо 1)',
     i: [['kira', 'Короли Эхо — это огни, уставшие искать. Освободить их не значит уничтожить: значит дать им отдохнуть.']] },
   { id: 'd4', act: 4, t: 'Огни в воде', o: { k: 'fish', n: 5 }, r: { oro: 3000, gemas: 10 }, h: 'Поймай 5 рыб в фонтане Площади',
     i: [['nima', 'Самые робкие огни прячутся в воде. Терпеливая рыбалка их успокаивает.'], ['pip', 'Я научу тебя рыбачить! Забрось, жди поклёвки и не тяни слишком сильно.']] },
   { id: 'd5', act: 4, t: 'То, что не забывается', o: { k: 'talk', who: M }, r: { gemas: 10 }, h: 'Поговори с наставником о прощении',
-    d: [[M, 'Простить Ванта? Простить не значит забыть, что он сделал.'], [M, 'Это значит решить, что боль не будет решать, кто ты.'], [M, 'А иногда — дать кому-то шанс починить то, что он сломал.']] },
+    d: {
+      discipulo: [['ren', 'Вант? Забыть — не забыла. Но сегодня оставила ему тарелку.'], ['ren', 'Удар останавливают дважды: рукой, а потом головой. Второе труднее.'], ['ren', 'Я не прошу его любить. Я прошу не стать похожим на то, что причинило тебе боль.']],
+      mercader: [['tobias', 'Есть долги, которые не взыскивают: должнику уже нечем платить.'], ['tobias', 'Долг Ванта я записал. Рядом пометил: «платит работой». Вчера начал — подметал.'], ['tobias', 'Простить — не значит порвать счёт. Это значит дать его оплатить.']],
+      superviviente: [['kira', 'Этот турнир отнял у меня троих друзей. Не проси меня улыбаться.'], ['kira', 'Но прошлой ночью я видела Ванта в Землях: он отпускал огни по одному. Совсем один. Ему было страшно.'], ['kira', 'Я его не простила. Одолжила ему свой фонарь. Наверное, с этого и начинают.']]
+    } },
   { id: 'd6', act: 4, t: 'Мастерство', o: { k: 'power', n: 40000 }, r: { oro: 50000 }, h: 'Набери 40.000 Силы (ранг Мастер)' },
-  { id: 'd7', act: 4, t: 'Фестиваль Истока', o: { k: 'tourney', r: 3 }, r: { gemas: 40 }, h: 'Войди в Топ-3 турнира (Фестиваль Истока)',
-    i: [['heraldo', 'В этом году турнир устраивает народ. Он зовётся Фестиваль Истока. А ложа… открыта для всех.']] },
+  { id: 'd7', act: 4, t: 'Фестиваль Истока', o: { k: 'tourney', r: 16 }, r: { gemas: 40 }, h: 'Войди в число 16 лучших на турнире (Фестиваль Истока)',
+    i: { compartir: [['heraldo', 'В этом году турнир устраивает народ. Он зовётся Фестиваль Истока. А ложа… открыта для всех.']],
+      corona: [['heraldo', 'Народ попросил турнир без ложи. Его зовут Фестиваль Истока. Все ждут, запретит ли его новый Хозяин.'], ['pip', 'Ты же не запретишь… правда? Мы уже гирлянды развесили.']] } },
   { id: 'd8', act: 4, t: 'Новое имя', o: { k: 'talk', who: 'vant' }, r: { gemas: 50 }, h: 'Поговори с Вантом после Фестиваля',
-    d: [['vant', 'Я видел, как ты дерёшься. Не чтобы отнять. А чтобы доказать что-то себе.'], ['vant', 'Сегодня утром я вернул последний огонь. Он принадлежал девочке, которая однажды мне улыбнулась, когда не улыбался никто.'], ['vant', 'Не хочу больше зваться Хозяином. Зови меня Вант. Просто Вант.'], ['nar', 'КОНЕЦ АКТА IV · Той ночью в Кодексе начала исчезать одна буква.']] },
+    d: { compartir: [['vant', 'Я видел, как ты сражаешься. Ты ни у кого ничего не отнимаешь. Я не знал, что так можно.'], ['vant', 'Сегодня утром я вернул последний огонь. Он принадлежал девочке, которая однажды мне улыбнулась, когда не улыбался никто.'], ['vant', 'Не хочу больше зваться Хозяином. Зови меня Вант. Просто Вант.'], ['nar', 'КОНЕЦ АКТА IV · Той ночью в Кодексе начала исчезать одна буква.']],
+      corona: [['vant', 'Я видел тебя на арене, среди людей. Кресло Хозяина весь день пустовало.'], ['vant', 'С твоими ключами я этим утром вернул последний огонь. Он принадлежал девочке, что однажды мне улыбнулась, когда не улыбался никто.'], ['vant', 'Браслет тяжёлый, правда? Когда захочешь его отпустить, я помогу нести. Зови меня Вант. Просто Вант.'], ['nar', 'КОНЕЦ АКТА IV · Той ночью в Кодексе начала исчезать одна буква.']] } },
   { id: 'e1', act: 5, t: 'Недостающая страница', o: { k: 'talk', who: 'nima' }, r: { gemas: 10 }, h: 'Поговори с Оракулом Нимой (Площадь)',
     i: [['nar', 'АКТ V · СОТАЯ СТРАНИЦА'], ['pip', 'Слушай… как меня звали в детстве? Вертелось на языке. И пропало.']],
     d: [['nima', 'В Кодексе не хватает страницы. Её не вырвали: она стёрлась сама.'], ['nima', 'То, что там было написано, люди забывают. Сегодня прозвище. Завтра, может быть, имя.'], ['nima', 'Силу можно вернуть. Историю, которую никто не помнит, нельзя. Её надо рассказать заново.']] },
@@ -651,14 +682,14 @@ var STORY = [
     e: [['nadie', '…ты… всё ещё… помнишь… меня…'], ['nar', 'Эхо рассыпается бумагой. В твоей руке остаётся пустая страница. Она тёплая.']] },
   { id: 'e4', act: 5, t: 'Полная мастерская', o: { k: 'talk', who: 'dax' }, r: { oro: 80000 }, h: 'Навести Дакса в Расколотых землях',
     d: [['dax', 'Смотри: двенадцать учеников. А я думал, никто не придёт.'], ['dax', 'Вчера один забыл, как звали его бабушку. Плакал и не знал почему.'], ['dax', 'Что-то пожирает истории. И Вант знает, кто это: по лицу видно.']] },
-  { id: 'e5', act: 5, t: 'Вес истории', o: { k: 'nivel', n: 80 }, r: { gemas: 30 }, h: 'Достигни 80 уровня Пути',
+  { id: 'e5', act: 5, t: 'Вес истории', o: { k: 'nivel', n: 40 }, r: { gemas: 30 }, h: 'Достигни 40 уровня своего Пути',
     i: [[M, 'Чтобы встретить забвение, нужна жизнь, которую трудно забыть. Продолжай писать свою.']] },
   { id: 'e6', act: 5, t: 'Первый Хозяин', o: { k: 'talk', who: 'vant' }, r: { gemas: 20 }, h: 'Спроси Ванта, кто был до него (Колизей)',
     d: [['vant', 'До меня был другой Хозяин. Первый. Он так боялся проиграть, что стёр собственное имя.'], ['vant', 'Он думал: «если никто не знает, кто я, никто ничего у меня не отнимет». И это сработало. Он потерял всё сам.'], ['vant', 'Я крал силу, чтобы на меня смотрели. Он крадёт истории, чтобы не было никого, кроме него. Мы зовём его Безымянным.'], ['vant', 'Он придёт на финал турнира. Он всегда приходит. Потом никто не помнит.']] },
-  { id: 'e7', act: 5, t: 'Безымянный', o: { k: 'boss', who: 'nadie' }, r: { gemas: 60, chispas: 40 }, h: 'Победи в турнире и встреть Безымянного',
+  { id: 'e7', act: 5, t: 'Безымянный', o: { k: 'boss', who: 'nadie' }, r: { gemas: 60, chispas: 40 }, h: 'Войди в Топ-10 турнира и сразись с Безымянным',
     e: [['nadie', 'Нет… тебе меня не победить. Никто не может победить никого.'], ['nar', 'Ты протягиваешь ему пустую страницу. Он долго смотрит на неё. Его руки дрожат.'], ['nadie', 'А если я не вспомню, как меня звали?'], ['nar', 'Тогда начни с того, что было сделано сегодня. Имена приходят потом.']] },
-  { id: 'e8', act: 5, t: 'Сотая страница', o: { k: 'nivel', n: 100 }, r: { gemas: 100 }, h: 'Достигни 100 уровня Пути',
-    i: [['nima', 'Страница вернулась в Кодекс, но она всё ещё чистая. Её черёд — за тем, кто прожил сотню.']],
+  { id: 'e8', act: 5, t: 'Сотая страница', o: { k: 'cron', n: 1 }, r: { gemas: 100 }, h: 'Закончи ещё 1 Хронику: она станет сотой страницей',
+    i: [['nima', 'Страница вернулась в Кодекс, но она всё ещё пуста. Её пишет не тот, кто сильнее, а тот, кто прожил ещё что-то и вернулся рассказать.']],
     e: [['nima', 'Записано. Слушай… Слышишь их? На Площади рассказывают твою историю.'], ['nadie', 'Сегодня я помог ребёнку донести воду. Кажется… меня зовут Аурель.'], ['nar', 'КОНЕЦ АКТА V · Кодекс никогда не заканчивается. Его передают дальше.']] },
   { id: 'ep', act: 6, t: 'Эпилог: свободная Анима', o: { k: 'none' }, r: {}, h: 'Свободная игра: становись сильнее, турнир продолжается' }
 ];
@@ -967,6 +998,10 @@ function tourneySim(s, R, sk, lg) {
   return 1;
 }
 function setPend(s, rk) { s.pend = { r: clamp(Math.round(rk), 1, 100), t: Date.now() }; }
+/* cerrar el juego, quedarse sin batería o sin internet en pleno torneo: se anula, sin castigo ni premio */
+function annulTour(s) { var h = !!s.pend; s.pend = null; return h; }
+/* con la misión de Vant o del Sin Nombre activa, basta llegar al Top 10 para subir al palco */
+function palco(s, rk) { var o = stepObj(s); return o && o.k === 'boss' && rk <= 10 ? o.who : ''; }
 function applyTour(s, rk, lg) {
   var L = league(lg);
   rk = clamp(Math.round(rk), 1, 100);
@@ -1105,7 +1140,7 @@ var FRAG = [
   { id: 'f3', z: 'forja', x: 31, y: 24, t: 'Золото и магия', p: ['Однажды кто-то открыл, что магия может стать хлебом, инструментами и золотом.', 'Это было великое изобретение. Еды хватило всем.', 'Но некоторые начали хранить больше, чем им нужно.'] },
   { id: 'f4', z: 'tierras', x: 9, y: 33, t: 'Эхо', p: ['Когда кто-то бросает свою силу из страха или печали, остаётся Эхо.', 'Эхо не злые: они потерялись. Они ищут, кем были.', 'Победа освобождает их. Поэтому они светятся, исчезая.'] },
   { id: 'f5', z: 'tierras', x: 24, y: 3, t: 'Ребёнок без света', p: ['Однажды ночью родился малыш без браслета. Его звали Вант.', 'Другие семьи уводили от него детей, словно это заразно.', 'Вант научился улыбаться так, что улыбка не доходила до глаз.'] },
-  { id: 'f6', z: 'tierras', x: 42, y: 32, t: 'Правило сотни', p: ['Став взрослым, Вант предложил Совету грандиозный турнир: сто входят, один побеждает.', 'Все аплодировали. Никто не прочёл мелкий шрифт:', '«Потерянная сила остаётся на хранении у Хозяина».'] },
+  { id: 'f6', z: 'tierras', x: 42, y: 32, t: 'Правило сотни', p: ['Повзрослев, Вант забрал себе чужой турнир и ввёл новое правило: сто входят, один побеждает.', 'Совет аплодировал. Мелкий шрифт никто не прочёл:', '«Потерянная сила остаётся на хранении у Хозяина».'] },
   { id: 'f7', z: 'coliseo', x: 27, y: 21, t: 'О чём не говорят', p: ['В ложе Вант хранит склянки света с именами, написанными от руки.', 'Каждая склянка — частичка того, кто ему доверился.', 'Иногда ночью он говорит с ними. Просит прощения. И начинает снова.'] }
 ];
 var FRAGI = {}; FRAG.forEach(function (f) { FRAGI[f.id] = f; });
@@ -1162,7 +1197,7 @@ var ACH = [
   { id: 'clan', t: 'Командный дух', d: 'Принеси клану 200 очков за неделю', v: 'clan', n: 200, g: 10 },
   { id: 'final', t: 'Конец пути', d: 'Выбери финал', v: 'ending', n: 1, g: 20 },
   { id: 'pesca', t: 'Терпение воды', d: 'Поймай все 8 видов', v: 'fish', n: 8, g: 20 },
-  { id: 'chef', t: 'Руки пекаря', d: 'Приготовь 50 раундов на кухне', v: 'cook', n: 50, g: 10 },
+  { id: 'chef', t: 'Руки пекаря', d: 'Пройди 50 раундов готовки', v: 'cook', n: 50, g: 10 },
   { id: 'granjero', t: 'Руки в земле', d: 'Собери урожай 200 раз', v: 'harvest', n: 200, g: 15 },
   { id: 'valiente', t: 'Страх предупреждает', d: 'Вынеси 25 сундуков из Туманного леса', v: 'chest', n: 25, g: 20 },
   { id: 'hogar', t: 'Дом, милый дом', d: 'Купи 5 предметов мебели', v: 'furn', n: 5, g: 10 },
@@ -1380,7 +1415,7 @@ var HILOS = [
            [['{quien}', '{amigo} не находит одну вещь: {cosa}. Говорит, неважно, но уже два дня без улыбки.'], ['{quien}', 'Начни здесь: {lugar}. Кто-то должен был что-то видеть.']]],
           [[['{quien}', 'Нашлись следы. Рядом: {lugar}. Маленькие, будто кто-то спешил.'], ['{quien}', 'Иди по следу. Без шума.']],
            [['{quien}', 'Подсказка: {cosa} светится ночью. Вот почему это ищут Эхо.'], ['{quien}', 'Проверь: {lugar}. Если оно там, увидишь.']]],
-          [[['{quien}', 'Я знаю где! {amigo} здесь: {lugar}, и не находит выхода.'], ['{quien}', 'Иди на выручку. А я приготовлю что-нибудь горячее к вашему возвращению.']],
+          [[['{quien}', 'Я знаю где! {amigo} здесь: {lugar}, и не находит выхода.'], ['{quien}', 'Иди за {amigo}. А я приготовлю что-нибудь горячее к вашему возвращению.']],
            [['{quien}', '{amigo} подаёт сигнал. Место: {lugar}. Всё в порядке, только страшно.'], ['{quien}', 'Голос друга дороже любого браслета. Иди.']]]],
     op: [{ t: 'Проводить до самого дома: {amigo}', m: 'b', an: '{yo} и {amigo} встречаются ({lugar}) и вместе идут до самого дома. {quien} плачет от радости.' },
          { t: 'Показать дорогу домой: {amigo}', m: 'i', an: '{yo} находит, кого искали: {amigo} ({lugar}), и учит читать звёзды, чтобы больше никогда не теряться.' }] },
@@ -1741,12 +1776,12 @@ var API = {
   BLD: BLD, BLDI: BLDI, ACT: ACT, GEAR: GEAR, SHOP: SHOP, TOUR: TOUR, tourneySim: tourneySim, LOOK: LOOK, CHAT: CHAT, BOTCHAT: BOTCHAT, REPLY: REPLY, STORY: STORY, STI: STI, FORGE: FORGE, NEWB: NEWB,
   mulberry: mulberry, gauss: gauss, clamp: clamp, pick: pick, fmt: fmt, today: today, botName: botName, cleanName: cleanName,
   newState: newState, migrate: migrate, validate: validate, serialize: serialize, deserialize: deserialize,
-  base: base, eqB: eqB, mBr: mBr, mLeg: mLeg, poder: poder, rankOf: rankOf, enMax: enMax, fighter: fighter, combat: combat, statsOfPower: statsOfPower, foeStats: foeStats, ringPower: ringPower, killReward: killReward,
+  DIFM: DIFM, base: base, eqB: eqB, mBr: mBr, mLeg: mLeg, poder: poder, rankOf: rankOf, enMax: enMax, fighter: fighter, combat: combat, statsOfPower: statsOfPower, foeStats: foeStats, ringPower: ringPower, killReward: killReward,
   addOro: addOro, gearMul: gearMul, gearCost: gearCost, trainGain: trainGain, train: train, buyGear: buyGear, elixCost: elixCost, elixGain: elixGain, buyElix: buyElix, foodCost: foodCost, eat: eat,
   bCost: bCost, bMile: bMile, magia: magia, bProd: bProd, prod: prod, bUnlocked: bUnlocked, buyB: buyB, tapOro: tapOro, cajaH: cajaH, cajaCost: cajaCost, buyCaja: buyCaja,
   elLocked: elLocked, brzOf: brzOf, forgeNew: forgeNew, forgeUp: forgeUp, equip: equip, shopBuy: shopBuy,
   botsTick: botsTick, board: board,
-  lossPct: lossPct, makeField: makeField, nightOrder: nightOrder, aliveAt: aliveAt, duelP: duelP, rankLoss: rankLoss, setPend: setPend, applyTour: applyTour,
+  lossPct: lossPct, makeField: makeField, nightOrder: nightOrder, aliveAt: aliveAt, duelP: duelP, rankLoss: rankLoss, setPend: setPend, annulTour: annulTour, palco: palco, applyTour: applyTour,
   mentor: mentor, stepObj: stepObj, stepHint: stepHint, stepDialog: stepDialog, ev: ev, stepProg: stepProg, stepDone: stepDone, advance: advance, choose: choose, who: who,
   dailyCheck: dailyCheck, dailyClaim: dailyClaim, tick: tick, offline: offline,
   TEMPS: TEMPS, TEMPI: TEMPI, TEMPSEL: TEMPSEL, tempOf: tempOf, tempSync: tempSync, ZOBJ: ZOBJ, COSAS: COSAS, FALL: FALL, HILOS: HILOS, HILOI: HILOI, CRONLV: CRONLV, COSM: COSM, COSMI: COSMI, VISK: VISK, KPL: KPL,
@@ -1754,7 +1789,7 @@ var API = {
   cronText: cronText, cronOpts: cronOpts, cronAnal: cronAnal, cronStep: cronStep, cronFinish: cronFinish, cleanCron: cleanCron,
   SIDE: SIDE, SIDEI: SIDEI, sideFor: sideFor, sideAccept: sideAccept, sideReady: sideReady, sideFinish: sideFinish, giveChispas: giveChispas,
   addFriend: addFriend, friendXP: friendXP, setParty: setParty,
-  NA: NA, NB: NB, BAD: BAD, DQ: DQ, M: M, SHOPL: SHOP,
+  NA: NA, NB: NB, BAD: BAD, BADW: BADW, LEET: LEET, DQ: DQ, M: M, SHOPL: SHOP,
   CYCLE: CYCLE, FOE_EL: FOE_EL, afin: afin, strongVs: strongVs, weakVs: weakVs, FRAG: FRAG, FRAGI: FRAGI, fragCount: fragCount, fragTake: fragTake,
   CLANS: CLANS, CLANI: CLANI, CLANPTS: CLANPTS, weekKey: weekKey, clanMul: clanMul, clanBase: clanBase, clanStand: clanStand, clanJoin: clanJoin, clanWeek: clanWeek,
   EVENTS: EVENTS, EVENTI: EVENTI, eventOf: eventOf, eventSync: eventSync, evMul: evMul, ACH: ACH, ACHI: ACHI, achVal: achVal, achCheck: achCheck,
@@ -1773,7 +1808,41 @@ if (typeof module !== 'undefined' && module.exports) module.exports = API;
 </script>
 <script>
 (function(){'use strict';
-var ED = {"id":"original","ver":"1.2.2","core":"1.2.2","name":"Brazaletes del Poder","short":"Brazaletes","site":"https://juanfeliperico369-stack.github.io/RobloxPower/ru/","lang":"ru","langs":{"es":"../","en":"../en/","pt":"../pt/","fr":"../fr/","ru":"./","ja":"../ja/","zh":"../zh/"},"langN":{"es":"Español","en":"English","pt":"Português","fr":"Français","ru":"Русский","ja":"日本語","zh":"简体中文"},"canal":"web","neg":{"precio":"2,99 USD","propina":"0,99 USD","precios":{"rastro":"0,49 USD","golpe":"0,49 USD","marco":"0,49 USD","aura":"0,99 USD","gorro":"0,99 USD","mascara":"0,99 USD","tinta":"0,99 USD","capa":"1,49 USD"},"espera":45,"donar":"","adsense":""}};
+var ED = {"id":"original","ver":"2.0.0","core":"2.0.0","name":"Brazaletes del Poder","short":"Brazaletes","site":"https://juanfeliperico369-stack.github.io/RobloxPower/ru/","lang":"ru","langs":{"es":"../","en":"../en/","pt":"../pt/","fr":"../fr/","ru":"./","ja":"../ja/","zh":"../zh/"},"langN":{"es":"Español","en":"English","pt":"Português","fr":"Français","ru":"Русский","ja":"日本語","zh":"简体中文"},"canal":"web","neg":{"precio":"2,99 USD","propina":"0,99 USD","precios":{"rastro":"0,49 USD","golpe":"0,49 USD","marco":"0,49 USD","aura":"0,99 USD","gorro":"0,99 USD","mascara":"0,99 USD","tinta":"0,99 USD","capa":"1,49 USD"},"espera":45,"donar":"","adsense":""}};
+/* BRAZALETES DEL PODER · guardia.js — cuida la partida (2D y 3D):
+   una partida que no se puede leer nunca se pisa (se aparta una copia), si el dispositivo no deja guardar se avisa,
+   y si el juego se abre en otra pestaña manda la última: la anterior deja de escribir. */
+var GUA = (function () {
+  var C = window.BDP, K = C.SAVE_KEY, KD = 'bdp.danada', A = { cedida: 0, ult: 0, avisa: null, cede: null };
+  function copia() { try { return localStorage.getItem(KD) || A.mala || ''; } catch (e) { return A.mala || ''; } }
+  function lee() {
+    var raw = null, st = null; try { raw = localStorage.getItem(K); } catch (e) { } if (raw) st = C.deserialize(raw);
+    A.mala = raw && !st ? raw : ''; if (A.mala) try { localStorage.setItem(KD, raw); } catch (e2) { }
+    return st;
+  }
+  function escribe(s) {
+    if (A.cedida) return false;
+    try { localStorage.setItem(K, C.serialize(s)); A.ult = 0; return true; }
+    catch (e) { if (A.avisa && Date.now() - A.ult > 120000) { A.ult = Date.now(); A.avisa('Не удалось сохранить: на устройстве нет места или это запрещено. Экспортируй игру в Настройках.'); } return false; }
+  }
+  /* un archivo no trae compras: lo comprado vuelve con la cuenta de la tienda, no con la partida de otra persona */
+  function importa(txt) {
+    var st = C.deserialize(txt), yo = lee(), can = ED.canal; if (!st) return null;
+    Object.keys(st.compras).forEach(function (k) { if (k.indexOf('cos_') === 0) { delete st.cos[k.slice(4)]; C.VISK.forEach(function (v) { if (st.vis[v] === k.slice(4)) st.vis[v] = ''; }); } });
+    if (can === 'android' || can === 'ios') st.tod = 0;
+    st.compras = yo ? yo.compras : {}; if (st.compras.completo) C.unlockAll(st);
+    Object.keys(st.compras).forEach(function (k) { if (k.indexOf('cos_') === 0) st.cos[k.slice(4)] = 1; });
+    return st;
+  }
+  function tapa() { /* aviso a pantalla completa en la pestaña que cede */
+    A.cedida = 1; if (document.getElementById('cedida')) return; var d = document.createElement('div'); d.id = 'cedida'; d.setAttribute('role', 'alertdialog');
+    d.innerHTML = '<div><b>Твоя игра открыта в другой вкладке</b><p>Чтобы ничего не потерять, здесь пауза. Сохраняет другая вкладка.</p><button class="btn red">Продолжить здесь</button></div>';
+    d.querySelector('button').onclick = function () { location.reload(); }; document.body.appendChild(d);
+  }
+  window.addEventListener('storage', function (e) { if (e.key === K && A.cede) A.cede(); });
+  return { lee: lee, escribe: escribe, importa: importa, copia: copia, tapa: tapa, get cedida() { return A.cedida; }, get mala() { return !!A.mala; }, usar: function (avisa, cede) { A.avisa = avisa; A.cede = cede; } };
+})();
+
 /* BRAZALETES DEL PODER · ruta.js — lo que comparten el juego 2D y la vista 3D:
    la Ruta de 100 niveles, tienda, «todo desbloqueado», anuncios por nivel, decisiones, tu novela y la partida en compañía.
    Se pega dentro del cierre de cada vista. La vista entrega un adaptador con RU.usar({...}); aquí no se dibuja el mundo. */
@@ -1858,7 +1927,7 @@ var RU = (function () {
   var PR = {}; /* precios reales de la tienda, si responde */
   function precio(id, d) { return PR[id] || d || ''; }
   function tienda() {
-    st(); var h = '<div class="ru">' + cinta('#e0262f', 'МАГАЗИН АНИМЫ', S.tod ? 'Всё твоё' : 'Всё можно заработать', 'Ничто здесь не делает тебя сильнее.');
+    st(); var h = '<div class="ru">' + cinta('#e0262f', 'МАГАЗИН АНИМЫ', S.tod ? 'Всё твоё' : 'Всё можно заработать', 'То, что покупают за деньги, никогда не делает сильнее.');
     if (S.tod) h += '<div class="ruV"><b>✔ Всё открыто</b>Косметика, стихии, лиги, зоны, питомцы и мебель. Сила и уровень остаются твоими. В Заданиях можно пропустить историю когда угодно или пройти её шаг за шагом.</div>';
     else if (CANAL === 'web' || CANAL === 'pc') h += '<div class="ruV"><b>Открыть всё · здесь бесплатно</b>На официальной странице уже всё включено: награды 100 уровней, 5 сезонов, все зоны и возможность пропускать историю. Открыть сейчас или заработать — решать тебе.<div class="ruR">' + b('ruTodo', '', 'Открыть всё', 'red') + '</div></div>';
     else h += '<div class="ruV"><b>Полная версия · ' + precio('completo', N.precio) + '</b>Один платёж, навсегда: без рекламы, награды 100 уровней, 5 сезонов, все зоны и возможность пропускать историю когда угодно. Будущие сезоны тоже входят.<div class="ruR">' + b('ruComprar', 'completo', 'Купить полную версию', 'red') + '</div><span class="ruf">Если тебе нет 18 лет, спроси разрешения у взрослого, который о тебе заботится.</span></div>';
@@ -1924,7 +1993,7 @@ var RU = (function () {
     ['💛', 'Сделано одним человеком', 'С помощью четырёх искусственных интеллектов и многих долгих ночей.', 'ruDonar', 'Поддержать']
   ];
   function casa(a) {
-    var L = CASA.filter(function (x) { return x[3] !== 'ruDonar' || N.donar; }), x = L[a.n % L.length], q = Math.ceil((a.t - Date.now()) / 1000), v = x[3].split(':');
+    var L = CASA.filter(function (x) { return x[3] !== 'ruDonar' || N.donar; }), x = L[(a.n + 1) % L.length], /* primero lo que hay en el juego; invitar viene después */ q = Math.ceil((a.t - Date.now()) / 1000), v = x[3].split(':');
     if (q > 0) setTimeout(function () { H.re('ruAd'); }, 1000);
     return '<div class="ru ruAd"><small>ЗАДНЯЯ ОБЛОЖКА · ОТ РЕДАКЦИИ</small><div style="font-size:84px;line-height:1">' + x[0] + '</div>' + cinta('#a42cff', 'БРАСЛЕТЫ СИЛЫ', x[1], '') + '<div class="ruV">' + x[2] + '</div>' + (q > 0 ? '<span class="tag">Продолжение через ' + q + '…</span>' : '<div class="ruR">' + b('ruAdOk', '', 'Играть дальше', 'red') + b(v[0] === 'ruVer' ? 'ruAdVer' : v[0], v[1] || '', x[4], 'pap') + '</div>') + '</div>';
   }
@@ -1960,8 +2029,15 @@ var RU = (function () {
 
   /* se llama cada medio segundo en un momento tranquilo; true = abrió algo */
   var act0 = 0, sk = 0;
+  /* el menú crece con la historia: al empezar solo está lo que ya puedes usar */
+  var ABRE = { ruta: 'Путь', armario: 'Гардероб', shop: 'Магазин', coop: 'Вместе', amigos: 'Друзья', novela: 'Новелла', logros: 'Достижения', codice: 'Кодекс', rank: 'Рейтинг', clan: 'Клан', cron: 'Хроники' };
+  function abre(id) {
+    if (id === 'tienda') id = 'shop'; if (!st() || !ABRE[id] || H.visita() || S.tod || !S.cfg.guia) return true; var i = S.story.i;
+    return id === 'ruta' ? S.niv.l > 1 : id === 'armario' || id === 'shop' ? i > 1 : id === 'coop' || id === 'amigos' ? i > 2 || S.friends.length > 0 : id === 'novela' ? i > 3 || Object.keys(S.dec).length > 0 : id === 'logros' ? i > 3 : id === 'codice' ? i > 5 || C.fragCount(S) > 0 : id === 'rank' ? i > 4 : id === 'clan' ? i > 5 || !!S.clan.id : C.cronOpen(S);
+  }
+  function nuevas() { var n = []; Object.keys(ABRE).forEach(function (k) { if (!S.tips['m_' + k] && abre(k)) { S.tips['m_' + k] = 1; n.push(ABRE[k]); } }); if (n.length && n.length < 4) H.toast('Новое в МЕНЮ: ' + n.join(' · ')); }
   function tic() {
-    if (!st() || H.visita()) return false; if (C.STORY[S.story.i].act !== act0) { act0 = C.STORY[S.story.i].act; aplicar(); }
+    if (!st() || H.visita()) return false; nuevas(); if (C.STORY[S.story.i].act !== act0) { act0 = C.STORY[S.story.i].act; aplicar(); }
     if (S.niv.v < S.niv.l) { var d = S.niv.v; H.sfx('win'); H.open('ruNiv', { d: d, l: S.niv.l }); return true; }
     return false;
   }
@@ -1989,7 +2065,7 @@ var RU = (function () {
   }
   function empezar() { if (!st()) return; if (PAGO && !S.tod) { S.compras.completo = 1; C.unlockAll(S); H.save(); } act0 = 0; aplicar(); iniciarTienda(); web(); }
   function salta() { st(); if (!S.tod) return ''; var id = C.STORY[S.story.i].id; return id === 'ep' || id === 'c6' ? '' : '<div class="ruR">' + b('ruSalta', '', '⏭ Пропустить это задание', 'pap') + '</div>'; }
-  return { bajar: bajar, usar: usar, empezar: empezar, tic: tic, hud: hud, aplicar: aplicar, golpe: golpe, salta: salta, canal: CANAL, abierto: sinAnuncios, entregar: entregar, ad: AD, panel: { ruta: 'ruta', novela: 'novela', armario: 'armario', tiendaR: 'tiendaR', coop: 'coop' } };
+  return { bajar: bajar, usar: usar, empezar: empezar, tic: tic, hud: hud, aplicar: aplicar, golpe: golpe, salta: salta, abre: abre, canal: CANAL, abierto: sinAnuncios, entregar: entregar, ad: AD, panel: { ruta: 'ruta', novela: 'novela', armario: 'armario', tiendaR: 'tiendaR', coop: 'coop' } };
 })();
 
 /* BRAZALETES DEL PODER · coop.js — tu partida en compañía (hasta 4 personas), sin servidores del juego:
@@ -2077,7 +2153,8 @@ var COOP = (function () {
     if (m.k === 'pos' && gg) { if (typeof m.z !== 'string' || m.z.length > 16) return; var P = { z: m.z, w: m.w === 3 ? 3 : 2, x: num(m.x, 1e5), y: num(m.y, 1e5), d: num(m.d, 10), a: m.a ? 1 : 0, t: Date.now() }; gg.pos = P; if (!gg.dib || gg.dib.z !== P.z || gg.dib.w !== P.w || Math.hypot(gg.dib.x - P.x, gg.dib.y - P.y) > (P.w === 3 ? 12 : 400)) gg.dib = { z: P.z, w: P.w, x: P.x, y: P.y, d: P.d, walk: 0, mv: 0, atk: 0 }; if (host) todos({ k: 'pos', i: id, z: P.z, w: P.w, x: P.x, y: P.y, d: P.d, a: P.a }, de); return; }
     if (m.k === 'di' && gg) { if (!ent(m.c, 0, C.CHAT.length - 1)) return; gg.bub = { t: C.CHAT[m.c], life: 4 }; H.toast(gg.n + ': ' + C.CHAT[m.c]); if (host) todos({ k: 'di', i: id, c: m.c }, de); return; }
     if (m.k === 'fuera' && !host) { quita(id); H.re(); return; }
-    if (m.k === 'ap' && host && gg && Array.isArray(m.e)) { m.e.slice(0, 12).forEach(function (x) { if (!x || !OKEV[x.t] || !ent(x.n, 1, 60)) return; aporta(x.t, { st: typeof x.s === 'string' ? x.s : undefined, type: typeof x.y === 'string' ? x.y : undefined }, x.n, 1); }); return; }
+    if (m.k === 'ap' && host && gg && Array.isArray(m.e)) { var ah = Date.now(), cupo = 40; if (ah - (q.ap || 0) < 700) return; q.ap = ah; /* una entrega por segundo y con tope: nadie termina la misión de otro de golpe */
+      m.e.slice(0, 12).forEach(function (x) { if (!x || !OKEV[x.t] || !ent(x.n, 1, 60) || (cupo -= x.n) < 0) return; aporta(x.t, { st: typeof x.s === 'string' ? x.s : undefined, type: typeof x.y === 'string' ? x.y : undefined }, x.n, 1); }); return; }
     if (m.k === 'est' && !host) {
       var r = m.r && ent(m.r.i, 0, C.RETOS.length - 1) ? m.r : null; X.reto = r ? { i: r.i, n: Math.max(0, num(r.n, 1e6)), f: Date.now() + Math.max(0, num(r.t, 3600)) * 1000 } : null;
       X.mis = m.m && ent(m.m.i, 0, C.STORY.length - 1) ? { t: C.STORY[m.m.i].t, a: num(m.m.a, 1e12), b: num(m.m.b, 1e12) } : null; H.re('coop'); return;
@@ -2115,13 +2192,13 @@ var COOP = (function () {
     if (X.rol === 'guest' && X.mis) h += '<div class="ruV"><b>Задание комнаты: ' + X.mis.t + '</b>Твои действия тоже помогают этому заданию.' + (X.mis.b > 1 ? ' ' + C.fmt(X.mis.a) + ' / ' + C.fmt(X.mis.b) : '') + '</div>';
     if (X.paso === 'espera') h += '<div class="ruV">Готовим код…</div>';
     if (X.paso === 'uniendo') h += '<div class="ruV">Подключаемся… это может занять несколько секунд.</div>';
-    if (X.paso === 'invita') h += '<div class="ruV"><b>1 · Отправь это приглашение</b><textarea class="ruTa" readonly>' + X.codigo + '</textarea><div class="ruR">' + U.b('coCopia', '', 'Копировать', 'tea') + U.b('coEnvia', '', 'Отправить', 'pap') + '</div><b>2 · Вставь ответ друга</b><textarea class="ruTa" id="coIn" placeholder="Código de respuesta"></textarea>' + U.b('coAcepta', '', 'Подключить', 'red') + '</div>';
+    if (X.paso === 'invita') h += '<div class="ruV"><b>1 · Отправь это приглашение</b><textarea class="ruTa" readonly>' + X.codigo + '</textarea><span class="ruf">В коде есть сетевой адрес твоего устройства. Отправляй его только тем, кого знаешь.</span><div class="ruR">' + U.b('coCopia', '', 'Копировать', 'tea') + U.b('coEnvia', '', 'Отправить', 'pap') + '</div><b>2 · Вставь ответ друга</b><textarea class="ruTa" id="coIn" placeholder="Código de respuesta"></textarea>' + U.b('coAcepta', '', 'Подключить', 'red') + '</div>';
     if (X.paso === 'responde') h += '<div class="ruV"><b>Отправь этот ответ тому, кто тебя позвал</b><textarea class="ruTa" readonly>' + X.codigo + '</textarea><div class="ruR">' + U.b('coCopia', '', 'Копировать', 'tea') + U.b('coEnvia', '', 'Отправить', 'pap') + '</div>Как только его вставят, вход произойдёт сам. Не закрывай игру.</div>';
     if (X.rol === 'host' && L.length) h += '<div class="ruV"><b>Испытания комнаты</b>Засчитывается всё, что делает каждый. Награда каждому: 500 опыта, 10 ◆ и золото.<div class="ruP">' + C.RETOS.map(function (r, i) { return '<div class="ruC"><b>' + r.ic + ' ' + r.t + '</b><span>' + r.d + '</span>' + U.b('coReto', i, 'Начать', 'tea', !!X.reto) + '</div>'; }).join('') + '</div></div>';
     if (!X.paso && X.rol !== 'guest' && L.length < MAXP) h += '<div class="ruV"><b>Пригласи кого-нибудь</b>Твоя игра станет комнатой: твои задания истории продвигаются и от действий команды.<div class="ruR">' + U.b('coInv', '', 'Создать приглашение', 'red') + U.b('coInter', '', X.inter ? '🌐 Через интернет: да' : '🏠 Только в моей сети', 'pap') + '</div><span class="ruf">«Только в моей сети» работает без интернета: через один Wi-Fi или раздачу с телефона по Wi-Fi или Bluetooth. «Через интернет» использует публичный сервер, чтобы устройства нашли друг друга; оба увидят интернет-адрес друг друга, поэтому играй только со знакомыми.</span></div>';
     if (!X.paso && !X.rol) h += '<div class="ruV"><b>Есть приглашение?</b><textarea class="ruTa" id="coIn" placeholder="Pega aquí el código de invitación"></textarea>' + U.b('coUne', '', 'Вступить', 'tea') + '</div>';
     if (X.rol) h += '<div class="ruR">' + U.b('coSal', '', X.rol === 'host' ? 'Закрыть комнату' : 'Выйти из комнаты', 'blk') + '</div>';
-    return h + '<p>Только безопасные фразы: нет свободного чата и обмена личными данными.</p></div>';
+    return h + '<p>Только безопасные фразы: свободного чата нет.</p></div>';
   }
   function val() { var i = document.getElementById('coIn'); return i ? i.value : ''; }
   function usar(h, u) {
@@ -2766,7 +2843,7 @@ function buildPlaza() {
   npc(m, 'pip', 13, 10); npc(m, 'sol', 24, 11);
   inter(m, 'pesca', 17.5 * T, 17.4 * T, 'РЫБАЧИТЬ В ФОНТАНЕ', function () { mgStart('pesca'); }); deco(m, 'sign', 14, 17, { txt: '🎣 РЫБАЛКА ЗДЕСЬ' });
   block(m, 20, 9, 2, 1, 30, ['#f2e8d5', '#b8a583'], { sign: 'ДОСКА' }); inter(m, 'board', 21 * T, 10.6 * T, 'ДОСКА · ЗАДАНИЯ ДНЯ', function () { openPanel('board'); });
-  block(m, 12, 18, 2, 1, 44, ['#e0262f', '#8a1219'], { sign: 'РЕЙТИНГ' }); inter(m, 'rank', 13 * T, 19.6 * T, 'МИРОВОЙ РЕЙТИНГ', function () { openPanel('rank'); });
+  block(m, 12, 18, 2, 1, 44, ['#e0262f', '#8a1219'], { sign: 'РЕЙТИНГ' }); inter(m, 'rank', 13 * T, 19.6 * T, 'РЕЙТИНГ АНИМЫ', function () { openPanel('rank'); });
   block(m, 20, 18, 3, 1, 34, ['#a42cff', '#4d1785'], { sign: 'МАГАЗИН' }); inter(m, 'shop', 21.5 * T, 19.6 * T, 'МАГАЗИН САМОЦВЕТОВ', function () { openPanel('shop'); });
   npc(m, 'nima', 17, 21, function () { return S.story.i >= C.STI.c1; });
   [[6, 11], [28, 11], [6, 17], [28, 17], [14, 4], [20, 4], [14, 24], [20, 24]].forEach(function (p) { deco(m, 'lamp', p[0], p[1]); });
@@ -2967,7 +3044,7 @@ function dmgFoe(f, d, big, kx, ky, kb) {
   var kf = f.boss ? .25 : f.pvp ? (f.st === 'wind' ? 0 : .4) : 1; /* los rivales no se interrumpen al cargar su golpe */
   var af = C.afin(C.eqB(S).el, f.el); d *= af;
   if (af !== 1 && time - (f.afT || -9) > 1.2) { f.afT = time; txt(f.x + 26, f.y - 88, af > 1 ? 'ЭФФЕКТИВНО!' : 'СТОЙКОСТЬ', af > 1 ? '#2dffb3' : '#9b917c', 15, .8); }
-  d = Math.max(1, d * difM().o); f.hp -= d; f.flash = .12; f.kbx = kx * kb * kf; f.kby = ky * kb * kf; f.kbT = kf ? .12 : 0;
+  d = Math.max(1, d * difM()[1]); f.hp -= d; f.flash = .12; f.kbx = kx * kb * kf; f.kby = ky * kb * kf; f.kbT = kf ? .12 : 0;
   if (f.st === 'idle' || f.st === 'home') f.st = 'chase';
   txt(f.x, f.y - 50, C.fmt(d), big ? '#f0b429' : '#fff', big ? 24 : 17);
   burst(f.x + rnd(-6, 6), f.y - 22, big ? '#f0b429' : '#fff', big);
@@ -2985,7 +3062,7 @@ function killFoe(f) {
       if (r.ch) txt(f.x - 30, f.y - 60, '+' + r.ch + ' ✧', '#39c8ff', 16, 1.2); if (r.gem) toast('Найден 1 самоцвет! ◆', 'gold');
       sfx('coin'); orbs(f.x, f.y, '#2dffb3', 4); orbs(f.x, f.y, '#f0b429', 3); if (r.ch) orbs(f.x, f.y, '#39c8ff', 2);
       refreshCombat(); if (f.type === 'rival' && f.bi >= 0 && S.bots[f.bi]) S.bots[f.bi].p *= .97;
-      if (f.type === 'rival') feed('<b>' + esc(S.name) + '</b> побеждает: ' + esc(f.name) + ' в PvP');
+      if (f.type === 'rival') feed('<b>' + esc(S.name) + '</b> побеждает: ' + esc(f.name) + ' в дуэли');
     }
     if (f.type === 'golem') MAP.golemT = 60;
     if (f.type === 'reyeco' || f.type === 'alfa') { MAP.bossT[f.type] = 90; banner('¡' + C.FOES[f.type].n.toUpperCase() + ' ПАДАЕТ!', '+искры гарантированы'); }
@@ -2996,7 +3073,7 @@ function hurtP(d, src) {
   if (P.dead || mode === 'off') return;
   if (P.iT > 0) { if (P.dashT > 0) txt(P.x, P.y - 60, 'УКЛОНЯЙСЯ!', '#2dffb3', 18, .6); return; }
   d = d * (1 - P.cs.def) * (P.shieldT > 0 ? .4 : 1) * (src && src.el ? C.afin(src.el, C.eqB(S).el) : 1); tip('esquiva', 'КРАСНЫЕ зоны предупреждают об атаке. Нажми » УКЛОН: на миг ты неуязвим.');
-  d *= difM().i; P.hp -= d; P.iT = .35; P.flash = .15; P.lastHurt = time; shake(6); vib(30); sfx('hurt');
+  d *= difM()[0]; P.hp -= d; P.iT = .35; P.flash = .15; P.lastHurt = time; shake(6); vib(30); sfx('hurt');
   txt(P.x, P.y - 56, '-' + C.fmt(d), '#e0262f', 19);
   if (src) { var dx = P.x - src.x, dy = P.y - src.y, l = Math.hypot(dx, dy) || 1; P.kbx = dx / l * 220; P.kby = dy / l * 220; P.kbT = .12; }
   if (P.hp <= 0) playerDown();
@@ -3290,8 +3367,8 @@ function interact() { if (curInter && !P.dead && mode === 'world') { sfx('ui'); 
 /* ---------- objetivo (flecha guía) ---------- */
 var ZG = { plaza: ['coliseo', 'tierras', 'dojo', 'forja', 'villa'], dojo: ['plaza'], forja: ['plaza', 'huertos'], tierras: ['plaza', 'bosque'], coliseo: ['plaza'], huertos: ['forja'], bosque: ['tierras'], villa: ['plaza'] };
 /* ---------- dificultad y modo guiado (cfg.guia: las zonas se abren con la historia) ---------- */
-var DIFS = [{ n: 'Спокойно', d: 'Меньше получаешь урона и бьёшь сильнее. Идеально, чтобы наслаждаться историей.', i: .6, o: 1.25 }, { n: 'Обычная', d: 'Игра, задуманная для всех.', i: 1, o: 1 }, { n: 'Вызов', d: 'Враги бьют сильнее и держатся дольше. Для знатоков.', i: 1.35, o: .9 }];
-function difM() { return S ? DIFS[S.cfg.dif] || DIFS[1] : DIFS[1]; }
+var DIFS = [{ n: 'Спокойно', d: 'Меньше получаешь урона и бьёшь сильнее. Идеально, чтобы наслаждаться историей.' }, { n: 'Обычная', d: 'Игра, задуманная для всех.', }, { n: 'Вызов', d: 'Враги бьют сильнее и держатся дольше. Для знатоков.', }];
+function difM() { return S && C.DIFM[S.cfg.dif] || C.DIFM[1]; }
 var ZREQ = { tierras: 3, huertos: 5, coliseo: 7, bosque: 7, villa: 8 }; /* índice de la misión de historia que abre cada zona */
 function zoneOpen(z) { if (!S || !S.cfg.guia || S.tod || !(z in ZREQ)) return true; return S.story.i >= ZREQ[z] || C.ORIG[S.origin].z === z || S.zone === z; }
 var lockMsgT = -9;
@@ -3653,8 +3730,9 @@ function finishTour(rk) {
   S.bots.forEach(function (b) { if (Math.random() < .3) b.p *= 1 - Math.random() * .3; });
   showResults(res, function () {
     var go2 = function () { TR = null; P.buf = { atk: 1, hp: 1, au: 1 }; refreshCombat(); P.hp = P.cs.maxHp; loadZone('coliseo', 'arena'); storyCheck(true); };
-    if (rk === 1 && C.STORY[S.story.i].id === 'c5') { dialog([['vant', 'Поздравляю, чемпион. Поднимайся в мою ложу… и посмотрим, чего стоит твоя сила против силы тысяч.']], function () { startVant(); }); }
-    else if (rk === 1 && C.STORY[S.story.i].id === 'e7') dialog([['nar', 'Стадион умолкает. Никто не помнит, кто был прошлым чемпионом. Никто не помнит… ничего.'], ['nadie', 'Поздравляю. Скоро и тебя никто не вспомнит.']], function () { startVant('nadie'); });
+    var pal = C.palco(S, rk);
+    if (pal === 'vant') { dialog([['vant', 'Хороший турнир. Теперь ты в числе десяти, кого я помню. Поднимайся в мою ложу… и посмотрим, чего стоит твоя сила против силы тысяч.']], function () { startVant(); }); }
+    else if (pal === 'nadie') dialog([['nar', 'Стадион умолкает. Никто не помнит, кто был прошлым чемпионом. Никто не помнит… ничего.'], ['nadie', 'Поздравляю. Скоро и тебя никто не вспомнит.']], function () { startVant('nadie'); });
     else go2();
   });
 }
@@ -3667,7 +3745,7 @@ function startVant(q) {
 function vantEnd(won) {
   var w = TR && TR.who === 'nadie' ? 'nadie' : 'vant';
   if (won) { C.ev(S, 'boss', { who: w }); save(); TR = null; loadZone('coliseo', 'arena'); storyCheck(true); }
-  else { TR = null; toast(C.NPC[w].n + ' побеждает тебя. Выиграй ещё один турнир, чтобы встретиться с ним снова.', 'bad'); loadZone('coliseo', 'arena'); }
+  else { TR = null; toast(C.NPC[w].n + ' побеждает. Снова войди в Топ-10 — и будет реванш.', 'bad'); loadZone('coliseo', 'arena'); }
 }
 
 /* BRAZALETES DEL PODER · interfaz: portada, creación, HUD, diálogos, paneles, minijuegos, guardado, entrada. */
@@ -3755,8 +3833,8 @@ $('dlg').addEventListener('pointerdown', function (e) { e.preventDefault(); dlgN
 var FLAV = {
   ren: [['ren', 'Техника побеждает грубую силу. Бей в ритме: не слишком медленно и не как попало.'], ['ren', 'Если устанешь, медитируй. Энергия возвращается с каждым вдохом.'], ['ren', 'Улучшение снаряжения Додзё умножает все тренировки.']],
   tobias: [['tobias', 'Хороший браслет не теряется никогда, даже на турнире. Это единственное, что всегда с тобой.'], ['tobias', 'Дух — это осязаемая магия: чем он выше, тем больше приносит дело.'], ['tobias', 'Искры добывают в Расколотых землях. Без искр нет ковки.']],
-  kira: [['kira', 'Кольцо 1: Эхо и волки. Кольцо 2: бандиты. Кольцо 3: соперники и Голем. Выбирай по своей силе.'], ['kira', 'Видишь красный круг на земле — уходи. Используй уклон: на миг он делает тебя неуязвимым.'], ['kira', 'Соперники — тоже игроки. Хорошо дерутся и уклоняются. Уважай их.']],
-  pip: [['pip', 'Привет, {n}! На доске каждый день новые задания, ты в курсе?'], ['pip', 'В рейтинге все игроки Анимы. Однажды ты будешь на вершине!'], ['pip', 'Если проиграешь на турнире, часть силы вернётся как Наследие. Ничто не теряется совсем.']],
+  kira: [['kira', 'Кольцо 1: Эхо и волки. Кольцо 2: бандиты. Кольцо 3: соперники и Голем. Выбирай по своей силе.'], ['kira', 'Видишь красный круг на земле — уходи. Используй уклон: на миг он делает тебя неуязвимым.'], ['kira', 'Соперники тоже тренируются. Хорошо дерутся и уклоняются. Уважай их.']],
+  pip: [['pip', 'Привет, {n}! На доске каждый день новые задания, ты в курсе?'], ['pip', 'В рейтинге сотня лучших в Аниме. Однажды ты будешь на вершине!'], ['pip', 'Если проиграешь на турнире, часть силы вернётся как Наследие. Ничто не теряется совсем.']],
   heraldo: [['heraldo', 'Мировой турнир ждёт тебя! Сто входят, один побеждает.']],
   dax: [['dax', 'Тренируюсь с нуля. Странно… но по-честному.'], ['dax', 'Если на турнире не повезёт, не сдавайся. Я едва не сдался.']],
   nima: [['nima', 'Ценность человека не помещается в число, {n}.'], ['nima', 'Помощь другим тоже делает сильнее. Просто в рейтинге этого не видно.']],
@@ -3909,7 +3987,7 @@ var PANELS = {
   },
   rank: function () {
     var b = C.board(S), me = 0; b.forEach(function (x, i) { if (x.me) me = i; });
-    var h = head('МИРОВОЙ РЕЙТИНГ', 'Топ Анимы', 'Твоё место: #' + (me + 1) + ' из 100') + '<table class="tb">';
+    var h = head('РЕЙТИНГ АНИМЫ', 'Топ Анимы', 'Твоё место: #' + (me + 1) + ' из 100. Остальные 99 — соперники самой игры: они растут вместе с тобой, это не люди в сети.') + '<table class="tb">';
     b.forEach(function (x, i) { if (i < 30 || Math.abs(i - me) < 3) h += '<tr class="' + (x.me ? 'me' : '') + '"><td>#' + (i + 1) + '</td><td>' + C.EL[x.el].ic + ' ' + (x.me ? (C.CLANI[S.clan.id] ? C.CLANI[S.clan.id].ic + ' ' : '') : C.CLANS[i0(x)].ic + ' ') + esc(x.n) + '</td><td style="text-align:right">' + C.fmt(x.p) + ' ⚡</td></tr>'; });
     return h + '</table>';
   },
@@ -4005,7 +4083,7 @@ var PANELS = {
   },
   chat: function () { var h = '<h2 class="mega">Быстрый чат</h2><p class="m">Ролевые жесты:</p><div class="row">' + bt('emote', 'saludo', '👋 Помахать', undefined, '', 'tea') + bt('emote', 'baile', '💃 Танцевать', undefined, '', 'tea') + bt('emote', 'sentar', '🪑 Сесть', undefined, '', 'tea') + '</div><p class="m">Безопасные фразы, чтобы здороваться и заводить друзей.</p><div class="row">'; C.CHAT.forEach(function (t, i) { h += bt('say', i, esc(t), undefined, '', 'pap'); }); return h + '</div>'; },
   menu: function () {
-    var tabs = [['perfil', 'Профиль'], ['ruta', 'Путь'], ['mis', 'Задания'], ['novela', 'Новелла'], ['armario', 'Гардероб'], ['coop', 'Вместе'], ['amigos', 'Друзья'], ['clan', 'Клан'], ['logros', 'Достижения'], ['codice', 'Кодекс'], ['brz', 'Браслеты'], ['rank', 'Рейтинг'], ['shop', 'Магазин'], ['cron', 'Хроники'], ['cfg', 'Настройки'], ['guia', 'Справка']], t = PANEL.tab || 'perfil';
+    var tabs = [['perfil', 'Профиль'], ['ruta', 'Путь'], ['mis', 'Задания'], ['novela', 'Новелла'], ['armario', 'Гардероб'], ['coop', 'Вместе'], ['amigos', 'Друзья'], ['clan', 'Клан'], ['logros', 'Достижения'], ['codice', 'Кодекс'], ['brz', 'Браслеты'], ['rank', 'Рейтинг'], ['shop', 'Магазин'], ['cron', 'Хроники'], ['cfg', 'Настройки'], ['guia', 'Справка']], t = PANEL.tab || 'perfil'; tabs = tabs.filter(function (x) { return x[0] === t || RU.abre(x[0]); });
     var h = '<div class="tabs">' + tabs.map(function (x) { return '<button class="' + (x[0] === t ? 'on' : '') + '" data-a="tab" data-v="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>';
     if (t === 'rank') return h + PANELS.rank(); if (t === 'shop') return h + PANELS.tiendaR() + PANELS.shop(); if (t === 'ruta' || t === 'novela' || t === 'coop') return h + PANELS[t](); if (t === 'armario') return h + PANELS.armario(PANEL.cat); if (t === 'brz') return h + PANELS.forge().replace(/data-a="(up|newb)"[^>]*>/g, 'disabled>');
     if (t === 'perfil') {
@@ -4025,7 +4103,7 @@ var PANELS = {
       return h + '<div style="margin-top:12px">' + PANELS.board().replace(/<div class="band">.*?<\/div>/, '') + '</div>';
     }
     if (t === 'amigos') {
-      h += '<h2 class="mega">Друзья</h2><p class="m">Рядом с другими игроками открой 💬 и скажи «Дружим?». До 2 друзей могут быть в группе: они идут за тобой и сражаются вместе с тобой в Расколотых землях. Каждые 25 дружбы они дарят 3 ◆.</p><div class="list">';
+      h += '<h2 class="mega">Друзья</h2><p class="m">Рядом с другими учениками Анимы открой 💬 и скажи «Дружим?». До 2 друзей могут быть в группе: они идут за тобой и сражаются вместе с тобой в Расколотых землях. Каждые 25 дружбы они дарят 3 ◆.</p><div class="list">';
       if (!S.friends.length) h += '<p class="kick">Друзей пока нет. Иди на Площадь и поздоровайся!</p>';
       S.friends.forEach(function (f) { var b = S.bots[f.bi], inP = S.party.indexOf(f.bi) >= 0; h += item(C.EL[b.el].ic, esc(b.n) + (inP ? ' · в твоей группе' : ''), '⚡ ' + C.fmt(b.p) + ' · дружба ' + Math.floor(f.af) + '/100 ' + '❤'.repeat(Math.floor(f.af / 25)), bt('party', f.bi, inP ? 'Убрать' : 'Позвать', undefined, '', inP ? 'pap' : 'tea', !inP && S.party.length >= 2)); });
       return h + '</div>';
@@ -4047,7 +4125,7 @@ var PANELS = {
       var on = function (k) { return S.cfg[k] ? 'Да' : 'Нет'; };
       h += '<h2 class="mega">Настройки</h2><p class="m">' + esc(ED.name) + ' · v' + ED.ver + (ED.ver !== ED.core ? ' · правила ' + ED.core : '') + '</p><div class="list">' + item('🔊', 'Звук', 'Синтезированные эффекты', bt('cfg', 'snd', on('snd'))) + item('🎵', 'Музыка', 'Мелодии по зонам', bt('cfg', 'mus', on('mus'))) + item('📱', 'Высокое качество', 'Отключи на слабых телефонах', bt('cfg', 'q', on('q'))) + item('👾', 'Пиксельный стиль', 'Рисует мир в пиксель-арте; выключи, чтобы вернуть стиль комикса', bt('cfg', 'px', on('px'))) + item('📳', 'Вибрация', 'При ударах и уроне', bt('cfg', 'vib', on('vib'))) + item('🔠', 'Крупный текст', 'Диалоги, задания и сообщения крупнее', bt('cfg', 'big', on('big'))) + item('🕊', 'Спокойный режим', 'Без вспышек и тряски экрана (светочувствительность)', bt('cfg', 'calm', on('calm'))) + '</div>';
       h += '<div class="spaced gold" style="margin:14px 0 6px">Сложность</div><div class="list">' + DIFS.map(function (d, i) { return item(['🌱', '⚔', '🔥'][i], d.n, d.d, S.cfg.dif === i ? '<span class="tag ok">Активна</span>' : bt('dif', i, 'Выбрать', undefined, '', 'pap')); }).join('') + (S.tod ? '' : item('🧭', 'Режим с подсказками', 'Зоны открываются по истории; выключи, чтобы ходить куда угодно', bt('cfg', 'guia', on('guia')))) + '</div><div class="spaced gold" style="margin:14px 0 6px">Эта сессия</div>' + sessHTML();
-      h += '<div class="spaced gold" style="margin:14px 0 6px">Твоя игра</div><div class="row">' + (VIEJA.lee() ? bt('deAnima', '', '⇄ Перенести сохранение из «Анимы»', undefined, '', 'blk') : '') + bt('exp', '', '⬇ Экспорт игры', undefined, '', 'tea') + bt('imp', '', '⬆ Импорт', undefined, '', 'pap') + bt('reset', '', 'Удалить игру', undefined, '', 'red') + '</div><p class="m">Сохраняется сама на этом устройстве. Экспортируй файл для копии или переноса на другой телефон.</p><p class="pag">Версия ' + C.VERSION + '</p>';
+      h += '<div class="spaced gold" style="margin:14px 0 6px">Твоя игра</div><div class="row">' + (VIEJA.lee() ? bt('deAnima', '', '⇄ Перенести сохранение из «Анимы»', undefined, '', 'blk') : '') + bt('exp', '', '⬇ Экспорт игры', undefined, '', 'tea') + bt('imp', '', '⬆ Импорт', undefined, '', 'pap') + (GUA.copia() ? bt('expDan', '', '⬇ Копия повреждённого сохранения', undefined, '', 'blk') : '') + bt('reset', '', 'Удалить игру', undefined, '', 'red') + '</div><p class="m">Сохраняется сама на этом устройстве. Экспортируй файл для копии или переноса на другой телефон.</p><p class="pag">Версия ' + C.VERSION + '</p>';
       h += '<div class="spaced gold" style="margin:14px 0 6px">Язык · Language</div>' + idiomas();
       var mm = med(S); h += '<div class="spaced gold" style="margin:14px 0 6px">Замеры бета-версии</div><p class="m">Хранятся только на этом устройстве, без имени и личных данных, и никуда не уходят. Если ты тестируешь игру, скопируй код и отправь автору, если захочешь.</p>' + (mm ? '<div class="film">' + esc(C.medCode(mm, ED.id)) + '</div>' : '') + '<div class="row">' + bt('medCopy', '', '📋 Скопировать код', undefined, '', 'pap') + '</div>';
       return h;
@@ -4097,7 +4175,7 @@ var ACTS = {
   say: function (v) { closePanel(); quickChat(C.CHAT[+v]); COOP.di(+v); },
   party: function (v) { var bi = +v, on = S.party.indexOf(bi) < 0; if (C.setParty(S, bi, on)) { toast(on ? S.bots[bi].n + ' теперь в твоей группе 🤝' : S.bots[bi].n + ' больше не в группе', 'ok'); if (mode === 'world') { ents = ents.filter(function (e) { return e.k !== 'ally'; }); spawnParty(); } save(); } renderPanel(); },
   cfg: function (v) { S.cfg[v] = S.cfg[v] ? 0 : 1; applyA11y(); if (v === 'q') { MAPS = {}; resize(); document.body.classList.toggle('low', !S.cfg.q); if (mode === 'world') { var z = MAP.id; MAP = null; loadZone(z); } } save(); renderPanel(); },
-  exp: function () { exportSave(); },
+  exp: function () { exportSave(); }, expDan: function () { bajaCopia(); },
   medCopy: function () { var m = med(S), t = m ? C.medCode(m, ED.id) : ''; var ok = function () { toast('Код скопирован. Отправляй, только если хочешь.'); }, no = function () { toast('Удерживай код выше, чтобы скопировать'); }; if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, no); else no(); },
   imp: function () { $('fileIn').click(); },
   reset: function () { if (confirm('Удалить игру? Сначала экспортируй, если хочешь сохранить.') && confirm('Точно? Отменить нельзя.')) { BORRADA = true; try { localStorage.removeItem(SKEY); } catch (e) { } location.reload(); } }
@@ -4122,7 +4200,8 @@ function idiomas() { var L = ED.langs || {}, n = ED.langN || {}; return '<nav cl
 var MKEY = 'bdp.med';
 function med(s) { try { var m = null; try { m = JSON.parse(localStorage.getItem(MKEY)); } catch (e) { } m = C.medNote(m, s, Date.now(), '2d'); localStorage.setItem(MKEY, JSON.stringify(m)); return m; } catch (e) { return null; } }
 var BORRADA = false; /* al borrar, el guardado de cierre no debe volver a escribir la partida */
-function save() { if (!S || BORRADA) return; med(S); S.last = Date.now(); if (P && mode === 'world') S.hp = P.hp; try { localStorage.setItem(SKEY, C.serialize(S)); } catch (e) { } }
+function save() { if (!S || BORRADA || GUA.cedida) return; med(S); S.last = Date.now(); if (P && mode === 'world') S.hp = P.hp; GUA.escribe(S); }
+GUA.usar(function (t) { toast(t, 'bad'); }, function () { if (BORRADA) return; if (mode === 'off') { if ($('cvNew')) showCover(GUA.lee()); return; } paused++; GUA.tapa(); });
 function exportSave() {
   save(); var d = new Date(), name = 'brazaletes-' + S.name.replace(/[^\p{L}\p{N}]+/gu, '') + '-' + d.getFullYear() + (d.getMonth() + 1) + d.getDate() + '.json';
   RU.bajar(name, C.serialize(S), 'application/json');
@@ -4130,7 +4209,7 @@ function exportSave() {
 }
 $('fileIn').addEventListener('change', function () {
   var f = this.files && this.files[0]; if (!f) return; if (f.size > 524288) { toast('Файл слишком большой (макс. 512 КБ)', 'bad'); this.value = ''; return; } var rd = new FileReader();
-  rd.onload = function () { var st = C.deserialize(String(rd.result)); if (!st) { toast('Недопустимый файл', 'bad'); return; } if (S && !confirm('Заменить текущую игру на эту: ' + st.name + '?')) return; S = st; save(); location.reload(); };
+  rd.onload = function () { var st = GUA.importa(String(rd.result)); if (!st) { toast('Недопустимый файл', 'bad'); return; } if (S && !confirm('Заменить текущую игру на эту: ' + st.name + '?')) return; S = st; save(); location.reload(); };
   rd.readAsText(f); this.value = '';
 });
 document.addEventListener('visibilitychange', function () { if (document.hidden) save(); });
@@ -4345,6 +4424,7 @@ function coverHTML(st) {
     '<h1 class="mega t1">' + ED.name.split(' ')[0] + '</h1><canvas id="coverCv" width="560" height="560"></canvas><div class="mega t2">del Poder</div></div><div class="cR">' +
     '<p class="kick" style="font-size:19px;color:#ff2fb3;margin:6px 0">Чего стоит твоя сила?</p>' +
     '<div class="ctag">Тренируйся. Куй. <br>Переживи Ночь.</div><div class="cbtns">' +
+    (GUA.mala ? '<div class="danada"><b>Твоё сохранение повреждено, открыть его не удалось.</b> Оно не удалено: мы отложили копию. Скачай её, прежде чем начинать новую игру: возможно, её удастся починить.<br><button class="btn blk" id="cvDan">Скачать копию</button></div>' : '') +
     (st ? '<button class="btn red" id="cvCont">Продолжить · ' + esc(st.name) + ' · ⚡' + C.fmt(C.poder(st)) + '</button>' : '') +
     '<button class="btn" id="cvNew">' + (st ? 'Новая игра' : 'Играть!') + '</button><button class="btn pap" id="cvImp">Импорт игры</button><a class="btn tea" id="cv3d" href="3d/index.html">Попробовать в 3D</a>' +
     '<button class="btn blk" id="cvInst" hidden>Установить приложение</button></div>' + idiomas() + '</div></div>' +
@@ -4352,11 +4432,13 @@ function coverHTML(st) {
 }
 function showCover(st) {
   mode = 'off'; var c = $('cover'); c.hidden = false; c.innerHTML = coverHTML(st); coverAnim = 1;
-  if (st) $('cvCont').onclick = function () { au(); sfx('ui'); startGame(st, false); };
+  if (st) $('cvCont').onclick = function () { au(); sfx('ui'); startGame(GUA.lee() || st, false); };
+  if ($('cvDan')) $('cvDan').onclick = function () { bajaCopia(); };
   $('cvNew').onclick = function () { au(); sfx('ui'); if (st && !confirm('Новая игра удалит текущую на этом устройстве (сначала можно экспортировать в Настройках). Продолжить?')) return; showCreate(); };
   $('cvImp').onclick = function () { au(); $('fileIn').click(); };
   var bi = $('cvInst'); if (installEv) bi.hidden = false; bi.onclick = function () { if (installEv) { installEv.prompt(); installEv = null; bi.hidden = true; } };
 }
+function bajaCopia() { RU.bajar('partida-danada.json', GUA.copia(), 'application/json'); toast('Копия скачана', 'ok'); }
 function drawCover() {
   var c = $('coverCv'); if (!c) { coverAnim = 0; return; } var g = c.getContext('2d'), L = CR ? lookOf(CR) : { skin: '#e0ac69', shirt: '#e0262f', pants: '#1b1b22', hair: '#1b1b22' }, el = CR ? C.EL[CR.el].c : '#39c8ff';
   g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height);
@@ -4370,7 +4452,7 @@ function showCreate() {
   var c = $('cover'), sw = function (k, arr) { return '<div class="sw">' + arr.map(function (col, i) { return '<button style="background:' + col + '" class="' + (CR[k] === i ? 'on' : '') + '" data-k="' + k + '" data-i="' + i + '" aria-label="color"></button>'; }).join('') + '</div>'; };
   var h = '<div class="cband"><div>Создай персонажа</div><div>Стр. 2</div></div><div class="cbody" style="text-align:left;align-items:stretch;max-width:640px">';
   h += '<canvas id="coverCv" width="560" height="560" style="width:min(48vw,200px);height:min(48vw,200px);margin:0 auto"></canvas>';
-  h += '<div class="spaced gold">Твоё имя</div><input class="inp" id="crName" maxlength="14" placeholder="Nova" value="' + esc(CR.name) + '" autocomplete="off">';
+  h += '<div class="spaced gold">Твоё имя</div><input class="inp" id="crName" maxlength="14" placeholder="Escribe tu nombre" value="' + esc(CR.name) + '" autocomplete="off">';
   h += '<div class="spaced gold" style="margin-top:14px">Где начинается твоя история?</div><div class="opts">' + Object.keys(C.ORIG).map(function (k) { var o = C.ORIG[k]; return '<button class="card' + (CR.origin === k ? ' on' : '') + '" data-o="' + k + '"><div class="nm">' + o.ic + ' ' + o.n + '</div><div class="ds">' + o.d + '</div><div class="ds gold">Начало здесь: ' + C.ZONES[o.z].n + '</div></button>'; }).join('') + '</div>';
   h += '<div class="spaced gold" style="margin-top:14px">Твой первый браслет</div><div class="opts">' + C.ELK5.map(function (k) { var e = C.EL[k]; return '<button class="card' + (CR.el === k ? ' on' : '') + '" data-e="' + k + '"><div class="nm" style="color:' + e.c + '">' + e.ic + ' ' + e.n + '</div><div class="ds">' + e.sk + ': ' + e.d + afTxt(k) + '</div></button>'; }).join('') + '</div>';
   h += '<div class="spaced gold" style="margin-top:14px">Кожа</div>' + sw('skin', C.LOOK.skin) + '<div class="spaced gold" style="margin-top:10px">Одежда</div>' + sw('shirt', C.LOOK.shirt) + '<div class="spaced gold" style="margin-top:10px">Волосы</div>' + sw('hair', C.LOOK.hair);
@@ -4382,7 +4464,7 @@ function showCreate() {
   c.onclick = function (e) {
     var b = e.target.closest('button'); if (!b) return; sfx('ui');
     if (b.dataset.o) CR.origin = b.dataset.o; else if (b.dataset.d) CR.dif = +b.dataset.d; else if (b.dataset.g) CR.guia = +b.dataset.g; else if (b.dataset.e) CR.el = b.dataset.e; else if (b.dataset.k) CR[b.dataset.k] = +b.dataset.i;
-    else if (b.id === 'crGo') { var n = C.cleanName(CR.name); if (!n) { toast('Введи имя (без ругательств)', 'bad'); return; } CR.name = n; c.onclick = null; var st = C.newState({ name: n, origin: CR.origin, el: CR.el, skin: CR.skin, shirt: CR.shirt, hair: CR.hair }); st.cfg.dif = CR.dif; st.cfg.guia = CR.guia; startGame(st, true); return; }
+    else if (b.id === 'crGo') { var n = C.cleanName(CR.name); if (!n) { toast(/[\p{L}\p{N}]/u.test(CR.name) ? 'Такое имя нельзя. Попробуй другое.' : 'Впиши имя, чтобы начать.', 'bad'); $('crName').scrollIntoView({ block: 'center' }); $('crName').focus(); return; } CR.name = n; c.onclick = null; var st = C.newState({ name: n, origin: CR.origin, el: CR.el, skin: CR.skin, shirt: CR.shirt, hair: CR.hair }); st.cfg.dif = CR.dif; st.cfg.guia = CR.guia; startGame(st, true); return; }
     else if (b.id === 'crBack') { c.onclick = null; boot2(); return; }
     else return;
     var sc = c.scrollTop; showCreate(); c.scrollTop = sc;
@@ -4402,9 +4484,10 @@ function startGame(st, isNew) {
   $('hud').hidden = false; $('ctl').hidden = false;
   if (!matchMedia('(pointer:coarse)').matches) document.body.classList.add('nomob');
   loadZone(S.zone); save(); sessStart();
-  if (S.pend) { var r = C.applyTour(S, S.pend.r); refreshCombat(); save(); toast('Турнир покинут: место #' + r.rank + ' (−' + r.pct + '% силы)', 'bad'); }
+  if (C.annulTour(S)) { save(); toast('Турнир прервался, когда игра закрылась: он отменён, сила не потеряна.', 'gold'); }
   if (off && off.oro > 1) toast('Пока тебя не было, дело принесло ' + C.fmt(off.oro) + ' золота' + (off.capped ? ' (сейф полон)' : ''), 'gold');
-  if (gift) toast('Подарок дня! +5 ◆ · Новые задания на доске', 'gold');
+  if (isNew) C.eventSync(S, Date.now()); /* la primera vez, menos avisos juntos */
+  if (gift && !isNew) toast('Подарок дня! +5 ◆ · Новые задания на доске', 'gold');
   clanCheck();
   if (isNew) setTimeout(function () { tip('mover', 'Двигайся джойстиком (левая сторона экрана) или WASD.'); tip('flecha', 'Иди за жёлтой стрелкой и «!»: они ведут к заданию.'); }, 9000);
   if (isNew) dialog([['nar', 'В Аниме каждый рождается с браслетом. Он отвечает не на желания, а на поступки.'], ['nar', 'Каждый сезон Хозяин устраивает Мировой турнир. Сто входят. Один побеждает. Остальные теряют силу по своему месту.'], ['nar', 'Сегодня начинается твоя история, ' + S.name + '. ' + C.ORIG[S.origin].d]], function () { storyCheck(); });
@@ -4420,7 +4503,7 @@ function idiomaAuto() {
 }
 function ponIdioma(k) { try { localStorage.setItem('bdp_lang', k); } catch (e) { } }
 document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('.langs a'); if (a) ponIdioma(a.getAttribute('hreflang')); }, true);
-function boot2() { if (idiomaAuto()) return; var raw = null; try { raw = localStorage.getItem(SKEY); } catch (e) { } var st = raw ? C.deserialize(raw) : null; med(st); showCover(st); try { if (localStorage.getItem('bdp.unida') === 'aviso') { localStorage.setItem('bdp.unida', '1'); toast('Твоё сохранение из «Анимы» уже здесь. Теперь это одна игра.', 'gold'); } } catch (e) { } }
+function boot2() { if (idiomaAuto()) return; var st = GUA.lee(); med(st); showCover(st); try { if (localStorage.getItem('bdp.unida') === 'aviso') { localStorage.setItem('bdp.unida', '1'); toast('Твоё сохранение из «Анимы» уже здесь. Теперь это одна игра.', 'gold'); } } catch (e) { } }
 
 /* ---------- bucle principal ---------- */
 var RSCALE = 1, TSCALE = 1, hudT = 0, scT = 0, saveT = 0, fpsE = 60, slowT = 0;

@@ -7,7 +7,7 @@
 	   Llegan Ecos y Lobos; las llamas verdes curan 15 %. Pasan 16.
 	3. LOS DUELOS: antes de cada uno eliges una ventaja (daño +12 % o vida +15 %, se acumulan); 3 s de cuenta regresiva y
 	   60 s de pelea. Si se acaba el tiempo, gana quien tenga más vida. Los otros cruces se resuelven con Reglas.duelP.
-	Al terminar: Reglas.applyTour (el puesto ya estaba en s.pend por si te ibas). Si ganas en el capítulo c5, Vant te reta.
+	Al terminar: Reglas.applyTour (si te vas antes, el torneo se anula: Reglas.annulTour). Si llegas al Top 10 en los capítulos c5 o e7, te retan en el palco.
 	Tus Sombras y tus rivales solo te buscan a ti, pero la salida es de todos: quien abre el torneo espera a los demás
 	(SALA s) y los jugadores reales ocupan cupos de los 100 (Sala.luau).
 ]]
@@ -320,30 +320,29 @@ function Torneo.iniciar(p, s, L, sala, reales)
 			task.wait(3)
 			if not cerco(p, s, TR) then rk = 99 - TR.out + 1 else rk = duelos(p, s, TR) end
 		end
-		if activos[p] ~= TR or not rk then return end -- se fue: el servidor aplica s.pend al volver
+		if activos[p] ~= TR or not rk then return end -- se fue: el torneo queda anulado al volver
 		if rk > 16 then avisarCaida(p, TR) end
 		limpiar(TR)
 		local r = Reglas.applyTour(s, rk, L.id)
 		for _, b in s.bots do if R() < 0.3 then b.p *= 1 - R() * 0.3 end end -- el mundo también se mueve (como en la web)
 		Torneo.api.aviso(p, ("Puesto %d · pierdes %d%% de poder · +● %s +◆%d"):format(r.rank, r.pct, Reglas.fmt(r.oro), r.gem), r.rank <= 10 and "oro" or "info")
-		-- Vant: solo si ganas en el capítulo c5
-		local cap = D.STORY[s.story.i + 1].id
-		if r.rank == 1 and cap == "e7" then -- el Sin Nombre: solo si ganas en el capítulo e7
+		local pal = Reglas.palco(s, r.rank)
+		if pal == "nadie" then -- el Sin Nombre (capítulo e7, Top 10)
 			Torneo.api.hablar(p, { { "nar", "El estadio enmudece. Nadie recuerda quién era el campeón anterior. Nadie recuerda… nada." }, { "nadie", "Felicidades. En un rato tampoco se acordarán de ti." } }, "EL SIN NOMBRE")
 			task.wait(4)
 			TR.buf.atk, TR.buf.hp = 1.1, 1.1
 			local gano = duelo(p, TR, { t = "vant", eP = Reglas.poder(s) * 1.45, n = "¿¿¿???", el = "luz" }, 120)
 			if activos[p] ~= TR then return end
 			if gano then Reglas.ev(s, "boss", { who = "nadie" }); Torneo.api.aviso(p, "¡El Sin Nombre recordó quién era!", "oro")
-			else Torneo.api.aviso(p, "El Sin Nombre te venció. Gana otro torneo para volver a enfrentarlo.", "mal") end
-		elseif r.rank == 1 and cap == "c5" then
-			Torneo.api.hablar(p, { { "vant", "Felicidades, campeón. Sube a mi palco… y veamos cuánto vale tu poder contra el de miles." } }, "EL PALCO DEL ANFITRIÓN")
+			else Torneo.api.aviso(p, "El Sin Nombre te venció. Vuelve a quedar en el Top 10 y habrá revancha.", "mal") end
+		elseif pal == "vant" then -- Vant (capítulo c5, Top 10)
+			Torneo.api.hablar(p, { { "vant", "Buen torneo. Ya eres de los diez que recuerdo. Sube a mi palco… y veamos cuánto vale tu poder contra el de miles." } }, "EL PALCO DEL ANFITRIÓN")
 			task.wait(4)
 			TR.buf.atk, TR.buf.hp = 1.1, 1.1
 			local gano = duelo(p, TR, { t = "vant", eP = Reglas.poder(s) * 1.25, n = "VANT", el = "sombra" }, 120)
 			if activos[p] ~= TR then return end
 			if gano then Reglas.ev(s, "boss", { who = "vant" }); Torneo.api.aviso(p, "¡VENCISTE A VANT!", "oro")
-			else Torneo.api.aviso(p, "Vant te venció. Gana otro torneo para volver a enfrentarlo.", "mal") end
+			else Torneo.api.aviso(p, "Vant te venció. Vuelve a quedar en el Top 10 y habrá revancha.", "mal") end
 		end
 		activos[p] = nil; Combate.buf[p] = nil
 		Torneo.api.evento:FireClient(p, nil)
@@ -354,14 +353,14 @@ function Torneo.iniciar(p, s, L, sala, reales)
 	end
 	task.spawn(function()
 		local ok, err = pcall(correr)
-		if not ok then -- un fallo no deja al jugador atrapado: se limpia y el puesto queda en s.pend
+		if not ok then -- un fallo no deja al jugador atrapado: se limpia y el torneo se anula
 			warn("Torneo fallido: " .. tostring(err))
 			if activos[p] == TR then activos[p] = nil; limpiar(TR) end
 			Combate.buf[p] = nil
 			if p.Parent then
 				Torneo.api.evento:FireClient(p, nil)
-				Torneo.api.aviso(p, "El torneo se interrumpió. Tu puesto se guardó.", "info")
-				pcall(function() if s.pend then Reglas.applyTour(s, s.pend.r, L.id) end end)
+				Torneo.api.aviso(p, "El torneo se interrumpió: quedó anulado y no perdiste poder.", "info")
+				Reglas.annulTour(s)
 				Torneo.api.alTerminar(p)
 			end
 		end

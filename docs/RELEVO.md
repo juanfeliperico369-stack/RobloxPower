@@ -1,6 +1,6 @@
 # RELEVO · estado del proyecto para quien continúe (persona o IA)
 
-**Fecha:** 2026-12-25 · **Rama de trabajo:** `ccr-c09a962e-axs1lp` (unida a `main`) · **Versiones:** 1.2.2, un solo juego (y aparte su versión de Roblox).
+**Fecha:** 2026-12-29 · **Rama de trabajo:** `ccr-c09a962e-axs1lp` (unida a `main`) · **Versiones:** 2.0.0, un solo juego (y aparte su versión de Roblox).
 
 > **Plan vigente entre las IA:** `docs/PLAN-UNICO.md` (una fase por IA, partición de archivos, buzón en `docs/buzon/`). Historia, cosméticos y enganches: `docs/HISTORIA-VIVA.md`. Estilo: `docs/ESTILO.md`.
 
@@ -53,7 +53,17 @@
 - **F4 · Beta con jugadores:** medir retención 2D frente a 3D; idiomas EN/PT.
 - **F5 · Auditoría y lanzamiento:** prueba completa, tiendas, DNDA y SIC, campaña.
 
-## 0·1. Lo último (25-dic-2026) · 1.2.0 · un solo juego en toda pantalla
+## 0·0·1. Lo último (29-dic-2026) · 2.0.0 · taller de luz y auditoría aplicada
+| Pedido del 28-dic | Estado |
+|---|---|
+| 28 recursos de luz y materiales en el 3D, sin perder el estilo | Completado (`src/3d/luz3d.js`, `docs/ESTILO.md` §9). En proceso: medirlo en celulares reales |
+| Aplicar la auditoría de la otra IA | Completado: 23 de 26. Tabla en `docs/auditoria/RESPUESTA.md` |
+| Repositorio privado (H18) y correo de contacto (H17) | En proceso: esperan al autor |
+| Prueba con 20 a 50 personas, Roblox Studio, tiendas | No completado: solo el autor |
+
+**Archivos nuevos:** `src/3d/luz3d.js`, `src/guardia.js`, `tools/bot-guardado.js`.
+
+## 0·1. Antes (25-dic-2026) · 1.2.0 · un solo juego en toda pantalla
 **Qué cambió:** el juego gratis con 100 niveles, un anuncio por nivel, armario de 74 piezas, 12 decisiones y novela, Acto V, juego en compañía, siete idiomas, página oficial, programas de escritorio, app de Android con compras y Roblox a la par.
 
 | Pedido del 24-dic | Estado |
@@ -74,7 +84,7 @@
 | **Un solo juego; solo cambian la versión para dispositivos y la de Roblox (25-dic, noche)** | Completado en 1.2.0: Ánima se unió (dificultad, modo guiado o libre, pausas). Su dirección lleva al juego único y la partida se hereda. No volver a crear ediciones. La de Roblox sale en un archivo `.rbxl` (`tools/roblox-archivo.sh`) |
 | **Vertical y horizontal en todo tipo de pantalla (25-dic, noche)** | Completado en 1.2.0: 20 tamaños revisados con `tools/pantallas.js`, que también corre en GitHub |
 | **Publicar, actualizar y entregar todo (26-dic)** | Completado: 1.2.2 en la web, en descargas y entregada al autor |
-| **Prompt para que otra IA audite el proyecto (26-dic)** | Completado: `docs/PROMPT-AUDITORIA.md`. La auditoría todavía no se ha hecho; irá en `docs/auditoria/` |
+| **Prompt para que otra IA audite el proyecto (26-dic)** | Completado: `docs/PROMPT-AUDITORIA.md`. La auditoría está hecha y aplicada: `docs/auditoria/RESPUESTA.md` |
 | **Mudar el proyecto a un repositorio privado y dejar público solo lo público (26-dic)** | En proceso: falta que el autor cree el repositorio privado. Después se copia con su historial, se comprueba y solo entonces se limpia el público, con su confirmación |
 | **Plan de negocio y simulación definitiva (26-dic)** | No completado: se hace con la auditoría y con datos de jugadores reales |
 | Roblox completo | En proceso (código completo; falta jugarlo en Studio). `docs/PLAN-ROBLOX.md` |
@@ -85,7 +95,7 @@
 
 **Reglas que no se rompen:** nada de lo que se vende da poder; `src/core.js` y `Reglas.luau` van juntos; cada frase nueva se traduce a los seis idiomas (`node tools/i18n.js --comprobar`); nunca se suben llaves ni paquetes del canal `tienda`.
 
-**Prompt para continuar:** «Lee docs/RELEVO.md §00 y §0·1. Responde en español, breve. Rama propia; pruebas: `node tools/check.js`, `node tools/i18n.js --comprobar`, `node tools/sim.js`, `sh tools/roblox-test.sh`. Sigue con lo que esté En proceso y con los fallos que reporte el autor.»
+**Prompt para continuar:** «Lee docs/RELEVO.md §00, §0·0·1 y §0·1. Responde en español, breve. Rama propia; pruebas: `node tools/check.js`, `node tools/i18n.js --comprobar`, `node tools/sim.js`, `sh tools/roblox-test.sh`. Sigue con lo que esté En proceso y con los fallos que reporte el autor.»
 
 ## 0·0. Antes (22-dic-2026) · v0.15.1 / Ánima 1.7.1, estabilizado (Claude B)
 - **22-dic:** el robot del 3D (`bot3d`) corre ya en la CI con las dos ediciones; arreglados los dos fallos que encontró.
@@ -221,7 +231,7 @@ Lee en este orden: este archivo → `docs/GUIA.md` (manual técnico) → `docs/B
 | Qué | Dónde |
 |---|---|
 | Juego web Original | https://juanfeliperico369-stack.github.io/RobloxPower/ (`dist/`) |
-| Juego web Ánima | https://juanfeliperico369-stack.github.io/RobloxPower/anima/ (`dist/anima/`) |
+| Antigua dirección de Ánima (lleva al juego único) | https://juanfeliperico369-stack.github.io/RobloxPower/anima/ (`dist/anima/`) |
 | Vista 3D (beta) | `…/RobloxPower/3d/` y `…/anima/3d/` (`src/3d/`, mundo en `src/mundo3d.js`) |
 | APK/AAB | Releases `v0.8.1` y `anima-v1.0.0` (CI: APK/AAB sin firmar + APK de prueba debug + web.zip). Los **firmados** se entregaron al autor; súbelos a esas Releases a mano o crea los secretos para que CI firme solo. Anterior: `apk-v0.8.0-13` |
 | Código | `src/` (core.js reglas · game.js motor · ui.js interfaz · style.css · shell.html) |

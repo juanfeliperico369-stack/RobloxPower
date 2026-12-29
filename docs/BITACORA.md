@@ -2,6 +2,14 @@
 
 Formato: una entrada por sesión, la más reciente arriba. Máximo ~10 líneas: qué cambió, qué se probó, qué falta.
 
+## 2026-12-29 · v2.0.0 · taller de luz y auditoría aplicada
+- **Pedido:** 28 recursos de luz y materiales en el 3D sin perder el estilo, aplicar la auditoría y dejar la versión definitiva.
+- **Luz (`src/3d/luz3d.js`):** tres calidades, día y noche, sombras, cielo, agua, niebla y revelado. Tabla completa en `docs/ESTILO.md` §9. Roblox recibe su equivalente.
+- **Combate 3D** a la par del 2D, minimapa y panel de Ajustes.
+- **Auditoría:** 23 de 26 hallazgos cerrados. Uno se deja igual a propósito y dos esperan al autor (correo de contacto y repositorio privado). Detalle en `docs/auditoria/RESPUESTA.md`.
+- **Probado:** 2D, 3D, idiomas, compañía, guardado y 20 tamaños de pantalla con robots; reglas de Roblox 7.163 casos.
+- **Falta:** celulares reales con las calidades Media y Alta, Roblox Studio y personas jugando.
+
 ## 2026-12-26 (c) · auditoría externa y mudanza
 - Prompt para la IA auditora en `docs/PROMPT-AUDITORIA.md`. Hallazgo previo para ella: `ganancias.js` y `mercado.js` usan supuestos distintos.
 - Mudanza a un repositorio privado, en proceso. Los enlaces públicos (web y descargas) se quedan donde están.

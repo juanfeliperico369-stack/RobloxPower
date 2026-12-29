@@ -1,0 +1,150 @@
+{
+ "2d_cpu1": {
+  "portadaMs": 274,
+  "plaza": {
+   "frames": 481,
+   "fpsMed": 60.2,
+   "fps1low": 45.2,
+   "fpsAvg": 60.1
+  },
+  "tierras": {
+   "frames": 481,
+   "fpsMed": 59.9,
+   "fps1low": 44,
+   "fpsAvg": 60.1
+  },
+  "noche": {
+   "frames": 481,
+   "fpsMed": 59.9,
+   "fps1low": 46.3,
+   "fpsAvg": 60
+  }
+ },
+ "3d_cpu1": {
+  "portadaMs": 147,
+  "portada3dMs": 539,
+  "listo3dMs": 3655,
+  "mundo": {
+   "frames": 153,
+   "fpsMed": 19,
+   "fps1low": 6.9,
+   "fpsAvg": 15.2
+  }
+ },
+ "2d_cpu4": {
+  "portadaMs": 581,
+  "plaza": {
+   "frames": 469,
+   "fpsMed": 59.9,
+   "fps1low": 21.4,
+   "fpsAvg": 58.6
+  },
+  "tierras": {
+   "frames": 441,
+   "fpsMed": 58.1,
+   "fps1low": 23.9,
+   "fpsAvg": 55.1
+  },
+  "noche": {
+   "frames": 442,
+   "fpsMed": 57.5,
+   "fps1low": 19.1,
+   "fpsAvg": 54.8
+  }
+ },
+ "3d_cpu4": {
+  "portadaMs": 571,
+  "portada3dMs": 1972,
+  "listo3dMs": 5111,
+  "mundo": {
+   "frames": 128,
+   "fpsMed": 15.1,
+   "fps1low": 5.7,
+   "fpsAvg": 12.8
+  }
+ },
+ "perfil_2d": [
+  [
+   "(idle):-1",
+   78.1
+  ],
+  [
+   "(program):-1",
+   16.2
+  ],
+  [
+   "drawImage:-1",
+   2
+  ],
+  [
+   "(garbage collector):-1",
+   0.3
+  ],
+  [
+   "getContext:-1",
+   0.2
+  ],
+  [
+   "render:3347",
+   0.2
+  ],
+  [
+   "frame:4433",
+   0.2
+  ],
+  [
+   "update:3321",
+   0.2
+  ],
+  [
+   "guarda:2206",
+   0.2
+  ],
+  [
+   "updFoe:3068",
+   0.1
+  ]
+ ],
+ "perfil_3d": [
+  [
+   "(program):-1",
+   98
+  ],
+  [
+   "draw:3635",
+   0.7
+  ],
+  [
+   "dib:2641",
+   0.1
+  ],
+  [
+   "uniformMatrix4fv:-1",
+   0.1
+  ],
+  [
+   "step:3598",
+   0.1
+  ],
+  [
+   "(idle):-1",
+   0.1
+  ],
+  [
+   "collide:3588",
+   0.1
+  ],
+  [
+   "uniform3fv:-1",
+   0.1
+  ],
+  [
+   "requestAnimationFrame:-1",
+   0.1
+  ],
+  [
+   "hud:2987",
+   0.1
+  ]
+ ]
+}

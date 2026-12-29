@@ -175,10 +175,10 @@
   };
 
   /* ---------- paneles nuevos: Logros, Códice, Amigos, Chat, las viñetas y la pausa (Clan y Ranking son de juego3d.js) ---------- */
-  MENU.clan = MENU.logros = MENU.codice = MENU.rank = MENU.chat = 1;
+  MENU.clan = MENU.logros = MENU.codice = MENU.rank = MENU.chat = MENU.ajus = 1;
   tabs = function (on) {
-    return '<div class="tabs">' + [['mision', 'Misión'], ['ruta', 'La Ruta'], ['novela', 'Novela'], ['coop', 'En compañía'], ['cron', 'Crónicas'], ['tablon', 'Tablón'], ['clan', 'Clan'], ['logros', 'Logros'], ['codice', 'Códice'], ['rank', 'Ranking'], ['armario', 'Armario'], ['tienda', 'Tienda'], ['amigos', 'Amigos'], ['chat', 'Chat']]
-      .map(function (t) { return '<button data-a="tab" data-v="' + t[0] + '"' + (t[0] === on ? ' class="on"' : '') + '>' + t[1] + '</button>'; }).join('') + bt('close', '', 'Volver', 'red') + '</div>';
+    return '<div class="tabs">' + [['mision', 'Misión'], ['ruta', 'La Ruta'], ['novela', 'Novela'], ['coop', 'En compañía'], ['cron', 'Crónicas'], ['tablon', 'Tablón'], ['clan', 'Clan'], ['logros', 'Logros'], ['codice', 'Códice'], ['rank', 'Ranking'], ['armario', 'Armario'], ['tienda', 'Tienda'], ['amigos', 'Amigos'], ['chat', 'Chat'], ['ajus', 'Ajustes']]
+      .filter(function (t) { return t[0] === on || RU.abre(t[0]); }).map(function (t) { return '<button data-a="tab" data-v="' + t[0] + '"' + (t[0] === on ? ' class="on"' : '') + '>' + t[1] + '</button>'; }).join('') + bt('close', '', 'Volver', 'red') + '</div>';
   };
   PANS.logros = function () {
     var n = 0; C.ACH.forEach(function (a) { if (S.ach[a.id]) n++; });
@@ -256,7 +256,7 @@
   }
   MENU.amigos = 1;
   PANS.amigos = function () {
-    var h = '<span class="k">AMIGOS · ' + S.friends.length + ' / 12 · GRUPO ' + S.party.length + ' / 2</span><h2>Amigos</h2><p>Cerca de otros jugadores de la Plaza, abre Chat y di «¿Amigos?». Hasta 2 amigos van en tu grupo: te siguen y pelean contigo en las Tierras Rotas. Cada 25 de amistad te regalan 3 ◆.</p>';
+    var h = '<span class="k">AMIGOS · ' + S.friends.length + ' / 12 · GRUPO ' + S.party.length + ' / 2</span><h2>Amigos</h2><p>Cerca de otros aprendices en la Plaza, abre Chat y di «¿Amigos?». Hasta 2 amigos van en tu grupo: te siguen y pelean contigo en las Tierras Rotas. Cada 25 de amistad te regalan 3 ◆.</p>';
     if (!S.friends.length) h += '<p><b>Aún no tienes amigos. ¡Ve a la Plaza y saluda!</b></p>';
     S.friends.forEach(function (f) { var b = S.bots[f.bi], inP = S.party.indexOf(f.bi) >= 0; if (!b) return; h += fila(C.EL[b.el].ic, esc(b.n) + (inP ? ' · en tu grupo' : ''), '⚡ ' + C.fmt(b.p) + ' · amistad ' + Math.floor(f.af) + '/100 ' + '❤'.repeat(Math.floor(f.af / 25)), bt('party', f.bi, inP ? 'Sacar' : 'Invitar', inP ? 'blk' : 'tea', VISITA || (!inP && S.party.length >= 2))); });
     return h;

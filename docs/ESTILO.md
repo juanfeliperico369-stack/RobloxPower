@@ -92,3 +92,25 @@ La idea es una sola: **rótulo popular pintado a mano y tejido**, como los zóca
 | Botones | `src/oficio.css` | Tabla pintada: filete claro, canto grueso abajo y esquinas cortadas a mano, distintas en pares e impares |
 
 **No volver a usar:** rayos de sol de fondo, tramas de puntos, letras muy separadas encima de los títulos, cajas con sombra dura en diagonal, emojis de colores del sistema ni Georgia en itálica.
+
+## 9. Taller de luz (2.0.0): cómo se añadió realismo sin perder la tinta
+Regla: **la luz se simula, pero se pinta por franjas planas**. El contorno de tinta y la paleta mandan siempre. Todo vive en `src/3d/luz3d.js`, sin librerías ni imágenes: se calcula al abrir.
+
+| Recurso pedido | Cómo está hecho |
+|---|---|
+| Ruido y geometría procedural | Una textura de ruido propia alimenta materiales, nubes, agua y niebla. El mundo ya salía de fórmulas (`mundo3d.js`) |
+| Texturas PBR: normales, rugosidad, oclusión | Un atlas de 16 materiales con relieve, rugosidad y hueco; el brillo sale como mancha de tinta, no como plástico |
+| Oclusión ambiental | Del material y de pantalla (SSAO), teñida de morado, nunca negra |
+| Cielo HDRI y panorámico, dispersión atmosférica, nubes volumétricas | Panorama calculado por franjas; montañas, estrellas, sol y luna |
+| Sombras direccionales suaves | Mapa de sombras con borde filtrado, en dos tonos |
+| Reflejo planar y cáusticas | El agua refleja el mundo y dibuja redes de luz |
+| Dispersión subsuperficial | Piel, orejas, hojas y pétalos dejan pasar luz cálida |
+| Fresnel de borde fresco | Filo azul en el contorno de personajes |
+| Partículas | Pétalos, luciérnagas, chispas, hojas y polvo según la zona |
+| Niebla y luz volumétrica | Haces de sol y bruma que se asienta en lo bajo |
+| Día y noche | Un día dura 12 minutos; de noche encienden faroles y ventanas |
+| Desenfoque de movimiento | Solo al mover la cámara; los personajes quedan nítidos. Se quita con el modo calma |
+| Resplandor, etalonaje y mapeo ACES | Revelado final suave, mezclado para no lavar la paleta |
+
+**Calidades:** Ligera (dibujo directo), Media y Alta, en Menú → Ajustes. «Automática» mide el equipo y baja sola. Sin tarjeta gráfica se queda en Ligera.
+**Roblox:** usa sus propias luces: día y noche con el mismo reloj, faroles, nubes, rayos de sol, enfoque lejano y sombras suaves. Roblox no permite programas de luz propios, así que no hay reflejos planares ni cáusticas allí.

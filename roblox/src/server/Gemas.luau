@@ -1,7 +1,8 @@
 --!nonstrict
 --[[
 	GEMAS COMPRADAS · decisión del 20-dic-2026 (docs/HISTORIA-VIVA.md §3): en Roblox los brazaletes de Plata y Oro
-	solo se pagan con gemas GANADAS jugando. Las gemas compradas con Robux sirven para todo lo demás.
+	solo se pagan con gemas GANADAS jugando, y también la caja (+1 h de ganancias: da oro, y el oro da poder).
+	Las gemas compradas con Robux sirven para lo que no da ventaja.
 	- Cuántas gemas compradas tiene el jugador se guarda en s.compras["gemas_compradas"]: la migración ya acepta números
 	  en s.compras (los recibos son PurchaseId, que nunca se llaman así), así que no cambia el formato de la partida.
 	- Invariante: 0 <= compradas <= s.gemas. Al gastar en otra cosa, se gastan primero las compradas.
@@ -10,7 +11,7 @@
 local Gemas = {}
 local CLAVE = "gemas_compradas"
 Gemas.CLAVE = CLAVE
-Gemas.SOLO_JUGANDO = { plata = true, oro = true }
+Gemas.SOLO_JUGANDO = { plata = true, oro = true, caja = true }
 
 function Gemas.compradas(s)
 	local n = tonumber(s.compras[CLAVE]) or 0
@@ -23,7 +24,7 @@ function Gemas.sumar(s, n)
 	local c = Gemas.compradas(s)
 	s.gemas += n; s.compras[CLAVE] = c + n
 end
--- ¿puede pagar esta compra de la tienda? (Plata y Oro, solo con gemas ganadas)
+-- ¿puede pagar esta compra de la tienda? (Plata, Oro y la caja, solo con gemas ganadas)
 function Gemas.puede(s, id, precio)
 	if not Gemas.SOLO_JUGANDO[id] then return true end
 	return Gemas.ganadas(s) >= (precio or 0)

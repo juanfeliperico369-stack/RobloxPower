@@ -1,0 +1,9 @@
+✔ partida 1 · discipulo/fuego · 390x844 · ~61 fps
+✔ partida 2 · mercader/agua · 844x390 · ~61 fps
+✔ partida 3 · superviviente/rayo · 1280x760 · ~61 fps
+✔ abre sin conexión (service worker)
+✔ sin ganchos de prueba en uso normal
+✔ partida manipulada neutralizada (sin scripts, sin prototipos, nombres saneados)
+✔ modo guiado y libre, dificultad, zonas guiadas, viñetas, pausa saludable, medición local {"guia":1,"dif":0,"lock":true,"unlock":true,"libre":true,"acto":true,"pausa":true,"cfg":true,"med":true}
+ℹ rendimiento con CPU 4× más lenta (fps): {"tierras q1":39,"tierras q0":53,"noche q0":52}
+BOT OK · 3 partidas jugadas sin errores

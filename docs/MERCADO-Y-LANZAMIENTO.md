@@ -1,6 +1,6 @@
 # Negocio, mercado, lanzamiento y comunidad · Brazaletes del Poder
 
-> Diciembre de 2026 · versión 1.2.2. Las cifras de la simulación son **escenarios con supuestos a la vista**, no promesas. Se recalculan con `node tools/ganancias.js` y `node tools/mercado.js`.
+> Diciembre de 2026 · versión 2.0.0. Para decidir usa la primera tabla de la sección 3, hecha por la auditoría externa con datos públicos. La de `node tools/ganancias.js` solo dice qué pasaría **si** llegara mucha gente.
 
 ## 1. Las dos versiones
 | | Versión Normal (gratis) | Versión de Pago (2,99 USD) |
@@ -28,7 +28,21 @@
 
 **Juegos parecidos (solo inspiración).** Los simuladores de cultivo y negocio enganchan con la producción que sigue sola; los de supervivencia nocturna, con el miedo en grupo; los de entrenamiento, con subir números; las novelas visuales, con decisiones. Brazaletes junta esas cuatro cosas en un cómic donde **perder cambia la historia y no la termina**. No se usa ningún material ajeno.
 
-## 3. Simulación de ganancias (24 meses, USD)
+## 3. Simulación de ganancias (USD)
+### La cifra para decidir (corregida el 26-dic con datos públicos)
+| Lo que queda después de costos | Mal caso (P10) | Mitad de los casos (P50) | Buen caso (P90) | Probabilidad de perder |
+|---|---:|---:|---:|---:|
+| 12 meses | −122 | **5** | 2.145 | 49 % |
+| 24 meses | −114 | **83** | 3.310 | 41 % |
+
+- **Por qué bajó tanto:** la app mediana de Google Play suma 305 descargas en toda su vida, y la mediana de Steam ronda 249 USD brutos. Detalle y fuentes en `docs/auditoria/05-NEGOCIO.md` §4b.
+- **Comprar anuncios no sirve hoy:** un jugador de RPG en Android cuesta cerca de 0,8 USD y deja unos 0,03.
+- **Roblox paga desde 30.000 Robux** (114 USD). Por debajo de eso no se cobra nada.
+- **El primer paso no cuesta dinero:** que 20 a 50 personas lo jueguen y ver si vuelven.
+
+### Qué pasaría si llegara mucha más gente (no es un pronóstico)
+La tabla de abajo parte de 150, 1.500 o 15.000 instalaciones nuevas **cada mes**. Un juego nuevo sin comunidad está muy por debajo.
+
 | Canal (mediana, 24 meses) | conservador | base | optimista |
 |---|---:|---:|---:|
 | Anuncios en Android y iOS (uno por nivel) | 24 | 966 | 51.274 |
@@ -75,7 +89,8 @@ Los tres escenarios:
 | Epic | 100 USD por juego | El 100 % del primer millón USD al año es tuyo ([Epic](https://store.epicgames.com/en-US/news/epic-games-store-updates-revenue-share-keep-100-of-the-first-1m-per-product-per-year)) |
 | Microsoft Store | Gratis para personas en la mayoría de países ([Microsoft](https://blogs.windows.com/windowsdeveloper/2025/09/10/free-developer-registration-for-individual-developers-on-microsoft-store/)) | Entrar por la página nueva de registro; la antigua todavía cobra |
 | Amazon | *(confirmar en su portal)* | Cerró su tienda en teléfonos Android en 2025: **solo sirve para sus tabletas y televisores Fire** ([TechCrunch](https://techcrunch.com/2025/02/20/amazon-is-shutting-down-its-app-store-on-android/)). Es la última prioridad |
-| Roblox | Gratis | Cuestionario de madurez y cuenta verificada para cobrar |
+| Roblox | Subir es gratis. Para que lo jueguen **menores de 16**, que son el público de este juego: documento de identidad, verificación en dos pasos y un pago reembolsable o suscripción Plus/Premium ([Roblox](https://create.roblox.com/docs/production/publishing/kids-and-select)) | Además pide **100 jugadores muy activos en 60 días** para pasar la evaluación. Cuestionario de madurez. Cobro desde 30.000 Robux |
+| CrazyGames y Poki | Gratis | Portales web: **la prueba más barata con gente real**. Hay que integrar su sistema de anuncios y pasar su revisión ([CrazyGames](https://docs.crazygames.com/requirements/intro/), [Poki](https://sdk.poki.com/deals)) |
 
 **Textos para las fichas** (los 7 idiomas ya están en la página oficial): «Un cómic de acción que se juega. Empiezas sin nada: entrenas, forjas tu negocio, sobrevives a la Noche y decides cómo termina la historia.»
 

@@ -2,10 +2,13 @@ Componentes de terceros usados por Brazaletes del Poder
 ========================================================
 
 Tipografías embebidas en el HTML (src/fonts/):
-- «Titulos» = TeX Gyre Heros Condensed Bold — © GUST e-foundry. GUST Font License (libre, permite incrustar).
-  https://www.gust.org.pl/projects/e-foundry/licenses
-- «Cuerpo» = Inter — © The Inter Project Authors. SIL Open Font License 1.1.
-  https://github.com/rsms/inter/blob/master/LICENSE.txt
+Todas con SIL Open Font License 1.1, recortadas y renombradas. Texto completo: src/fonts/LICENCIAS.txt.
+- «Titulos»: Londrina Solid — © 2011 The Londrina Solid Authors. https://github.com/marcelommp/Londrina-Typeface
+  en ruso, Yanone Kaffeesatz — © 2010 The Yanone Kaffeesatz Project Authors. https://github.com/yanone/kaffeesatz
+  en japonés, Reggae One — © 2020 The Reggae Project Authors. https://github.com/fontworks-fonts/Reggae
+  en chino, ZCOOL KuaiLe — © 2018 The ZCOOL KuaiLe Project Authors. https://github.com/googlefonts/zcool-kuaile
+- «Cuerpo»: Shantell Sans — © 2022 The Shantell Sans Project Authors. https://github.com/arrowtype/shantell-sans
+- «Iconos»: Noto Emoji — © 2013 Google LLC. https://github.com/googlefonts/noto-emoji
 
 Empaquetado Android (solo en el APK/AAB, se descarga al compilar):
 - Capacitor (@capacitor/core, cli, android, filesystem, share) — © Ionic. Licencia MIT.
