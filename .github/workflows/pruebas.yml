@@ -28,6 +28,10 @@ jobs:
       - run: sh tools/roblox-test.sh
   # El robot que juega la vista 3D en Chromium (el juego y su modo guiado). Así un cambio no rompe el 3D sin que se note.
   bot3d:
+    strategy:
+      fail-fast: false # cada tarea avisa por su cuenta
+      matrix:
+        prueba: [bot3d.js, bot-guardado.js, bot-ruta.js, bot-idiomas.js, pantallas.js 2d, pantallas.js 3d, pantallas.js oficial]
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
@@ -39,7 +43,4 @@ jobs:
       - run: npm install --no-save --no-audit --no-fund playwright@1.63.0
       - run: npx playwright install --with-deps chromium
       - run: node tools/build.js
-      - run: node tools/bot3d.js
-      - run: node tools/bot-guardado.js
-      - name: Todas las pantallas, en vertical y horizontal
-        run: node tools/pantallas.js 2d && node tools/pantallas.js 3d && node tools/pantallas.js oficial
+      - run: node tools/${{ matrix.prueba }}

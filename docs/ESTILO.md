@@ -112,5 +112,5 @@ Regla: **la luz se simula, pero se pinta por franjas planas**. El contorno de ti
 | Desenfoque de movimiento | Solo al mover la cámara; los personajes quedan nítidos. Se quita con el modo calma |
 | Resplandor, etalonaje y mapeo ACES | Revelado final suave, mezclado para no lavar la paleta |
 
-**Calidades:** Ligera (dibujo directo), Media y Alta, en Menú → Ajustes. «Automática» mide el equipo y baja sola. Sin tarjeta gráfica se queda en Ligera.
+**Calidades:** Ligera (dibujo directo), Media y Alta, en Menú → Ajustes. «Automática» mide el equipo y baja sola. Recuerda lo que aguantó; tocar «Automática» otra vez vuelve a medir. Sin tarjeta gráfica se queda en Ligera.
 **Roblox:** usa sus propias luces: día y noche con el mismo reloj, faroles, nubes, rayos de sol, enfoque lejano y sombras suaves. Roblox no permite programas de luz propios, así que no hay reflejos planares ni cáusticas allí.

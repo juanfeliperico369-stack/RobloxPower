@@ -394,7 +394,7 @@ PANS.ajus = function () {
     (VISITA ? '' : '<h2>Tu partida</h2><p>Se guarda sola en este dispositivo. Descarga una copia de vez en cuando.</p>' + bt('exp3', '', 'Exportar partida', 'red'));
 };
 var ACTS = {
-  grafQ: function (v) { GRAF.q = v; QUAL = 1; LENTO = 0; grafSave(); draw(); finDibujo(); if (+v && !LUX) toast('Este equipo no puede con esa calidad: sigue la ligera', true); renderPan(); },
+  grafQ: function (v) { GRAF.q = v; GRAF.a = 0; QUAL = 1; LENTO = 0; grafSave(); draw(); finDibujo(); if (+v && !LUX) toast('Este equipo no puede con esa calidad: sigue la ligera', true); renderPan(); },
   exp3: function () { save(); RU.bajar('brazaletes-' + S.name.replace(/[^\p{L}\p{N}]+/gu, '') + '.json', C.serialize(S), 'application/json'); toast('Partida exportada'); },
   grafH: function (v) { GRAF.h = v; grafSave(); renderPan(); },
   cfg3: function (v) { v = v.split(':'); if (!/^(px|calm|dif)$/.test(v[0])) return; S.cfg[v[0]] = v[1] | 0; document.body.classList.toggle('calm', !!S.cfg.calm); save(); renderPan(); },
@@ -853,13 +853,14 @@ function fx(dt) {
   });
 }
 /* calidad: 1 completa · 0,75 igual con menos puntos · 0,5 ligera: sin texturas, y sombra solo de lo cercano. Baja sola tras dos medidas lentas seguidas (los cuadros se miden sin recortar) */
+if (GRAF.q === 'auto' && (GRAF.a === 0.5 || GRAF.a === 0.75)) QUAL = GRAF.a; /* lo que aguantó este equipo la última vez */
 var fpsT = 0, fpsN = 0, FPS = 60, LENTO = 0, QFIJA = false;
 function frame(t) {
   var real = (t - last) / 1000 || 0.016, dt = Math.min(0.05, real); last = t; DT = dt;
   if (running && (mapT += dt) > 0.15) { mapT = 0; mapa3(); }
   if (running) { COOP.tic(dt); if (!busy()) { step(dt); if ((chkT += dt) > 0.5) { chkT = 0; storyCheck(); questBox(); } } draw(); finDibujo(); fx(dt); hud(); }
   if (running && real < 2) { fpsN++; fpsT += real; } /* más de 2 s es otra pestaña, no lentitud */
-  if (fpsT > 1.5) { FPS = fpsN / fpsT; fpsN = 0; fpsT = 0; LENTO = FPS < (QUAL === 1 ? 40 : 26) ? LENTO + 1 : 0; if (LENTO > 1 && QUAL > 0.5 && !QFIJA) { QUAL -= 0.25; LENTO = 0; } }
+  if (fpsT > 1.5) { FPS = fpsN / fpsT; fpsN = 0; fpsT = 0; LENTO = FPS < (QUAL === 1 ? 40 : 26) ? LENTO + (FPS < 14 ? 2 : 1) : 0; if (LENTO > 1 && QUAL > 0.5 && !QFIJA) { QUAL = FPS < 14 ? 0.5 : QUAL - 0.25; LENTO = 0; if (GRAF.q === 'auto') { GRAF.a = QUAL; grafSave(); } } }
   requestAnimationFrame(frame);
 }
 var running = false, mapT = 0;
