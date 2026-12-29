@@ -24,7 +24,7 @@ Los informes 00 a 06 están tal como los dejó la IA auditora. Aquí, qué se hi
 | H18 repositorio privado | En proceso | Falta que el autor lo cree |
 | H19 filtro de nombres | Completado | Palabras enteras, números y espacios; igual en Roblox |
 | H20 creación | Completado | Texto de ayuda claro y dos avisos distintos |
-| H21 consejo en horizontal | Completado | Sube a la franja de arriba |
+| H21 consejo en horizontal | Completado | Más pequeño y pegado a la barra de arriba, lejos de tu personaje |
 | H22 restos en documentos | Completado | README, LICENSE, SECURITY, GUIA, BIBLIA y RELEVO |
 | H23 reloj del teléfono | No se cambia | La propia auditoría lo da por aceptable sin servidor |
 | H24 traducciones | Completado | Ruso, portugués y japonés corregidos. «あなた» se queda porque solo lo usa Nima, que habla formal. Falta una lectura nativa |

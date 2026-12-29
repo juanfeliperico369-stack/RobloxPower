@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-gn0yqmYclFt+ygAVeMcOS/Sm9VfN1DytTFr+pIvGuas=' 'sha256-L1AmE2l6VB4dzU+EDlBDnrBVq0l3sZqaA3pY70aVcYs='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; media-src 'self' data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-gn0yqmYclFt+ygAVeMcOS/Sm9VfN1DytTFr+pIvGuas=' 'sha256-XwMvnsdMdsiOMOA0W6BflM4AfzfYyVb4h9vcRlZQQqw='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; media-src 'self' data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#0b0b0f"><meta name="color-scheme" content="dark">
@@ -377,14 +377,12 @@ body[data-marco] .panel,body[data-marco] .dp{border-color:var(--marco);outline:3
 @media(orientation:landscape) and (max-height:480px){
  .htop,.chips{flex-wrap:nowrap}.zbox{flex:0 1 auto;min-width:0;overflow:hidden}.zbox *{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.chips{flex:none}.chip{flex:none;font-size:14px;padding:1px 5px}
  #mini{top:calc(56px + var(--sat))}#bAct{right:calc(184px + var(--sar));bottom:calc(20px + var(--sab));max-width:min(30vw,260px)}
- #coach{top:calc(52px + var(--sat));left:calc(256px + var(--sal));right:calc(118px + var(--sar));width:auto;max-width:440px;margin:0 auto;transform:none;font-size:12.5px;padding:5px 9px 6px}
+ #coach{top:calc(52px + var(--sat));left:calc(256px + var(--sal));right:calc(118px + var(--sar));width:auto;max-width:440px;margin:0 auto;transform:none;font-size:12px;line-height:1.25;padding:4px 9px}
  #toast{top:auto;bottom:calc(84px + var(--sab));width:min(50vw,420px)}#feed{bottom:calc(8px + var(--sab));left:calc(130px + var(--sal));max-width:30vw}
  #tbar{top:auto;bottom:calc(8px + var(--sab));left:50%;transform:translateX(-50%);max-width:calc(100vw - 300px);font-size:15px}.tour #bAct{bottom:calc(58px + var(--sab))}.tour #toast{bottom:calc(108px + var(--sab))}
  #banner{top:40%}#banner .mega{font-size:clamp(34px,7vw,60px)}#quest{max-width:236px}
  .sheet h2.mega{font-size:34px}.mgtop{padding-top:calc(4px + var(--sat));padding-bottom:16px}.mgbot{padding-top:6px;padding-bottom:calc(6px + var(--sab))}.panel{width:min(100%,720px)}.panel .say{min-height:0}
 }
-/* en teléfonos anchos el consejo sube a la franja de arriba: nunca tapa a tu personaje */
-@media(orientation:landscape) and (max-height:480px) and (min-width:840px){#coach{top:calc(6px + var(--sat));left:calc(500px + var(--sal));font-size:12px;padding-bottom:4px}}
 /* portada en horizontal: el dibujo a un lado y los botones al otro, siempre a la vista */
 @media(orientation:landscape) and (min-width:560px){
  .cbody.port{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(14px,4vw,64px);align-items:center;max-width:1180px;padding-top:4px}
@@ -2152,8 +2150,8 @@ var COOP = (function () {
     if (m.k === 'pos' && gg) { if (typeof m.z !== 'string' || m.z.length > 16) return; var P = { z: m.z, w: m.w === 3 ? 3 : 2, x: num(m.x, 1e5), y: num(m.y, 1e5), d: num(m.d, 10), a: m.a ? 1 : 0, t: Date.now() }; gg.pos = P; if (!gg.dib || gg.dib.z !== P.z || gg.dib.w !== P.w || Math.hypot(gg.dib.x - P.x, gg.dib.y - P.y) > (P.w === 3 ? 12 : 400)) gg.dib = { z: P.z, w: P.w, x: P.x, y: P.y, d: P.d, walk: 0, mv: 0, atk: 0 }; if (host) todos({ k: 'pos', i: id, z: P.z, w: P.w, x: P.x, y: P.y, d: P.d, a: P.a }, de); return; }
     if (m.k === 'di' && gg) { if (!ent(m.c, 0, C.CHAT.length - 1)) return; gg.bub = { t: C.CHAT[m.c], life: 4 }; H.toast(gg.n + ': ' + C.CHAT[m.c]); if (host) todos({ k: 'di', i: id, c: m.c }, de); return; }
     if (m.k === 'fuera' && !host) { quita(id); H.re(); return; }
-    if (m.k === 'ap' && host && gg && Array.isArray(m.e)) { var ah = Date.now(), cupo = 40; if (ah - (q.ap || 0) < 700) return; q.ap = ah; /* una entrega por segundo y con tope: nadie termina la misión de otro de golpe */
-      m.e.slice(0, 12).forEach(function (x) { if (!x || !OKEV[x.t] || !ent(x.n, 1, 60) || (cupo -= x.n) < 0) return; aporta(x.t, { st: typeof x.s === 'string' ? x.s : undefined, type: typeof x.y === 'string' ? x.y : undefined }, x.n, 1); }); return; }
+    if (m.k === 'ap' && host && gg && Array.isArray(m.e)) { var ah = Date.now(), cupo = Math.min(80, (q.cu === undefined ? 80 : q.cu) + (ah - (q.ap || ah)) * 0.04); q.ap = ah; /* con tope por segundo: nadie termina la misión de otro de golpe, y una entrega que llega tarde no se pierde */
+      m.e.slice(0, 12).forEach(function (x) { if (!x || !OKEV[x.t] || !ent(x.n, 1, 60) || cupo < x.n) return; cupo -= x.n; aporta(x.t, { st: typeof x.s === 'string' ? x.s : undefined, type: typeof x.y === 'string' ? x.y : undefined }, x.n, 1); }); q.cu = cupo; return; }
     if (m.k === 'est' && !host) {
       var r = m.r && ent(m.r.i, 0, C.RETOS.length - 1) ? m.r : null; X.reto = r ? { i: r.i, n: Math.max(0, num(r.n, 1e6)), f: Date.now() + Math.max(0, num(r.t, 3600)) * 1000 } : null;
       X.mis = m.m && ent(m.m.i, 0, C.STORY.length - 1) ? { t: C.STORY[m.m.i].t, a: num(m.m.a, 1e12), b: num(m.m.b, 1e12) } : null; H.re('coop'); return;
