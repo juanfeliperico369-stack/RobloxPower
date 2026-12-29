@@ -2,6 +2,8 @@
 
 **Fecha:** 2026-12-29 · **Rama de trabajo:** `ccr-c09a962e-axs1lp` (unida a `main`) · **Versiones:** 2.0.0, un solo juego (y aparte su versión de Roblox).
 
+> **29-dic · cierre de las IA de apoyo:** la IA central empieza por `docs/ENTREGA-A-IA-CENTRAL.md` (qué se hizo, qué no se probó y qué falta).
+
 > **Plan vigente entre las IA:** `docs/PLAN-UNICO.md` (una fase por IA, partición de archivos, buzón en `docs/buzon/`). Historia, cosméticos y enganches: `docs/HISTORIA-VIVA.md`. Estilo: `docs/ESTILO.md`.
 
 ## 00. Reglas de trabajo del autor (20-dic-2026) · mandan sobre todo lo demás

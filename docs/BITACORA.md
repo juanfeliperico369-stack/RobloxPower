@@ -2,6 +2,9 @@
 
 Formato: una entrada por sesión, la más reciente arriba. Máximo ~10 líneas: qué cambió, qué se probó, qué falta.
 
+## 2026-12-29 (b) · entrega a la IA central
+- Por orden del autor se cierran las IA de apoyo. Todo lo hecho, lo que no se probó y lo que falta está en `docs/ENTREGA-A-IA-CENTRAL.md`.
+
 ## 2026-12-29 · v2.0.0 · taller de luz y auditoría aplicada
 - **Pedido:** 28 recursos de luz y materiales en el 3D sin perder el estilo, aplicar la auditoría y dejar la versión definitiva.
 - **Luz (`src/3d/luz3d.js`):** tres calidades, día y noche, sombras, cielo, agua, niebla y revelado. Tabla completa en `docs/ESTILO.md` §9. Roblox recibe su equivalente.
