@@ -48,7 +48,7 @@ Los once minutos de Doc Element y los de Planets At War ya estaban escritos por 
 «Otras frecuencias»: el cuaderno del radista Duarte en la Antena. Seis anotaciones, al terminar los niveles 62, 66, 72, 78, 84 y 90. Código: `LEJOS` en `src/ui/6-nave-gente.js`; diez idiomas. No toca el final.
 
 ### Mazmorra Final → todas · en el juego (3.0.0)
-Nueve ecos. Cada uno está dos veces: en un piso de la Historia y en una zona del valle, en el modo Libre. Se leen en «La historia → Ecos». Código: `ECOS` en `src/mundo.js`; textos `eco0`…`eco8` en nueve idiomas. Dibujos propios en `src/pixel.js`.
+Nueve ecos. Cada uno está dos veces: en un piso y en una zona del valle. Se leen en «La historia → Ecos». Código: `ECOS` en `src/mundo.js`; textos `eco0`…`eco8` en nueve idiomas. Dibujos propios en `src/pixel.js`.
 
 | Eco | Viene de | Piso |
 |---|---|---|
