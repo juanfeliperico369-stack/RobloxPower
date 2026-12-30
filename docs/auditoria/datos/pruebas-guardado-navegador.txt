@@ -1,0 +1,6 @@
+A antes de recargar { poder: 9000, oro: 20, pend: 100, tours: 3, name: 'Kai' }
+A después { poder: 0, oro: 247, pend: null, tours: 4, name: 'Kai' }
+B portada con guardado dañado: Nº 1 · EL MUNDO DE ÁNIMA | FUNCIONA SIN INTERNET | RPG DE ACCIÓN · CÓMIC & ANIME · TYCOON · TORNEO DE SUPERVIVENCIA | BRAZALETES | DEL PODER | ¿Cuánto vale tu poder? | ENTRENA. FORJA. | SOBREVIVE A LA NOCHE. | ¡JUGAR! | IMPORTAR PARTIDA | PROBAR EN 3D | Español | English | Português | Français | Рус
+C pestaña 1 gana oro y guarda { poder: 15, oro: 5000, pend: null, tours: 0, name: 'Kai' }
+C pestaña 2 guarda después { poder: 15, oro: 20, pend: null, tours: 0, name: 'Kai' }
+D avisos visibles al fallar el guardado: false

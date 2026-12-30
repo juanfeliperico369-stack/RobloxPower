@@ -42,7 +42,7 @@ const zz = ms => new Promise(r => setTimeout(r, ms)), malos = [];
   ok('sala conectada en los dos lados', await a.evaluate(() => Object.values(__bdp.COOP.x.gente)[0].n === 'Beto') && await c.evaluate(() => Object.values(__bdp3d.COOP.x.gente)[0].n === 'Ana'));
   await a.evaluate(() => { const i = __bdp.C.RETOS.findIndex(r => r.k === 'kill' && !r.type); __bdp.act('coReto', i < 0 ? 0 : i); }); await zz(300);
   const r = await a.evaluate(() => __bdp.COOP.x.reto && __bdp.C.RETOS[__bdp.COOP.x.reto.i]); const g0 = await c.evaluate(() => __bdp3d.S.gemas);
-  await c.evaluate(r => { __bdp3d.closePan(); const S = __bdp3d.S; for (let i = 0; i < r.n; i++) __bdp3d.C.ev(S, r.k, { type: r.type || 'eco', st: r.st, n: 1 }); }, r); await zz(4500);
+  await c.evaluate(r => { __bdp3d.closePan(); const S = __bdp3d.S; for (let i = 0; i < r.n; i++) __bdp3d.C.ev(S, r.k, { type: r.type || 'eco', st: r.st, n: 1 }); }, r); await a.waitForFunction(() => __bdp.S.cnt.reto === 1, null, { timeout: 60000 }).catch(() => { }); await c.waitForFunction(g => __bdp3d.S.gemas >= g + 10, g0, { timeout: 30000 }).catch(() => { });
   ok('reto cumplido entre los dos y premio para el invitado', await a.evaluate(() => !__bdp.COOP.x.reto && __bdp.S.cnt.reto === 1) && await c.evaluate(g => __bdp3d.S.gemas >= g + 10, g0));
   await a.evaluate(() => __bdp.close()); await zz(300); await foto(c, '3d-sala');
   await c.evaluate(() => { for (const t of ['ruta', 'novela', 'armario', 'tienda', 'coop']) { __bdp3d.openPan(t); } }); await foto(c, '3d-coop'); await c.evaluate(() => __bdp3d.openPan('ruta')); await foto(c, '3d-ruta');

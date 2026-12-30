@@ -25,7 +25,7 @@ Color3 = { fromHex = function(h) assert(string.match(h, "^#?%x%x%x%x%x%x$"), "co
 UDim2 = { new = function() return {} end, fromOffset = function() return {} end, fromScale = function() return {} end }
 Enum = setmetatable({}, { __index = function(_, a) return setmetatable({}, { __index = function(_, b) return a .. "." .. b end }) end })
 local TODO = {}
-Instance = { new = function(c) local o = { ClassName = c, at = {} }; o.SetAttribute = function(s, k, v) s.at[k] = v end; o.GetAttribute = function(s, k) return s.at[k] end; o.FindFirstChild = function() return nil end; o.Destroy = function() end; table.insert(TODO, o); return o end }
+Instance = { new = function(c) local o = { ClassName = c, at = {} }; o.SetAttribute = function(s, k, v) s.at[k] = v end; o.GetAttribute = function(s, k) return s.at[k] end; o.FindFirstChild = function() return nil end; o.FindFirstChildOfClass = function() return nil end; o.AddTag = function() end; o.Destroy = function() end; table.insert(TODO, o); return o end }
 Random = { new = function() return { NextNumber = function() return math.random() end } end }
 local LUZ = {}
 workspace = Instance.new("Model")

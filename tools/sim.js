@@ -13,6 +13,7 @@ eq(C.aliveAt(0), 99, 'al inicio de la Noche hay 99 bots'); eq(C.aliveAt(C.TOUR.n
 for (let r = 0; r < 5; r++) for (let f = 0; f <= 1; f += .1) { const k = C.rankLoss(r, f), R = [[17, 32], [9, 16], [5, 8], [3, 4], [2, 2]][r]; ok(k >= R[0] && k <= R[1], 'rankLoss fuera de rango r=' + r + ' f=' + f + ' → ' + k); }
 eq(C.migrate(null), null, 'migrate(null)'); eq(C.migrate({ a: 1 }), null, 'migrate basura'); eq(C.deserialize('{roto'), null, 'deserialize roto');
 eq(C.cleanName('  Nova<script>  '), 'Novascript', 'cleanName limpia'); eq(C.cleanName('idiota123'), '', 'cleanName filtra groserías');
+['Sexto', 'Essex', 'Cálculo', 'Maricarmen', 'Vergara', 'Ashitaka', 'Diputada'].forEach(n => eq(C.cleanName(n), n, 'cleanName deja pasar ' + n)); ['sh1t', 'h i t l e r', 'Puta777', 'M13rda', 'SEX', 'el culo'].forEach(n => eq(C.cleanName(n), '', 'cleanName frena ' + n));
 {
   const s = C.newState({ name: 'Test', origin: 'mercader', el: 'agua', seed: 9, now: 1e12 });
   eq(C.validate(s).length, 0, 'estado nuevo válido'); eq(s.zone, 'forja', 'mercader empieza en la Forja'); eq(C.eqB(s).el, 'agua', 'brazalete inicial');
@@ -190,14 +191,14 @@ function fight(s, ring, R, sk) {
 }
 const tourney = C.tourneySim; // la misma regla que usa el torneo rápido de Roblox
 const stats = { lg: {}, ach: 0, side: 0, friends: 0, p120: [], p600: [], act2: [], act3: [], fin: [], story: [], tours: 0, deaths: 0, minRank: 100, ending: 0, maxP: 0 };
-const t0 = Date.now();
+const t0 = Date.now(); let reloj = 0;
 for (let g = 0; g < N; g++) {
   const R = C.mulberry(1000 + g), origin = Object.keys(C.ORIG)[g % 3], el = C.ELK5[g % 5];
   const s = C.newState({ name: 'Bot' + g, origin, el, seed: 77 + g, now: 1e12 });
   const sk = 0.2 + R() * 0.7, prefer = ['train', 'farm', 'tyc'][Math.floor(R() * 3)];
   let hp = C.combat(s).maxHp, lastStory = 0, act = '', actT = 0;
-  const flags = {}, mark = (arr, cond, key) => { if (cond && !flags[key]) { flags[key] = 1; arr.push(s.cnt.play / 60); } };
-  for (let sec = 0; sec < MIN * 60;) {
+  const flags = {}, mark = (arr, cond, key) => { if (cond && !flags[key]) { flags[key] = 1; arr.push(reloj / 60); } };
+  for (let sec = 0; sec < MIN * 60;) { reloj = sec;
     // decidir actividad cada 60 s
     if (sec >= actT) {
       const ob = C.stepObj(s), w = { train: 1, farm: 1, tyc: 1 }; w[prefer] += 1.5;
@@ -219,14 +220,20 @@ for (let g = 0; g < N; g++) {
       for (const w of Object.keys(C.NPC)) { const f = C.sideFor(s, w); if (!f) continue; if (!f.st) C.sideAccept(s, f.q.id); else { if (f.q.o.k === 'giveCh') C.giveChispas(s, f.q.id); C.sideFinish(s, f.q.id); } }
       if (!s.clan.id && R() < .3) C.clanJoin(s, pk3(R), 1e12 + sec * 1000); C.eventSync(s, 1e12 + sec * 1000 * 300); C.achCheck(s); if (sec % 3600 < 60) C.clanWeek(s, 1e12 + sec * 1000 * 400);
       if (R() < .1) { const bi = Math.floor(R() * 99); if (C.addFriend(s, bi) && s.party.length < 2) C.setParty(s, bi, true); }
+      /* antes del torneo: si no, con la misión de torneo activa la historia no avanzaba nunca (fallo del simulador hasta 1.2.2) */
+      while (C.stepDone(s)) { const dp = C.decPend(s); if (dp) C.decide(s, dp, Math.floor(R() * 3)); C.advance(s); }
       if (C.poder(s) >= C.TOUR.req && (ob.k === 'tourney' || R() < .08)) {
         const open = C.LEAGUES.filter(L => C.leagueOpen(s, L.id)), lg = open[Math.floor(R() * open.length)].id;
         const rk = tourney(s, R, sk, lg), res = C.applyTour(s, rk, lg); stats.tours++; stats.minRank = Math.min(stats.minRank, rk); stats.lg[lg] = (stats.lg[lg] || 0) + 1;
         ok(res.pct === (res.first ? Math.min(25, C.lossPct(rk)) : C.lossPct(rk)), 'pérdida inconsistente en torneo');
-        if (rk === 1 && C.stepObj(s).k === 'boss' && R() < .5 + sk * .4) C.ev(s, 'boss', { who: C.stepObj(s).who });
-        sec += 420; C.tick(s, 1); continue;
+        if (C.palco(s, rk) && R() < .5 + sk * .4) C.ev(s, 'boss', { who: C.stepObj(s).who });
+        sec += 420; C.tick(s, 420); continue;
       }
-      while (C.stepDone(s)) { const dp = C.decPend(s); if (dp) C.decide(s, dp, Math.floor(R() * 3)); C.advance(s); }
+      { // quien juega va a lo que pide la misión: jefes, cofres y crónicas (el tiempo se descuenta igual)
+        const go = o => { if (!o) return; if (o.k === 'kill' && C.FOES[o.type] && C.FOES[o.type].boss) { const rg = { reyeco: 0, alfa: 1, golem: 2 }[o.type]; if (C.poder(s) < [0, 110, 450][rg]) return; if (R() < .35 + sk * .5) C.killReward(s, o.type, C.ringPower(s, rg) * 1.15, R); sec += 60; C.tick(s, 60); }
+          else if (o.k === 'chest') { C.ev(s, 'chest', {}); sec += 60; C.tick(s, 60); } };
+        go(ob); const c3 = s.cron.cur && C.cronObj(s); if (c3 && (ob.k === 'cron' || R() < .3) && c3.k !== 'tourney') { for (let i = 0; i < 4; i++) { C.ev(s, c3.k, { st: c3.st, type: c3.type || 'eco', z: c3.z, n: 1 }); sec += 10; C.tick(s, 10); } }
+      }
     }
     // actividad de 1 bloque (≈ 4 s)
     const dt = 4;
@@ -252,6 +259,7 @@ for (let g = 0; g < N; g++) {
       const s2 = C.deserialize(C.serialize(s)); if (!s2 || C.serialize(s2) !== C.serialize(s)) fail('guardar/cargar no es idéntico en partida ' + g + (s2 ? ': ' + Object.keys(s).filter(k => JSON.stringify(s[k]) !== JSON.stringify(s2[k])).join(',') : ''));
     }
     for (const L of [10, 20, 40, 60, 80, 100]) { stats['n' + L] = stats['n' + L] || []; mark(stats['n' + L], s.niv.l >= L, 'n' + L); }
+    stats.paso = stats.paso || {}; C.STORY.forEach((q, i) => mark(stats.paso[q.id] = stats.paso[q.id] || [], s.story.i > i, 'm' + i));
     mark(stats.p120, C.poder(s) >= 120, 'a'); mark(stats.p600, C.poder(s) >= 600, 'b');
     mark(stats.act2, C.STORY[s.story.i].act >= 2, 'c'); mark(stats.act3, C.STORY[s.story.i].act >= 3, 'd'); mark(stats.fin, C.STORY[s.story.i].id === 'ep', 'e');
   }
@@ -272,9 +280,11 @@ console.log('Logros (media):', (stats.ach / N).toFixed(1), 'de', C.ACH.length);
 console.log('Secundarias completadas (media):', (stats.side / N).toFixed(1), 'de', C.SIDE.length, '· amigos (media):', (stats.friends / N).toFixed(1));
 console.log('Crónicas del Valle (capítulos de media):', ((stats.cron || 0) / N).toFixed(1));
 console.log('Misión media alcanzada:', (stats.story.reduce((a, b) => a + b, 0) / N).toFixed(1), 'de', C.STORY.length);
+console.log('Mediana en que se termina cada misión:', C.STORY.slice(9).map(q => q.id + ' ' + med(stats.paso[q.id] || [])).join(' · '));
 // equilibrio: el primer torneo debe llegar entre 3 y 25 minutos de juego
 const m120 = stats.p120.slice().sort((a, b) => a - b)[stats.p120.length >> 1];
 ok(stats.p120.length >= N * .95, 'menos del 95% llega a 120 de poder');
 ok(m120 > 3 && m120 < 25, 'ritmo del primer torneo fuera de rango (' + m120 + ' min)');
+if (MIN >= 600) ok(stats.fin.length >= N * .85, 'la historia no se puede terminar: solo ' + stats.fin.length + ' de ' + N + ' llegan al Epílogo en ' + MIN + ' min');
 console.log(fails ? 'SIM: ' + fails + ' FALLO(S)' : 'SIM OK · 0 errores · todas las invariantes se cumplen');
 process.exit(fails ? 1 : 0);

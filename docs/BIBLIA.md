@@ -1,7 +1,7 @@
 # Biblia del proyecto · Brazaletes del Poder
 
 > Documento maestro del videojuego: visión, mundo, historia, personajes, sistemas, economía, ética, estética, tecnología y versiones.
-> Las tablas de datos se generan del código real (`src/core.js`, versión de reglas **1.2.2**) con `node tools/biblia.js`, así que no se desactualizan.
+> Las tablas de datos se generan del código real (`src/core.js`, versión de reglas **2.0.0**) con `node tools/biblia.js`, así que no se desactualizan.
 > Autor y titular: el creador del proyecto (GitHub `juanfeliperico369-stack`). Desarrollo asistido por IA bajo su dirección (ver `docs/DERECHOS-DE-AUTOR.md`).
 
 ## 1. Identidad
@@ -60,7 +60,7 @@
 | Mercader | Creciste entre yunques y monedas. Sabes que la magia también se trabaja. | Ciudad Forja |
 | Superviviente | Creciste en las Tierras Rotas. Nadie te regaló nada. | Tierras Rotas |
 
-## 4. Historia (39 misiones en 4 actos + epílogo)
+## 4. Historia (39 misiones en 5 actos + epílogo)
 | # | Acto | Misión | Objetivo |
 |---|---|---|---|
 | 1 | I | Despertar | Habla con tu mentor |
@@ -83,7 +83,7 @@
 | 18 | III | Una mano | Ayuda a Dax con 500 de oro (Tierras Rotas) |
 | 19 | III | Élite | Alcanza 8.000 de Poder (rango Élite) |
 | 20 | III | Los diez mejores | Queda en el Top 10 del torneo |
-| 21 | III | El campeón del Eclipse | Gana el torneo y vence a Vant |
+| 21 | III | El campeón del Eclipse | Llega al Top 10 del torneo y vence a Vant en duelo |
 | 22 | III | La decisión | Decide qué hacer con el Brazalete del Origen |
 | 23 | IV | Luces sin dueño | Habla con el Oráculo Nima (Plaza) |
 | 24 | IV | El palco vacío | Busca a Vant en el Coliseo |
@@ -91,16 +91,16 @@
 | 26 | IV | Luces en el agua | Pesca 5 peces en la fuente de la Plaza |
 | 27 | IV | Lo que no se olvida | Habla con tu mentor sobre el perdón |
 | 28 | IV | Maestría | Alcanza 40.000 de Poder (rango Maestro) |
-| 29 | IV | El Festival del Origen | Queda en el Top 3 del torneo (Festival del Origen) |
+| 29 | IV | El Festival del Origen | Queda entre los 16 mejores del torneo (Festival del Origen) |
 | 30 | IV | Un nombre nuevo | Habla con Vant después del Festival |
 | 31 | Epílogo | La página que falta | Habla con el Oráculo Nima (Plaza) |
 | 32 | Epílogo | Voces que se apagan | Termina 2 Crónicas de Ánima |
 | 33 | Epílogo | El Eco que dice tu nombre | Saca 3 cofres del Bosque de la Niebla |
 | 34 | Epílogo | Un taller lleno | Visita a Dax en las Tierras Rotas |
-| 35 | Epílogo | El peso de una historia | Alcanza el nivel 80 de tu Ruta |
+| 35 | Epílogo | El peso de una historia | Alcanza el nivel 40 de tu Ruta |
 | 36 | Epílogo | El primer Anfitrión | Pregúntale a Vant quién hubo antes que él (Coliseo) |
-| 37 | Epílogo | El Sin Nombre | Gana el torneo y enfrenta al Sin Nombre |
-| 38 | Epílogo | La centésima página | Alcanza el nivel 100 de tu Ruta |
+| 37 | Epílogo | El Sin Nombre | Llega al Top 10 del torneo y enfrenta al Sin Nombre |
+| 38 | Epílogo | La centésima página | Termina 1 Crónica más: será la centésima página |
 | 39 | Epílogo | Epílogo: Ánima libre | Juego libre: sigue mejorando, el torneo continúa |
 
 **Final del Acto III (decisión):** *Compartir* el Brazalete del Origen (título «Corazón de Ánima», todos los rivales se fortalecen) o *Coronarse* (brazalete Origen, título «Nuevo Anfitrión»). El Acto IV cambia sus diálogos según la decisión.
@@ -195,7 +195,7 @@ Daño ×1,25 si eres fuerte contra el rival, ×0,8 si eres débil.
 |  | Para dispositivos | Para Roblox |
 |---|---|---|
 | Nombre | Brazaletes del Poder | El mismo juego, sin la marca «Roblox» en el nombre |
-| Versión | 1.2.2 | Reglas 1.2.2 |
+| Versión | 2.0.0 | Reglas 2.0.0 |
 | Dónde | Web 2D y 3D, Android, Windows, Mac y Linux | Roblox (proyecto Rojo en `roblox/`) |
 | Web | https://juanfeliperico369-stack.github.io/RobloxPower/ | — |
 | Android | com.juanfeliperico.brazaletes · llave «bdp-original» | — |

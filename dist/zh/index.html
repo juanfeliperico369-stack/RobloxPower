@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-TNmJ858wV0oXsOMBjv0RdE4MoZR5wcr0zB91Ie1X+38=' 'sha256-GNGFSaYQXMG/na6NV8+ft4sW1D9PO2HpUriDrQEWCIM='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; media-src 'self' data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-gn0yqmYclFt+ygAVeMcOS/Sm9VfN1DytTFr+pIvGuas=' 'sha256-XwMvnsdMdsiOMOA0W6BflM4AfzfYyVb4h9vcRlZQQqw='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; media-src 'self' data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#0b0b0f"><meta name="color-scheme" content="dark">
@@ -344,6 +344,10 @@ body[data-marco] .panel,body[data-marco] .dp{border-color:var(--marco);outline:3
 .panel{clip-path:none!important}.panel.vil{border-color:var(--pur)}
 .cband>div{white-space:nowrap}:is(html:lang(ja),html:lang(zh)) .cband>div{font-size:13.5px}
 .card .bad{color:#ff7a70}
+#cedida{position:fixed;inset:0;z-index:99;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(11,11,15,.82)}
+#cedida>div{max-width:430px;background:var(--pap,#f2e8d5);color:#0b0b0f;border:4px solid #0b0b0f;border-radius:14px 6px 16px 8px;box-shadow:7px 7px 0 #e0262f;padding:18px 20px;text-align:center}
+#cedida b{font-family:Titulos,Impact,sans-serif;font-size:26px;line-height:1.05}#cedida p{font-size:16px;margin:10px 0 14px}
+.danada{border:3px solid #0b0b0f;background:#f0b429;color:#0b0b0f;border-radius:10px 4px 12px 6px;padding:9px 12px;margin:4px auto 10px;max-width:460px;font-size:14.5px;line-height:1.3}
 
 /* ---------- pantallas: vertical, horizontal, plegables, tabletas y monitores (se revisa con tools/pantallas.js) ---------- */
 .ov{padding:calc(10px + var(--sat)) calc(10px + var(--sar)) calc(10px + var(--sab)) calc(10px + var(--sal))}
@@ -373,7 +377,7 @@ body[data-marco] .panel,body[data-marco] .dp{border-color:var(--marco);outline:3
 @media(orientation:landscape) and (max-height:480px){
  .htop,.chips{flex-wrap:nowrap}.zbox{flex:0 1 auto;min-width:0;overflow:hidden}.zbox *{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.chips{flex:none}.chip{flex:none;font-size:14px;padding:1px 5px}
  #mini{top:calc(56px + var(--sat))}#bAct{right:calc(184px + var(--sar));bottom:calc(20px + var(--sab));max-width:min(30vw,260px)}
- #coach{top:calc(52px + var(--sat));left:calc(256px + var(--sal));right:calc(118px + var(--sar));width:auto;max-width:440px;margin:0 auto;transform:none;font-size:12.5px;padding:5px 9px 6px}
+ #coach{top:calc(52px + var(--sat));left:calc(256px + var(--sal));right:calc(118px + var(--sar));width:auto;max-width:440px;margin:0 auto;transform:none;font-size:12px;line-height:1.25;padding:4px 9px}
  #toast{top:auto;bottom:calc(84px + var(--sab));width:min(50vw,420px)}#feed{bottom:calc(8px + var(--sab));left:calc(130px + var(--sal));max-width:30vw}
  #tbar{top:auto;bottom:calc(8px + var(--sab));left:50%;transform:translateX(-50%);max-width:calc(100vw - 300px);font-size:15px}.tour #bAct{bottom:calc(58px + var(--sab))}.tour #toast{bottom:calc(108px + var(--sab))}
  #banner{top:40%}#banner .mega{font-size:clamp(34px,7vw,60px)}#quest{max-width:236px}
@@ -432,7 +436,7 @@ body[data-marco] .panel,body[data-marco] .dp{border-color:var(--marco);outline:3
    Lo usan el juego (navegador) y tools/sim.js (Node). Todas las fórmulas viven aquí. */
 (function (root) {
 'use strict';
-var VERSION = '1.2.2';
+var VERSION = '2.0.0';
 var SAVE_KEY = 'bdp.save.v1';
 
 /* ---------- utilidades ---------- */
@@ -553,6 +557,8 @@ var BOTCHAT = {
 };
 var REPLY = ['你好呀！', '哈哈对', '走！！', '谢谢 :)', 'gg', '没问题', '你也是 💪', '朋友 ✋'];
 
+/* dificultad: [daño que recibes, daño que haces]; la usan el 2D y el 3D */
+var DIFM = [[0.6, 1.25], [1, 1], [1.35, 0.9]];
 /* ---------- nombres de jugadores-bot ---------- */
 var NA = ['Neo', 'Kai', 'Luna', 'Dragon', 'Sofi', 'Mati', 'Zero', 'Nova', 'Pixel', 'Rex', 'Mia', 'Leo', 'Vale', 'Juli', 'Thiago', 'Emi', 'Lucas', 'Sami', 'Ghost', 'Blaze', 'Storm', 'Frost', 'Ninja', 'Crystal', 'Moon', 'Star', 'Turbo', 'Mega', 'Cami', 'Nico', 'Isa', 'Bruno', 'Ari', 'Dani', 'Ozzy', '琪拉', 'Yuki', 'Toto', 'Pau', 'Gabo'];
 var NB = ['', 'Pro', 'YT', '_x', 'XD', 'Gamer', '777', '_RBX', 'Kun', 'Chan', 'Master', '99', 'Crack', 'Real', 'Sama', '2014', '_Oficial', 'Dark', 'Kid', 'Max'];
@@ -561,13 +567,25 @@ function botName(R, used) {
     var a = pick(R, NA), b = pick(R, NB), n = R() < .18 ? 'xX' + a + 'Xx' : a + b + (R() < .35 ? Math.floor(R() * 99) : '');
     if (!used[n]) { used[n] = 1; return n; }
   }
-  var m = '玩家' + Math.floor(R() * 99999); used[m] = 1; return m;
+  var m = '对手' + Math.floor(R() * 99999); used[m] = 1; return m;
 }
-var BAD = ['puta', 'mierda', 'idiota', 'estupid', 'fuck', 'shit', 'pendej', 'marica', 'culo', 'verga', 'nazi', 'sex', 'caralho', 'porra', 'putain', 'merde', 'хуй', 'пизд', 'бляд', '操你', '傻逼', '死ね'];
+/* BAD: raíces que no salen en nombres normales (se buscan en cualquier parte). BADW: palabras que sí salen dentro de otras
+   (Sexto, Essex, Cálculo, Maricarmen, Vergara): solo cuentan si son la palabra entera, también escrita con espacios o números. */
+var BAD = ['mierda', 'idiota', 'estupid', 'fuck', 'pendej', 'hitler', 'caralho', 'putain', 'nigger', 'faggot', 'хуй', 'пизд', 'бляд', '操你', '傻逼', '死ね'];
+var BADW = ['puta', 'putas', 'puto', 'putos', 'marica', 'maricas', 'maricon', 'culo', 'culos', 'verga', 'vergas', 'nazi', 'nazis', 'sex', 'sexo', 'sexy', 'porra', 'merde', 'shit', 'bitch', 'porn', 'porno'];
+var LEET = { '0': 'o', '1': 'i', '3': 'e', '4': 'a', '5': 's', '7': 't', 'á': 'a', 'à': 'a', 'ä': 'a', 'â': 'a', 'é': 'e', 'è': 'e', 'ë': 'e', 'ê': 'e', 'í': 'i', 'ì': 'i', 'ï': 'i', 'î': 'i', 'ó': 'o', 'ò': 'o', 'ö': 'o', 'ô': 'o', 'ú': 'u', 'ù': 'u', 'ü': 'u', 'û': 'u' };
+function badName(n) {
+  var l = '', c = '', p = '', ant = '', i, k, T = [], solo = n.toLowerCase().split(/[ _-]+/);
+  solo.forEach(function (w) { T.push(w, w.replace(/^[0-9]+|[0-9]+$/g, '')); }); T.push(solo.join(''));
+  function llano(w) { var o = ''; for (var j = 0; j < w.length; j++) o += LEET[w[j]] || w[j]; return o; }
+  l = llano(solo.join('')); for (i = 0; i < l.length; i++) { if (l[i] !== ant) c += l[i]; ant = l[i]; }
+  for (i = 0; i < BAD.length; i++) if (l.indexOf(BAD[i]) >= 0 || c.indexOf(BAD[i]) >= 0) return true;
+  for (k = 0; k < T.length; k++) { p = llano(T[k]); if (BADW.indexOf(p) >= 0) return true; }
+  return false;
+}
 function cleanName(n) {
   n = String(n || '').replace(/[^\p{L}\p{M}\p{N} _-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 14);
-  var l = n.toLowerCase(); for (var i = 0; i < BAD.length; i++) if (l.indexOf(BAD[i]) >= 0) return '';
-  return n;
+  return badName(n) ? '' : n;
 }
 
 /* ---------- historia (3 actos) ---------- */
@@ -576,7 +594,7 @@ var STORY = [
   { id: 'p0', act: 1, t: '觉醒', o: { k: 'talk', who: M }, r: { oro: 20 },
     d: {
       discipulo: [['ren', '你来晚了，但你来了。这已经说明了一些事。'], ['ren', '你手腕上的手环不是装饰。它回应你的修炼，而不是你的愿望。'], ['ren', '打沙袋三十下。要有节奏，不要带着怒气。']],
-      mercader: [['tobias', '你终于来了！在这里，你从哪里来不重要，重要的是你建造了什么。'], ['tobias', '在灵境，力量就是魔法。用得好的魔法，会变成面包、工具和金币。'], ['tobias', '去经营桌建起你的第一个面包摊。小生意也能养活大梦想。']],
+      mercader: [['tobias', '你终于来了！在这里，你从哪里来不重要，重要的是你建造了什么。'], ['tobias', '在灵境，力量就是魔法。不能填饱肚子的魔法，只是噪音。'], ['tobias', '去经营桌建起你的第一个面包摊。小生意也能养活大梦想。']],
       superviviente: [['kira', '嘘，蹲下。在破碎之地，声响会引来回响。'], ['kira', '你的手环还很黯淡。战斗会改变它……活下来也会。'], ['kira', '打败三个回响。被打倒了就站起来。这里就是这样学的。']]
     } },
   { id: 'p1', act: 1, t: '第一步', r: { oro: 40, gemas: 5 },
@@ -586,15 +604,15 @@ var STORY = [
     i: [['nar', '灵境的每条路都在集会广场交汇。去找传送门吧。']],
     d: [['pip', '你好！我是皮普，广场的向导。嗯，不是正式的……但我什么都知道。'], ['pip', '变强有三条路：道场锻炼身体，锻造城把魔法变成金币，而破碎之地……就是战斗。'], ['pip', '北边是月蚀竞技场。人人都梦想参加那里的大赛。我嘛，还是远远看着好。'], ['pip', '拿着，这是我的幸运护符：第一次参赛时，你最多只会失去 25% 的战力。别告诉别人！']] },
   { id: 'a1', act: 1, t: '三条路', o: { k: 'power', n: 60 }, r: { oro: 80 }, h: '战力达到 60（学徒）',
-    i: [['pip', '修炼、战斗或投资，哪条路都行。重要的是不放弃。']] },
+    i: [['pip', '训练、战斗、投资，样样都算数。我三样都试过，三样都摔了跤。']] },
   { id: 'a2', act: 1, t: '呼吸', o: { k: 'train', st: 'esp', n: 3 }, r: { gemas: 5 }, h: '在瀑布完成 3 次呼吸（道场）',
-    i: [['ren', '没有平静，力量就会泛滥。到瀑布来，和我一起呼吸。'], ['ren', '吸气四秒，呼气四秒。在游戏之外也管用。']] },
+    i: [['ren', '没有平静，力量就会泛滥。到瀑布来，和我一起呼吸。'], ['ren', '吸气四秒，呼气四秒。让你害怕的不是影子时，这招也管用。']] },
   { id: 'a3', act: 1, t: '有意义的金币', o: { k: 'oro', n: 300 }, r: { gemas: 5 }, h: '赚取 300 金币',
     i: [['tobias', '你的精神会让生意产出更多。看得见的魔法，明白吗？去赚 300 金币吧。']] },
   { id: 'a4', act: 1, t: '尘土中的回响', o: { k: 'kill', n: 10 }, r: { oro: 100, gemas: 5 }, h: '在破碎之地打败 10 个敌人',
     i: [['kira', '回响是没有主人的残余力量。清理十个，然后活着回来。']] },
   { id: 'a5', act: 1, t: '邀请', o: { k: 'talk', who: 'heraldo' }, r: { gemas: 10 }, h: '前往竞技场，与传令官交谈',
-    d: [['heraldo', '欢迎，欢迎来到月蚀竞技场！'], ['vant', '百人入场，一人获胜。所有人都会明白自己值多少。'], ['vant', '别怕输。你失去的力量……会有个好归宿。'], ['heraldo', '报名需要 120 战力。还有勇气！']] },
+    d: [['heraldo', '欢迎，欢迎来到月蚀竞技场！'], ['vant', '百人入场，一人获胜。所有人都会明白自己值多少。'], ['vant', '别怕输。你失去的力量……会有个好归宿。'], ['heraldo', '报名需要 120 战力。勇气我们不测量，一眼就看得出来。']] },
   { id: 'a6', act: 1, t: '准备迎接月蚀', o: { k: 'power', n: 120 }, r: { oro: 150 }, h: '战力达到 120' },
   { id: 'a7', act: 1, t: '世界大赛', o: { k: 'tourney', r: 100 }, r: { gemas: 15 }, h: '参加世界大赛（竞技场）',
     i: [['heraldo', '报名已经开始。第一关是黑夜：在影子中活下来。']],
@@ -605,7 +623,11 @@ var STORY = [
   { id: 'b2', act: 2, t: '不眠的魔像', o: { k: 'kill', type: 'golem', n: 1 }, r: { chispas: 10, gemas: 10 }, h: '打败黑曜石魔像（三环）',
     i: [['kira', '如果达克斯说得对，深处的魔像就藏着那些力量的残余。小心：建议战力 400。']] },
   { id: 'b3', act: 2, t: '一块碎片', o: { k: 'talk', who: M }, r: { oro: 500 }, h: '把碎片带给你的导师',
-    d: [[M, '这是起源手环的碎片。几百年前，它把力量分给了所有人。'], [M, '如果有人集齐碎片，再加上每届大赛一百场失败的力量……'], [M, '去修炼吧。但不是为了变得残忍，而是为了让任何人都不必失去一切。']] },
+    d: {
+      discipulo: [['ren', '起源手环的碎片。我的师父跟我说过：几百年前，它把力量分给了所有人。'], ['ren', '要是有人用每届大赛一百次失败的力量集齐碎片，他就会拥有所有人的力量。'], ['ren', '静下心来练。带着恐惧出手的人，打两下，两下都落空。']],
+      mercader: [['tobias', '让我对着光看看……是起源手环的。那时候它给大家分力量，没人收钱。'], ['tobias', '算算看：每届一百场失败，一届接一届。有人多年来一直在往不属于自己的仓库里装东西。'], ['tobias', '攒着点力气，这笔账我们要一分不少地讨回来。该是谁的，就还给谁。']],
+      superviviente: [['kira', '小声点。那是起源手环上的，就是把力量分给所有人的那个。'], ['kira', '每届大赛都有一百人倒下。捡走他们掉落之物的人不是主办者，是猎人。'], ['kira', '打得狠一点。但有人倒下时，别视而不见地走过去。']]
+    } },
   { id: 'b4', act: 2, t: '锻造意志', o: { k: 'forge', t: 1 }, r: { gemas: 10 }, h: '获得白银或更好的手环（锻造城）',
     i: [['tobias', '白银手环会倍增你的战力，而且永不失去。锻造它需要金币和火花。']] },
   { id: 'b5', act: 2, t: '战士', o: { k: 'power', n: 1500 }, r: { oro: 2000 }, h: '战力达到 1.500（战士）' },
@@ -613,13 +635,13 @@ var STORY = [
     e: [['vant', '你从我的影子里活了下来。知道它们从哪来吗？来自你们。'], ['nar', '已解锁：锻造城的影元素。'], ['nar', '第二幕完']] },
   { id: 'c1', act: 3, t: '神谕者', o: { k: 'talk', who: 'nima' }, r: { gemas: 10 }, h: '与神谕者妮穆交谈（广场）',
     i: [['nar', '第三幕 · 起源手环']],
-    d: [['nima', '我来讲讲万特的事。他生来没有手环，而在那个世界，力量就是一切。'], ['nima', '人们嘲笑他。他发誓再也不做“那个一文不值的人”。'], ['nima', '他创办了大赛。如今他比谁都强……却依然感到空虚。'], ['nima', '力量不能定义你的价值。他一直没学会这一点。你会学会吗？']] },
+    d: [['nima', '我来讲讲万特的事。他生来没有手环，而在那个世界，力量就是一切。'], ['nima', '人们嘲笑他。他发誓再也不做“那个一文不值的人”。'], ['nima', '他从第一位主人手里夺走了大赛，据为己有。那位主人的名字，如今没有人记得。'], ['nima', '万特拥有几千人的力量，却仍盯着看台，看有谁在笑他。']] },
   { id: 'c2', act: 3, t: '伸出援手', o: { k: 'give', who: 'dax', oro: 500 }, r: { gemas: 15 }, h: '用 500 金币帮助达克斯（破碎之地）',
-    d: [['dax', '为什么帮我？在灵境，没有人会帮别人……'], ['dax', '谢谢。我要重建我的工坊。这次是为了教人，不是为了炫耀。']] },
+    d: [['dax', '五百金币。你想要什么回报？……什么都不要？这更让我害怕。'], ['dax', '我要重建工坊。这次是为了教人，不是为了炫耀。']] },
   { id: 'c3', act: 3, t: '精英', o: { k: 'power', n: 8000 }, r: { oro: 20000 }, h: '战力达到 8.000（精英）' },
   { id: 'c4', act: 3, t: '十强', o: { k: 'tourney', r: 10 }, r: { gemas: 25 }, u: 'act3', h: '在大赛中进入前 10 名',
-    e: [['nar', '已解锁：锻造城的光元素。'], ['vant', '第十名以内。快了。等你夺冠，就到我的包厢来。一个人来。']] },
-  { id: 'c5', act: 3, t: '月蚀的冠军', o: { k: 'boss', who: 'vant' }, r: { gemas: 50 }, h: '赢得大赛并打败万特',
+    e: [['nar', '已解锁：锻造城的光元素。'], ['vant', '十个。下次你再走到这里，就到我的包厢来。上面容不下别人。']] },
+  { id: 'c5', act: 3, t: '月蚀的冠军', o: { k: 'boss', who: 'vant' }, r: { gemas: 50 }, h: '进入大赛前 10 名，并在决斗中击败万特',
     e: [['vant', '怎么会……？我可有几千人的力量……'], ['vant', '拿去吧。拿走起源手环。现在由你决定谁有价值。']] },
   { id: 'c6', act: 3, t: '抉择', o: { k: 'choice' }, r: { gemas: 30 }, h: '决定如何处置起源手环' },
   { id: 'd1', act: 4, t: '无主之光', o: { k: 'talk', who: 'nima' }, r: { gemas: 10 }, h: '与神谕者妮穆交谈（广场）',
@@ -627,18 +649,25 @@ var STORY = [
     d: { compartir: [['nima', '你打碎了手环，力量回到了人们身上……但并非全都找到了回家的路。'], ['nima', '包厢里的瓶子装着一些已不在灵境之人的光。那些光无处可归。']],
       corona: [['nima', '你戴着起源手环。感觉到它的重量了吗？那是几千道别人的光。'], ['nima', '有些光已经没有主人可以回去，只能游荡。如果没人照顾，就会变成回响。']] } },
   { id: 'd2', act: 4, t: '空荡的包厢', o: { k: 'talk', who: 'vant' }, r: { gemas: 10 }, h: '在竞技场寻找万特',
-    d: [['vant', '你来了。我以为再也不会有人和我说话。'], ['vant', '那些瓶子里的每道光都有名字。我全都记得。夜里我会一遍遍念。'], ['vant', '我不求你原谅我。我求你帮我做一件对的事，就这一次。']] },
+    d: { compartir: [['vant', '你来了。我以为再也不会有人和我说话。'], ['vant', '那些瓶子里的每道光都有名字。我全都记得。夜里我会一遍遍念。'], ['vant', '别原谅我。帮我拿着这个瓶子，我的手在抖。']],
+      corona: [['vant', '主办者。把这个称呼叫给别人听，真奇怪。'], ['vant', '我在如今属于你的包厢里留下了装满的瓶子。每一缕光都有名字，我全都记得。'], ['vant', '钥匙在你手里，名单在我手里。给我开一晚的门。只要一晚。']] } },
   { id: 'd3', act: 4, t: '迷失者之王', o: { k: 'kill', type: 'reyeco', n: 2 }, r: { chispas: 15 }, h: '释放 2 个回响之王（破碎之地，一环）',
     i: [['kira', '回响之王是厌倦了寻找的光。释放它们不是毁灭，而是让它们安息。']] },
   { id: 'd4', act: 4, t: '水中的光', o: { k: 'fish', n: 5 }, r: { oro: 3000, gemas: 10 }, h: '在广场喷泉钓 5 条鱼',
     i: [['nima', '最害羞的光藏在水里。耐心地把它们钓上来，它们就会平静。'], ['pip', '我教你钓鱼！抛竿，等鱼咬钩，别拉得太猛。']] },
   { id: 'd5', act: 4, t: '无法忘记的事', o: { k: 'talk', who: M }, r: { gemas: 10 }, h: '和你的导师谈谈原谅',
-    d: [[M, '原谅万特？原谅不是忘记他做过的事。'], [M, '是决定不让伤害来定义你是谁。'], [M, '有时候，也是给别人一个机会，去修补自己打破的东西。']] },
+    d: {
+      discipulo: [['ren', '万特？忘，我可没忘。不过今天我给他留了一份饭。'], ['ren', '一拳要挡两次：先用手臂，再用脑子。第二次更难。'], ['ren', '我不求你喜欢他。我只求你别变成伤害过你的那种样子。']],
+      mercader: [['tobias', '有些债不去讨，因为欠债的人已经拿不出东西来还了。'], ['tobias', '万特的那笔我记下了，旁边写着：“用干活来还”。他昨天开始的，在扫地。'], ['tobias', '原谅不是撕掉账单，而是让他把账还上。']],
+      superviviente: [['kira', '那场大赛带走了我三个朋友。别要求我笑。'], ['kira', '可昨晚我在破碎之地看见了万特，他把光一缕一缕放走。独自一人，满心害怕。'], ['kira', '我没有原谅他。我把灯笼借给了他。我想，就是从这里开始的。']]
+    } },
   { id: 'd6', act: 4, t: '精通', o: { k: 'power', n: 40000 }, r: { oro: 50000 }, h: '战力达到 40.000（大师）' },
-  { id: 'd7', act: 4, t: '起源节', o: { k: 'tourney', r: 3 }, r: { gemas: 40 }, h: '在大赛中进入前 3 名（起源节）',
-    i: [['heraldo', '今年的大赛由大家一起举办，叫起源节。而那间包厢……向所有人开放。']] },
+  { id: 'd7', act: 4, t: '起源节', o: { k: 'tourney', r: 16 }, r: { gemas: 40 }, h: '在大赛中进入前 16 名（起源节）',
+    i: { compartir: [['heraldo', '今年的大赛由大家一起举办，叫起源节。而那间包厢……向所有人开放。']],
+      corona: [['heraldo', '大家想要一场没有包厢的大赛，叫起源节。他们想看看新的主办者会不会禁止它。'], ['pip', '你不会禁止的……对吧？我们连彩带都挂好了。']] } },
   { id: 'd8', act: 4, t: '新的名字', o: { k: 'talk', who: 'vant' }, r: { gemas: 50 }, h: '起源节后与万特交谈',
-    d: [['vant', '我看了你的战斗。不是为了从别人那里夺走什么，而是为了向自己证明什么。'], ['vant', '今天早上我还回了最后一道光。它属于一个小女孩，在没有人对我笑的时候，她对我笑过一次。'], ['vant', '我不想再被叫做主办者了。叫我万特。就叫万特。'], ['nar', '第四幕完 · 那天夜里，古卷里有一个字开始消失。']] },
+    d: { compartir: [['vant', '我看了你战斗。你没有从任何人那里拿走什么。我不知道原来可以这样。'], ['vant', '今天早上我还回了最后一道光。它属于一个小女孩，在没有人对我笑的时候，她对我笑过一次。'], ['vant', '我不想再被叫做主办者了。叫我万特。就叫万特。'], ['nar', '第四幕完 · 那天夜里，古卷里有一个字开始消失。']],
+      corona: [['vant', '我看见你在竞技场里，和大家在一起。主办者的椅子空了一整天。'], ['vant', '用你的钥匙，我今早归还了最后一缕光。它属于一个小女孩，当年没人对我笑时，她对我笑过一次。'], ['vant', '手环很沉，对吧？哪天你想放下它，我来帮你扛。叫我万特。就叫万特。'], ['nar', '第四幕完 · 那天夜里，古卷里有一个字开始消失。']] } },
   { id: 'e1', act: 5, t: '缺失的一页', o: { k: 'talk', who: 'nima' }, r: { gemas: 10 }, h: '与神谕者妮穆交谈（广场）',
     i: [['nar', '第五幕 · 第一百页'], ['pip', '喂……小时候大家都叫我什么来着？刚才还在嘴边，现在没了。']],
     d: [['nima', '古卷缺了一页。不是被撕掉的，是自己慢慢消失的。'], ['nima', '写在那上面的事，人们正在忘记。今天是一个外号，明天也许就是一个名字。'], ['nima', '力量可以归还。没人记得的故事却不能。必须重新讲出来。']] },
@@ -650,14 +679,14 @@ var STORY = [
     e: [['nadie', '……你……还……记得……我……'], ['nar', '回响化作了纸。你手里留下一张空白的书页，还是温热的。']] },
   { id: 'e4', act: 5, t: '热闹的工坊', o: { k: 'talk', who: 'dax' }, r: { oro: 80000 }, h: '去破碎之地拜访达克斯',
     d: [['dax', '看看这个：十二个学徒。我还以为不会有人来。'], ['dax', '昨天有个孩子忘了奶奶叫什么名字。他哭了，却不知道为什么。'], ['dax', '有什么东西在吃掉故事。而万特知道是谁：看他的脸就知道。']] },
-  { id: 'e5', act: 5, t: '故事的重量', o: { k: 'nivel', n: 80 }, r: { gemas: 30 }, h: '你的征途达到 80 级',
+  { id: 'e5', act: 5, t: '故事的重量', o: { k: 'nivel', n: 40 }, r: { gemas: 30 }, h: '达到你旅程的 40 级',
     i: [[M, '要面对遗忘，需要一段难以忘记的人生。继续写你的吧。']] },
   { id: 'e6', act: 5, t: '第一位主办者', o: { k: 'talk', who: 'vant' }, r: { gemas: 20 }, h: '去问万特，在他之前是谁（竞技场）',
     d: [['vant', '在我之前还有一位主办者。第一位。他太害怕失去，于是抹掉了自己的名字。'], ['vant', '他想：“如果没人知道我是谁，就没人能从我这里夺走什么”。他成功了。他独自失去了一切。'], ['vant', '我偷力量，是想让别人看见我。他偷故事，是想让除他之外谁都不存在。我们叫他无名者。'], ['vant', '他会来大赛决赛。他每次都来，只是事后没人记得。']] },
-  { id: 'e7', act: 5, t: '无名者', o: { k: 'boss', who: 'nadie' }, r: { gemas: 60, chispas: 40 }, h: '赢得大赛，面对无名者',
+  { id: 'e7', act: 5, t: '无名者', o: { k: 'boss', who: 'nadie' }, r: { gemas: 60, chispas: 40 }, h: '进入大赛前 10 名，直面无名者',
     e: [['nadie', '不……你赢不了我。谁都赢不了谁。'], ['nar', '你把那张空白的书页递给他。他看了很久，双手在发抖。'], ['nadie', '如果我想不起自己叫什么呢？'], ['nar', '那就从你今天做的事写起。名字以后会来的。']] },
-  { id: 'e8', act: 5, t: '第一百页', o: { k: 'nivel', n: 100 }, r: { gemas: 100 }, h: '你的征途达到 100 级',
-    i: [['nima', '书页回到了古卷，但仍是空白的。该由活过一百页的人来写。']],
+  { id: 'e8', act: 5, t: '第一百页', o: { k: 'cron', n: 1 }, r: { gemas: 100 }, h: '再完成 1 篇纪事：那将是第一百页',
+    i: [['nima', '那一页回到了古卷，却仍是空白。写下它的不是最强的人，而是多经历了一段故事、又回来讲述的人。']],
     e: [['nima', '写下来了。听……听见了吗？他们在广场上讲你的故事。'], ['nadie', '今天我帮一个孩子提了水。我想……我叫奥雷尔。'], ['nar', '第五幕完 · 古卷永远写不完。它只是借给下一个人。']] },
   { id: 'ep', act: 6, t: '尾声：自由的灵境', o: { k: 'none' }, r: {}, h: '自由游玩：继续变强，大赛仍在进行' }
 ];
@@ -966,6 +995,10 @@ function tourneySim(s, R, sk, lg) {
   return 1;
 }
 function setPend(s, rk) { s.pend = { r: clamp(Math.round(rk), 1, 100), t: Date.now() }; }
+/* cerrar el juego, quedarse sin batería o sin internet en pleno torneo: se anula, sin castigo ni premio */
+function annulTour(s) { var h = !!s.pend; s.pend = null; return h; }
+/* con la misión de Vant o del Sin Nombre activa, basta llegar al Top 10 para subir al palco */
+function palco(s, rk) { var o = stepObj(s); return o && o.k === 'boss' && rk <= 10 ? o.who : ''; }
 function applyTour(s, rk, lg) {
   var L = league(lg);
   rk = clamp(Math.round(rk), 1, 100);
@@ -1104,7 +1137,7 @@ var FRAG = [
   { id: 'f3', z: 'forja', x: 31, y: 24, t: '金币与魔法', p: ['有一天，有人发现魔法可以变成面包、工具和金币。', '这是伟大的发明。所有人都有了食物。', '但有些人开始囤积超出需要的东西。'] },
   { id: 'f4', z: 'tierras', x: 9, y: 33, t: '回响', p: ['当有人因恐惧或悲伤放弃自己的力量，就会留下一个回响。', '回响并不坏，它们只是迷路了，在寻找曾经的自己。', '打败它们就是释放它们。所以它们消失时会发光。'] },
   { id: 'f5', z: 'tierras', x: 24, y: 3, t: '没有光的孩子', p: ['一天夜里，一个没有手环的婴儿出生了。他叫万特。', '别的家庭让孩子离他远远的，好像他会传染一样。', '万特学会了微笑，但笑意从未到达眼睛。'] },
-  { id: 'f6', z: 'tierras', x: 42, y: 32, t: '百人的规则', p: ['长大后，万特向议会提议一场盛大的大赛：百人入场，一人获胜。', '所有人都鼓掌。没有人读那行小字：', '“失去的力量将由主办者保管”。'] },
+  { id: 'f6', z: 'tierras', x: 42, y: 32, t: '百人的规则', p: ['长大后，万特夺走了另一个人的大赛，并定下新规则：百人入场，一人获胜。', '议会鼓掌通过。没有人读那行小字：', '“失去的力量将由主办者保管”。'] },
   { id: 'f7', z: 'coliseo', x: 27, y: 21, t: '没有人说的事', p: ['在包厢里，万特保存着一瓶瓶光，上面有手写的名字。', '每个瓶子，都是一个曾信任他的人的一部分。', '有时在夜里，他对它们说话，请求原谅。然后又从头开始。'] }
 ];
 var FRAGI = {}; FRAG.forEach(function (f) { FRAGI[f.id] = f; });
@@ -1740,12 +1773,12 @@ var API = {
   BLD: BLD, BLDI: BLDI, ACT: ACT, GEAR: GEAR, SHOP: SHOP, TOUR: TOUR, tourneySim: tourneySim, LOOK: LOOK, CHAT: CHAT, BOTCHAT: BOTCHAT, REPLY: REPLY, STORY: STORY, STI: STI, FORGE: FORGE, NEWB: NEWB,
   mulberry: mulberry, gauss: gauss, clamp: clamp, pick: pick, fmt: fmt, today: today, botName: botName, cleanName: cleanName,
   newState: newState, migrate: migrate, validate: validate, serialize: serialize, deserialize: deserialize,
-  base: base, eqB: eqB, mBr: mBr, mLeg: mLeg, poder: poder, rankOf: rankOf, enMax: enMax, fighter: fighter, combat: combat, statsOfPower: statsOfPower, foeStats: foeStats, ringPower: ringPower, killReward: killReward,
+  DIFM: DIFM, base: base, eqB: eqB, mBr: mBr, mLeg: mLeg, poder: poder, rankOf: rankOf, enMax: enMax, fighter: fighter, combat: combat, statsOfPower: statsOfPower, foeStats: foeStats, ringPower: ringPower, killReward: killReward,
   addOro: addOro, gearMul: gearMul, gearCost: gearCost, trainGain: trainGain, train: train, buyGear: buyGear, elixCost: elixCost, elixGain: elixGain, buyElix: buyElix, foodCost: foodCost, eat: eat,
   bCost: bCost, bMile: bMile, magia: magia, bProd: bProd, prod: prod, bUnlocked: bUnlocked, buyB: buyB, tapOro: tapOro, cajaH: cajaH, cajaCost: cajaCost, buyCaja: buyCaja,
   elLocked: elLocked, brzOf: brzOf, forgeNew: forgeNew, forgeUp: forgeUp, equip: equip, shopBuy: shopBuy,
   botsTick: botsTick, board: board,
-  lossPct: lossPct, makeField: makeField, nightOrder: nightOrder, aliveAt: aliveAt, duelP: duelP, rankLoss: rankLoss, setPend: setPend, applyTour: applyTour,
+  lossPct: lossPct, makeField: makeField, nightOrder: nightOrder, aliveAt: aliveAt, duelP: duelP, rankLoss: rankLoss, setPend: setPend, annulTour: annulTour, palco: palco, applyTour: applyTour,
   mentor: mentor, stepObj: stepObj, stepHint: stepHint, stepDialog: stepDialog, ev: ev, stepProg: stepProg, stepDone: stepDone, advance: advance, choose: choose, who: who,
   dailyCheck: dailyCheck, dailyClaim: dailyClaim, tick: tick, offline: offline,
   TEMPS: TEMPS, TEMPI: TEMPI, TEMPSEL: TEMPSEL, tempOf: tempOf, tempSync: tempSync, ZOBJ: ZOBJ, COSAS: COSAS, FALL: FALL, HILOS: HILOS, HILOI: HILOI, CRONLV: CRONLV, COSM: COSM, COSMI: COSMI, VISK: VISK, KPL: KPL,
@@ -1753,7 +1786,7 @@ var API = {
   cronText: cronText, cronOpts: cronOpts, cronAnal: cronAnal, cronStep: cronStep, cronFinish: cronFinish, cleanCron: cleanCron,
   SIDE: SIDE, SIDEI: SIDEI, sideFor: sideFor, sideAccept: sideAccept, sideReady: sideReady, sideFinish: sideFinish, giveChispas: giveChispas,
   addFriend: addFriend, friendXP: friendXP, setParty: setParty,
-  NA: NA, NB: NB, BAD: BAD, DQ: DQ, M: M, SHOPL: SHOP,
+  NA: NA, NB: NB, BAD: BAD, BADW: BADW, LEET: LEET, DQ: DQ, M: M, SHOPL: SHOP,
   CYCLE: CYCLE, FOE_EL: FOE_EL, afin: afin, strongVs: strongVs, weakVs: weakVs, FRAG: FRAG, FRAGI: FRAGI, fragCount: fragCount, fragTake: fragTake,
   CLANS: CLANS, CLANI: CLANI, CLANPTS: CLANPTS, weekKey: weekKey, clanMul: clanMul, clanBase: clanBase, clanStand: clanStand, clanJoin: clanJoin, clanWeek: clanWeek,
   EVENTS: EVENTS, EVENTI: EVENTI, eventOf: eventOf, eventSync: eventSync, evMul: evMul, ACH: ACH, ACHI: ACHI, achVal: achVal, achCheck: achCheck,
@@ -1772,7 +1805,41 @@ if (typeof module !== 'undefined' && module.exports) module.exports = API;
 </script>
 <script>
 (function(){'use strict';
-var ED = {"id":"original","ver":"1.2.2","core":"1.2.2","name":"Brazaletes del Poder","short":"Brazaletes","site":"https://juanfeliperico369-stack.github.io/RobloxPower/zh/","lang":"zh","langs":{"es":"../","en":"../en/","pt":"../pt/","fr":"../fr/","ru":"../ru/","ja":"../ja/","zh":"./"},"langN":{"es":"Español","en":"English","pt":"Português","fr":"Français","ru":"Русский","ja":"日本語","zh":"简体中文"},"canal":"web","neg":{"precio":"2,99 USD","propina":"0,99 USD","precios":{"rastro":"0,49 USD","golpe":"0,49 USD","marco":"0,49 USD","aura":"0,99 USD","gorro":"0,99 USD","mascara":"0,99 USD","tinta":"0,99 USD","capa":"1,49 USD"},"espera":45,"donar":"","adsense":""}};
+var ED = {"id":"original","ver":"2.0.0","core":"2.0.0","name":"Brazaletes del Poder","short":"Brazaletes","site":"https://juanfeliperico369-stack.github.io/RobloxPower/zh/","lang":"zh","langs":{"es":"../","en":"../en/","pt":"../pt/","fr":"../fr/","ru":"../ru/","ja":"../ja/","zh":"./"},"langN":{"es":"Español","en":"English","pt":"Português","fr":"Français","ru":"Русский","ja":"日本語","zh":"简体中文"},"canal":"web","neg":{"precio":"2,99 USD","propina":"0,99 USD","precios":{"rastro":"0,49 USD","golpe":"0,49 USD","marco":"0,49 USD","aura":"0,99 USD","gorro":"0,99 USD","mascara":"0,99 USD","tinta":"0,99 USD","capa":"1,49 USD"},"espera":45,"donar":"","adsense":""}};
+/* BRAZALETES DEL PODER · guardia.js — cuida la partida (2D y 3D):
+   una partida que no se puede leer nunca se pisa (se aparta una copia), si el dispositivo no deja guardar se avisa,
+   y si el juego se abre en otra pestaña manda la última: la anterior deja de escribir. */
+var GUA = (function () {
+  var C = window.BDP, K = C.SAVE_KEY, KD = 'bdp.danada', A = { cedida: 0, ult: 0, avisa: null, cede: null };
+  function copia() { try { return localStorage.getItem(KD) || A.mala || ''; } catch (e) { return A.mala || ''; } }
+  function lee() {
+    var raw = null, st = null; try { raw = localStorage.getItem(K); } catch (e) { } if (raw) st = C.deserialize(raw);
+    A.mala = raw && !st ? raw : ''; if (A.mala) try { localStorage.setItem(KD, raw); } catch (e2) { }
+    return st;
+  }
+  function escribe(s) {
+    if (A.cedida) return false;
+    try { localStorage.setItem(K, C.serialize(s)); A.ult = 0; return true; }
+    catch (e) { if (A.avisa && Date.now() - A.ult > 120000) { A.ult = Date.now(); A.avisa('无法保存：设备空间不足或不允许保存。请在设置中导出存档。'); } return false; }
+  }
+  /* un archivo no trae compras: lo comprado vuelve con la cuenta de la tienda, no con la partida de otra persona */
+  function importa(txt) {
+    var st = C.deserialize(txt), yo = lee(), can = ED.canal; if (!st) return null;
+    Object.keys(st.compras).forEach(function (k) { if (k.indexOf('cos_') === 0) { delete st.cos[k.slice(4)]; C.VISK.forEach(function (v) { if (st.vis[v] === k.slice(4)) st.vis[v] = ''; }); } });
+    if (can === 'android' || can === 'ios') st.tod = 0;
+    st.compras = yo ? yo.compras : {}; if (st.compras.completo) C.unlockAll(st);
+    Object.keys(st.compras).forEach(function (k) { if (k.indexOf('cos_') === 0) st.cos[k.slice(4)] = 1; });
+    return st;
+  }
+  function tapa() { /* aviso a pantalla completa en la pestaña que cede */
+    A.cedida = 1; if (document.getElementById('cedida')) return; var d = document.createElement('div'); d.id = 'cedida'; d.setAttribute('role', 'alertdialog');
+    d.innerHTML = '<div><b>你的游戏已在另一个标签页打开</b><p>为了不丢失进度，这里已暂停。由另一个标签页负责保存。</p><button class="btn red">在这里继续</button></div>';
+    d.querySelector('button').onclick = function () { location.reload(); }; document.body.appendChild(d);
+  }
+  window.addEventListener('storage', function (e) { if (e.key === K && A.cede) A.cede(); });
+  return { lee: lee, escribe: escribe, importa: importa, copia: copia, tapa: tapa, get cedida() { return A.cedida; }, get mala() { return !!A.mala; }, usar: function (avisa, cede) { A.avisa = avisa; A.cede = cede; } };
+})();
+
 /* BRAZALETES DEL PODER · ruta.js — lo que comparten el juego 2D y la vista 3D:
    la Ruta de 100 niveles, tienda, «todo desbloqueado», anuncios por nivel, decisiones, tu novela y la partida en compañía.
    Se pega dentro del cierre de cada vista. La vista entrega un adaptador con RU.usar({...}); aquí no se dibuja el mundo. */
@@ -1857,7 +1924,7 @@ var RU = (function () {
   var PR = {}; /* precios reales de la tienda, si responde */
   function precio(id, d) { return PR[id] || d || ''; }
   function tienda() {
-    st(); var h = '<div class="ru">' + cinta('#e0262f', '灵境商店', S.tod ? '一切都是你的' : '一切都能赢得', '这里没有任何东西会让你变强。');
+    st(); var h = '<div class="ru">' + cinta('#e0262f', '灵境商店', S.tod ? '一切都是你的' : '一切都能赢得', '用钱买的东西永远不会让你变强。');
     if (S.tod) h += '<div class="ruV"><b>✔ 已全部解锁</b>外观、元素、联赛、区域、宠物和家具。你的战力和等级仍是自己的。在任务里随时可以跳过故事，也可以一步步体验。</div>';
     else if (CANAL === 'web' || CANAL === 'pc') h += '<div class="ruV"><b>全部解锁 · 这里免费</b>官方页面已包含一切：100 级奖励、5 个赛季、所有区域，还能跳过故事。现在打开，还是自己去赢，由你决定。<div class="ruR">' + b('ruTodo', '', '全部解锁', 'red') + '</div></div>';
     else h += '<div class="ruV"><b>完整版 · ' + precio('completo', N.precio) + '</b>一次付费，永久拥有：没有广告，100 级奖励、5 个赛季、所有区域，随时可以跳过故事。未来的赛季也包含在内。<div class="ruR">' + b('ruComprar', 'completo', '购买完整版', 'red') + '</div><span class="ruf">如果你未成年，请先征得照顾你的大人同意。</span></div>';
@@ -1923,7 +1990,7 @@ var RU = (function () {
     ['💛', '由一个人制作', '还有四个人工智能的帮助，以及许多漫长的夜晚。', 'ruDonar', '支持']
   ];
   function casa(a) {
-    var L = CASA.filter(function (x) { return x[3] !== 'ruDonar' || N.donar; }), x = L[a.n % L.length], q = Math.ceil((a.t - Date.now()) / 1000), v = x[3].split(':');
+    var L = CASA.filter(function (x) { return x[3] !== 'ruDonar' || N.donar; }), x = L[(a.n + 1) % L.length], /* primero lo que hay en el juego; invitar viene después */ q = Math.ceil((a.t - Date.now()) / 1000), v = x[3].split(':');
     if (q > 0) setTimeout(function () { H.re('ruAd'); }, 1000);
     return '<div class="ru ruAd"><small>封底 · 本刊广告</small><div style="font-size:84px;line-height:1">' + x[0] + '</div>' + cinta('#a42cff', '力量手环', x[1], '') + '<div class="ruV">' + x[2] + '</div>' + (q > 0 ? '<span class="tag">继续倒计时 ' + q + '…</span>' : '<div class="ruR">' + b('ruAdOk', '', '继续玩', 'red') + b(v[0] === 'ruVer' ? 'ruAdVer' : v[0], v[1] || '', x[4], 'pap') + '</div>') + '</div>';
   }
@@ -1959,8 +2026,15 @@ var RU = (function () {
 
   /* se llama cada medio segundo en un momento tranquilo; true = abrió algo */
   var act0 = 0, sk = 0;
+  /* el menú crece con la historia: al empezar solo está lo que ya puedes usar */
+  var ABRE = { ruta: '征途', armario: '衣柜', shop: '商店', coop: '结伴', amigos: '朋友', novela: '小说', logros: '成就', codice: '古卷', rank: '排名', clan: '氏族', cron: '纪事' };
+  function abre(id) {
+    if (id === 'tienda') id = 'shop'; if (!st() || !ABRE[id] || H.visita() || S.tod || !S.cfg.guia) return true; var i = S.story.i;
+    return id === 'ruta' ? S.niv.l > 1 : id === 'armario' || id === 'shop' ? i > 1 : id === 'coop' || id === 'amigos' ? i > 2 || S.friends.length > 0 : id === 'novela' ? i > 3 || Object.keys(S.dec).length > 0 : id === 'logros' ? i > 3 : id === 'codice' ? i > 5 || C.fragCount(S) > 0 : id === 'rank' ? i > 4 : id === 'clan' ? i > 5 || !!S.clan.id : C.cronOpen(S);
+  }
+  function nuevas() { var n = []; Object.keys(ABRE).forEach(function (k) { if (!S.tips['m_' + k] && abre(k)) { S.tips['m_' + k] = 1; n.push(ABRE[k]); } }); if (n.length && n.length < 4) H.toast('菜单新增： ' + n.join(' · ')); }
   function tic() {
-    if (!st() || H.visita()) return false; if (C.STORY[S.story.i].act !== act0) { act0 = C.STORY[S.story.i].act; aplicar(); }
+    if (!st() || H.visita()) return false; nuevas(); if (C.STORY[S.story.i].act !== act0) { act0 = C.STORY[S.story.i].act; aplicar(); }
     if (S.niv.v < S.niv.l) { var d = S.niv.v; H.sfx('win'); H.open('ruNiv', { d: d, l: S.niv.l }); return true; }
     return false;
   }
@@ -1988,7 +2062,7 @@ var RU = (function () {
   }
   function empezar() { if (!st()) return; if (PAGO && !S.tod) { S.compras.completo = 1; C.unlockAll(S); H.save(); } act0 = 0; aplicar(); iniciarTienda(); web(); }
   function salta() { st(); if (!S.tod) return ''; var id = C.STORY[S.story.i].id; return id === 'ep' || id === 'c6' ? '' : '<div class="ruR">' + b('ruSalta', '', '⏭ 跳过这个任务', 'pap') + '</div>'; }
-  return { bajar: bajar, usar: usar, empezar: empezar, tic: tic, hud: hud, aplicar: aplicar, golpe: golpe, salta: salta, canal: CANAL, abierto: sinAnuncios, entregar: entregar, ad: AD, panel: { ruta: 'ruta', novela: 'novela', armario: 'armario', tiendaR: 'tiendaR', coop: 'coop' } };
+  return { bajar: bajar, usar: usar, empezar: empezar, tic: tic, hud: hud, aplicar: aplicar, golpe: golpe, salta: salta, abre: abre, canal: CANAL, abierto: sinAnuncios, entregar: entregar, ad: AD, panel: { ruta: 'ruta', novela: 'novela', armario: 'armario', tiendaR: 'tiendaR', coop: 'coop' } };
 })();
 
 /* BRAZALETES DEL PODER · coop.js — tu partida en compañía (hasta 4 personas), sin servidores del juego:
@@ -2076,7 +2150,8 @@ var COOP = (function () {
     if (m.k === 'pos' && gg) { if (typeof m.z !== 'string' || m.z.length > 16) return; var P = { z: m.z, w: m.w === 3 ? 3 : 2, x: num(m.x, 1e5), y: num(m.y, 1e5), d: num(m.d, 10), a: m.a ? 1 : 0, t: Date.now() }; gg.pos = P; if (!gg.dib || gg.dib.z !== P.z || gg.dib.w !== P.w || Math.hypot(gg.dib.x - P.x, gg.dib.y - P.y) > (P.w === 3 ? 12 : 400)) gg.dib = { z: P.z, w: P.w, x: P.x, y: P.y, d: P.d, walk: 0, mv: 0, atk: 0 }; if (host) todos({ k: 'pos', i: id, z: P.z, w: P.w, x: P.x, y: P.y, d: P.d, a: P.a }, de); return; }
     if (m.k === 'di' && gg) { if (!ent(m.c, 0, C.CHAT.length - 1)) return; gg.bub = { t: C.CHAT[m.c], life: 4 }; H.toast(gg.n + ': ' + C.CHAT[m.c]); if (host) todos({ k: 'di', i: id, c: m.c }, de); return; }
     if (m.k === 'fuera' && !host) { quita(id); H.re(); return; }
-    if (m.k === 'ap' && host && gg && Array.isArray(m.e)) { m.e.slice(0, 12).forEach(function (x) { if (!x || !OKEV[x.t] || !ent(x.n, 1, 60)) return; aporta(x.t, { st: typeof x.s === 'string' ? x.s : undefined, type: typeof x.y === 'string' ? x.y : undefined }, x.n, 1); }); return; }
+    if (m.k === 'ap' && host && gg && Array.isArray(m.e)) { var ah = Date.now(), cupo = Math.min(80, (q.cu === undefined ? 80 : q.cu) + (ah - (q.ap || ah)) * 0.04); q.ap = ah; /* con tope por segundo: nadie termina la misión de otro de golpe, y una entrega que llega tarde no se pierde */
+      m.e.slice(0, 12).forEach(function (x) { if (!x || !OKEV[x.t] || !ent(x.n, 1, 60) || cupo < x.n) return; cupo -= x.n; aporta(x.t, { st: typeof x.s === 'string' ? x.s : undefined, type: typeof x.y === 'string' ? x.y : undefined }, x.n, 1); }); q.cu = cupo; return; }
     if (m.k === 'est' && !host) {
       var r = m.r && ent(m.r.i, 0, C.RETOS.length - 1) ? m.r : null; X.reto = r ? { i: r.i, n: Math.max(0, num(r.n, 1e6)), f: Date.now() + Math.max(0, num(r.t, 3600)) * 1000 } : null;
       X.mis = m.m && ent(m.m.i, 0, C.STORY.length - 1) ? { t: C.STORY[m.m.i].t, a: num(m.m.a, 1e12), b: num(m.m.b, 1e12) } : null; H.re('coop'); return;
@@ -2114,13 +2189,13 @@ var COOP = (function () {
     if (X.rol === 'guest' && X.mis) h += '<div class="ruV"><b>房间任务： ' + X.mis.t + '</b>你做的事也会推进这个任务。' + (X.mis.b > 1 ? ' ' + C.fmt(X.mis.a) + ' / ' + C.fmt(X.mis.b) : '') + '</div>';
     if (X.paso === 'espera') h += '<div class="ruV">正在准备代码……</div>';
     if (X.paso === 'uniendo') h += '<div class="ruV">正在连接……可能需要几秒钟。</div>';
-    if (X.paso === 'invita') h += '<div class="ruV"><b>1 · 发送这个邀请</b><textarea class="ruTa" readonly>' + X.codigo + '</textarea><div class="ruR">' + U.b('coCopia', '', '复制', 'tea') + U.b('coEnvia', '', '发送', 'pap') + '</div><b>2 · 粘贴朋友的回复</b><textarea class="ruTa" id="coIn" placeholder="Código de respuesta"></textarea>' + U.b('coAcepta', '', '连接', 'red') + '</div>';
+    if (X.paso === 'invita') h += '<div class="ruV"><b>1 · 发送这个邀请</b><textarea class="ruTa" readonly>' + X.codigo + '</textarea><span class="ruf">代码包含你设备的网络地址。只发给你认识的人。</span><div class="ruR">' + U.b('coCopia', '', '复制', 'tea') + U.b('coEnvia', '', '发送', 'pap') + '</div><b>2 · 粘贴朋友的回复</b><textarea class="ruTa" id="coIn" placeholder="Código de respuesta"></textarea>' + U.b('coAcepta', '', '连接', 'red') + '</div>';
     if (X.paso === 'responde') h += '<div class="ruV"><b>把这个回复发给邀请你的人</b><textarea class="ruTa" readonly>' + X.codigo + '</textarea><div class="ruR">' + U.b('coCopia', '', '复制', 'tea') + U.b('coEnvia', '', '发送', 'pap') + '</div>对方粘贴后你会自动进入。不要关闭游戏。</div>';
     if (X.rol === 'host' && L.length) h += '<div class="ruV"><b>房间挑战</b>每个人做的都算数。每人奖励：500 经验、10 ◆ 和金币。<div class="ruP">' + C.RETOS.map(function (r, i) { return '<div class="ruC"><b>' + r.ic + ' ' + r.t + '</b><span>' + r.d + '</span>' + U.b('coReto', i, '开始', 'tea', !!X.reto) + '</div>'; }).join('') + '</div></div>';
     if (!X.paso && X.rol !== 'guest' && L.length < MAXP) h += '<div class="ruV"><b>邀请别人</b>你的游戏就是房间：队友做的事也会推进你的故事任务。<div class="ruR">' + U.b('coInv', '', '创建邀请', 'red') + U.b('coInter', '', X.inter ? '🌐 通过互联网：是' : '🏠 仅限我的网络', 'pap') + '</div><span class="ruf">“仅限我的网络”无需互联网，只要连同一个 Wi-Fi，或通过 Wi-Fi、蓝牙共享手机网络。“通过互联网”使用公共服务器让两台设备互相找到；双方都会看到对方的网络地址，所以只和认识的人玩。</span></div>';
     if (!X.paso && !X.rol) h += '<div class="ruV"><b>有人邀请你？</b><textarea class="ruTa" id="coIn" placeholder="Pega aquí el código de invitación"></textarea>' + U.b('coUne', '', '加入', 'tea') + '</div>';
     if (X.rol) h += '<div class="ruR">' + U.b('coSal', '', X.rol === 'host' ? '关闭房间' : '离开房间', 'blk') + '</div>';
-    return h + '<p>只有安全的句子：没有自由聊天，也不分享个人数据。</p></div>';
+    return h + '<p>只有安全短语：没有自由聊天。</p></div>';
   }
   function val() { var i = document.getElementById('coIn'); return i ? i.value : ''; }
   function usar(h, u) {
@@ -2765,7 +2840,7 @@ function buildPlaza() {
   npc(m, 'pip', 13, 10); npc(m, 'sol', 24, 11);
   inter(m, 'pesca', 17.5 * T, 17.4 * T, '在喷泉钓鱼', function () { mgStart('pesca'); }); deco(m, 'sign', 14, 17, { txt: '🎣 在此钓鱼' });
   block(m, 20, 9, 2, 1, 30, ['#f2e8d5', '#b8a583'], { sign: '告示板' }); inter(m, 'board', 21 * T, 10.6 * T, '告示板 · 每日任务', function () { openPanel('board'); });
-  block(m, 12, 18, 2, 1, 44, ['#e0262f', '#8a1219'], { sign: '排名' }); inter(m, 'rank', 13 * T, 19.6 * T, '世界排名', function () { openPanel('rank'); });
+  block(m, 12, 18, 2, 1, 44, ['#e0262f', '#8a1219'], { sign: '排名' }); inter(m, 'rank', 13 * T, 19.6 * T, '灵境排名', function () { openPanel('rank'); });
   block(m, 20, 18, 3, 1, 34, ['#a42cff', '#4d1785'], { sign: '商店' }); inter(m, 'shop', 21.5 * T, 19.6 * T, '宝石商店', function () { openPanel('shop'); });
   npc(m, 'nima', 17, 21, function () { return S.story.i >= C.STI.c1; });
   [[6, 11], [28, 11], [6, 17], [28, 17], [14, 4], [20, 4], [14, 24], [20, 24]].forEach(function (p) { deco(m, 'lamp', p[0], p[1]); });
@@ -2966,7 +3041,7 @@ function dmgFoe(f, d, big, kx, ky, kb) {
   var kf = f.boss ? .25 : f.pvp ? (f.st === 'wind' ? 0 : .4) : 1; /* los rivales no se interrumpen al cargar su golpe */
   var af = C.afin(C.eqB(S).el, f.el); d *= af;
   if (af !== 1 && time - (f.afT || -9) > 1.2) { f.afT = time; txt(f.x + 26, f.y - 88, af > 1 ? '克制！' : '抵抗', af > 1 ? '#2dffb3' : '#9b917c', 15, .8); }
-  d = Math.max(1, d * difM().o); f.hp -= d; f.flash = .12; f.kbx = kx * kb * kf; f.kby = ky * kb * kf; f.kbT = kf ? .12 : 0;
+  d = Math.max(1, d * difM()[1]); f.hp -= d; f.flash = .12; f.kbx = kx * kb * kf; f.kby = ky * kb * kf; f.kbT = kf ? .12 : 0;
   if (f.st === 'idle' || f.st === 'home') f.st = 'chase';
   txt(f.x, f.y - 50, C.fmt(d), big ? '#f0b429' : '#fff', big ? 24 : 17);
   burst(f.x + rnd(-6, 6), f.y - 22, big ? '#f0b429' : '#fff', big);
@@ -2984,7 +3059,7 @@ function killFoe(f) {
       if (r.ch) txt(f.x - 30, f.y - 60, '+' + r.ch + ' ✧', '#39c8ff', 16, 1.2); if (r.gem) toast('你找到了 1 颗宝石！◆', 'gold');
       sfx('coin'); orbs(f.x, f.y, '#2dffb3', 4); orbs(f.x, f.y, '#f0b429', 3); if (r.ch) orbs(f.x, f.y, '#39c8ff', 2);
       refreshCombat(); if (f.type === 'rival' && f.bi >= 0 && S.bots[f.bi]) S.bots[f.bi].p *= .97;
-      if (f.type === 'rival') feed('<b>' + esc(S.name) + '</b> 打败了 ' + esc(f.name) + ' 在 PvP 中');
+      if (f.type === 'rival') feed('<b>' + esc(S.name) + '</b> 打败了 ' + esc(f.name) + ' （决斗）');
     }
     if (f.type === 'golem') MAP.golemT = 60;
     if (f.type === 'reyeco' || f.type === 'alfa') { MAP.bossT[f.type] = 90; banner('¡' + C.FOES[f.type].n.toUpperCase() + ' 倒下了！', '+必得火花'); }
@@ -2995,7 +3070,7 @@ function hurtP(d, src) {
   if (P.dead || mode === 'off') return;
   if (P.iT > 0) { if (P.dashT > 0) txt(P.x, P.y - 60, '闪避！', '#2dffb3', 18, .6); return; }
   d = d * (1 - P.cs.def) * (P.shieldT > 0 ? .4 : 1) * (src && src.el ? C.afin(src.el, C.eqB(S).el) : 1); tip('esquiva', '红色区域预示攻击。点 » 闪避：你会瞬间无敌。');
-  d *= difM().i; P.hp -= d; P.iT = .35; P.flash = .15; P.lastHurt = time; shake(6); vib(30); sfx('hurt');
+  d *= difM()[0]; P.hp -= d; P.iT = .35; P.flash = .15; P.lastHurt = time; shake(6); vib(30); sfx('hurt');
   txt(P.x, P.y - 56, '-' + C.fmt(d), '#e0262f', 19);
   if (src) { var dx = P.x - src.x, dy = P.y - src.y, l = Math.hypot(dx, dy) || 1; P.kbx = dx / l * 220; P.kby = dy / l * 220; P.kbT = .12; }
   if (P.hp <= 0) playerDown();
@@ -3289,8 +3364,8 @@ function interact() { if (curInter && !P.dead && mode === 'world') { sfx('ui'); 
 /* ---------- objetivo (flecha guía) ---------- */
 var ZG = { plaza: ['coliseo', 'tierras', 'dojo', 'forja', 'villa'], dojo: ['plaza'], forja: ['plaza', 'huertos'], tierras: ['plaza', 'bosque'], coliseo: ['plaza'], huertos: ['forja'], bosque: ['tierras'], villa: ['plaza'] };
 /* ---------- dificultad y modo guiado (cfg.guia: las zonas se abren con la historia) ---------- */
-var DIFS = [{ n: '轻松', d: '受到的伤害更少，攻击更强。适合享受故事。', i: .6, o: 1.25 }, { n: '普通', d: '为所有人设计的体验。', i: 1, o: 1 }, { n: '挑战', d: '敌人更痛更硬。适合高手。', i: 1.35, o: .9 }];
-function difM() { return S ? DIFS[S.cfg.dif] || DIFS[1] : DIFS[1]; }
+var DIFS = [{ n: '轻松', d: '受到的伤害更少，攻击更强。适合享受故事。' }, { n: '普通', d: '为所有人设计的体验。', }, { n: '挑战', d: '敌人更痛更硬。适合高手。', }];
+function difM() { return S && C.DIFM[S.cfg.dif] || C.DIFM[1]; }
 var ZREQ = { tierras: 3, huertos: 5, coliseo: 7, bosque: 7, villa: 8 }; /* índice de la misión de historia que abre cada zona */
 function zoneOpen(z) { if (!S || !S.cfg.guia || S.tod || !(z in ZREQ)) return true; return S.story.i >= ZREQ[z] || C.ORIG[S.origin].z === z || S.zone === z; }
 var lockMsgT = -9;
@@ -3652,8 +3727,9 @@ function finishTour(rk) {
   S.bots.forEach(function (b) { if (Math.random() < .3) b.p *= 1 - Math.random() * .3; });
   showResults(res, function () {
     var go2 = function () { TR = null; P.buf = { atk: 1, hp: 1, au: 1 }; refreshCombat(); P.hp = P.cs.maxHp; loadZone('coliseo', 'arena'); storyCheck(true); };
-    if (rk === 1 && C.STORY[S.story.i].id === 'c5') { dialog([['vant', '恭喜你，冠军。到我的包厢来……看看你的力量能否敌过几千人的力量。']], function () { startVant(); }); }
-    else if (rk === 1 && C.STORY[S.story.i].id === 'e7') dialog([['nar', '整个会场鸦雀无声。没有人记得上一届冠军是谁。没有人记得……任何事。'], ['nadie', '恭喜。过一会儿，他们也不会记得你。']], function () { startVant('nadie'); });
+    var pal = C.palco(S, rk);
+    if (pal === 'vant') { dialog([['vant', '打得不错。你已是我记得的十人之一。到我的包厢来……看看你的力量能否敌过几千人的力量。']], function () { startVant(); }); }
+    else if (pal === 'nadie') dialog([['nar', '整个会场鸦雀无声。没有人记得上一届冠军是谁。没有人记得……任何事。'], ['nadie', '恭喜。过一会儿，他们也不会记得你。']], function () { startVant('nadie'); });
     else go2();
   });
 }
@@ -3666,7 +3742,7 @@ function startVant(q) {
 function vantEnd(won) {
   var w = TR && TR.who === 'nadie' ? 'nadie' : 'vant';
   if (won) { C.ev(S, 'boss', { who: w }); save(); TR = null; loadZone('coliseo', 'arena'); storyCheck(true); }
-  else { TR = null; toast(C.NPC[w].n + ' 打败了你。再赢一届大赛，就能再次面对他。', 'bad'); loadZone('coliseo', 'arena'); }
+  else { TR = null; toast(C.NPC[w].n + ' 击败了你。再次进入前 10 名就能重赛。', 'bad'); loadZone('coliseo', 'arena'); }
 }
 
 /* BRAZALETES DEL PODER · interfaz: portada, creación, HUD, diálogos, paneles, minijuegos, guardado, entrada. */
@@ -3754,8 +3830,8 @@ $('dlg').addEventListener('pointerdown', function (e) { e.preventDefault(); dlgN
 var FLAV = {
   ren: [['ren', '技巧胜过蛮力。有节奏地打：别太慢，也别乱来。'], ['ren', '累了就冥想。每一次呼吸都会恢复能量。'], ['ren', '升级道场装备会倍增你的全部修炼。']],
   tobias: [['tobias', '更好的手环永远不会失去，大赛中也不会。那是你唯一能一直带走的东西。'], ['tobias', '精神是看得见的魔法：越高，生意产出越多。'], ['tobias', '火花来自破碎之地。没有火花就没有锻造。']],
-  kira: [['kira', '一环：回响和狼。二环：强盗。三环：对手和魔像。按战力选择。'], ['kira', '看到地上的红圈就快离开。用闪避：会让你瞬间无敌。'], ['kira', '对手也是玩家。他们打得好，也会闪避。请尊重他们。']],
-  pip: [['pip', '你好，{n}！你知道告示板每天都有新任务吗？'], ['pip', '排名显示灵境的所有玩家。总有一天你会在最上面！'], ['pip', '如果在大赛中落败，一部分战力会化为传承回来。没有什么会完全失去。']],
+  kira: [['kira', '一环：回响和狼。二环：强盗。三环：对手和魔像。按战力选择。'], ['kira', '看到地上的红圈就快离开。用闪避：会让你瞬间无敌。'], ['kira', '对手也在训练。他们打得好，也会闪避。请尊重他们。']],
+  pip: [['pip', '你好，{n}！你知道告示板每天都有新任务吗？'], ['pip', '排名显示灵境最强的一百人。总有一天你会在最上面！'], ['pip', '如果在大赛中落败，一部分战力会化为传承回来。没有什么会完全失去。']],
   heraldo: [['heraldo', '世界大赛在等你！百人入场，一人获胜。']],
   dax: [['dax', '我在从零开始修炼。很奇怪……但很踏实。'], ['dax', '如果大赛成绩不好，别放弃。我差点就放弃了。']],
   nima: [['nima', '一个人的价值装不进一个数字里，{n}。'], ['nima', '帮助别人也会让你变强。只是排名上看不到。']],
@@ -3908,7 +3984,7 @@ var PANELS = {
   },
   rank: function () {
     var b = C.board(S), me = 0; b.forEach(function (x, i) { if (x.me) me = i; });
-    var h = head('世界排名', '灵境排行', '你的名次：#' + (me + 1) + ' / 100') + '<table class="tb">';
+    var h = head('灵境排名', '灵境排行', '你的名次：#' + (me + 1) + ' / 100。其余 99 位是游戏里的对手：他们与你一同成长，并非在线的真人。') + '<table class="tb">';
     b.forEach(function (x, i) { if (i < 30 || Math.abs(i - me) < 3) h += '<tr class="' + (x.me ? 'me' : '') + '"><td>#' + (i + 1) + '</td><td>' + C.EL[x.el].ic + ' ' + (x.me ? (C.CLANI[S.clan.id] ? C.CLANI[S.clan.id].ic + ' ' : '') : C.CLANS[i0(x)].ic + ' ') + esc(x.n) + '</td><td style="text-align:right">' + C.fmt(x.p) + ' ⚡</td></tr>'; });
     return h + '</table>';
   },
@@ -4004,7 +4080,7 @@ var PANELS = {
   },
   chat: function () { var h = '<h2 class="mega">快捷聊天</h2><p class="m">角色动作：</p><div class="row">' + bt('emote', 'saludo', '👋 打招呼', undefined, '', 'tea') + bt('emote', 'baile', '💃 跳舞', undefined, '', 'tea') + bt('emote', 'sentar', '🪑 坐下', undefined, '', 'tea') + '</div><p class="m">安全的句子，用来问候和交朋友。</p><div class="row">'; C.CHAT.forEach(function (t, i) { h += bt('say', i, esc(t), undefined, '', 'pap'); }); return h + '</div>'; },
   menu: function () {
-    var tabs = [['perfil', '资料'], ['ruta', '征途'], ['mis', '任务'], ['novela', '小说'], ['armario', '衣柜'], ['coop', '结伴'], ['amigos', '朋友'], ['clan', '氏族'], ['logros', '成就'], ['codice', '古卷'], ['brz', '手环'], ['rank', '排名'], ['shop', '商店'], ['cron', '纪事'], ['cfg', '设置'], ['guia', '指南']], t = PANEL.tab || 'perfil';
+    var tabs = [['perfil', '资料'], ['ruta', '征途'], ['mis', '任务'], ['novela', '小说'], ['armario', '衣柜'], ['coop', '结伴'], ['amigos', '朋友'], ['clan', '氏族'], ['logros', '成就'], ['codice', '古卷'], ['brz', '手环'], ['rank', '排名'], ['shop', '商店'], ['cron', '纪事'], ['cfg', '设置'], ['guia', '指南']], t = PANEL.tab || 'perfil'; tabs = tabs.filter(function (x) { return x[0] === t || RU.abre(x[0]); });
     var h = '<div class="tabs">' + tabs.map(function (x) { return '<button class="' + (x[0] === t ? 'on' : '') + '" data-a="tab" data-v="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>';
     if (t === 'rank') return h + PANELS.rank(); if (t === 'shop') return h + PANELS.tiendaR() + PANELS.shop(); if (t === 'ruta' || t === 'novela' || t === 'coop') return h + PANELS[t](); if (t === 'armario') return h + PANELS.armario(PANEL.cat); if (t === 'brz') return h + PANELS.forge().replace(/data-a="(up|newb)"[^>]*>/g, 'disabled>');
     if (t === 'perfil') {
@@ -4024,7 +4100,7 @@ var PANELS = {
       return h + '<div style="margin-top:12px">' + PANELS.board().replace(/<div class="band">.*?<\/div>/, '') + '</div>';
     }
     if (t === 'amigos') {
-      h += '<h2 class="mega">朋友</h2><p class="m">靠近其他玩家时，打开 💬 说“交个朋友？”。最多 2 个朋友能加入队伍：他们跟着你，在破碎之地和你并肩作战。友谊每满 25，他们会送你 3 ◆。</p><div class="list">';
+      h += '<h2 class="mega">朋友</h2><p class="m">靠近灵境的其他学徒时，打开 💬 说“交个朋友？”。最多 2 个朋友能加入队伍：他们跟着你，在破碎之地和你并肩作战。友谊每满 25，他们会送你 3 ◆。</p><div class="list">';
       if (!S.friends.length) h += '<p class="kick">你还没有朋友。去广场打个招呼吧！</p>';
       S.friends.forEach(function (f) { var b = S.bots[f.bi], inP = S.party.indexOf(f.bi) >= 0; h += item(C.EL[b.el].ic, esc(b.n) + (inP ? ' · 在你的队伍中' : ''), '⚡ ' + C.fmt(b.p) + ' · 友谊 ' + Math.floor(f.af) + '/100 ' + '❤'.repeat(Math.floor(f.af / 25)), bt('party', f.bi, inP ? '移出' : '邀请', undefined, '', inP ? 'pap' : 'tea', !inP && S.party.length >= 2)); });
       return h + '</div>';
@@ -4046,7 +4122,7 @@ var PANELS = {
       var on = function (k) { return S.cfg[k] ? '是' : '否'; };
       h += '<h2 class="mega">设置</h2><p class="m">' + esc(ED.name) + ' · v' + ED.ver + (ED.ver !== ED.core ? ' · 规则 ' + ED.core : '') + '</p><div class="list">' + item('🔊', '声音', '合成音效', bt('cfg', 'snd', on('snd'))) + item('🎵', '音乐', '各区域旋律', bt('cfg', 'mus', on('mus'))) + item('📱', '高画质', '低配手机请关闭', bt('cfg', 'q', on('q'))) + item('👾', '像素风格', '以像素画绘制世界；关闭后恢复漫画风格', bt('cfg', 'px', on('px'))) + item('📳', '震动', '攻击和受伤时', bt('cfg', 'vib', on('vib'))) + item('🔠', '大字体', '对话、任务和提示更大', bt('cfg', 'big', on('big'))) + item('🕊', '平静模式', '没有闪光和屏幕晃动（光敏）', bt('cfg', 'calm', on('calm'))) + '</div>';
       h += '<div class="spaced gold" style="margin:14px 0 6px">难度</div><div class="list">' + DIFS.map(function (d, i) { return item(['🌱', '⚔', '🔥'][i], d.n, d.d, S.cfg.dif === i ? '<span class="tag ok">使用中</span>' : bt('dif', i, '选择', undefined, '', 'pap')); }).join('') + (S.tod ? '' : item('🧭', '引导模式', '区域随剧情开放；关闭后可去任何地方', bt('cfg', 'guia', on('guia')))) + '</div><div class="spaced gold" style="margin:14px 0 6px">本次游玩</div>' + sessHTML();
-      h += '<div class="spaced gold" style="margin:14px 0 6px">你的存档</div><div class="row">' + (VIEJA.lee() ? bt('deAnima', '', '⇄ 导入我的灵境版存档', undefined, '', 'blk') : '') + bt('exp', '', '⬇ 导出存档', undefined, '', 'tea') + bt('imp', '', '⬆ 导入', undefined, '', 'pap') + bt('reset', '', '删除存档', undefined, '', 'red') + '</div><p class="m">自动保存在本设备。导出文件可以备份或转移到另一部手机。</p><p class="pag">版本 ' + C.VERSION + '</p>';
+      h += '<div class="spaced gold" style="margin:14px 0 6px">你的存档</div><div class="row">' + (VIEJA.lee() ? bt('deAnima', '', '⇄ 导入我的灵境版存档', undefined, '', 'blk') : '') + bt('exp', '', '⬇ 导出存档', undefined, '', 'tea') + bt('imp', '', '⬆ 导入', undefined, '', 'pap') + (GUA.copia() ? bt('expDan', '', '⬇ 损坏存档的副本', undefined, '', 'blk') : '') + bt('reset', '', '删除存档', undefined, '', 'red') + '</div><p class="m">自动保存在本设备。导出文件可以备份或转移到另一部手机。</p><p class="pag">版本 ' + C.VERSION + '</p>';
       h += '<div class="spaced gold" style="margin:14px 0 6px">语言 · Language</div>' + idiomas();
       var mm = med(S); h += '<div class="spaced gold" style="margin:14px 0 6px">测试版数据</div><p class="m">只保存在本设备，不含你的名字或任何个人数据，也绝不会离开这里。如果你在测试游戏，愿意的话可以复制代码发给作者。</p>' + (mm ? '<div class="film">' + esc(C.medCode(mm, ED.id)) + '</div>' : '') + '<div class="row">' + bt('medCopy', '', '📋 复制代码', undefined, '', 'pap') + '</div>';
       return h;
@@ -4096,7 +4172,7 @@ var ACTS = {
   say: function (v) { closePanel(); quickChat(C.CHAT[+v]); COOP.di(+v); },
   party: function (v) { var bi = +v, on = S.party.indexOf(bi) < 0; if (C.setParty(S, bi, on)) { toast(on ? S.bots[bi].n + ' 加入了你的队伍 🤝' : S.bots[bi].n + ' 离开了队伍', 'ok'); if (mode === 'world') { ents = ents.filter(function (e) { return e.k !== 'ally'; }); spawnParty(); } save(); } renderPanel(); },
   cfg: function (v) { S.cfg[v] = S.cfg[v] ? 0 : 1; applyA11y(); if (v === 'q') { MAPS = {}; resize(); document.body.classList.toggle('low', !S.cfg.q); if (mode === 'world') { var z = MAP.id; MAP = null; loadZone(z); } } save(); renderPanel(); },
-  exp: function () { exportSave(); },
+  exp: function () { exportSave(); }, expDan: function () { bajaCopia(); },
   medCopy: function () { var m = med(S), t = m ? C.medCode(m, ED.id) : ''; var ok = function () { toast('代码已复制。愿意的话再发送。'); }, no = function () { toast('长按上面的代码即可复制'); }; if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, no); else no(); },
   imp: function () { $('fileIn').click(); },
   reset: function () { if (confirm('删除存档？想保留的话请先导出。') && confirm('确定吗？无法撤销。')) { BORRADA = true; try { localStorage.removeItem(SKEY); } catch (e) { } location.reload(); } }
@@ -4121,7 +4197,8 @@ function idiomas() { var L = ED.langs || {}, n = ED.langN || {}; return '<nav cl
 var MKEY = 'bdp.med';
 function med(s) { try { var m = null; try { m = JSON.parse(localStorage.getItem(MKEY)); } catch (e) { } m = C.medNote(m, s, Date.now(), '2d'); localStorage.setItem(MKEY, JSON.stringify(m)); return m; } catch (e) { return null; } }
 var BORRADA = false; /* al borrar, el guardado de cierre no debe volver a escribir la partida */
-function save() { if (!S || BORRADA) return; med(S); S.last = Date.now(); if (P && mode === 'world') S.hp = P.hp; try { localStorage.setItem(SKEY, C.serialize(S)); } catch (e) { } }
+function save() { if (!S || BORRADA || GUA.cedida) return; med(S); S.last = Date.now(); if (P && mode === 'world') S.hp = P.hp; GUA.escribe(S); }
+GUA.usar(function (t) { toast(t, 'bad'); }, function () { if (BORRADA) return; if (mode === 'off') { if ($('cvNew')) showCover(GUA.lee()); return; } paused++; GUA.tapa(); });
 function exportSave() {
   save(); var d = new Date(), name = 'brazaletes-' + S.name.replace(/[^\p{L}\p{N}]+/gu, '') + '-' + d.getFullYear() + (d.getMonth() + 1) + d.getDate() + '.json';
   RU.bajar(name, C.serialize(S), 'application/json');
@@ -4129,7 +4206,7 @@ function exportSave() {
 }
 $('fileIn').addEventListener('change', function () {
   var f = this.files && this.files[0]; if (!f) return; if (f.size > 524288) { toast('文件太大（最大 512 KB）', 'bad'); this.value = ''; return; } var rd = new FileReader();
-  rd.onload = function () { var st = C.deserialize(String(rd.result)); if (!st) { toast('文件无效', 'bad'); return; } if (S && !confirm('用这个存档替换当前存档吗： ' + st.name + '?')) return; S = st; save(); location.reload(); };
+  rd.onload = function () { var st = GUA.importa(String(rd.result)); if (!st) { toast('文件无效', 'bad'); return; } if (S && !confirm('用这个存档替换当前存档吗： ' + st.name + '?')) return; S = st; save(); location.reload(); };
   rd.readAsText(f); this.value = '';
 });
 document.addEventListener('visibilitychange', function () { if (document.hidden) save(); });
@@ -4344,6 +4421,7 @@ function coverHTML(st) {
     '<h1 class="mega t1">' + ED.name.split(' ')[0] + '</h1><canvas id="coverCv" width="560" height="560"></canvas><div class="mega t2">del Poder</div></div><div class="cR">' +
     '<p class="kick" style="font-size:19px;color:#ff2fb3;margin:6px 0">你的力量值多少？</p>' +
     '<div class="ctag">修炼。锻造。 <br>熬过黑夜。</div><div class="cbtns">' +
+    (GUA.mala ? '<div class="danada"><b>你的存档已损坏，无法打开。</b> 它没有被删除：我们另存了一份副本。开始新游戏前请先下载，也许还能修复。<br><button class="btn blk" id="cvDan">下载副本</button></div>' : '') +
     (st ? '<button class="btn red" id="cvCont">继续 · ' + esc(st.name) + ' · ⚡' + C.fmt(C.poder(st)) + '</button>' : '') +
     '<button class="btn" id="cvNew">' + (st ? '新游戏' : '开始玩！') + '</button><button class="btn pap" id="cvImp">导入存档</button><a class="btn tea" id="cv3d" href="3d/index.html">试试 3D</a>' +
     '<button class="btn blk" id="cvInst" hidden>安装应用</button></div>' + idiomas() + '</div></div>' +
@@ -4351,11 +4429,13 @@ function coverHTML(st) {
 }
 function showCover(st) {
   mode = 'off'; var c = $('cover'); c.hidden = false; c.innerHTML = coverHTML(st); coverAnim = 1;
-  if (st) $('cvCont').onclick = function () { au(); sfx('ui'); startGame(st, false); };
+  if (st) $('cvCont').onclick = function () { au(); sfx('ui'); startGame(GUA.lee() || st, false); };
+  if ($('cvDan')) $('cvDan').onclick = function () { bajaCopia(); };
   $('cvNew').onclick = function () { au(); sfx('ui'); if (st && !confirm('开始新游戏会删除本设备上的当前存档（可先在设置中导出）。继续吗？')) return; showCreate(); };
   $('cvImp').onclick = function () { au(); $('fileIn').click(); };
   var bi = $('cvInst'); if (installEv) bi.hidden = false; bi.onclick = function () { if (installEv) { installEv.prompt(); installEv = null; bi.hidden = true; } };
 }
+function bajaCopia() { RU.bajar('partida-danada.json', GUA.copia(), 'application/json'); toast('副本已下载', 'ok'); }
 function drawCover() {
   var c = $('coverCv'); if (!c) { coverAnim = 0; return; } var g = c.getContext('2d'), L = CR ? lookOf(CR) : { skin: '#e0ac69', shirt: '#e0262f', pants: '#1b1b22', hair: '#1b1b22' }, el = CR ? C.EL[CR.el].c : '#39c8ff';
   g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height);
@@ -4369,7 +4449,7 @@ function showCreate() {
   var c = $('cover'), sw = function (k, arr) { return '<div class="sw">' + arr.map(function (col, i) { return '<button style="background:' + col + '" class="' + (CR[k] === i ? 'on' : '') + '" data-k="' + k + '" data-i="' + i + '" aria-label="color"></button>'; }).join('') + '</div>'; };
   var h = '<div class="cband"><div>创建角色</div><div>第 2 页</div></div><div class="cbody" style="text-align:left;align-items:stretch;max-width:640px">';
   h += '<canvas id="coverCv" width="560" height="560" style="width:min(48vw,200px);height:min(48vw,200px);margin:0 auto"></canvas>';
-  h += '<div class="spaced gold">你的名字</div><input class="inp" id="crName" maxlength="14" placeholder="Nova" value="' + esc(CR.name) + '" autocomplete="off">';
+  h += '<div class="spaced gold">你的名字</div><input class="inp" id="crName" maxlength="14" placeholder="Escribe tu nombre" value="' + esc(CR.name) + '" autocomplete="off">';
   h += '<div class="spaced gold" style="margin-top:14px">你的故事从哪里开始？</div><div class="opts">' + Object.keys(C.ORIG).map(function (k) { var o = C.ORIG[k]; return '<button class="card' + (CR.origin === k ? ' on' : '') + '" data-o="' + k + '"><div class="nm">' + o.ic + ' ' + o.n + '</div><div class="ds">' + o.d + '</div><div class="ds gold">起点： ' + C.ZONES[o.z].n + '</div></button>'; }).join('') + '</div>';
   h += '<div class="spaced gold" style="margin-top:14px">你的第一个手环</div><div class="opts">' + C.ELK5.map(function (k) { var e = C.EL[k]; return '<button class="card' + (CR.el === k ? ' on' : '') + '" data-e="' + k + '"><div class="nm" style="color:' + e.c + '">' + e.ic + ' ' + e.n + '</div><div class="ds">' + e.sk + ': ' + e.d + afTxt(k) + '</div></button>'; }).join('') + '</div>';
   h += '<div class="spaced gold" style="margin-top:14px">肤色</div>' + sw('skin', C.LOOK.skin) + '<div class="spaced gold" style="margin-top:10px">衣服</div>' + sw('shirt', C.LOOK.shirt) + '<div class="spaced gold" style="margin-top:10px">发色</div>' + sw('hair', C.LOOK.hair);
@@ -4381,7 +4461,7 @@ function showCreate() {
   c.onclick = function (e) {
     var b = e.target.closest('button'); if (!b) return; sfx('ui');
     if (b.dataset.o) CR.origin = b.dataset.o; else if (b.dataset.d) CR.dif = +b.dataset.d; else if (b.dataset.g) CR.guia = +b.dataset.g; else if (b.dataset.e) CR.el = b.dataset.e; else if (b.dataset.k) CR[b.dataset.k] = +b.dataset.i;
-    else if (b.id === 'crGo') { var n = C.cleanName(CR.name); if (!n) { toast('请输入名字（不含脏话）', 'bad'); return; } CR.name = n; c.onclick = null; var st = C.newState({ name: n, origin: CR.origin, el: CR.el, skin: CR.skin, shirt: CR.shirt, hair: CR.hair }); st.cfg.dif = CR.dif; st.cfg.guia = CR.guia; startGame(st, true); return; }
+    else if (b.id === 'crGo') { var n = C.cleanName(CR.name); if (!n) { toast(/[\p{L}\p{N}]/u.test(CR.name) ? '这个名字不能用。换一个试试。' : '输入名字即可开始。', 'bad'); $('crName').scrollIntoView({ block: 'center' }); $('crName').focus(); return; } CR.name = n; c.onclick = null; var st = C.newState({ name: n, origin: CR.origin, el: CR.el, skin: CR.skin, shirt: CR.shirt, hair: CR.hair }); st.cfg.dif = CR.dif; st.cfg.guia = CR.guia; startGame(st, true); return; }
     else if (b.id === 'crBack') { c.onclick = null; boot2(); return; }
     else return;
     var sc = c.scrollTop; showCreate(); c.scrollTop = sc;
@@ -4401,9 +4481,10 @@ function startGame(st, isNew) {
   $('hud').hidden = false; $('ctl').hidden = false;
   if (!matchMedia('(pointer:coarse)').matches) document.body.classList.add('nomob');
   loadZone(S.zone); save(); sessStart();
-  if (S.pend) { var r = C.applyTour(S, S.pend.r); refreshCombat(); save(); toast('你放弃了大赛：名次 #' + r.rank + ' (−' + r.pct + '% 战力）', 'bad'); }
+  if (C.annulTour(S)) { save(); toast('游戏关闭时大赛中断：本场作废，你没有失去战力。', 'gold'); }
   if (off && off.oro > 1) toast('你不在的时候，生意赚了 ' + C.fmt(off.oro) + ' 金币' + (off.capped ? ' （箱子已满）' : ''), 'gold');
-  if (gift) toast('每日礼物！+5 ◆ · 告示板有新任务', 'gold');
+  if (isNew) C.eventSync(S, Date.now()); /* la primera vez, menos avisos juntos */
+  if (gift && !isNew) toast('每日礼物！+5 ◆ · 告示板有新任务', 'gold');
   clanCheck();
   if (isNew) setTimeout(function () { tip('mover', '用摇杆（屏幕左侧）或 WASD 移动。'); tip('flecha', '跟着黄色箭头和“!”走：它们会带你去做任务。'); }, 9000);
   if (isNew) dialog([['nar', '在灵境，每个人生来都有一个手环。它回应的不是你的愿望，而是你的行动。'], ['nar', '每个赛季，主办者都会举办世界大赛。百人入场，一人获胜。其余的人按名次失去力量。'], ['nar', '今天，你的故事开始了， ' + S.name + '. ' + C.ORIG[S.origin].d]], function () { storyCheck(); });
@@ -4419,7 +4500,7 @@ function idiomaAuto() {
 }
 function ponIdioma(k) { try { localStorage.setItem('bdp_lang', k); } catch (e) { } }
 document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('.langs a'); if (a) ponIdioma(a.getAttribute('hreflang')); }, true);
-function boot2() { if (idiomaAuto()) return; var raw = null; try { raw = localStorage.getItem(SKEY); } catch (e) { } var st = raw ? C.deserialize(raw) : null; med(st); showCover(st); try { if (localStorage.getItem('bdp.unida') === 'aviso') { localStorage.setItem('bdp.unida', '1'); toast('你的灵境版存档已经在这里。现在是同一个游戏了。', 'gold'); } } catch (e) { } }
+function boot2() { if (idiomaAuto()) return; var st = GUA.lee(); med(st); showCover(st); try { if (localStorage.getItem('bdp.unida') === 'aviso') { localStorage.setItem('bdp.unida', '1'); toast('你的灵境版存档已经在这里。现在是同一个游戏了。', 'gold'); } } catch (e) { } }
 
 /* ---------- bucle principal ---------- */
 var RSCALE = 1, TSCALE = 1, hudT = 0, scT = 0, saveT = 0, fpsE = 60, slowT = 0;

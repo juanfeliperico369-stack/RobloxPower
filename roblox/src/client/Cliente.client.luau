@@ -102,6 +102,35 @@ local TINTAS = {
 	t_negra = { s = -1, c = 0.35 }, t_papel = { s = -0.55, c = 0.05, t = "ffe9c4" }, t_azul = { s = -0.9, c = 0.15, t = "9cc8ff" }, t_neon = { s = 0.8, c = 0.25 },
 	t_riso = { s = -0.2, c = 0.25, t = "ffb4c0" }, t_acuarela = { s = -0.25, c = -0.12, b = 0.06 }, t_eclipse = { s = -0.5, c = 0.5, b = -0.12, t = "c9b2ff" },
 }
+-- día y noche: el mismo reloj y los mismos colores que la vista 3D web (un día dura 12 minutos; un cuarto es de noche)
+local HORAS = {
+	{ h = 0, amb = "2a2c4a", ext = "5a68a0", br = 1.1, atm = "39467a", dec = "1a2048", ex = 0.25, no = 1 },
+	{ h = 5, amb = "35304f", ext = "7a78a8", br = 1.2, atm = "8a6c9a", dec = "4a3a6a", ex = 0.2, no = 0.8 },
+	{ h = 6.6, amb = "5a4a58", ext = "c09a8c", br = 1.9, atm = "ffc0a0", dec = "ff9a6a", ex = 0.05, no = 0.15 },
+	{ h = 9, amb = "5e5662", ext = "b8b0c0", br = 2.5, atm = "f2e8d5", dec = "f0d9a0", ex = 0, no = 0 },
+	{ h = 14.5, amb = "5e5662", ext = "b8b0c0", br = 2.6, atm = "f2e8d5", dec = "f0c878", ex = 0, no = 0 },
+	{ h = 17.2, amb = "5a4650", ext = "c08a68", br = 2.3, atm = "ffb070", dec = "ff8a3a", ex = 0.03, no = 0.1 },
+	{ h = 18.8, amb = "3e3452", ext = "8a6a94", br = 1.5, atm = "b06a80", dec = "7a3a5a", ex = 0.15, no = 0.7 },
+	{ h = 20.5, amb = "2a2c4a", ext = "5a68a0", br = 1.1, atm = "3c4880", dec = "1a2048", ex = 0.25, no = 1 },
+	{ h = 24, amb = "2a2c4a", ext = "5a68a0", br = 1.1, atm = "39467a", dec = "1a2048", ex = 0.25, no = 1 },
+}
+for _, H in HORAS do for _, k in { "amb", "ext", "atm", "dec" } do (H :: any)[k] = Color3.fromHex((H :: any)[k]) end end
+local function ponerHora()
+	local u = (workspace:GetServerTimeNow() / 720) % 1
+	local h = u < 0.75 and 5.6 + u / 0.75 * 13.4 or (19 + (u - 0.75) / 0.25 * 10.6) % 24
+	local i = 1
+	while i < #HORAS - 1 and HORAS[i + 1].h <= h do i += 1 end
+	local a: any, b: any = HORAS[i], HORAS[i + 1]
+	local k = (h - a.h) / (b.h - a.h)
+	Lighting.ClockTime = h
+	Lighting.Ambient = a.amb:Lerp(b.amb, k); Lighting.OutdoorAmbient = a.ext:Lerp(b.ext, k)
+	Lighting.Brightness = a.br + (b.br - a.br) * k; Lighting.ExposureCompensation = a.ex + (b.ex - a.ex) * k
+	local atm = Lighting:FindFirstChildOfClass("Atmosphere")
+	if atm then atm.Color = a.atm:Lerp(b.atm, k); atm.Decay = a.dec:Lerp(b.dec, k) end
+	local no = a.no + (b.no - a.no) * k
+	for _, l in game:GetService("CollectionService"):GetTagged("Farol") do (l :: any).Brightness = 1.6 * no; (l :: any).Enabled = no > 0.05 end
+end
+task.spawn(function() while true do ponerHora(); task.wait(0.1) end end)
 local ACTOS = { { s = 0, c = 0 }, { s = -0.12, c = 0.08, t = "f1e4ff" }, { s = 0.05, c = 0.1, t = "fff0cf" }, { s = -0.18, c = 0.04, t = "dcecff" }, { s = -0.1, c = 0.12, t = "e6fff2" }, { s = 0.12, c = 0.05 } }
 local function ponerTinta(id, acto)
 	local x = TINTAS[id or ""] or ACTOS[acto or 1] or ACTOS[1]
@@ -196,7 +225,7 @@ local function abrirTorneo()
 	limpiar("TORNEO DEL ECLIPSE")
 	local r = Accion:InvokeServer("ligas")
 	if type(r) ~= "table" then return end
-	texto(fila(70), "100 jugadores. La Noche, el Cerco y los duelos. Pierdes el % de tu poder igual a tu puesto (el campeón no pierde) y ganas Legado, oro y gemas.", UDim2.fromScale(1, 1), UDim2.new(), 13)
+	texto(fila(70), "Cien aspirantes. La Noche, el Cerco y los duelos. Pierdes el % de tu poder igual a tu puesto (el campeón no pierde) y ganas Legado, oro y gemas.", UDim2.fromScale(1, 1), UDim2.new(), 13)
 	if r.espera > 0 then texto(fila(22), ("Descansa %d s antes del próximo torneo."):format(r.espera), UDim2.fromScale(1, 1), UDim2.new(), 14, C.rojo, FUENTE) end
 	for _, L in ipairs(r.ligas) do
 		local f = fila(50)
@@ -279,7 +308,7 @@ boton(menu, "FRASES", UDim2.fromOffset(122, 44), UDim2.fromOffset(0, 108), C.ver
 ---------------------------------------------------------------- MENÚ: equipo, negocio, tienda, tablón y vida (el servidor valida todo)
 local fmt = function(n) n = math.floor(n or 0); local t = tostring(n); local r = t:reverse():gsub("(%d%d%d)", "%1."):reverse(); return (r:gsub("^%.", "")) end
 local NOMBRE_ST = { fue = "Fuerza", tec = "Técnica", esp = "Espíritu" }
-local MOTIVO = { falta = "Te falta oro, chispas o gemas.", tienes = "Ya lo tienes.", max = "Ya está al máximo.", bloqueado = "Aún no está desbloqueado.", solo_jugando = "Plata y Oro se ganan jugando." }
+local MOTIVO = { falta = "Te falta oro, chispas o gemas.", tienes = "Ya lo tienes.", max = "Ya está al máximo.", bloqueado = "Aún no está desbloqueado.", solo_jugando = "Esto se paga solo con gemas ganadas jugando." }
 local abrirMenu
 local function pedir(tab, ...)
 	local r = Accion:InvokeServer(...)

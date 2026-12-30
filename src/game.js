@@ -152,7 +152,7 @@ function buildPlaza() {
   npc(m, 'pip', 13, 10); npc(m, 'sol', 24, 11);
   inter(m, 'pesca', 17.5 * T, 17.4 * T, 'PESCAR EN LA FUENTE', function () { mgStart('pesca'); }); deco(m, 'sign', 14, 17, { txt: '🎣 PESCA AQUÍ' });
   block(m, 20, 9, 2, 1, 30, ['#f2e8d5', '#b8a583'], { sign: 'TABLÓN' }); inter(m, 'board', 21 * T, 10.6 * T, 'TABLÓN · MISIONES DIARIAS', function () { openPanel('board'); });
-  block(m, 12, 18, 2, 1, 44, ['#e0262f', '#8a1219'], { sign: 'RANKING' }); inter(m, 'rank', 13 * T, 19.6 * T, 'RANKING MUNDIAL', function () { openPanel('rank'); });
+  block(m, 12, 18, 2, 1, 44, ['#e0262f', '#8a1219'], { sign: 'RANKING' }); inter(m, 'rank', 13 * T, 19.6 * T, 'RANKING DE ÁNIMA', function () { openPanel('rank'); });
   block(m, 20, 18, 3, 1, 34, ['#a42cff', '#4d1785'], { sign: 'TIENDA' }); inter(m, 'shop', 21.5 * T, 19.6 * T, 'TIENDA DE GEMAS', function () { openPanel('shop'); });
   npc(m, 'nima', 17, 21, function () { return S.story.i >= C.STI.c1; });
   [[6, 11], [28, 11], [6, 17], [28, 17], [14, 4], [20, 4], [14, 24], [20, 24]].forEach(function (p) { deco(m, 'lamp', p[0], p[1]); });
@@ -353,7 +353,7 @@ function dmgFoe(f, d, big, kx, ky, kb) {
   var kf = f.boss ? .25 : f.pvp ? (f.st === 'wind' ? 0 : .4) : 1; /* los rivales no se interrumpen al cargar su golpe */
   var af = C.afin(C.eqB(S).el, f.el); d *= af;
   if (af !== 1 && time - (f.afT || -9) > 1.2) { f.afT = time; txt(f.x + 26, f.y - 88, af > 1 ? '¡EFICAZ!' : 'RESISTE', af > 1 ? '#2dffb3' : '#9b917c', 15, .8); }
-  d = Math.max(1, d * difM().o); f.hp -= d; f.flash = .12; f.kbx = kx * kb * kf; f.kby = ky * kb * kf; f.kbT = kf ? .12 : 0;
+  d = Math.max(1, d * difM()[1]); f.hp -= d; f.flash = .12; f.kbx = kx * kb * kf; f.kby = ky * kb * kf; f.kbT = kf ? .12 : 0;
   if (f.st === 'idle' || f.st === 'home') f.st = 'chase';
   txt(f.x, f.y - 50, C.fmt(d), big ? '#f0b429' : '#fff', big ? 24 : 17);
   burst(f.x + rnd(-6, 6), f.y - 22, big ? '#f0b429' : '#fff', big);
@@ -371,7 +371,7 @@ function killFoe(f) {
       if (r.ch) txt(f.x - 30, f.y - 60, '+' + r.ch + ' ✧', '#39c8ff', 16, 1.2); if (r.gem) toast('¡Encontraste 1 gema! ◆', 'gold');
       sfx('coin'); orbs(f.x, f.y, '#2dffb3', 4); orbs(f.x, f.y, '#f0b429', 3); if (r.ch) orbs(f.x, f.y, '#39c8ff', 2);
       refreshCombat(); if (f.type === 'rival' && f.bi >= 0 && S.bots[f.bi]) S.bots[f.bi].p *= .97;
-      if (f.type === 'rival') feed('<b>' + esc(S.name) + '</b> venció a ' + esc(f.name) + ' en PvP');
+      if (f.type === 'rival') feed('<b>' + esc(S.name) + '</b> venció a ' + esc(f.name) + ' en duelo');
     }
     if (f.type === 'golem') MAP.golemT = 60;
     if (f.type === 'reyeco' || f.type === 'alfa') { MAP.bossT[f.type] = 90; banner('¡' + C.FOES[f.type].n.toUpperCase() + ' CAE!', '+chispas garantizadas'); }
@@ -382,7 +382,7 @@ function hurtP(d, src) {
   if (P.dead || mode === 'off') return;
   if (P.iT > 0) { if (P.dashT > 0) txt(P.x, P.y - 60, '¡ESQUIVA!', '#2dffb3', 18, .6); return; }
   d = d * (1 - P.cs.def) * (P.shieldT > 0 ? .4 : 1) * (src && src.el ? C.afin(src.el, C.eqB(S).el) : 1); tip('esquiva', 'Las zonas ROJAS avisan un ataque. Toca » ESQUIVA: eres invulnerable un instante.');
-  d *= difM().i; P.hp -= d; P.iT = .35; P.flash = .15; P.lastHurt = time; shake(6); vib(30); sfx('hurt');
+  d *= difM()[0]; P.hp -= d; P.iT = .35; P.flash = .15; P.lastHurt = time; shake(6); vib(30); sfx('hurt');
   txt(P.x, P.y - 56, '-' + C.fmt(d), '#e0262f', 19);
   if (src) { var dx = P.x - src.x, dy = P.y - src.y, l = Math.hypot(dx, dy) || 1; P.kbx = dx / l * 220; P.kby = dy / l * 220; P.kbT = .12; }
   if (P.hp <= 0) playerDown();
@@ -676,8 +676,8 @@ function interact() { if (curInter && !P.dead && mode === 'world') { sfx('ui'); 
 /* ---------- objetivo (flecha guía) ---------- */
 var ZG = { plaza: ['coliseo', 'tierras', 'dojo', 'forja', 'villa'], dojo: ['plaza'], forja: ['plaza', 'huertos'], tierras: ['plaza', 'bosque'], coliseo: ['plaza'], huertos: ['forja'], bosque: ['tierras'], villa: ['plaza'] };
 /* ---------- dificultad y modo guiado (cfg.guia: las zonas se abren con la historia) ---------- */
-var DIFS = [{ n: 'Relajado', d: 'Recibes menos daño y golpeas más fuerte. Ideal para disfrutar la historia.', i: .6, o: 1.25 }, { n: 'Normal', d: 'La experiencia pensada para todos.', i: 1, o: 1 }, { n: 'Desafío', d: 'Los enemigos pegan más y resisten. Para expertos.', i: 1.35, o: .9 }];
-function difM() { return S ? DIFS[S.cfg.dif] || DIFS[1] : DIFS[1]; }
+var DIFS = [{ n: 'Relajado', d: 'Recibes menos daño y golpeas más fuerte. Ideal para disfrutar la historia.' }, { n: 'Normal', d: 'La experiencia pensada para todos.', }, { n: 'Desafío', d: 'Los enemigos pegan más y resisten. Para expertos.', }];
+function difM() { return S && C.DIFM[S.cfg.dif] || C.DIFM[1]; }
 var ZREQ = { tierras: 3, huertos: 5, coliseo: 7, bosque: 7, villa: 8 }; /* índice de la misión de historia que abre cada zona */
 function zoneOpen(z) { if (!S || !S.cfg.guia || S.tod || !(z in ZREQ)) return true; return S.story.i >= ZREQ[z] || C.ORIG[S.origin].z === z || S.zone === z; }
 var lockMsgT = -9;
@@ -1039,8 +1039,9 @@ function finishTour(rk) {
   S.bots.forEach(function (b) { if (Math.random() < .3) b.p *= 1 - Math.random() * .3; });
   showResults(res, function () {
     var go2 = function () { TR = null; P.buf = { atk: 1, hp: 1, au: 1 }; refreshCombat(); P.hp = P.cs.maxHp; loadZone('coliseo', 'arena'); storyCheck(true); };
-    if (rk === 1 && C.STORY[S.story.i].id === 'c5') { dialog([['vant', 'Felicidades, campeón. Sube a mi palco… y veamos cuánto vale tu poder contra el de miles.']], function () { startVant(); }); }
-    else if (rk === 1 && C.STORY[S.story.i].id === 'e7') dialog([['nar', 'El estadio enmudece. Nadie recuerda quién era el campeón anterior. Nadie recuerda… nada.'], ['nadie', 'Felicidades. En un rato tampoco se acordarán de ti.']], function () { startVant('nadie'); });
+    var pal = C.palco(S, rk);
+    if (pal === 'vant') { dialog([['vant', 'Buen torneo. Ya eres de los diez que recuerdo. Sube a mi palco… y veamos cuánto vale tu poder contra el de miles.']], function () { startVant(); }); }
+    else if (pal === 'nadie') dialog([['nar', 'El estadio enmudece. Nadie recuerda quién era el campeón anterior. Nadie recuerda… nada.'], ['nadie', 'Felicidades. En un rato tampoco se acordarán de ti.']], function () { startVant('nadie'); });
     else go2();
   });
 }
@@ -1053,5 +1054,5 @@ function startVant(q) {
 function vantEnd(won) {
   var w = TR && TR.who === 'nadie' ? 'nadie' : 'vant';
   if (won) { C.ev(S, 'boss', { who: w }); save(); TR = null; loadZone('coliseo', 'arena'); storyCheck(true); }
-  else { TR = null; toast(C.NPC[w].n + ' te venció. Gana otro torneo para volver a enfrentarlo.', 'bad'); loadZone('coliseo', 'arena'); }
+  else { TR = null; toast(C.NPC[w].n + ' te venció. Vuelve a quedar en el Top 10 y habrá revancha.', 'bad'); loadZone('coliseo', 'arena'); }
 }

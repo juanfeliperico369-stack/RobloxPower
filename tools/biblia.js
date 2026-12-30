@@ -38,7 +38,7 @@ ${T(['Zona', 'Tipo', 'Qué se hace'], Object.entries(C.ZONES).map(([k, z]) => [z
 ${T(['Personaje', 'Papel'], Object.entries(C.NPC).map(([k, n]) => ['**' + n.n + '**', ROL[k] || '']))}
 ### 3.3 Orígenes del jugador
 ${T(['Origen', 'Historia', 'Empieza en'], Object.entries(C.ORIG).map(([k, o]) => [o.n, o.d, C.ZONES[o.z].n]))}
-## 4. Historia (${C.STORY.length} misiones en 4 actos + epílogo)
+## 4. Historia (${C.STORY.length} misiones en 5 actos + epílogo)
 ${T(['#', 'Acto', 'Misión', 'Objetivo'], C.STORY.map((s, i) => [i + 1, s.act <= 4 ? ['I', 'II', 'III', 'IV'][s.act - 1] : 'Epílogo', s.t, typeof s.h === 'string' ? s.h : s.h ? Object.values(s.h).join(' / ') : 'Habla con tu mentor']))}
 **Final del Acto III (decisión):** *Compartir* el Brazalete del Origen (título «Corazón de Ánima», todos los rivales se fortalecen) o *Coronarse* (brazalete Origen, título «Nuevo Anfitrión»). El Acto IV cambia sus diálogos según la decisión.
 

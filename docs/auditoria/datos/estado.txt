@@ -1,0 +1,10 @@
+ganancias exit=0 seg=3
+mercado exit=0 seg=6
+roblox exit=0 seg=5
+rbxl exit=0 seg=1
+bot exit=0 seg=470
+bot3d exit=0 seg=143
+ruta exit=0 seg=29
+idiomas exit=0 seg=18
+pantallas exit=0 seg=75
+FIN

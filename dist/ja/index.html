@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/RlNlYgoPfxN/CeIo/5qrb8OQc+QNikuWjhARME1l0U=' 'sha256-OUn6sfO6wuNqAMIeZzUdanRgDpfWkfVhxSFMXiYES2M='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; media-src 'self' data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-vl6I0aPJY5Esn522SHG8vdJNIm/8yRjqOST/0wx+51E=' 'sha256-sC8WgFsh3C0zv1Lo5I2l/8WcpcYLEpHvBLX7rt95BwE='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; media-src 'self' data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#0b0b0f"><meta name="color-scheme" content="dark">
@@ -344,6 +344,10 @@ body[data-marco] .panel,body[data-marco] .dp{border-color:var(--marco);outline:3
 .panel{clip-path:none!important}.panel.vil{border-color:var(--pur)}
 .cband>div{white-space:nowrap}:is(html:lang(ja),html:lang(zh)) .cband>div{font-size:13.5px}
 .card .bad{color:#ff7a70}
+#cedida{position:fixed;inset:0;z-index:99;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(11,11,15,.82)}
+#cedida>div{max-width:430px;background:var(--pap,#f2e8d5);color:#0b0b0f;border:4px solid #0b0b0f;border-radius:14px 6px 16px 8px;box-shadow:7px 7px 0 #e0262f;padding:18px 20px;text-align:center}
+#cedida b{font-family:Titulos,Impact,sans-serif;font-size:26px;line-height:1.05}#cedida p{font-size:16px;margin:10px 0 14px}
+.danada{border:3px solid #0b0b0f;background:#f0b429;color:#0b0b0f;border-radius:10px 4px 12px 6px;padding:9px 12px;margin:4px auto 10px;max-width:460px;font-size:14.5px;line-height:1.3}
 
 /* ---------- pantallas: vertical, horizontal, plegables, tabletas y monitores (se revisa con tools/pantallas.js) ---------- */
 .ov{padding:calc(10px + var(--sat)) calc(10px + var(--sar)) calc(10px + var(--sab)) calc(10px + var(--sal))}
@@ -373,7 +377,7 @@ body[data-marco] .panel,body[data-marco] .dp{border-color:var(--marco);outline:3
 @media(orientation:landscape) and (max-height:480px){
  .htop,.chips{flex-wrap:nowrap}.zbox{flex:0 1 auto;min-width:0;overflow:hidden}.zbox *{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.chips{flex:none}.chip{flex:none;font-size:14px;padding:1px 5px}
  #mini{top:calc(56px + var(--sat))}#bAct{right:calc(184px + var(--sar));bottom:calc(20px + var(--sab));max-width:min(30vw,260px)}
- #coach{top:calc(52px + var(--sat));left:calc(256px + var(--sal));right:calc(118px + var(--sar));width:auto;max-width:440px;margin:0 auto;transform:none;font-size:12.5px;padding:5px 9px 6px}
+ #coach{top:calc(52px + var(--sat));left:calc(256px + var(--sal));right:calc(118px + var(--sar));width:auto;max-width:440px;margin:0 auto;transform:none;font-size:12px;line-height:1.25;padding:4px 9px}
  #toast{top:auto;bottom:calc(84px + var(--sab));width:min(50vw,420px)}#feed{bottom:calc(8px + var(--sab));left:calc(130px + var(--sal));max-width:30vw}
  #tbar{top:auto;bottom:calc(8px + var(--sab));left:50%;transform:translateX(-50%);max-width:calc(100vw - 300px);font-size:15px}.tour #bAct{bottom:calc(58px + var(--sab))}.tour #toast{bottom:calc(108px + var(--sab))}
  #banner{top:40%}#banner .mega{font-size:clamp(34px,7vw,60px)}#quest{max-width:236px}
@@ -432,7 +436,7 @@ body[data-marco] .panel,body[data-marco] .dp{border-color:var(--marco);outline:3
    Lo usan el juego (navegador) y tools/sim.js (Node). Todas las fórmulas viven aquí. */
 (function (root) {
 'use strict';
-var VERSION = '1.2.2';
+var VERSION = '2.0.0';
 var SAVE_KEY = 'bdp.save.v1';
 
 /* ---------- utilidades ---------- */
@@ -553,6 +557,8 @@ var BOTCHAT = {
 };
 var REPLY = ['やあ！', 'うんw', '行こう！！', 'ありがとう :)', 'gg', 'もちろん', 'きみもね 💪', '友達 ✋'];
 
+/* dificultad: [daño que recibes, daño que haces]; la usan el 2D y el 3D */
+var DIFM = [[0.6, 1.25], [1, 1], [1.35, 0.9]];
 /* ---------- nombres de jugadores-bot ---------- */
 var NA = ['Neo', 'Kai', 'Luna', 'Dragon', 'Sofi', 'Mati', 'Zero', 'Nova', 'Pixel', 'Rex', 'Mia', 'Leo', 'Vale', 'Juli', 'Thiago', 'Emi', 'Lucas', 'Sami', 'Ghost', 'Blaze', 'Storm', 'Frost', 'Ninja', 'Crystal', 'Moon', 'Star', 'Turbo', 'Mega', 'Cami', 'Nico', 'Isa', 'Bruno', 'Ari', 'Dani', 'Ozzy', 'キラ', 'Yuki', 'Toto', 'Pau', 'Gabo'];
 var NB = ['', 'Pro', 'YT', '_x', 'XD', 'Gamer', '777', '_RBX', 'Kun', 'Chan', 'Master', '99', 'Crack', 'Real', 'Sama', '2014', '_Oficial', 'Dark', 'Kid', 'Max'];
@@ -561,13 +567,25 @@ function botName(R, used) {
     var a = pick(R, NA), b = pick(R, NB), n = R() < .18 ? 'xX' + a + 'Xx' : a + b + (R() < .35 ? Math.floor(R() * 99) : '');
     if (!used[n]) { used[n] = 1; return n; }
   }
-  var m = 'プレイヤー' + Math.floor(R() * 99999); used[m] = 1; return m;
+  var m = 'ライバル' + Math.floor(R() * 99999); used[m] = 1; return m;
 }
-var BAD = ['puta', 'mierda', 'idiota', 'estupid', 'fuck', 'shit', 'pendej', 'marica', 'culo', 'verga', 'nazi', 'sex', 'caralho', 'porra', 'putain', 'merde', 'хуй', 'пизд', 'бляд', '操你', '傻逼', '死ね'];
+/* BAD: raíces que no salen en nombres normales (se buscan en cualquier parte). BADW: palabras que sí salen dentro de otras
+   (Sexto, Essex, Cálculo, Maricarmen, Vergara): solo cuentan si son la palabra entera, también escrita con espacios o números. */
+var BAD = ['mierda', 'idiota', 'estupid', 'fuck', 'pendej', 'hitler', 'caralho', 'putain', 'nigger', 'faggot', 'хуй', 'пизд', 'бляд', '操你', '傻逼', '死ね'];
+var BADW = ['puta', 'putas', 'puto', 'putos', 'marica', 'maricas', 'maricon', 'culo', 'culos', 'verga', 'vergas', 'nazi', 'nazis', 'sex', 'sexo', 'sexy', 'porra', 'merde', 'shit', 'bitch', 'porn', 'porno'];
+var LEET = { '0': 'o', '1': 'i', '3': 'e', '4': 'a', '5': 's', '7': 't', 'á': 'a', 'à': 'a', 'ä': 'a', 'â': 'a', 'é': 'e', 'è': 'e', 'ë': 'e', 'ê': 'e', 'í': 'i', 'ì': 'i', 'ï': 'i', 'î': 'i', 'ó': 'o', 'ò': 'o', 'ö': 'o', 'ô': 'o', 'ú': 'u', 'ù': 'u', 'ü': 'u', 'û': 'u' };
+function badName(n) {
+  var l = '', c = '', p = '', ant = '', i, k, T = [], solo = n.toLowerCase().split(/[ _-]+/);
+  solo.forEach(function (w) { T.push(w, w.replace(/^[0-9]+|[0-9]+$/g, '')); }); T.push(solo.join(''));
+  function llano(w) { var o = ''; for (var j = 0; j < w.length; j++) o += LEET[w[j]] || w[j]; return o; }
+  l = llano(solo.join('')); for (i = 0; i < l.length; i++) { if (l[i] !== ant) c += l[i]; ant = l[i]; }
+  for (i = 0; i < BAD.length; i++) if (l.indexOf(BAD[i]) >= 0 || c.indexOf(BAD[i]) >= 0) return true;
+  for (k = 0; k < T.length; k++) { p = llano(T[k]); if (BADW.indexOf(p) >= 0) return true; }
+  return false;
+}
 function cleanName(n) {
   n = String(n || '').replace(/[^\p{L}\p{M}\p{N} _-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 14);
-  var l = n.toLowerCase(); for (var i = 0; i < BAD.length; i++) if (l.indexOf(BAD[i]) >= 0) return '';
-  return n;
+  return badName(n) ? '' : n;
 }
 
 /* ---------- historia (3 actos) ---------- */
@@ -576,7 +594,7 @@ var STORY = [
   { id: 'p0', act: 1, t: '目覚め', o: { k: 'talk', who: M }, r: { oro: 20 },
     d: {
       discipulo: [['ren', '遅かったな。だが来た。それだけでも、きみのことが少しわかる。'], ['ren', 'その手首の腕輪は飾りではない。望みにではなく、鍛えたものに応える。'], ['ren', 'サンドバッグを三十回打て。怒りではなく、リズムで。']],
-      mercader: [['tobias', 'やっと来たな！ここでは出身なんて関係ない。大事なのは何を築くかだ。'], ['tobias', 'アニマでは力は魔法だ。うまく使えば、パンにも道具にもゴールドにもなる。'], ['tobias', '経営テーブルで最初のパン屋台を建てよう。小さな商売が大きな夢を育てるんだ。']],
+      mercader: [['tobias', 'やっと来たな！ここでは出身なんて関係ない。大事なのは何を築くかだ。'], ['tobias', 'アニマでは力は魔法だ。だが、腹のふくれない魔法はただの騒音さ。'], ['tobias', '経営テーブルで最初のパン屋台を建てよう。小さな商売が大きな夢を育てるんだ。']],
       superviviente: [['kira', 'しっ。かがんで。裂けた地では、音がエコーを呼ぶ。'], ['kira', '腕輪の光がまだ弱いね。戦えば変わる…生き延びることでも。'], ['kira', 'エコーを三体倒して。倒されたら立ち上がる。ここではそうやって学ぶの。']]
     } },
   { id: 'p1', act: 1, t: '最初の一歩', r: { oro: 40, gemas: 5 },
@@ -586,15 +604,15 @@ var STORY = [
     i: [['nar', 'アニマの道はすべてアゴラ広場で交わる。ポータルを探せ。']],
     d: [['pip', 'やあ！ぼくはピップ、広場の案内人。まあ、公式じゃないけど…何でも知ってるよ。'], ['pip', '強くなる道は三つ。道場は体を鍛え、鍛冶の街は魔法をゴールドに変え、裂けた地では…戦う。'], ['pip', '北には月蝕の闘技場がある。みんなあの大会を夢見てる。ぼくは遠くから見るほうが好きだな。'], ['pip', 'はい、ぼくのお守り。最初の大会では、パワーを25%より多く失わないよ。誰にも言わないでね！']] },
   { id: 'a1', act: 1, t: '三つの道', o: { k: 'power', n: 60 }, r: { oro: 80 }, h: 'パワー60に到達する（見習い）',
-    i: [['pip', '鍛える、戦う、投資する。どの道でもいい。大事なのはあきらめないことだ。']] },
+    i: [['pip', '修行、戦い、投資、どれでも強くなれるよ。ボクは三つともやって、三つとも転んだ。']] },
   { id: 'a2', act: 1, t: '呼吸', o: { k: 'train', st: 'esp', n: 3 }, r: { gemas: 5 }, h: '滝で3回呼吸する（道場）',
-    i: [['ren', '静けさのない力はあふれてしまう。滝へ来て、一緒に呼吸しよう。'], ['ren', '四秒吸って、四秒吐く。ゲームの外でも役に立つぞ。']] },
+    i: [['ren', '静けさのない力はあふれてしまう。滝へ来て、一緒に呼吸しよう。'], ['ren', '四秒吸って、四秒吐く。影ではないものが怖いときにも効く。']] },
   { id: 'a3', act: 1, t: '意味のあるゴールド', o: { k: 'oro', n: 300 }, r: { gemas: 5 }, h: '300ゴールドを稼ぐ',
     i: [['tobias', 'きみの精神が商売の生産を増やす。形のある魔法ってわけさ。300ゴールド稼いでみな。']] },
   { id: 'a4', act: 1, t: '土ぼこりの中のエコー', o: { k: 'kill', n: 10 }, r: { oro: 100, gemas: 5 }, h: '裂けた地で敵を10体倒す',
     i: [['kira', 'エコーは持ち主のいない力の残りかす。十体片づけて、生きて帰ってきて。']] },
   { id: 'a5', act: 1, t: '招待', o: { k: 'talk', who: 'heraldo' }, r: { gemas: 10 }, h: '闘技場へ行き、伝令官と話す',
-    d: [['heraldo', 'ようこそ、月蝕の闘技場へ！'], ['vant', '百人が入り、勝つのは一人。そして誰もが自分の価値を知る。'], ['vant', '負けを恐れるな。失った力は…よい住みかを見つけるだろう。'], ['heraldo', '参加にはパワー120が必要です。それと勇気！']] },
+    d: [['heraldo', 'ようこそ、月蝕の闘技場へ！'], ['vant', '百人が入り、勝つのは一人。そして誰もが自分の価値を知る。'], ['vant', '負けを恐れるな。失った力は…よい住みかを見つけるだろう。'], ['heraldo', '登録にはパワー120が必要です。勇気は測りません。見ればわかりますから。']] },
   { id: 'a6', act: 1, t: '月蝕への準備', o: { k: 'power', n: 120 }, r: { oro: 150 }, h: 'パワー120に到達する' },
   { id: 'a7', act: 1, t: '世界大会', o: { k: 'tourney', r: 100 }, r: { gemas: 15 }, h: '世界大会に出場する（闘技場）',
     i: [['heraldo', '受付開始です。最初の試練は「夜」。影から生き延びてください。']],
@@ -605,7 +623,11 @@ var STORY = [
   { id: 'b2', act: 2, t: '眠らないゴーレム', o: { k: 'kill', type: 'golem', n: 1 }, r: { chispas: 10, gemas: 10 }, h: '黒曜石のゴーレムを倒す（第3環）',
     i: [['kira', 'ダックスの言うとおりなら、奥のゴーレムがその力の残りを守ってる。気をつけて。パワー400がおすすめ。']] },
   { id: 'b3', act: 2, t: 'ひとつのかけら', o: { k: 'talk', who: M }, r: { oro: 500 }, h: 'かけらを師匠に届ける',
-    d: [[M, 'これは起源の腕輪のかけらだ。何百年も前、力をみんなに分け与えた腕輪だよ。'], [M, 'もし誰かがかけらと、大会ごとの百の敗北の力を集めたら…'], [M, '鍛えなさい。残酷になるためではなく、誰もすべてを失わずにすむように。']] },
+    d: {
+      discipulo: [['ren', '起源の腕輪のかけら。私の師匠から聞いた。何百年も前、力をみんなに分けた腕輪だ。'], ['ren', '大会ごとの百の敗北の力でかけらを集めた者は、全員の力を手に入れる。'], ['ren', '落ち着いて鍛えなさい。怖がって打つ者は、二度打って二度とも外す。']],
+      mercader: [['tobias', '明かりで見せてくれ…起源の腕輪のものだ。誰も金を取らなかったころ、力を分けていた腕輪さ。'], ['tobias', '計算してみろ。大会ごとに百の敗北、それが何度も続く。誰かが何年も、自分のものじゃない倉をいっぱいにしてるんだ。'], ['tobias', '力をとっておけ。その勘定はきっちり払ってもらう。そして全員に、自分の分を返すんだ。']],
+      superviviente: [['kira', '声を落として。それは起源の腕輪のもの。力をみんなに分けていた腕輪よ。'], ['kira', '大会のたびに百人が倒れる。落としたものを拾うやつは主催者じゃない。狩人よ。'], ['kira', '強く打って。でも誰かが倒れたら、素通りしないで。']]
+    } },
   { id: 'b4', act: 2, t: '意志を鍛える', o: { k: 'forge', t: 1 }, r: { gemas: 10 }, h: 'シルバー以上の腕輪を手に入れる（鍛冶の街）',
     i: [['tobias', 'シルバーの腕輪はパワーを倍増し、決して失われない。鍛えるにはゴールドと火花がいる。']] },
   { id: 'b5', act: 2, t: '戦士', o: { k: 'power', n: 1500 }, r: { oro: 2000 }, h: 'パワー1.500に到達する（戦士）' },
@@ -613,13 +635,13 @@ var STORY = [
     e: [['vant', '私の影から生き延びたか。どこから来た影か知っているか？きみたちからだ。'], ['nar', '解放：鍛冶の街の影属性。'], ['nar', '第二幕 完']] },
   { id: 'c1', act: 3, t: '神託者', o: { k: 'talk', who: 'nima' }, r: { gemas: 10 }, h: '神託者ニマと話す（広場）',
     i: [['nar', '第三幕 · 起源の腕輪']],
-    d: [['nima', 'ヴァントのことを話しましょう。力がすべての世界に、腕輪なしで生まれたのです。'], ['nima', 'みんなが笑いました。そして誓ったのです。二度と「価値のない者」にはならないと。'], ['nima', 'そうして大会を作りました。今では誰よりも強い…それでも、ずっと空っぽのまま。'], ['nima', '力はあなたの価値を決めません。ヴァントはそれを学べませんでした。あなたは学べますか？']] },
+    d: [['nima', 'ヴァントのことを話しましょう。力がすべての世界に、腕輪なしで生まれたのです。'], ['nima', 'みんなが笑いました。そして誓ったのです。二度と「価値のない者」にはならないと。'], ['nima', 'ヴァントは大会を最初の持ち主から奪い、自分のものにしました。その持ち主の名前を、もう誰も覚えていません。'], ['nima', 'ヴァントには何千人もの力があります。それでもまだ客席を見て、誰が笑っているか気にしています。']] },
   { id: 'c2', act: 3, t: '差しのべる手', o: { k: 'give', who: 'dax', oro: 500 }, r: { gemas: 15 }, h: '500ゴールドでダックスを助ける（裂けた地）',
-    d: [['dax', 'なんで助けるんだ？アニマじゃ誰も助けてくれないのに…'], ['dax', 'ありがとう。工房を建て直すよ。今度は見せびらかすためじゃなく、教えるために。']] },
+    d: [['dax', '500ゴールド。で、見返りは何だ？…いらない？そっちのほうが怖いな。'], ['dax', '工房を建て直すよ。今度は見せびらかすためじゃなく、教えるために。']] },
   { id: 'c3', act: 3, t: 'エリート', o: { k: 'power', n: 8000 }, r: { oro: 20000 }, h: 'パワー8.000に到達する（エリート）' },
   { id: 'c4', act: 3, t: '上位十人', o: { k: 'tourney', r: 10 }, r: { gemas: 25 }, u: 'act3', h: '大会でトップ10に入る',
-    e: [['nar', '解放：鍛冶の街の光属性。'], ['vant', '十位以内。もう少しだ。優勝したら、私の貴賓席へ来い。一人で。']] },
-  { id: 'c5', act: 3, t: '月蝕のチャンピオン', o: { k: 'boss', who: 'vant' }, r: { gemas: 50 }, h: '大会で優勝し、ヴァントを倒す',
+    e: [['nar', '解放：鍛冶の街の光属性。'], ['vant', '十人。次にここまで来たら、私の貴賓席へ上がれ。上にはもう誰も入る場所がない。']] },
+  { id: 'c5', act: 3, t: '月蝕のチャンピオン', o: { k: 'boss', who: 'vant' }, r: { gemas: 50 }, h: '大会でトップ10に入り、ヴァントとの決闘に勝つ',
     e: [['vant', 'なぜだ…？何千人もの力があったのに…'], ['vant', '持っていけ。起源の腕輪を。これからは、誰に価値があるかはきみが決めるのだ。']] },
   { id: 'c6', act: 3, t: '決断', o: { k: 'choice' }, r: { gemas: 30 }, h: '起源の腕輪をどうするか決める' },
   { id: 'd1', act: 4, t: '持ち主のない光', o: { k: 'talk', who: 'nima' }, r: { gemas: 10 }, h: '神託者ニマと話す（広場）',
@@ -627,18 +649,25 @@ var STORY = [
     d: { compartir: [['nima', '腕輪は砕け、力はみんなのもとへ戻りました…でも、すべてが道を見つけたわけではありません。'], ['nima', '貴賓席の小瓶には、もうアニマにいない人たちの光が入っていました。その光には帰る場所がないのです。']],
       corona: [['nima', 'あなたは起源の腕輪をつけています。重さを感じますか？それは何千もの、誰かの光です。'], ['nima', '帰る相手がもういない光もあります。さまよい、誰も世話をしなければエコーになってしまいます。']] } },
   { id: 'd2', act: 4, t: '空っぽの貴賓席', o: { k: 'talk', who: 'vant' }, r: { gemas: 10 }, h: '闘技場でヴァントを探す',
-    d: [['vant', '来てくれたのか。もう誰も話しかけてくれないと思っていた。'], ['vant', 'あの小瓶の光には、どれも名前があった。全部覚えている。夜になると繰り返すんだ。'], ['vant', '許してくれとは言わない。一度だけ、正しいことをするのを手伝ってほしい。']] },
+    d: { compartir: [['vant', '来てくれたのか。もう誰も話しかけてくれないと思っていた。'], ['vant', 'あの小瓶の光には、どれも名前があった。全部覚えている。夜になると繰り返すんだ。'], ['vant', '許さなくていい。この小瓶を持ってくれ。手が震えるんだ。']],
+      corona: [['vant', '主催者。ほかの誰かをそう呼ぶのは、変な感じだ。'], ['vant', '今はきみのものになった貴賓席に、光の入った小瓶を残してきた。どの光にも名前がある。全部覚えている。'], ['vant', 'きみには鍵が、私には名簿がある。一晩だけ扉を開けてくれ。一晩だけでいい。']] } },
   { id: 'd3', act: 4, t: '失われたものたちの王', o: { k: 'kill', type: 'reyeco', n: 2 }, r: { chispas: 15 }, h: 'エコー王を2体解き放つ（裂けた地、第1環）',
     i: [['kira', 'エコー王は、探し疲れた光。解き放つのは壊すことじゃない。休ませてあげることなの。']] },
   { id: 'd4', act: 4, t: '水の中の光', o: { k: 'fish', n: 5 }, r: { oro: 3000, gemas: 10 }, h: '広場の泉で魚を5匹釣る',
     i: [['nima', 'いちばん恥ずかしがりな光は水の中に隠れてる。じっくり釣ってあげると落ち着くんだ。'], ['pip', '釣りを教えるよ！投げて、当たりを待って、強く引きすぎないこと。']] },
   { id: 'd5', act: 4, t: '忘れられないこと', o: { k: 'talk', who: M }, r: { gemas: 10 }, h: '許しについて師匠と話す',
-    d: [[M, 'ヴァントを許す？許すことは、したことを忘れることではない。'], [M, '傷に、自分が誰かを決めさせないと決めることだ。'], [M, 'そして時には、壊したものを直す機会を誰かに与えることでもある。']] },
+    d: {
+      discipulo: [['ren', 'ヴァント？忘れてはいない。でも今日は、あの人の皿を取っておいた。'], ['ren', '一撃は二度受け止めるもの。腕で、それから心で。二度目のほうが難しい。'], ['ren', '好きになれとは言わない。ただ、自分を傷つけたものに似てはいけない。']],
+      mercader: [['tobias', '取り立てない借りもある。返すものがもう何もない相手ならな。'], ['tobias', 'ヴァントの分は帳面につけた。横に「働いて払う」と書いた。昨日から始めたよ。掃き掃除だ。'], ['tobias', '許すってのは、勘定書を破ることじゃない。払わせてやることだ。']],
+      superviviente: [['kira', 'あの大会は、私の友達を三人奪った。笑えなんて言わないで。'], ['kira', 'でも昨日の夜、裂けた地でヴァントを見た。光をひとつずつ放してた。ひとりで。怖がりながら。'], ['kira', '許してはいない。ランタンを貸しただけ。たぶん、そこから始まるのよ。']]
+    } },
   { id: 'd6', act: 4, t: '熟達', o: { k: 'power', n: 40000 }, r: { oro: 50000 }, h: 'パワー40.000に到達する（達人）' },
-  { id: 'd7', act: 4, t: '起源祭', o: { k: 'tourney', r: 3 }, r: { gemas: 40 }, h: '大会でトップ3に入る（起源祭）',
-    i: [['heraldo', '今年の大会はみんなで開く。名前は起源祭。そして貴賓席は…誰にでも開かれている。']] },
+  { id: 'd7', act: 4, t: '起源祭', o: { k: 'tourney', r: 16 }, r: { gemas: 40 }, h: '大会で上位16人に入る（起源祭）',
+    i: { compartir: [['heraldo', '今年の大会はみんなで開く。名前は起源祭。そして貴賓席は…誰にでも開かれている。']],
+      corona: [['heraldo', 'みんなが貴賓席のない大会を望みました。名前は起源祭です。新しい主催者が禁じるかどうか、見守っています。'], ['pip', '禁止しないよね…？もう飾りをつけちゃったんだ。']] } },
   { id: 'd8', act: 4, t: '新しい名前', o: { k: 'talk', who: 'vant' }, r: { gemas: 50 }, h: '起源祭のあとでヴァントと話す',
-    d: [['vant', '戦いを見ていたよ。誰かから奪うためじゃない。自分に何かを示すためだった。'], ['vant', '今朝、最後の光を返した。誰も笑ってくれなかった頃、一度だけ笑いかけてくれた女の子の光だった。'], ['vant', 'もう主催者とは呼ばれたくない。ヴァントと呼んでくれ。ただのヴァントと。'], ['nar', '第四幕 完 · その夜、コデックスの文字がひとつ、消えはじめた。']] },
+    d: { compartir: [['vant', 'きみの戦いを見た。誰からも何も奪わなかった。そんなことができるとは知らなかった。'], ['vant', '今朝、最後の光を返した。誰も笑ってくれなかった頃、一度だけ笑いかけてくれた女の子の光だった。'], ['vant', 'もう主催者とは呼ばれたくない。ヴァントと呼んでくれ。ただのヴァントと。'], ['nar', '第四幕 完 · その夜、コデックスの文字がひとつ、消えはじめた。']],
+      corona: [['vant', '闘技場で、みんなの中にいるきみを見た。主催者の椅子は一日じゅう空いていた。'], ['vant', 'きみの鍵で、今朝、最後の光を返した。誰も笑いかけてくれなかったころ、一度だけ笑ってくれた女の子のものだった。'], ['vant', '腕輪は重いだろう？手放したくなったら、運ぶのを手伝う。ヴァントと呼んでくれ。ただのヴァントだ。'], ['nar', '第四幕 完 · その夜、コデックスの文字がひとつ、消えはじめた。']] } },
   { id: 'e1', act: 5, t: '欠けたページ', o: { k: 'talk', who: 'nima' }, r: { gemas: 10 }, h: '神託者ニマと話す（広場）',
     i: [['nar', '第五幕 · 百ページ目'], ['pip', 'ねえ…小さいころ、ぼくは何て呼ばれてたっけ？ここまで出かかってたのに。もう消えちゃった。']],
     d: [['nima', 'コデックスのページが一枚足りない。破られたんじゃない。ひとりでに消えていったんだ。'], ['nima', 'そこに書かれていたことを、みんなが忘れていく。今日はあだ名。明日は名前かもしれない。'], ['nima', '力なら返せる。でも、誰も覚えていない物語は返せない。もう一度、語らなければ。']] },
@@ -650,14 +679,14 @@ var STORY = [
     e: [['nadie', '…きみは…まだ…覚えて…いるの…ぼくを…'], ['nar', 'エコーは紙になってほどけた。手の中に空っぽのページが残る。まだ温かい。']] },
   { id: 'e4', act: 5, t: 'にぎやかな工房', o: { k: 'talk', who: 'dax' }, r: { oro: 80000 }, h: '裂けた地のダックスを訪ねる',
     d: [['dax', '見てくれよ、見習いが十二人だ。誰も来ないと思ってたのに。'], ['dax', '昨日、ひとりが自分のばあちゃんの名前を忘れた。なぜかもわからず泣いてたよ。'], ['dax', '何かが物語を食べてる。ヴァントはその正体を知ってる。顔に書いてあるんだ。']] },
-  { id: 'e5', act: 5, t: '物語の重み', o: { k: 'nivel', n: 80 }, r: { gemas: 30 }, h: '旅路のレベル80に到達する',
+  { id: 'e5', act: 5, t: '物語の重み', o: { k: 'nivel', n: 40 }, r: { gemas: 30 }, h: 'きみの道でレベル40に到達する',
     i: [[M, '忘却に立ち向かうには、忘れがたい人生がいる。きみの物語を書き続けなさい。']] },
   { id: 'e6', act: 5, t: '最初の主催者', o: { k: 'talk', who: 'vant' }, r: { gemas: 20 }, h: 'ヴァントに、自分の前に誰がいたのか聞く（闘技場）',
     d: [['vant', '私の前にも主催者がいた。最初の主催者だ。失うのが怖すぎて、自分の名前を消してしまった。'], ['vant', 'こう考えたんだ。「誰も私を知らなければ、誰も私から奪えない」。うまくいった。そして、ひとりですべてを失った。'], ['vant', '私は見てほしくて力を盗んだ。彼は、自分以外の誰も存在しないように物語を盗む。「名もなき者」と呼ばれている。'], ['vant', '大会の決勝に来るだろう。いつも来ている。あとで誰も覚えていないだけだ。']] },
-  { id: 'e7', act: 5, t: '名もなき者', o: { k: 'boss', who: 'nadie' }, r: { gemas: 60, chispas: 40 }, h: '大会で優勝し、名もなき者に立ち向かう',
+  { id: 'e7', act: 5, t: '名もなき者', o: { k: 'boss', who: 'nadie' }, r: { gemas: 60, chispas: 40 }, h: '大会でトップ10に入り、名もなき者に挑む',
     e: [['nadie', 'いや…私には勝てない。誰も、誰にも勝てはしない。'], ['nar', '空っぽのページを差し出す。彼は長いこと見つめている。手が震えている。'], ['nadie', 'もし、自分の名前を思い出せなかったら？'], ['nar', 'それなら、今日したことから始めよう。名前はあとからついてくる。']] },
-  { id: 'e8', act: 5, t: '百ページ目', o: { k: 'nivel', n: 100 }, r: { gemas: 100 }, h: '旅路のレベル100に到達する',
-    i: [['nima', 'ページはコデックスに戻ったけれど、まだ白紙のまま。百ページを生きた人の番です。']],
+  { id: 'e8', act: 5, t: '百ページ目', o: { k: 'cron', n: 1 }, r: { gemas: 100 }, h: 'クロニクルをあと1つ終える：それが百ページ目になる',
+    i: [['nima', 'ページはコデックスに戻りました。でもまだ白紙です。書くのは一番強い人ではありません。もうひとつ何かを生きて、語りに戻ってきた人です。']],
     e: [['nima', '書き記された。ほら…聞こえる？広場でみんながきみの物語を話してる。'], ['nadie', '今日、子どもが水を運ぶのを手伝った。たぶん…私の名前は、アウレル。'], ['nar', '第五幕 完 · コデックスに終わりはない。次の人へ貸すだけだ。']] },
   { id: 'ep', act: 6, t: 'エピローグ：自由なアニマ', o: { k: 'none' }, r: {}, h: '自由プレイ：強くなり続けよう。大会はまだ続く' }
 ];
@@ -966,6 +995,10 @@ function tourneySim(s, R, sk, lg) {
   return 1;
 }
 function setPend(s, rk) { s.pend = { r: clamp(Math.round(rk), 1, 100), t: Date.now() }; }
+/* cerrar el juego, quedarse sin batería o sin internet en pleno torneo: se anula, sin castigo ni premio */
+function annulTour(s) { var h = !!s.pend; s.pend = null; return h; }
+/* con la misión de Vant o del Sin Nombre activa, basta llegar al Top 10 para subir al palco */
+function palco(s, rk) { var o = stepObj(s); return o && o.k === 'boss' && rk <= 10 ? o.who : ''; }
 function applyTour(s, rk, lg) {
   var L = league(lg);
   rk = clamp(Math.round(rk), 1, 100);
@@ -1104,7 +1137,7 @@ var FRAG = [
   { id: 'f3', z: 'forja', x: 31, y: 24, t: 'ゴールドと魔法', p: ['ある日、魔法がパンや道具やゴールドになると誰かが気づいた。', 'すばらしい発明だった。みんなに食べ物が行き渡った。', 'だが、必要以上にため込む者も現れた。'] },
   { id: 'f4', z: 'tierras', x: 9, y: 33, t: 'エコー', p: ['恐れや悲しみで誰かが自分の力を手放すと、エコーが残る。', 'エコーは悪者ではない。迷っているのだ。かつての自分を探している。', '倒すことは解き放つこと。だから消えるときに光る。'] },
   { id: 'f5', z: 'tierras', x: 24, y: 3, t: '光のない子', p: ['ある夜、腕輪のない赤ん坊が生まれた。名はヴァント。', 'ほかの家族は、まるでうつるかのように子どもを遠ざけた。', 'ヴァントは笑うことを覚えた。だが、その笑みが目に届くことはなかった。'] },
-  { id: 'f6', z: 'tierras', x: 42, y: 32, t: '百の掟', p: ['大人になったヴァントは、評議会に壮大な大会を提案した。百人が入り、勝つのは一人。', 'みんなが拍手した。小さな文字は誰も読まなかった。', '「失われた力は主催者が預かるものとする」'] },
+  { id: 'f6', z: 'tierras', x: 42, y: 32, t: '百の掟', p: ['大人になったヴァントは、別の男の大会を自分のものにし、新しい規則を定めた。百人が入り、勝つのは一人。', '評議会は拍手した。小さな文字は誰も読まなかった：', '「失われた力は主催者が預かるものとする」'] },
   { id: 'f7', z: 'coliseo', x: 27, y: 21, t: '語られないこと', p: ['貴賓席には、手書きの名前がついた光の小瓶が並んでいる。', 'どの小瓶も、ヴァントを信じた誰かのひとかけらだ。', '夜になると、ときどき話しかける。許しを請う。そしてまた、始めてしまう。'] }
 ];
 var FRAGI = {}; FRAG.forEach(function (f) { FRAGI[f.id] = f; });
@@ -1740,12 +1773,12 @@ var API = {
   BLD: BLD, BLDI: BLDI, ACT: ACT, GEAR: GEAR, SHOP: SHOP, TOUR: TOUR, tourneySim: tourneySim, LOOK: LOOK, CHAT: CHAT, BOTCHAT: BOTCHAT, REPLY: REPLY, STORY: STORY, STI: STI, FORGE: FORGE, NEWB: NEWB,
   mulberry: mulberry, gauss: gauss, clamp: clamp, pick: pick, fmt: fmt, today: today, botName: botName, cleanName: cleanName,
   newState: newState, migrate: migrate, validate: validate, serialize: serialize, deserialize: deserialize,
-  base: base, eqB: eqB, mBr: mBr, mLeg: mLeg, poder: poder, rankOf: rankOf, enMax: enMax, fighter: fighter, combat: combat, statsOfPower: statsOfPower, foeStats: foeStats, ringPower: ringPower, killReward: killReward,
+  DIFM: DIFM, base: base, eqB: eqB, mBr: mBr, mLeg: mLeg, poder: poder, rankOf: rankOf, enMax: enMax, fighter: fighter, combat: combat, statsOfPower: statsOfPower, foeStats: foeStats, ringPower: ringPower, killReward: killReward,
   addOro: addOro, gearMul: gearMul, gearCost: gearCost, trainGain: trainGain, train: train, buyGear: buyGear, elixCost: elixCost, elixGain: elixGain, buyElix: buyElix, foodCost: foodCost, eat: eat,
   bCost: bCost, bMile: bMile, magia: magia, bProd: bProd, prod: prod, bUnlocked: bUnlocked, buyB: buyB, tapOro: tapOro, cajaH: cajaH, cajaCost: cajaCost, buyCaja: buyCaja,
   elLocked: elLocked, brzOf: brzOf, forgeNew: forgeNew, forgeUp: forgeUp, equip: equip, shopBuy: shopBuy,
   botsTick: botsTick, board: board,
-  lossPct: lossPct, makeField: makeField, nightOrder: nightOrder, aliveAt: aliveAt, duelP: duelP, rankLoss: rankLoss, setPend: setPend, applyTour: applyTour,
+  lossPct: lossPct, makeField: makeField, nightOrder: nightOrder, aliveAt: aliveAt, duelP: duelP, rankLoss: rankLoss, setPend: setPend, annulTour: annulTour, palco: palco, applyTour: applyTour,
   mentor: mentor, stepObj: stepObj, stepHint: stepHint, stepDialog: stepDialog, ev: ev, stepProg: stepProg, stepDone: stepDone, advance: advance, choose: choose, who: who,
   dailyCheck: dailyCheck, dailyClaim: dailyClaim, tick: tick, offline: offline,
   TEMPS: TEMPS, TEMPI: TEMPI, TEMPSEL: TEMPSEL, tempOf: tempOf, tempSync: tempSync, ZOBJ: ZOBJ, COSAS: COSAS, FALL: FALL, HILOS: HILOS, HILOI: HILOI, CRONLV: CRONLV, COSM: COSM, COSMI: COSMI, VISK: VISK, KPL: KPL,
@@ -1753,7 +1786,7 @@ var API = {
   cronText: cronText, cronOpts: cronOpts, cronAnal: cronAnal, cronStep: cronStep, cronFinish: cronFinish, cleanCron: cleanCron,
   SIDE: SIDE, SIDEI: SIDEI, sideFor: sideFor, sideAccept: sideAccept, sideReady: sideReady, sideFinish: sideFinish, giveChispas: giveChispas,
   addFriend: addFriend, friendXP: friendXP, setParty: setParty,
-  NA: NA, NB: NB, BAD: BAD, DQ: DQ, M: M, SHOPL: SHOP,
+  NA: NA, NB: NB, BAD: BAD, BADW: BADW, LEET: LEET, DQ: DQ, M: M, SHOPL: SHOP,
   CYCLE: CYCLE, FOE_EL: FOE_EL, afin: afin, strongVs: strongVs, weakVs: weakVs, FRAG: FRAG, FRAGI: FRAGI, fragCount: fragCount, fragTake: fragTake,
   CLANS: CLANS, CLANI: CLANI, CLANPTS: CLANPTS, weekKey: weekKey, clanMul: clanMul, clanBase: clanBase, clanStand: clanStand, clanJoin: clanJoin, clanWeek: clanWeek,
   EVENTS: EVENTS, EVENTI: EVENTI, eventOf: eventOf, eventSync: eventSync, evMul: evMul, ACH: ACH, ACHI: ACHI, achVal: achVal, achCheck: achCheck,
@@ -1772,7 +1805,41 @@ if (typeof module !== 'undefined' && module.exports) module.exports = API;
 </script>
 <script>
 (function(){'use strict';
-var ED = {"id":"original","ver":"1.2.2","core":"1.2.2","name":"Brazaletes del Poder","short":"Brazaletes","site":"https://juanfeliperico369-stack.github.io/RobloxPower/ja/","lang":"ja","langs":{"es":"../","en":"../en/","pt":"../pt/","fr":"../fr/","ru":"../ru/","ja":"./","zh":"../zh/"},"langN":{"es":"Español","en":"English","pt":"Português","fr":"Français","ru":"Русский","ja":"日本語","zh":"简体中文"},"canal":"web","neg":{"precio":"2,99 USD","propina":"0,99 USD","precios":{"rastro":"0,49 USD","golpe":"0,49 USD","marco":"0,49 USD","aura":"0,99 USD","gorro":"0,99 USD","mascara":"0,99 USD","tinta":"0,99 USD","capa":"1,49 USD"},"espera":45,"donar":"","adsense":""}};
+var ED = {"id":"original","ver":"2.0.0","core":"2.0.0","name":"Brazaletes del Poder","short":"Brazaletes","site":"https://juanfeliperico369-stack.github.io/RobloxPower/ja/","lang":"ja","langs":{"es":"../","en":"../en/","pt":"../pt/","fr":"../fr/","ru":"../ru/","ja":"./","zh":"../zh/"},"langN":{"es":"Español","en":"English","pt":"Português","fr":"Français","ru":"Русский","ja":"日本語","zh":"简体中文"},"canal":"web","neg":{"precio":"2,99 USD","propina":"0,99 USD","precios":{"rastro":"0,49 USD","golpe":"0,49 USD","marco":"0,49 USD","aura":"0,99 USD","gorro":"0,99 USD","mascara":"0,99 USD","tinta":"0,99 USD","capa":"1,49 USD"},"espera":45,"donar":"","adsense":""}};
+/* BRAZALETES DEL PODER · guardia.js — cuida la partida (2D y 3D):
+   una partida que no se puede leer nunca se pisa (se aparta una copia), si el dispositivo no deja guardar se avisa,
+   y si el juego se abre en otra pestaña manda la última: la anterior deja de escribir. */
+var GUA = (function () {
+  var C = window.BDP, K = C.SAVE_KEY, KD = 'bdp.danada', A = { cedida: 0, ult: 0, avisa: null, cede: null };
+  function copia() { try { return localStorage.getItem(KD) || A.mala || ''; } catch (e) { return A.mala || ''; } }
+  function lee() {
+    var raw = null, st = null; try { raw = localStorage.getItem(K); } catch (e) { } if (raw) st = C.deserialize(raw);
+    A.mala = raw && !st ? raw : ''; if (A.mala) try { localStorage.setItem(KD, raw); } catch (e2) { }
+    return st;
+  }
+  function escribe(s) {
+    if (A.cedida) return false;
+    try { localStorage.setItem(K, C.serialize(s)); A.ult = 0; return true; }
+    catch (e) { if (A.avisa && Date.now() - A.ult > 120000) { A.ult = Date.now(); A.avisa('保存できませんでした。容量がないか、許可されていません。設定からデータを書き出してください。'); } return false; }
+  }
+  /* un archivo no trae compras: lo comprado vuelve con la cuenta de la tienda, no con la partida de otra persona */
+  function importa(txt) {
+    var st = C.deserialize(txt), yo = lee(), can = ED.canal; if (!st) return null;
+    Object.keys(st.compras).forEach(function (k) { if (k.indexOf('cos_') === 0) { delete st.cos[k.slice(4)]; C.VISK.forEach(function (v) { if (st.vis[v] === k.slice(4)) st.vis[v] = ''; }); } });
+    if (can === 'android' || can === 'ios') st.tod = 0;
+    st.compras = yo ? yo.compras : {}; if (st.compras.completo) C.unlockAll(st);
+    Object.keys(st.compras).forEach(function (k) { if (k.indexOf('cos_') === 0) st.cos[k.slice(4)] = 1; });
+    return st;
+  }
+  function tapa() { /* aviso a pantalla completa en la pestaña que cede */
+    A.cedida = 1; if (document.getElementById('cedida')) return; var d = document.createElement('div'); d.id = 'cedida'; d.setAttribute('role', 'alertdialog');
+    d.innerHTML = '<div><b>別のタブでゲームが開かれています</b><p>何も失わないように、こちらは停止中です。保存するのはもう一方のタブです。</p><button class="btn red">ここで続ける</button></div>';
+    d.querySelector('button').onclick = function () { location.reload(); }; document.body.appendChild(d);
+  }
+  window.addEventListener('storage', function (e) { if (e.key === K && A.cede) A.cede(); });
+  return { lee: lee, escribe: escribe, importa: importa, copia: copia, tapa: tapa, get cedida() { return A.cedida; }, get mala() { return !!A.mala; }, usar: function (avisa, cede) { A.avisa = avisa; A.cede = cede; } };
+})();
+
 /* BRAZALETES DEL PODER · ruta.js — lo que comparten el juego 2D y la vista 3D:
    la Ruta de 100 niveles, tienda, «todo desbloqueado», anuncios por nivel, decisiones, tu novela y la partida en compañía.
    Se pega dentro del cierre de cada vista. La vista entrega un adaptador con RU.usar({...}); aquí no se dibuja el mundo. */
@@ -1857,7 +1924,7 @@ var RU = (function () {
   var PR = {}; /* precios reales de la tienda, si responde */
   function precio(id, d) { return PR[id] || d || ''; }
   function tienda() {
-    st(); var h = '<div class="ru">' + cinta('#e0262f', 'アニマのショップ', S.tod ? 'すべてきみのもの' : 'すべて勝ち取れる', 'ここにあるものは、きみを強くしない。');
+    st(); var h = '<div class="ru">' + cinta('#e0262f', 'アニマのショップ', S.tod ? 'すべてきみのもの' : 'すべて勝ち取れる', 'お金で買うもので強くなることはありません。');
     if (S.tod) h += '<div class="ruV"><b>✔ すべて解放済み</b>見た目、属性、リーグ、エリア、ペット、家具。パワーとレベルは自分のまま。任務では、いつでも物語をスキップできるし、一歩ずつ体験してもいい。</div>';
     else if (CANAL === 'web' || CANAL === 'pc') h += '<div class="ruV"><b>すべて解放 · ここでは無料</b>公式ページではすべて込み：100レベル分のごほうび、5つのシーズン、全エリア、物語のスキップ。今開くか、自分で勝ち取るかはきみ次第。<div class="ruR">' + b('ruTodo', '', 'すべて解放', 'red') + '</div></div>';
     else h += '<div class="ruV"><b>完全版 · ' + precio('completo', N.precio) + '</b>一度の支払いでずっと：広告なし、100レベル分のごほうび、5つのシーズン、全エリア、いつでも物語をスキップ。これからのシーズンも含む。<div class="ruR">' + b('ruComprar', 'completo', '完全版を買う', 'red') + '</div><span class="ruf">未成年の人は、保護者の許可をもらってね。</span></div>';
@@ -1923,7 +1990,7 @@ var RU = (function () {
     ['💛', 'たった一人で作ったゲーム', '四つの人工知能の助けと、たくさんの長い夜とともに。', 'ruDonar', '応援する']
   ];
   function casa(a) {
-    var L = CASA.filter(function (x) { return x[3] !== 'ruDonar' || N.donar; }), x = L[a.n % L.length], q = Math.ceil((a.t - Date.now()) / 1000), v = x[3].split(':');
+    var L = CASA.filter(function (x) { return x[3] !== 'ruDonar' || N.donar; }), x = L[(a.n + 1) % L.length], /* primero lo que hay en el juego; invitar viene después */ q = Math.ceil((a.t - Date.now()) / 1000), v = x[3].split(':');
     if (q > 0) setTimeout(function () { H.re('ruAd'); }, 1000);
     return '<div class="ru ruAd"><small>裏表紙 · 編集部からのお知らせ</small><div style="font-size:84px;line-height:1">' + x[0] + '</div>' + cinta('#a42cff', '力の腕輪', x[1], '') + '<div class="ruV">' + x[2] + '</div>' + (q > 0 ? '<span class="tag">再開まで ' + q + '…</span>' : '<div class="ruR">' + b('ruAdOk', '', '遊び続ける', 'red') + b(v[0] === 'ruVer' ? 'ruAdVer' : v[0], v[1] || '', x[4], 'pap') + '</div>') + '</div>';
   }
@@ -1959,8 +2026,15 @@ var RU = (function () {
 
   /* se llama cada medio segundo en un momento tranquilo; true = abrió algo */
   var act0 = 0, sk = 0;
+  /* el menú crece con la historia: al empezar solo está lo que ya puedes usar */
+  var ABRE = { ruta: '旅路', armario: 'クローゼット', shop: 'ショップ', coop: '仲間と', amigos: '友達', novela: '小説', logros: '実績', codice: 'コデックス', rank: 'ランキング', clan: '一族', cron: 'クロニクル' };
+  function abre(id) {
+    if (id === 'tienda') id = 'shop'; if (!st() || !ABRE[id] || H.visita() || S.tod || !S.cfg.guia) return true; var i = S.story.i;
+    return id === 'ruta' ? S.niv.l > 1 : id === 'armario' || id === 'shop' ? i > 1 : id === 'coop' || id === 'amigos' ? i > 2 || S.friends.length > 0 : id === 'novela' ? i > 3 || Object.keys(S.dec).length > 0 : id === 'logros' ? i > 3 : id === 'codice' ? i > 5 || C.fragCount(S) > 0 : id === 'rank' ? i > 4 : id === 'clan' ? i > 5 || !!S.clan.id : C.cronOpen(S);
+  }
+  function nuevas() { var n = []; Object.keys(ABRE).forEach(function (k) { if (!S.tips['m_' + k] && abre(k)) { S.tips['m_' + k] = 1; n.push(ABRE[k]); } }); if (n.length && n.length < 4) H.toast('メニューに追加： ' + n.join(' · ')); }
   function tic() {
-    if (!st() || H.visita()) return false; if (C.STORY[S.story.i].act !== act0) { act0 = C.STORY[S.story.i].act; aplicar(); }
+    if (!st() || H.visita()) return false; nuevas(); if (C.STORY[S.story.i].act !== act0) { act0 = C.STORY[S.story.i].act; aplicar(); }
     if (S.niv.v < S.niv.l) { var d = S.niv.v; H.sfx('win'); H.open('ruNiv', { d: d, l: S.niv.l }); return true; }
     return false;
   }
@@ -1988,7 +2062,7 @@ var RU = (function () {
   }
   function empezar() { if (!st()) return; if (PAGO && !S.tod) { S.compras.completo = 1; C.unlockAll(S); H.save(); } act0 = 0; aplicar(); iniciarTienda(); web(); }
   function salta() { st(); if (!S.tod) return ''; var id = C.STORY[S.story.i].id; return id === 'ep' || id === 'c6' ? '' : '<div class="ruR">' + b('ruSalta', '', '⏭ この任務をスキップ', 'pap') + '</div>'; }
-  return { bajar: bajar, usar: usar, empezar: empezar, tic: tic, hud: hud, aplicar: aplicar, golpe: golpe, salta: salta, canal: CANAL, abierto: sinAnuncios, entregar: entregar, ad: AD, panel: { ruta: 'ruta', novela: 'novela', armario: 'armario', tiendaR: 'tiendaR', coop: 'coop' } };
+  return { bajar: bajar, usar: usar, empezar: empezar, tic: tic, hud: hud, aplicar: aplicar, golpe: golpe, salta: salta, abre: abre, canal: CANAL, abierto: sinAnuncios, entregar: entregar, ad: AD, panel: { ruta: 'ruta', novela: 'novela', armario: 'armario', tiendaR: 'tiendaR', coop: 'coop' } };
 })();
 
 /* BRAZALETES DEL PODER · coop.js — tu partida en compañía (hasta 4 personas), sin servidores del juego:
@@ -2076,7 +2150,8 @@ var COOP = (function () {
     if (m.k === 'pos' && gg) { if (typeof m.z !== 'string' || m.z.length > 16) return; var P = { z: m.z, w: m.w === 3 ? 3 : 2, x: num(m.x, 1e5), y: num(m.y, 1e5), d: num(m.d, 10), a: m.a ? 1 : 0, t: Date.now() }; gg.pos = P; if (!gg.dib || gg.dib.z !== P.z || gg.dib.w !== P.w || Math.hypot(gg.dib.x - P.x, gg.dib.y - P.y) > (P.w === 3 ? 12 : 400)) gg.dib = { z: P.z, w: P.w, x: P.x, y: P.y, d: P.d, walk: 0, mv: 0, atk: 0 }; if (host) todos({ k: 'pos', i: id, z: P.z, w: P.w, x: P.x, y: P.y, d: P.d, a: P.a }, de); return; }
     if (m.k === 'di' && gg) { if (!ent(m.c, 0, C.CHAT.length - 1)) return; gg.bub = { t: C.CHAT[m.c], life: 4 }; H.toast(gg.n + ': ' + C.CHAT[m.c]); if (host) todos({ k: 'di', i: id, c: m.c }, de); return; }
     if (m.k === 'fuera' && !host) { quita(id); H.re(); return; }
-    if (m.k === 'ap' && host && gg && Array.isArray(m.e)) { m.e.slice(0, 12).forEach(function (x) { if (!x || !OKEV[x.t] || !ent(x.n, 1, 60)) return; aporta(x.t, { st: typeof x.s === 'string' ? x.s : undefined, type: typeof x.y === 'string' ? x.y : undefined }, x.n, 1); }); return; }
+    if (m.k === 'ap' && host && gg && Array.isArray(m.e)) { var ah = Date.now(), cupo = Math.min(80, (q.cu === undefined ? 80 : q.cu) + (ah - (q.ap || ah)) * 0.04); q.ap = ah; /* con tope por segundo: nadie termina la misión de otro de golpe, y una entrega que llega tarde no se pierde */
+      m.e.slice(0, 12).forEach(function (x) { if (!x || !OKEV[x.t] || !ent(x.n, 1, 60) || cupo < x.n) return; cupo -= x.n; aporta(x.t, { st: typeof x.s === 'string' ? x.s : undefined, type: typeof x.y === 'string' ? x.y : undefined }, x.n, 1); }); q.cu = cupo; return; }
     if (m.k === 'est' && !host) {
       var r = m.r && ent(m.r.i, 0, C.RETOS.length - 1) ? m.r : null; X.reto = r ? { i: r.i, n: Math.max(0, num(r.n, 1e6)), f: Date.now() + Math.max(0, num(r.t, 3600)) * 1000 } : null;
       X.mis = m.m && ent(m.m.i, 0, C.STORY.length - 1) ? { t: C.STORY[m.m.i].t, a: num(m.m.a, 1e12), b: num(m.m.b, 1e12) } : null; H.re('coop'); return;
@@ -2114,13 +2189,13 @@ var COOP = (function () {
     if (X.rol === 'guest' && X.mis) h += '<div class="ruV"><b>部屋の任務： ' + X.mis.t + '</b>きみの行動もこの任務の助けになる。' + (X.mis.b > 1 ? ' ' + C.fmt(X.mis.a) + ' / ' + C.fmt(X.mis.b) : '') + '</div>';
     if (X.paso === 'espera') h += '<div class="ruV">コードを準備中…</div>';
     if (X.paso === 'uniendo') h += '<div class="ruV">接続中…数秒かかることがある。</div>';
-    if (X.paso === 'invita') h += '<div class="ruV"><b>1 · この招待を送る</b><textarea class="ruTa" readonly>' + X.codigo + '</textarea><div class="ruR">' + U.b('coCopia', '', 'コピー', 'tea') + U.b('coEnvia', '', '送る', 'pap') + '</div><b>2 · 友達の返信を貼り付ける</b><textarea class="ruTa" id="coIn" placeholder="Código de respuesta"></textarea>' + U.b('coAcepta', '', '接続', 'red') + '</div>';
+    if (X.paso === 'invita') h += '<div class="ruV"><b>1 · この招待を送る</b><textarea class="ruTa" readonly>' + X.codigo + '</textarea><span class="ruf">コードには端末のネットワークアドレスが含まれます。知っている人にだけ送ってください。</span><div class="ruR">' + U.b('coCopia', '', 'コピー', 'tea') + U.b('coEnvia', '', '送る', 'pap') + '</div><b>2 · 友達の返信を貼り付ける</b><textarea class="ruTa" id="coIn" placeholder="Código de respuesta"></textarea>' + U.b('coAcepta', '', '接続', 'red') + '</div>';
     if (X.paso === 'responde') h += '<div class="ruV"><b>この返信を、招待してくれた人に送ろう</b><textarea class="ruTa" readonly>' + X.codigo + '</textarea><div class="ruR">' + U.b('coCopia', '', 'コピー', 'tea') + U.b('coEnvia', '', '送る', 'pap') + '</div>相手が貼り付けると自動で入れる。ゲームは閉じないで。</div>';
     if (X.rol === 'host' && L.length) h += '<div class="ruV"><b>部屋のチャレンジ</b>誰の行動でも加算される。一人ずつのごほうび：経験値 500、10 ◆、ゴールド。<div class="ruP">' + C.RETOS.map(function (r, i) { return '<div class="ruC"><b>' + r.ic + ' ' + r.t + '</b><span>' + r.d + '</span>' + U.b('coReto', i, 'はじめる', 'tea', !!X.reto) + '</div>'; }).join('') + '</div></div>';
     if (!X.paso && X.rol !== 'guest' && L.length < MAXP) h += '<div class="ruV"><b>誰かを招待する</b>きみのゲームが部屋になる。物語の任務は、仲間の行動でも進む。<div class="ruR">' + U.b('coInv', '', '招待を作る', 'red') + U.b('coInter', '', X.inter ? '🌐 インターネットで：オン' : '🏠 自分のネットワークだけ', 'pap') + '</div><span class="ruf">「自分のネットワークだけ」はインターネット不要。同じ Wi-Fi、またはスマホの Wi-Fi や Bluetooth のテザリングで動く。「インターネットで」は公開サーバーを使って二台をつなぐ。お互いのインターネットアドレスが見えるので、知っている人とだけ遊ぼう。</span></div>';
     if (!X.paso && !X.rol) h += '<div class="ruV"><b>招待された？</b><textarea class="ruTa" id="coIn" placeholder="Pega aquí el código de invitación"></textarea>' + U.b('coUne', '', '入る', 'tea') + '</div>';
     if (X.rol) h += '<div class="ruR">' + U.b('coSal', '', X.rol === 'host' ? '部屋を閉じる' : '部屋を出る', 'blk') + '</div>';
-    return h + '<p>安全なフレーズだけ。自由なチャットや個人情報の共有はない。</p></div>';
+    return h + '<p>安全な定型文だけ。自由チャットはありません。</p></div>';
   }
   function val() { var i = document.getElementById('coIn'); return i ? i.value : ''; }
   function usar(h, u) {
@@ -2765,7 +2840,7 @@ function buildPlaza() {
   npc(m, 'pip', 13, 10); npc(m, 'sol', 24, 11);
   inter(m, 'pesca', 17.5 * T, 17.4 * T, '泉で釣りをする', function () { mgStart('pesca'); }); deco(m, 'sign', 14, 17, { txt: '🎣 ここで釣り' });
   block(m, 20, 9, 2, 1, 30, ['#f2e8d5', '#b8a583'], { sign: '掲示板' }); inter(m, 'board', 21 * T, 10.6 * T, '掲示板 · 日替わり任務', function () { openPanel('board'); });
-  block(m, 12, 18, 2, 1, 44, ['#e0262f', '#8a1219'], { sign: 'ランキング' }); inter(m, 'rank', 13 * T, 19.6 * T, '世界ランキング', function () { openPanel('rank'); });
+  block(m, 12, 18, 2, 1, 44, ['#e0262f', '#8a1219'], { sign: 'ランキング' }); inter(m, 'rank', 13 * T, 19.6 * T, 'アニマ・ランキング', function () { openPanel('rank'); });
   block(m, 20, 18, 3, 1, 34, ['#a42cff', '#4d1785'], { sign: 'ショップ' }); inter(m, 'shop', 21.5 * T, 19.6 * T, 'ジェムショップ', function () { openPanel('shop'); });
   npc(m, 'nima', 17, 21, function () { return S.story.i >= C.STI.c1; });
   [[6, 11], [28, 11], [6, 17], [28, 17], [14, 4], [20, 4], [14, 24], [20, 24]].forEach(function (p) { deco(m, 'lamp', p[0], p[1]); });
@@ -2966,7 +3041,7 @@ function dmgFoe(f, d, big, kx, ky, kb) {
   var kf = f.boss ? .25 : f.pvp ? (f.st === 'wind' ? 0 : .4) : 1; /* los rivales no se interrumpen al cargar su golpe */
   var af = C.afin(C.eqB(S).el, f.el); d *= af;
   if (af !== 1 && time - (f.afT || -9) > 1.2) { f.afT = time; txt(f.x + 26, f.y - 88, af > 1 ? '効果的！' : '耐性', af > 1 ? '#2dffb3' : '#9b917c', 15, .8); }
-  d = Math.max(1, d * difM().o); f.hp -= d; f.flash = .12; f.kbx = kx * kb * kf; f.kby = ky * kb * kf; f.kbT = kf ? .12 : 0;
+  d = Math.max(1, d * difM()[1]); f.hp -= d; f.flash = .12; f.kbx = kx * kb * kf; f.kby = ky * kb * kf; f.kbT = kf ? .12 : 0;
   if (f.st === 'idle' || f.st === 'home') f.st = 'chase';
   txt(f.x, f.y - 50, C.fmt(d), big ? '#f0b429' : '#fff', big ? 24 : 17);
   burst(f.x + rnd(-6, 6), f.y - 22, big ? '#f0b429' : '#fff', big);
@@ -2984,7 +3059,7 @@ function killFoe(f) {
       if (r.ch) txt(f.x - 30, f.y - 60, '+' + r.ch + ' ✧', '#39c8ff', 16, 1.2); if (r.gem) toast('ジェムを1個見つけた！◆', 'gold');
       sfx('coin'); orbs(f.x, f.y, '#2dffb3', 4); orbs(f.x, f.y, '#f0b429', 3); if (r.ch) orbs(f.x, f.y, '#39c8ff', 2);
       refreshCombat(); if (f.type === 'rival' && f.bi >= 0 && S.bots[f.bi]) S.bots[f.bi].p *= .97;
-      if (f.type === 'rival') feed('<b>' + esc(S.name) + '</b> が倒した相手： ' + esc(f.name) + ' （PvP）');
+      if (f.type === 'rival') feed('<b>' + esc(S.name) + '</b> が倒した相手： ' + esc(f.name) + ' （決闘）');
     }
     if (f.type === 'golem') MAP.golemT = 60;
     if (f.type === 'reyeco' || f.type === 'alfa') { MAP.bossT[f.type] = 90; banner('¡' + C.FOES[f.type].n.toUpperCase() + ' ダウン！', '+火花確定'); }
@@ -2995,7 +3070,7 @@ function hurtP(d, src) {
   if (P.dead || mode === 'off') return;
   if (P.iT > 0) { if (P.dashT > 0) txt(P.x, P.y - 60, 'かわせ！', '#2dffb3', 18, .6); return; }
   d = d * (1 - P.cs.def) * (P.shieldT > 0 ? .4 : 1) * (src && src.el ? C.afin(src.el, C.eqB(S).el) : 1); tip('esquiva', '赤いエリアは攻撃の合図。» 回避をタップすると一瞬無敵になる。');
-  d *= difM().i; P.hp -= d; P.iT = .35; P.flash = .15; P.lastHurt = time; shake(6); vib(30); sfx('hurt');
+  d *= difM()[0]; P.hp -= d; P.iT = .35; P.flash = .15; P.lastHurt = time; shake(6); vib(30); sfx('hurt');
   txt(P.x, P.y - 56, '-' + C.fmt(d), '#e0262f', 19);
   if (src) { var dx = P.x - src.x, dy = P.y - src.y, l = Math.hypot(dx, dy) || 1; P.kbx = dx / l * 220; P.kby = dy / l * 220; P.kbT = .12; }
   if (P.hp <= 0) playerDown();
@@ -3289,8 +3364,8 @@ function interact() { if (curInter && !P.dead && mode === 'world') { sfx('ui'); 
 /* ---------- objetivo (flecha guía) ---------- */
 var ZG = { plaza: ['coliseo', 'tierras', 'dojo', 'forja', 'villa'], dojo: ['plaza'], forja: ['plaza', 'huertos'], tierras: ['plaza', 'bosque'], coliseo: ['plaza'], huertos: ['forja'], bosque: ['tierras'], villa: ['plaza'] };
 /* ---------- dificultad y modo guiado (cfg.guia: las zonas se abren con la historia) ---------- */
-var DIFS = [{ n: 'のんびり', d: '受けるダメージが減り、攻撃が強くなる。物語を楽しみたい人に。', i: .6, o: 1.25 }, { n: 'ふつう', d: 'みんなのための標準の体験。', i: 1, o: 1 }, { n: '挑戦', d: '敵が強く、しぶとい。上級者向け。', i: 1.35, o: .9 }];
-function difM() { return S ? DIFS[S.cfg.dif] || DIFS[1] : DIFS[1]; }
+var DIFS = [{ n: 'のんびり', d: '受けるダメージが減り、攻撃が強くなる。物語を楽しみたい人に。' }, { n: 'ふつう', d: 'みんなのための標準の体験。', }, { n: '挑戦', d: '敵が強く、しぶとい。上級者向け。', }];
+function difM() { return S && C.DIFM[S.cfg.dif] || C.DIFM[1]; }
 var ZREQ = { tierras: 3, huertos: 5, coliseo: 7, bosque: 7, villa: 8 }; /* índice de la misión de historia que abre cada zona */
 function zoneOpen(z) { if (!S || !S.cfg.guia || S.tod || !(z in ZREQ)) return true; return S.story.i >= ZREQ[z] || C.ORIG[S.origin].z === z || S.zone === z; }
 var lockMsgT = -9;
@@ -3652,8 +3727,9 @@ function finishTour(rk) {
   S.bots.forEach(function (b) { if (Math.random() < .3) b.p *= 1 - Math.random() * .3; });
   showResults(res, function () {
     var go2 = function () { TR = null; P.buf = { atk: 1, hp: 1, au: 1 }; refreshCombat(); P.hp = P.cs.maxHp; loadZone('coliseo', 'arena'); storyCheck(true); };
-    if (rk === 1 && C.STORY[S.story.i].id === 'c5') { dialog([['vant', 'おめでとう、チャンピオン。私の貴賓席へ来い…何千人もの力に、きみの力がどこまで通じるか見よう。']], function () { startVant(); }); }
-    else if (rk === 1 && C.STORY[S.story.i].id === 'e7') dialog([['nar', '会場が静まり返る。前のチャンピオンが誰だったか、誰も覚えていない。誰も、何も…覚えていない。'], ['nadie', 'おめでとう。しばらくすれば、きみのことも誰も覚えていないだろう。']], function () { startVant('nadie'); });
+    var pal = C.palco(S, rk);
+    if (pal === 'vant') { dialog([['vant', 'いい大会だった。きみはもう、私が覚えている十人のひとりだ。貴賓席へ来い…何千人もの力に、きみの力がどこまで通じるか見よう。']], function () { startVant(); }); }
+    else if (pal === 'nadie') dialog([['nar', '会場が静まり返る。前のチャンピオンが誰だったか、誰も覚えていない。誰も、何も…覚えていない。'], ['nadie', 'おめでとう。しばらくすれば、きみのことも誰も覚えていないだろう。']], function () { startVant('nadie'); });
     else go2();
   });
 }
@@ -3661,12 +3737,12 @@ function startVant(q) {
   TR = TR || {}; TR.buf = { atk: 1.1, hp: 1.1, au: 1.2 };
   TR.who = q || 'vant';
   if (q) { cinematic('名もなき者', 'あまりに多くの物語を消したので、もう自分の物語も覚えていない。立ち止まるな。', function () { loadDuel({ type: 'vant', eP: C.poder(S) * 1.45, name: '¿¿¿???', el: 'luz', look: NPCL.nadie }); }); return; }
-  cinematic('主催者の貴賓席', 'ヴァントは何千人から奪った力で戦う。月蝕をかわせ。', function () { loadDuel({ type: 'vant', eP: C.poder(S) * 1.25, name: 'ヴァント', el: 'sombra', look: NPCL.vant }); });
+  cinematic('主催者の貴賓席', 'ヴァントは何千人もの人から奪った力で戦う。月蝕をかわせ。', function () { loadDuel({ type: 'vant', eP: C.poder(S) * 1.25, name: 'ヴァント', el: 'sombra', look: NPCL.vant }); });
 }
 function vantEnd(won) {
   var w = TR && TR.who === 'nadie' ? 'nadie' : 'vant';
   if (won) { C.ev(S, 'boss', { who: w }); save(); TR = null; loadZone('coliseo', 'arena'); storyCheck(true); }
-  else { TR = null; toast(C.NPC[w].n + ' に敗れた。大会でもう一度優勝すれば再挑戦できる。', 'bad'); loadZone('coliseo', 'arena'); }
+  else { TR = null; toast(C.NPC[w].n + ' に敗れた。もう一度トップ10に入れば再戦できる。', 'bad'); loadZone('coliseo', 'arena'); }
 }
 
 /* BRAZALETES DEL PODER · interfaz: portada, creación, HUD, diálogos, paneles, minijuegos, guardado, entrada. */
@@ -3754,8 +3830,8 @@ $('dlg').addEventListener('pointerdown', function (e) { e.preventDefault(); dlgN
 var FLAV = {
   ren: [['ren', '技は力まかせに勝つ。リズムよく打て。遅すぎず、めちゃくちゃにもせずに。'], ['ren', '疲れたら瞑想しなさい。ひと呼吸ごとにエネルギーが戻る。'], ['ren', '道場の装備を強化すれば、すべての修行の効果が倍増する。']],
   tobias: [['tobias', 'いい腕輪は決して失わない。大会でもだ。いつも持っていける唯一のものさ。'], ['tobias', '精神は形のある魔法だ。高いほど商売がもうかる。'], ['tobias', '火花は裂けた地で手に入る。火花がなければ鍛冶はできない。']],
-  kira: [['kira', '第1環：エコーと狼。第2環：盗賊。第3環：ライバルとゴーレム。パワーに合わせて選んで。'], ['kira', '地面に赤い円が見えたら離れて。回避を使えば一瞬無敵になる。'], ['kira', 'ライバルもプレイヤーだ。うまく戦い、うまくかわす。敬意を忘れないで。']],
-  pip: [['pip', 'やあ、{n}！掲示板に毎日新しい任務が出るって知ってた？'], ['pip', 'ランキングにはアニマの全プレイヤーが載ってるよ。いつかきみもてっぺんだ！'], ['pip', '大会で負けても、パワーの一部は継承として戻る。完全に失われるものはないんだ。']],
+  kira: [['kira', '第1環：エコーと狼。第2環：盗賊。第3環：ライバルとゴーレム。パワーに合わせて選んで。'], ['kira', '地面に赤い円が見えたら離れて。回避を使えば一瞬無敵になる。'], ['kira', 'ライバルも鍛えてる。うまく戦い、うまくかわす。敬意を忘れないで。']],
+  pip: [['pip', 'やあ、{n}！掲示板に毎日新しい任務が出るって知ってた？'], ['pip', 'ランキングにはアニマの上位百人が載ってるよ。いつかきみもてっぺんだ！'], ['pip', '大会で負けても、パワーの一部は継承として戻る。完全に失われるものはないんだ。']],
   heraldo: [['heraldo', '世界大会が待っています！百人が入り、勝つのは一人。']],
   dax: [['dax', 'ゼロから鍛え直してる。変な感じだけど…嘘がない。'], ['dax', '大会で順位が悪くても、あきらめるな。オレはあきらめかけた。']],
   nima: [['nima', '人の価値は数字に収まりませんよ、{n}。'], ['nima', '人を助けることも、あなたを強くします。ランキングに載らないだけです。']],
@@ -3908,7 +3984,7 @@ var PANELS = {
   },
   rank: function () {
     var b = C.board(S), me = 0; b.forEach(function (x, i) { if (x.me) me = i; });
-    var h = head('世界ランキング', 'アニマのトップ', 'きみの順位：#' + (me + 1) + ' / 100') + '<table class="tb">';
+    var h = head('アニマ・ランキング', 'アニマのトップ', 'きみの順位：#' + (me + 1) + ' / 100。ほかの99人はゲームのライバル。きみと一緒に強くなる。実際の人ではない。') + '<table class="tb">';
     b.forEach(function (x, i) { if (i < 30 || Math.abs(i - me) < 3) h += '<tr class="' + (x.me ? 'me' : '') + '"><td>#' + (i + 1) + '</td><td>' + C.EL[x.el].ic + ' ' + (x.me ? (C.CLANI[S.clan.id] ? C.CLANI[S.clan.id].ic + ' ' : '') : C.CLANS[i0(x)].ic + ' ') + esc(x.n) + '</td><td style="text-align:right">' + C.fmt(x.p) + ' ⚡</td></tr>'; });
     return h + '</table>';
   },
@@ -4004,7 +4080,7 @@ var PANELS = {
   },
   chat: function () { var h = '<h2 class="mega">クイックチャット</h2><p class="m">ロールプレイの動作：</p><div class="row">' + bt('emote', 'saludo', '👋 あいさつ', undefined, '', 'tea') + bt('emote', 'baile', '💃 踊る', undefined, '', 'tea') + bt('emote', 'sentar', '🪑 座る', undefined, '', 'tea') + '</div><p class="m">あいさつや友達づくりのための安全なフレーズ。</p><div class="row">'; C.CHAT.forEach(function (t, i) { h += bt('say', i, esc(t), undefined, '', 'pap'); }); return h + '</div>'; },
   menu: function () {
-    var tabs = [['perfil', 'プロフィール'], ['ruta', '旅路'], ['mis', '任務'], ['novela', '小説'], ['armario', 'クローゼット'], ['coop', '仲間と'], ['amigos', '友達'], ['clan', '一族'], ['logros', '実績'], ['codice', 'コデックス'], ['brz', '腕輪'], ['rank', 'ランキング'], ['shop', 'ショップ'], ['cron', 'クロニクル'], ['cfg', '設定'], ['guia', 'ガイド']], t = PANEL.tab || 'perfil';
+    var tabs = [['perfil', 'プロフィール'], ['ruta', '旅路'], ['mis', '任務'], ['novela', '小説'], ['armario', 'クローゼット'], ['coop', '仲間と'], ['amigos', '友達'], ['clan', '一族'], ['logros', '実績'], ['codice', 'コデックス'], ['brz', '腕輪'], ['rank', 'ランキング'], ['shop', 'ショップ'], ['cron', 'クロニクル'], ['cfg', '設定'], ['guia', 'ガイド']], t = PANEL.tab || 'perfil'; tabs = tabs.filter(function (x) { return x[0] === t || RU.abre(x[0]); });
     var h = '<div class="tabs">' + tabs.map(function (x) { return '<button class="' + (x[0] === t ? 'on' : '') + '" data-a="tab" data-v="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>';
     if (t === 'rank') return h + PANELS.rank(); if (t === 'shop') return h + PANELS.tiendaR() + PANELS.shop(); if (t === 'ruta' || t === 'novela' || t === 'coop') return h + PANELS[t](); if (t === 'armario') return h + PANELS.armario(PANEL.cat); if (t === 'brz') return h + PANELS.forge().replace(/data-a="(up|newb)"[^>]*>/g, 'disabled>');
     if (t === 'perfil') {
@@ -4024,7 +4100,7 @@ var PANELS = {
       return h + '<div style="margin-top:12px">' + PANELS.board().replace(/<div class="band">.*?<\/div>/, '') + '</div>';
     }
     if (t === 'amigos') {
-      h += '<h2 class="mega">友達</h2><p class="m">ほかのプレイヤーの近くで 💬 を開き「友達になる？」と言おう。友達は2人までグループに入れる。ついてきて、裂けた地で一緒に戦ってくれる。友情25ごとに 3 ◆ をくれる。</p><div class="list">';
+      h += '<h2 class="mega">友達</h2><p class="m">アニマのほかの見習いの近くで 💬 を開き「友達になる？」と言おう。友達は2人までグループに入れる。ついてきて、裂けた地で一緒に戦ってくれる。友情25ごとに 3 ◆ をくれる。</p><div class="list">';
       if (!S.friends.length) h += '<p class="kick">まだ友達がいない。広場へ行ってあいさつしよう！</p>';
       S.friends.forEach(function (f) { var b = S.bots[f.bi], inP = S.party.indexOf(f.bi) >= 0; h += item(C.EL[b.el].ic, esc(b.n) + (inP ? ' · グループ中' : ''), '⚡ ' + C.fmt(b.p) + ' · 友情 ' + Math.floor(f.af) + '/100 ' + '❤'.repeat(Math.floor(f.af / 25)), bt('party', f.bi, inP ? '外す' : '誘う', undefined, '', inP ? 'pap' : 'tea', !inP && S.party.length >= 2)); });
       return h + '</div>';
@@ -4046,7 +4122,7 @@ var PANELS = {
       var on = function (k) { return S.cfg[k] ? 'はい' : 'いいえ'; };
       h += '<h2 class="mega">設定</h2><p class="m">' + esc(ED.name) + ' · v' + ED.ver + (ED.ver !== ED.core ? ' · ルール ' + ED.core : '') + '</p><div class="list">' + item('🔊', '効果音', '合成サウンド', bt('cfg', 'snd', on('snd'))) + item('🎵', '音楽', 'エリアごとのメロディー', bt('cfg', 'mus', on('mus'))) + item('📱', '高画質', '性能の低いスマホではオフに', bt('cfg', 'q', on('q'))) + item('👾', 'ドット絵スタイル', '世界をドット絵で描きます。オフにするとコミック調に戻ります', bt('cfg', 'px', on('px'))) + item('📳', '振動', '攻撃とダメージのとき', bt('cfg', 'vib', on('vib'))) + item('🔠', '大きな文字', '会話、任務、通知を大きく', bt('cfg', 'big', on('big'))) + item('🕊', 'おだやかモード', '画面のフラッシュと揺れなし（光過敏）', bt('cfg', 'calm', on('calm'))) + '</div>';
       h += '<div class="spaced gold" style="margin:14px 0 6px">難易度</div><div class="list">' + DIFS.map(function (d, i) { return item(['🌱', '⚔', '🔥'][i], d.n, d.d, S.cfg.dif === i ? '<span class="tag ok">使用中</span>' : bt('dif', i, '選ぶ', undefined, '', 'pap')); }).join('') + (S.tod ? '' : item('🧭', 'ガイドモード', '物語に合わせてエリアが開きます。オフにするとどこへでも行けます', bt('cfg', 'guia', on('guia')))) + '</div><div class="spaced gold" style="margin:14px 0 6px">今回のプレイ</div>' + sessHTML();
-      h += '<div class="spaced gold" style="margin:14px 0 6px">セーブデータ</div><div class="row">' + (VIEJA.lee() ? bt('deAnima', '', '⇄ アニマ版のセーブを引き継ぐ', undefined, '', 'blk') : '') + bt('exp', '', '⬇ データを書き出す', undefined, '', 'tea') + bt('imp', '', '⬆ 読み込む', undefined, '', 'pap') + bt('reset', '', 'データを消す', undefined, '', 'red') + '</div><p class="m">この端末に自動保存される。ファイルを書き出せば、バックアップや別のスマホへの移動ができる。</p><p class="pag">バージョン ' + C.VERSION + '</p>';
+      h += '<div class="spaced gold" style="margin:14px 0 6px">セーブデータ</div><div class="row">' + (VIEJA.lee() ? bt('deAnima', '', '⇄ アニマ版のセーブを引き継ぐ', undefined, '', 'blk') : '') + bt('exp', '', '⬇ データを書き出す', undefined, '', 'tea') + bt('imp', '', '⬆ 読み込む', undefined, '', 'pap') + (GUA.copia() ? bt('expDan', '', '⬇ 壊れたデータのコピー', undefined, '', 'blk') : '') + bt('reset', '', 'データを消す', undefined, '', 'red') + '</div><p class="m">この端末に自動保存される。ファイルを書き出せば、バックアップや別のスマホへの移動ができる。</p><p class="pag">バージョン ' + C.VERSION + '</p>';
       h += '<div class="spaced gold" style="margin:14px 0 6px">言語 · Language</div>' + idiomas();
       var mm = med(S); h += '<div class="spaced gold" style="margin:14px 0 6px">ベータの計測</div><p class="m">この端末だけに保存され、名前や個人情報は含まず、外へ出ることはない。テスト中なら、よければコードをコピーして作者に送ってほしい。</p>' + (mm ? '<div class="film">' + esc(C.medCode(mm, ED.id)) + '</div>' : '') + '<div class="row">' + bt('medCopy', '', '📋 コードをコピー', undefined, '', 'pap') + '</div>';
       return h;
@@ -4096,7 +4172,7 @@ var ACTS = {
   say: function (v) { closePanel(); quickChat(C.CHAT[+v]); COOP.di(+v); },
   party: function (v) { var bi = +v, on = S.party.indexOf(bi) < 0; if (C.setParty(S, bi, on)) { toast(on ? S.bots[bi].n + ' がグループに入った 🤝' : S.bots[bi].n + ' がグループを抜けた', 'ok'); if (mode === 'world') { ents = ents.filter(function (e) { return e.k !== 'ally'; }); spawnParty(); } save(); } renderPanel(); },
   cfg: function (v) { S.cfg[v] = S.cfg[v] ? 0 : 1; applyA11y(); if (v === 'q') { MAPS = {}; resize(); document.body.classList.toggle('low', !S.cfg.q); if (mode === 'world') { var z = MAP.id; MAP = null; loadZone(z); } } save(); renderPanel(); },
-  exp: function () { exportSave(); },
+  exp: function () { exportSave(); }, expDan: function () { bajaCopia(); },
   medCopy: function () { var m = med(S), t = m ? C.medCode(m, ED.id) : ''; var ok = function () { toast('コードをコピーした。送るかどうかは自由。'); }, no = function () { toast('上のコードを長押しするとコピーできる'); }; if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, no); else no(); },
   imp: function () { $('fileIn').click(); },
   reset: function () { if (confirm('データを消す？残したいなら先に書き出そう。') && confirm('本当に？元には戻せない。')) { BORRADA = true; try { localStorage.removeItem(SKEY); } catch (e) { } location.reload(); } }
@@ -4121,7 +4197,8 @@ function idiomas() { var L = ED.langs || {}, n = ED.langN || {}; return '<nav cl
 var MKEY = 'bdp.med';
 function med(s) { try { var m = null; try { m = JSON.parse(localStorage.getItem(MKEY)); } catch (e) { } m = C.medNote(m, s, Date.now(), '2d'); localStorage.setItem(MKEY, JSON.stringify(m)); return m; } catch (e) { return null; } }
 var BORRADA = false; /* al borrar, el guardado de cierre no debe volver a escribir la partida */
-function save() { if (!S || BORRADA) return; med(S); S.last = Date.now(); if (P && mode === 'world') S.hp = P.hp; try { localStorage.setItem(SKEY, C.serialize(S)); } catch (e) { } }
+function save() { if (!S || BORRADA || GUA.cedida) return; med(S); S.last = Date.now(); if (P && mode === 'world') S.hp = P.hp; GUA.escribe(S); }
+GUA.usar(function (t) { toast(t, 'bad'); }, function () { if (BORRADA) return; if (mode === 'off') { if ($('cvNew')) showCover(GUA.lee()); return; } paused++; GUA.tapa(); });
 function exportSave() {
   save(); var d = new Date(), name = 'brazaletes-' + S.name.replace(/[^\p{L}\p{N}]+/gu, '') + '-' + d.getFullYear() + (d.getMonth() + 1) + d.getDate() + '.json';
   RU.bajar(name, C.serialize(S), 'application/json');
@@ -4129,7 +4206,7 @@ function exportSave() {
 }
 $('fileIn').addEventListener('change', function () {
   var f = this.files && this.files[0]; if (!f) return; if (f.size > 524288) { toast('ファイルが大きすぎる（最大 512 KB）', 'bad'); this.value = ''; return; } var rd = new FileReader();
-  rd.onload = function () { var st = C.deserialize(String(rd.result)); if (!st) { toast('無効なファイル', 'bad'); return; } if (S && !confirm('今のデータを置き換える？新しいデータ： ' + st.name + '?')) return; S = st; save(); location.reload(); };
+  rd.onload = function () { var st = GUA.importa(String(rd.result)); if (!st) { toast('無効なファイル', 'bad'); return; } if (S && !confirm('今のデータを置き換える？新しいデータ： ' + st.name + '?')) return; S = st; save(); location.reload(); };
   rd.readAsText(f); this.value = '';
 });
 document.addEventListener('visibilitychange', function () { if (document.hidden) save(); });
@@ -4344,6 +4421,7 @@ function coverHTML(st) {
     '<h1 class="mega t1">' + ED.name.split(' ')[0] + '</h1><canvas id="coverCv" width="560" height="560"></canvas><div class="mega t2">del Poder</div></div><div class="cR">' +
     '<p class="kick" style="font-size:19px;color:#ff2fb3;margin:6px 0">きみの力の価値は？</p>' +
     '<div class="ctag">鍛えろ。打て。 <br>夜を生き延びろ。</div><div class="cbtns">' +
+    (GUA.mala ? '<div class="danada"><b>セーブデータが壊れていて、開けませんでした。</b> 消してはいません。コピーを取ってあります。新しく始める前にダウンロードしてください。直せるかもしれません。<br><button class="btn blk" id="cvDan">コピーをダウンロード</button></div>' : '') +
     (st ? '<button class="btn red" id="cvCont">続きから · ' + esc(st.name) + ' · ⚡' + C.fmt(C.poder(st)) + '</button>' : '') +
     '<button class="btn" id="cvNew">' + (st ? '新しいゲーム' : '遊ぶ！') + '</button><button class="btn pap" id="cvImp">データを読み込む</button><a class="btn tea" id="cv3d" href="3d/index.html">3Dで試す</a>' +
     '<button class="btn blk" id="cvInst" hidden>アプリを入れる</button></div>' + idiomas() + '</div></div>' +
@@ -4351,11 +4429,13 @@ function coverHTML(st) {
 }
 function showCover(st) {
   mode = 'off'; var c = $('cover'); c.hidden = false; c.innerHTML = coverHTML(st); coverAnim = 1;
-  if (st) $('cvCont').onclick = function () { au(); sfx('ui'); startGame(st, false); };
+  if (st) $('cvCont').onclick = function () { au(); sfx('ui'); startGame(GUA.lee() || st, false); };
+  if ($('cvDan')) $('cvDan').onclick = function () { bajaCopia(); };
   $('cvNew').onclick = function () { au(); sfx('ui'); if (st && !confirm('新しいゲームを始めると、この端末の今のデータは消える（先に設定から書き出せる）。続ける？')) return; showCreate(); };
   $('cvImp').onclick = function () { au(); $('fileIn').click(); };
   var bi = $('cvInst'); if (installEv) bi.hidden = false; bi.onclick = function () { if (installEv) { installEv.prompt(); installEv = null; bi.hidden = true; } };
 }
+function bajaCopia() { RU.bajar('partida-danada.json', GUA.copia(), 'application/json'); toast('コピーをダウンロードしました', 'ok'); }
 function drawCover() {
   var c = $('coverCv'); if (!c) { coverAnim = 0; return; } var g = c.getContext('2d'), L = CR ? lookOf(CR) : { skin: '#e0ac69', shirt: '#e0262f', pants: '#1b1b22', hair: '#1b1b22' }, el = CR ? C.EL[CR.el].c : '#39c8ff';
   g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height);
@@ -4369,7 +4449,7 @@ function showCreate() {
   var c = $('cover'), sw = function (k, arr) { return '<div class="sw">' + arr.map(function (col, i) { return '<button style="background:' + col + '" class="' + (CR[k] === i ? 'on' : '') + '" data-k="' + k + '" data-i="' + i + '" aria-label="color"></button>'; }).join('') + '</div>'; };
   var h = '<div class="cband"><div>キャラクターを作る</div><div>2ページ</div></div><div class="cbody" style="text-align:left;align-items:stretch;max-width:640px">';
   h += '<canvas id="coverCv" width="560" height="560" style="width:min(48vw,200px);height:min(48vw,200px);margin:0 auto"></canvas>';
-  h += '<div class="spaced gold">きみの名前</div><input class="inp" id="crName" maxlength="14" placeholder="Nova" value="' + esc(CR.name) + '" autocomplete="off">';
+  h += '<div class="spaced gold">きみの名前</div><input class="inp" id="crName" maxlength="14" placeholder="Escribe tu nombre" value="' + esc(CR.name) + '" autocomplete="off">';
   h += '<div class="spaced gold" style="margin-top:14px">物語はどこから始まる？</div><div class="opts">' + Object.keys(C.ORIG).map(function (k) { var o = C.ORIG[k]; return '<button class="card' + (CR.origin === k ? ' on' : '') + '" data-o="' + k + '"><div class="nm">' + o.ic + ' ' + o.n + '</div><div class="ds">' + o.d + '</div><div class="ds gold">はじまりの場所： ' + C.ZONES[o.z].n + '</div></button>'; }).join('') + '</div>';
   h += '<div class="spaced gold" style="margin-top:14px">最初の腕輪</div><div class="opts">' + C.ELK5.map(function (k) { var e = C.EL[k]; return '<button class="card' + (CR.el === k ? ' on' : '') + '" data-e="' + k + '"><div class="nm" style="color:' + e.c + '">' + e.ic + ' ' + e.n + '</div><div class="ds">' + e.sk + ': ' + e.d + afTxt(k) + '</div></button>'; }).join('') + '</div>';
   h += '<div class="spaced gold" style="margin-top:14px">肌</div>' + sw('skin', C.LOOK.skin) + '<div class="spaced gold" style="margin-top:10px">服</div>' + sw('shirt', C.LOOK.shirt) + '<div class="spaced gold" style="margin-top:10px">髪</div>' + sw('hair', C.LOOK.hair);
@@ -4381,7 +4461,7 @@ function showCreate() {
   c.onclick = function (e) {
     var b = e.target.closest('button'); if (!b) return; sfx('ui');
     if (b.dataset.o) CR.origin = b.dataset.o; else if (b.dataset.d) CR.dif = +b.dataset.d; else if (b.dataset.g) CR.guia = +b.dataset.g; else if (b.dataset.e) CR.el = b.dataset.e; else if (b.dataset.k) CR[b.dataset.k] = +b.dataset.i;
-    else if (b.id === 'crGo') { var n = C.cleanName(CR.name); if (!n) { toast('名前を入力（悪い言葉はなし）', 'bad'); return; } CR.name = n; c.onclick = null; var st = C.newState({ name: n, origin: CR.origin, el: CR.el, skin: CR.skin, shirt: CR.shirt, hair: CR.hair }); st.cfg.dif = CR.dif; st.cfg.guia = CR.guia; startGame(st, true); return; }
+    else if (b.id === 'crGo') { var n = C.cleanName(CR.name); if (!n) { toast(/[\p{L}\p{N}]/u.test(CR.name) ? 'その名前は使えません。別の名前にしてください。' : '名前を入力して始めよう。', 'bad'); $('crName').scrollIntoView({ block: 'center' }); $('crName').focus(); return; } CR.name = n; c.onclick = null; var st = C.newState({ name: n, origin: CR.origin, el: CR.el, skin: CR.skin, shirt: CR.shirt, hair: CR.hair }); st.cfg.dif = CR.dif; st.cfg.guia = CR.guia; startGame(st, true); return; }
     else if (b.id === 'crBack') { c.onclick = null; boot2(); return; }
     else return;
     var sc = c.scrollTop; showCreate(); c.scrollTop = sc;
@@ -4401,9 +4481,10 @@ function startGame(st, isNew) {
   $('hud').hidden = false; $('ctl').hidden = false;
   if (!matchMedia('(pointer:coarse)').matches) document.body.classList.add('nomob');
   loadZone(S.zone); save(); sessStart();
-  if (S.pend) { var r = C.applyTour(S, S.pend.r); refreshCombat(); save(); toast('大会を棄権した：順位 #' + r.rank + ' (−' + r.pct + '% のパワー）', 'bad'); }
+  if (C.annulTour(S)) { save(); toast('ゲームを閉じたので大会は中断。無効になり、力は失っていません。', 'gold'); }
   if (off && off.oro > 1) toast('留守の間に商売が稼いだ額： ' + C.fmt(off.oro) + ' ゴールド' + (off.capped ? ' （金庫が満杯）' : ''), 'gold');
-  if (gift) toast('毎日のプレゼント！+5 ◆ · 掲示板に新しい任務', 'gold');
+  if (isNew) C.eventSync(S, Date.now()); /* la primera vez, menos avisos juntos */
+  if (gift && !isNew) toast('毎日のプレゼント！+5 ◆ · 掲示板に新しい任務', 'gold');
   clanCheck();
   if (isNew) setTimeout(function () { tip('mover', 'スティック（画面の左側）か WASD で動こう。'); tip('flecha', '黄色い矢印と「!」を追おう。任務まで案内してくれる。'); }, 9000);
   if (isNew) dialog([['nar', 'アニマでは、誰もが腕輪とともに生まれる。それは望みにではなく、行いに応える。'], ['nar', '毎シーズン、主催者が世界大会を開く。百人が入り、勝つのは一人。ほかの者は順位に応じて力を失う。'], ['nar', '今日、きみの物語が始まる。 ' + S.name + '. ' + C.ORIG[S.origin].d]], function () { storyCheck(); });
@@ -4419,7 +4500,7 @@ function idiomaAuto() {
 }
 function ponIdioma(k) { try { localStorage.setItem('bdp_lang', k); } catch (e) { } }
 document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('.langs a'); if (a) ponIdioma(a.getAttribute('hreflang')); }, true);
-function boot2() { if (idiomaAuto()) return; var raw = null; try { raw = localStorage.getItem(SKEY); } catch (e) { } var st = raw ? C.deserialize(raw) : null; med(st); showCover(st); try { if (localStorage.getItem('bdp.unida') === 'aviso') { localStorage.setItem('bdp.unida', '1'); toast('アニマ版のセーブを引き継ぎました。これからは一つのゲームです。', 'gold'); } } catch (e) { } }
+function boot2() { if (idiomaAuto()) return; var st = GUA.lee(); med(st); showCover(st); try { if (localStorage.getItem('bdp.unida') === 'aviso') { localStorage.setItem('bdp.unida', '1'); toast('アニマ版のセーブを引き継ぎました。これからは一つのゲームです。', 'gold'); } } catch (e) { } }
 
 /* ---------- bucle principal ---------- */
 var RSCALE = 1, TSCALE = 1, hudT = 0, scT = 0, saveT = 0, fpsE = 60, slowT = 0;

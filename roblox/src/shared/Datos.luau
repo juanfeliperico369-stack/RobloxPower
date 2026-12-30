@@ -2,7 +2,7 @@
 -- ARCHIVO GENERADO por tools/gen-roblox.js desde src/core.js — NO EDITAR A MANO.
 -- Índices: BLD[i].i y STI son base 0 (igual que en la versión HTML) para que las partidas sean compatibles.
 return {
-	VERSION = "1.2.2",
+	VERSION = "2.0.0",
 	SAVE_KEY = "bdp.save.v1",
 	M = "@m",
 	EL = {
@@ -516,7 +516,7 @@ return {
 			},
 			d = {
 				discipulo = {{"ren", "Llegas tarde, pero llegas. Eso ya dice algo de ti."}, {"ren", "Ese brazalete en tu muñeca no es un adorno. Responde a lo que entrenas, no a lo que deseas."}, {"ren", "Golpea el saco treinta veces. Con ritmo, no con rabia."}},
-				mercader = {{"tobias", "¡Por fin llegas! Aquí no importa de dónde vienes: importa lo que construyes."}, {"tobias", "En Ánima el poder es magia. Y la magia bien usada se vuelve pan, herramientas y oro."}, {"tobias", "Construye tu primer Puesto de Pan en la mesa del Tycoon. Un negocio pequeño alimenta sueños grandes."}},
+				mercader = {{"tobias", "¡Por fin llegas! Aquí no importa de dónde vienes: importa lo que construyes."}, {"tobias", "En Ánima el poder es magia. Y la magia que no da de comer es puro ruido."}, {"tobias", "Construye tu primer Puesto de Pan en la mesa del Tycoon. Un negocio pequeño alimenta sueños grandes."}},
 				superviviente = {{"kira", "Shh. Agáchate. En las Tierras Rotas el ruido atrae Ecos."}, {"kira", "Tu brazalete brilla poco. Eso cambia peleando… y sobreviviendo."}, {"kira", "Derrota tres Ecos. Si te tumban, te levantas. Así se aprende aquí."}}
 			}
 		}, {
@@ -574,7 +574,7 @@ return {
 				oro = 80
 			},
 			h = "Alcanza 60 de Poder (rango Aprendiz)",
-			i = {{"pip", "Entrena, pelea o invierte. Cualquier senda sirve. Lo importante es no rendirse."}}
+			i = {{"pip", "Entrena, pelea o invierte: cualquiera suma. Yo probé las tres y en las tres me caí."}}
 		}, {
 			id = "a2",
 			act = 1,
@@ -588,7 +588,7 @@ return {
 				gemas = 5
 			},
 			h = "Completa 3 respiraciones en la Cascada (Dojo)",
-			i = {{"ren", "El poder sin calma se desborda. Ven a la cascada y respira conmigo."}, {"ren", "Inhala cuatro segundos. Exhala cuatro. Esto también sirve fuera del juego."}}
+			i = {{"ren", "El poder sin calma se desborda. Ven a la cascada y respira conmigo."}, {"ren", "Inhala cuatro segundos. Exhala cuatro. Sirve también cuando el miedo no es de una sombra."}}
 		}, {
 			id = "a3",
 			act = 1,
@@ -628,7 +628,7 @@ return {
 				gemas = 10
 			},
 			h = "Visita el Coliseo y habla con el Heraldo",
-			d = {{"heraldo", "¡Bienvenida, bienvenido, al Coliseo del Eclipse!"}, {"vant", "Cien entran. Uno gana. Todos aprenden lo que valen."}, {"vant", "No temas perder. El poder que pierdas… encontrará un buen hogar."}, {"heraldo", "Para inscribirte necesitas 120 de Poder. ¡Y valor!"}}
+			d = {{"heraldo", "¡Bienvenida, bienvenido, al Coliseo del Eclipse!"}, {"vant", "Cien entran. Uno gana. Todos aprenden lo que valen."}, {"vant", "No temas perder. El poder que pierdas… encontrará un buen hogar."}, {"heraldo", "Para inscribirte necesitas 120 de Poder. El valor no lo medimos: se nota solo."}}
 		}, {
 			id = "a6",
 			act = 1,
@@ -696,7 +696,11 @@ return {
 				oro = 500
 			},
 			h = "Lleva el fragmento a tu mentor",
-			d = {{"@m", "Esto es un fragmento del Brazalete del Origen. Hace siglos repartió el poder entre todos."}, {"@m", "Si alguien juntara los fragmentos con el poder de cien derrotas en cada torneo…"}, {"@m", "Entrena. Pero no para ser cruel. Entrena para que nadie tenga que perderlo todo."}}
+			d = {
+				discipulo = {{"ren", "Un fragmento del Brazalete del Origen. Mi maestra me habló de él: hace siglos repartió el poder entre todos."}, {"ren", "Si alguien junta los fragmentos con la fuerza de cien derrotas por torneo, tendrá la de todos."}, {"ren", "Entrena con calma. Quien pega con miedo pega dos veces y no acierta ninguna."}},
+				mercader = {{"tobias", "Déjame verlo a la luz… Es del Brazalete del Origen. El que repartía el poder cuando nadie cobraba por eso."}, {"tobias", "Haz la cuenta: cien derrotas por torneo, un torneo tras otro. Alguien lleva años llenando una bodega que no es suya."}, {"tobias", "Guarda fuerzas, que esa cuenta la vamos a cobrar completa. Y a cada quien se le devuelve lo suyo."}},
+				superviviente = {{"kira", "Baja la voz. Eso es del Brazalete del Origen, el que repartía el poder entre todos."}, {"kira", "Cien caen en cada torneo. El que recoge lo que sueltan no es un anfitrión: es un cazador."}, {"kira", "Pega fuerte. Y cuando caiga uno, no pases de largo."}}
+			}
 		}, {
 			id = "b4",
 			act = 2,
@@ -749,7 +753,7 @@ return {
 			},
 			h = "Habla con el Oráculo Nima (Plaza)",
 			i = {{"nar", "ACTO III · EL BRAZALETE DEL ORIGEN"}},
-			d = {{"nima", "Te contaré de Vant. Nació sin brazalete, en un mundo donde el poder lo era todo."}, {"nima", "Se rieron de él. Juró que nunca más sería “el que no vale nada”."}, {"nima", "Creó el torneo. Hoy vale más que nadie… y sigue sintiéndose vacío."}, {"nima", "El poder no define tu valor. Él nunca lo aprendió. ¿Lo aprenderás tú?"}}
+			d = {{"nima", "Te contaré de Vant. Nació sin brazalete, en un mundo donde el poder lo era todo."}, {"nima", "Se rieron de él. Juró que nunca más sería “el que no vale nada”."}, {"nima", "Le quitó el torneo a su primer dueño y lo hizo suyo. De ese dueño nadie recuerda ni el nombre."}, {"nima", "Vant tiene el poder de miles y todavía mira la grada, a ver quién se ríe."}}
 		}, {
 			id = "c2",
 			act = 3,
@@ -763,7 +767,7 @@ return {
 				gemas = 15
 			},
 			h = "Ayuda a Dax con 500 de oro (Tierras Rotas)",
-			d = {{"dax", "¿Por qué me ayudas? Nadie ayuda en Ánima…"}, {"dax", "Gracias. Voy a reconstruir mi taller. Esta vez para enseñar, no para presumir."}}
+			d = {{"dax", "Quinientos de oro. ¿Y qué quieres a cambio? …¿Nada? Eso me asusta más."}, {"dax", "Voy a reconstruir mi taller. Esta vez para enseñar, no para presumir."}}
 		}, {
 			id = "c3",
 			act = 3,
@@ -789,7 +793,7 @@ return {
 			},
 			u = "act3",
 			h = "Queda en el Top 10 del torneo",
-			e = {{"nar", "Desbloqueado: elemento LUZ en la Forja."}, {"vant", "Diez. Ya casi. Cuando ganes, subirás a mi palco. Solo."}}
+			e = {{"nar", "Desbloqueado: elemento LUZ en la Forja."}, {"vant", "Diez. La próxima vez que llegues hasta aquí, sube a mi palco. Arriba no cabe nadie más."}}
 		}, {
 			id = "c5",
 			act = 3,
@@ -801,7 +805,7 @@ return {
 			r = {
 				gemas = 50
 			},
-			h = "Gana el torneo y vence a Vant",
+			h = "Llega al Top 10 del torneo y vence a Vant en duelo",
 			e = {{"vant", "¿Cómo…? Tenía el poder de miles…"}, {"vant", "Tómalo. Toma el Brazalete del Origen. Ahora tú decides quién vale."}}
 		}, {
 			id = "c6",
@@ -843,7 +847,10 @@ return {
 				gemas = 10
 			},
 			h = "Busca a Vant en el Coliseo",
-			d = {{"vant", "Viniste. Pensé que nadie volvería a hablarme."}, {"vant", "Cada luz de esos frascos tenía un nombre. Me los sé todos. Los repito de noche."}, {"vant", "No te pido que me perdones. Te pido ayuda para hacer algo bien, por una vez."}}
+			d = {
+				compartir = {{"vant", "Viniste. Pensé que nadie volvería a hablarme."}, {"vant", "Cada luz de esos frascos tenía un nombre. Me los sé todos. Los repito de noche."}, {"vant", "No me perdones. Sostén este frasco, que me tiemblan las manos."}},
+				corona = {{"vant", "Anfitrión. Suena raro decírselo a otra persona."}, {"vant", "Dejé frascos llenos en el palco que ahora es tuyo. Cada luz tiene un nombre y me los sé todos."}, {"vant", "Tú tienes las llaves y yo tengo la lista. Ábreme la puerta una noche. Solo una."}}
+			}
 		}, {
 			id = "d3",
 			act = 4,
@@ -884,7 +891,11 @@ return {
 				gemas = 10
 			},
 			h = "Habla con tu mentor sobre el perdón",
-			d = {{"@m", "¿Perdonar a Vant? Perdonar no es olvidar lo que hizo."}, {"@m", "Es decidir que el daño no va a decidir quién eres tú."}, {"@m", "Y a veces, es darle a alguien la oportunidad de reparar lo que rompió."}}
+			d = {
+				discipulo = {{"ren", "¿A Vant? Olvidar, no he olvidado. Igual hoy le guardé un plato."}, {"ren", "Un golpe se para dos veces: con el brazo y después con la cabeza. La segunda cuesta más."}, {"ren", "No te pido que lo quieras. Te pido que no termines pareciéndote a lo que te hizo."}},
+				mercader = {{"tobias", "Hay deudas que no se cobran porque el que debe ya no tiene con qué."}, {"tobias", "A Vant le anoté la suya. Al lado escribí: «paga con trabajo». Empezó ayer, barriendo."}, {"tobias", "Perdonar no es romper la cuenta. Es dejar que la pague."}},
+				superviviente = {{"kira", "Ese torneo se llevó a tres amigos míos. No me pidas que sonría."}, {"kira", "Pero anoche vi a Vant en las Tierras, soltando luces de una en una. Sin nadie. Con miedo."}, {"kira", "No lo perdoné. Le presté mi linterna. Creo que se empieza por ahí."}}
+			}
 		}, {
 			id = "d6",
 			act = 4,
@@ -903,13 +914,16 @@ return {
 			t = "El Festival del Origen",
 			o = {
 				k = "tourney",
-				r = 3
+				r = 16
 			},
 			r = {
 				gemas = 40
 			},
-			h = "Queda en el Top 3 del torneo (Festival del Origen)",
-			i = {{"heraldo", "Este año el torneo lo organiza el pueblo. Se llama Festival del Origen. Y el palco… está abierto para todos."}}
+			h = "Queda entre los 16 mejores del torneo (Festival del Origen)",
+			i = {
+				compartir = {{"heraldo", "Este año el torneo lo organiza el pueblo. Se llama Festival del Origen. Y el palco… está abierto para todos."}},
+				corona = {{"heraldo", "El pueblo pidió un torneo sin palco. Lo llaman Festival del Origen. Quieren ver si su nuevo Anfitrión lo prohíbe."}, {"pip", "No lo vas a prohibir… ¿verdad? Ya colgamos las guirnaldas."}}
+			}
 		}, {
 			id = "d8",
 			act = 4,
@@ -922,7 +936,10 @@ return {
 				gemas = 50
 			},
 			h = "Habla con Vant después del Festival",
-			d = {{"vant", "Te vi pelear. No para quitarle nada a nadie. Para demostrar algo a ti."}, {"vant", "Devolví la última luz esta mañana. Era de una niña que me sonrió una vez, cuando nadie lo hacía."}, {"vant", "Ya no quiero que me llamen Anfitrión. Llámame Vant. Solo Vant."}, {"nar", "FIN DEL ACTO IV · Esa noche, en el Códice, una letra empezó a borrarse."}}
+			d = {
+				compartir = {{"vant", "Te vi pelear. No le quitaste nada a nadie. No sabía que se podía."}, {"vant", "Devolví la última luz esta mañana. Era de una niña que me sonrió una vez, cuando nadie lo hacía."}, {"vant", "Ya no quiero que me llamen Anfitrión. Llámame Vant. Solo Vant."}, {"nar", "FIN DEL ACTO IV · Esa noche, en el Códice, una letra empezó a borrarse."}},
+				corona = {{"vant", "Te vi en la arena, con la gente. La silla del Anfitrión se quedó vacía todo el día."}, {"vant", "Con tus llaves devolví la última luz esta mañana. Era de una niña que me sonrió una vez, cuando nadie lo hacía."}, {"vant", "El Brazalete pesa, ¿verdad? El día que quieras soltarlo, yo te ayudo a cargarlo. Llámame Vant. Solo Vant."}, {"nar", "FIN DEL ACTO IV · Esa noche, en el Códice, una letra empezó a borrarse."}}
+			}
 		}, {
 			id = "e1",
 			act = 5,
@@ -986,12 +1003,12 @@ return {
 			t = "El peso de una historia",
 			o = {
 				k = "nivel",
-				n = 80
+				n = 40
 			},
 			r = {
 				gemas = 30
 			},
-			h = "Alcanza el nivel 80 de tu Ruta",
+			h = "Alcanza el nivel 40 de tu Ruta",
 			i = {{"@m", "Para enfrentar al olvido hace falta una vida difícil de olvidar. Sigue escribiendo la tuya."}}
 		}, {
 			id = "e6",
@@ -1018,21 +1035,21 @@ return {
 				gemas = 60,
 				chispas = 40
 			},
-			h = "Gana el torneo y enfrenta al Sin Nombre",
+			h = "Llega al Top 10 del torneo y enfrenta al Sin Nombre",
 			e = {{"nadie", "No… no puedes ganarme. Nadie puede ganarle a nadie."}, {"nar", "Le tiendes la página vacía. Él la mira mucho rato. Le tiemblan las manos."}, {"nadie", "¿Y si no me acuerdo de cómo me llamaba?"}, {"nar", "Entonces empieza por lo que hiciste hoy. Los nombres vienen después."}}
 		}, {
 			id = "e8",
 			act = 5,
 			t = "La centésima página",
 			o = {
-				k = "nivel",
-				n = 100
+				k = "cron",
+				n = 1
 			},
 			r = {
 				gemas = 100
 			},
-			h = "Alcanza el nivel 100 de tu Ruta",
-			i = {{"nima", "La página volvió al Códice, pero sigue en blanco. Le toca a quien haya vivido cien."}},
+			h = "Termina 1 Crónica más: será la centésima página",
+			i = {{"nima", "La página volvió al Códice, pero sigue en blanco. No la escribe quien más puede: la escribe quien vivió algo más y vuelve a contarlo."}},
 			e = {{"nima", "Queda escrito. Escucha… ¿Los oyes? Están contando tu historia en la Plaza."}, {"nadie", "Hoy ayudé a un niño a cargar agua. Creo que… me llamo Aurel."}, {"nar", "FIN DEL ACTO V · Un Códice nunca se termina. Se presta."}}
 		}, {
 			id = "ep",
@@ -1282,7 +1299,36 @@ return {
 	},
 	NA = {"Neo", "Kai", "Luna", "Dragon", "Sofi", "Mati", "Zero", "Nova", "Pixel", "Rex", "Mia", "Leo", "Vale", "Juli", "Thiago", "Emi", "Lucas", "Sami", "Ghost", "Blaze", "Storm", "Frost", "Ninja", "Crystal", "Moon", "Star", "Turbo", "Mega", "Cami", "Nico", "Isa", "Bruno", "Ari", "Dani", "Ozzy", "Kira", "Yuki", "Toto", "Pau", "Gabo"},
 	NB = {"", "Pro", "YT", "_x", "XD", "Gamer", "777", "_RBX", "Kun", "Chan", "Master", "99", "Crack", "Real", "Sama", "2014", "_Oficial", "Dark", "Kid", "Max"},
-	BAD = {"puta", "mierda", "idiota", "estupid", "fuck", "shit", "pendej", "marica", "culo", "verga", "nazi", "sex", "caralho", "porra", "putain", "merde", "хуй", "пизд", "бляд", "操你", "傻逼", "死ね"},
+	BAD = {"mierda", "idiota", "estupid", "fuck", "pendej", "hitler", "caralho", "putain", "nigger", "faggot", "хуй", "пизд", "бляд", "操你", "傻逼", "死ね"},
+	BADW = {"puta", "putas", "puto", "putos", "marica", "maricas", "maricon", "culo", "culos", "verga", "vergas", "nazi", "nazis", "sex", "sexo", "sexy", "porra", "merde", "shit", "bitch", "porn", "porno"},
+	LEET = {
+		["0"] = "o",
+		["1"] = "i",
+		["3"] = "e",
+		["4"] = "a",
+		["5"] = "s",
+		["7"] = "t",
+		["á"] = "a",
+		["à"] = "a",
+		["ä"] = "a",
+		["â"] = "a",
+		["é"] = "e",
+		["è"] = "e",
+		["ë"] = "e",
+		["ê"] = "e",
+		["í"] = "i",
+		["ì"] = "i",
+		["ï"] = "i",
+		["î"] = "i",
+		["ó"] = "o",
+		["ò"] = "o",
+		["ö"] = "o",
+		["ô"] = "o",
+		["ú"] = "u",
+		["ù"] = "u",
+		["ü"] = "u",
+		["û"] = "u"
+	},
 	CYCLE = {"fuego", "viento", "tierra", "rayo", "agua"},
 	FOE_EL = {
 		eco = "sombra",
@@ -1335,7 +1381,7 @@ return {
 			x = 42,
 			y = 32,
 			t = "La regla del cien",
-			p = {"Ya adulto, Vant ofreció al Consejo un torneo grandioso: cien entran, uno gana.", "Todos aplaudieron. Nadie leyó la letra pequeña:", "“El poder perdido será custodiado por el Anfitrión”."}
+			p = {"Ya adulto, Vant se quedó con el torneo de otro hombre y le puso una regla nueva: cien entran, uno gana.", "El Consejo aplaudió. Nadie leyó la letra pequeña:", "“El poder perdido será custodiado por el Anfitrión”."}
 		}, {
 			id = "f7",
 			z = "coliseo",

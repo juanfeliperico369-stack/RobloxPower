@@ -25,7 +25,7 @@ const APP = CANAL === 'android' || CANAL === 'ios';
 const neg = { precio: NEG.precio, propina: NEG.propina, precios: NEG.precios, espera: NEG.espera, donar: APP || CANAL === 'tienda' ? '' : NEG.donar, adsense: CANAL === 'web' ? NEG.adsense : '' };
 if (APP) neg.admob = { prueba: NEG.admob.prueba, [CANAL]: NEG.admob[CANAL] };
 const personajes2d = () => { const a = rd('src/arte2d.js'), i = a.indexOf('/* ================= ENEMIGOS'); if (i < 0) throw new Error('arte2d.js: falta la marca ENEMIGOS'); return "var DIB2 = (function () { var INK = '#0b0b0f', PAP = '#f2e8d5', TAU = Math.PI * 2, S = null, Z = 1, DPR = 1, time = 1.2;\n" + a.slice(0, i) + '\nreturn drawAvatar; })();\n'; }; // personajes 2D para el Armario de la vista 3D
-const comun = () => T(rd('src/ruta.js')) + '\n' + T(rd('src/coop.js')) + '\n';
+const comun = () => T(rd('src/guardia.js')) + '\n' + T(rd('src/ruta.js')) + '\n' + T(rd('src/coop.js')) + '\n';
 // Idiomas: el español es la fuente; en/, pt/, fr/, ru/, ja/ y zh/ se traducen aquí, en el armado (tools/i18n.js). La partida es la misma.
 const LANGS = ['es'].concat(I18N.LANGS), DIC = { es: null }; for (const l of I18N.LANGS) DIC[l] = I18N.dic(l);
 let core = core0, D = null;
@@ -69,7 +69,7 @@ function build(e, lang) {
 function build3d(e, ver, lang, outRel) {
   const edition = { id: e.id, ver: ver, core: VER, name: e.name, short: e.short, site: e.site + (lang === 'es' ? '' : lang + '/'), lang: lang, canal: CANAL, neg: neg };
   const coreJs = sinVS('\n' + core + '\n'), mundoJs = '\n' + T(rd('src/mundo3d.js')) + '\n';
-  const juegoJs = sinVS("\n(function(){'use strict';\nvar ED = " + JSON.stringify(edition) + ";\n" + comun() + T(rd('src/moda.js')) + '\n' + T(personajes2d()) + T(rd('src/3d/malla3d.js')) + '\n' + T(rd('src/3d/juego3d.js')) + '\n' + T(rd('src/3d/vida3d.js')) + '\n})();\n');
+  const juegoJs = sinVS("\n(function(){'use strict';\nvar ED = " + JSON.stringify(edition) + ";\n" + comun() + T(rd('src/moda.js')) + '\n' + T(personajes2d()) + T(rd('src/3d/malla3d.js')) + '\n' + T(rd('src/3d/luz3d.js')) + '\n' + T(rd('src/3d/juego3d.js')) + '\n' + T(rd('src/3d/vida3d.js')) + '\n})();\n');
   const csp = ["default-src 'none'", 'script-src ' + sha(coreJs) + ' ' + sha(mundoJs) + ' ' + sha(juegoJs), "style-src 'unsafe-inline'", "img-src 'self' data:",
     "font-src data:", "connect-src 'none'", "base-uri 'none'", "form-action 'none'", "object-src 'none'"].join('; ');
   const html = TH(rd('src/3d/shell.html')).replace('{{LETRAS}}', () => letras(lang)).replace('{{OFICIO}}', () => rd('src/oficio.css') + '\n' + rd('src/3d/pantallas3d.css')).replace('<html lang="es">', '<html lang="' + lang + '">').split('{{NAME}}').join(e.name).replace('{{THEME}}', e.theme).replace('{{ACCENT}}', e.accent).replace('{{RUTACSS}}', () => rd('src/ruta.css'))
@@ -99,7 +99,7 @@ function oficial(lang) {
     .replace('{{TNORMAL}}', () => li('Google Play', t.play) + li('App Store', t.ios) + li('Roblox', t.roblox)).replace('{{TPAGO}}', () => li('Steam', t.steam) + li('Epic Games Store', t.epic) + li('Microsoft Store', t.microsoft) + li('Amazon', t.amazon))
     .replace('{{DESCARGAS}}', () => baja(ED.original)).replace('{{DONAR}}', () => NEG.donar ? '<h3>' + TT('Apoyar al autor') + '</h3><p>' + TT('Si el juego te gustó, puedes donar lo que quieras. No da nada a cambio, solo las gracias.') + '</p><a class="b m" href="' + NEG.donar + '">' + TT('Donar') + '</a>' : '')
     .split('{{PRECIO}}').join(NEG.precio).split('{{URL}}').join(url).split('{{JUEGO0}}').join(ED.original.site).split('{{JUEGO}}').join(raiz + g).split('{{RAIZ}}').join(raiz).split('{{IMG}}').join((es ? '' : '../') + 'img/')
-    .replace('{{CSP}}', csp).replace('{{JS}}', () => js);
+    .replace('{{CONTACTO}}', () => NEG.contacto ? ' · <a href="mailto:' + NEG.contacto + '">' + NEG.contacto + '</a>' : '').replace('{{CSP}}', csp).replace('{{JS}}', () => js);
   const out = R(ED.original.out + '/oficial/' + g); fs.mkdirSync(out, { recursive: true }); fs.writeFileSync(path.join(out, 'index.html'), html);
   if (es) { fs.mkdirSync(path.join(out, 'img'), { recursive: true }); for (const f of fs.readdirSync(R('pwa/oficial'))) fs.copyFileSync(R('pwa/oficial/' + f), path.join(out, 'img', f)); }
   OFI.push(['/oficial/' + g, csp]);

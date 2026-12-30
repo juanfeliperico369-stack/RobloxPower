@@ -99,6 +99,12 @@ local function cargar(p)
 				local okj, t = pcall(function() return HttpService:JSONDecode(data) end)
 				if okj then s = Reglas.migrate(t) end
 			end
+			if data ~= nil and not s then -- hay partida pero no se puede leer: jamás se pisa. Se aparta una copia y se avisa.
+				pcall(function() store:SetAsync("danada_" .. clave(p), type(data) == "string" and data or HttpService:JSONEncode(data)) end)
+				warn("Partida ilegible: " .. clave(p))
+				candadoAsync(p, true)
+				return nil, "danada"
+			end
 			local esNueva = false
 			if not s then -- partida nueva: el jugador elige origen y elemento en la pantalla de creación (acción «crear»)
 				s = Reglas.newState({ name = p.DisplayName, origin = "discipulo", el = "fuego", seed = p.UserId })
@@ -113,6 +119,7 @@ local function cargar(p)
 end
 local function guardar(p)
 	local s = estados[p]; if not s then return true end
+	if nuevo[p] then return true end -- aún no crea su personaje: no hay nada que guardar y al volver verá la pantalla de creación
 	if not candadoAsync(p) then -- otro servidor tomó la partida (no debería pasar): no se pisa su progreso
 		estados[p] = nil
 		p:Kick("Tu partida se abrió en otro servidor. Vuelve a entrar.")
@@ -338,11 +345,12 @@ end
 Players.PlayerAdded:Connect(function(p)
 	local s, esNueva = cargar(p)
 	if not p.Parent then if s then candadoAsync(p, true) end return end
+	if not s and esNueva == "danada" then p:Kick("Tu partida guardada tiene un daño. No la borramos: está apartada y a salvo. Escríbenos desde la página del juego para recuperarla.") return end
 	if not s then p:Kick("No pudimos cargar tu partida. Intenta en unos minutos (tu progreso está a salvo).") return end
 	local now = Reglas.nowMs()
 	Reglas.offline(s, now)
 	if Reglas.dailyCheck(s, now) then task.delay(5, function() if p.Parent then Aviso:FireClient(p, "¡Regalo diario! +5 ◆ · Nuevas misiones en el tablón (MENÚ)", "oro") end end) end
-	if s.pend then Reglas.applyTour(s, s.pend.r) end -- abandonó un torneo: se aplica el puesto que ya tenía
+	if Reglas.annulTour(s) then task.delay(4, function() if p.Parent then Aviso:FireClient(p, "El torneo se cortó al salir: quedó anulado y no perdiste poder.", "info") end end) end
 	if s.compras.coleccion then darColeccion(s) end
 	estados[p] = s; nuevo[p] = esNueva or nil; ritmo[p] = {}; respiro[p] = os.clock() + CRW; bolsa[p] = { o = 0, ch = 0, gem = 0, n = 0 }; cofreT[p] = {}
 	Combate.entrar(p)

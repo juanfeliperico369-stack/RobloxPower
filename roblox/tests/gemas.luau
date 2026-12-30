@@ -24,7 +24,8 @@ s.gemas += 400 -- gemas ganadas jugando
 ok(Gemas.ganadas(s) == 400, "400 ganadas")
 ok(comprar(s, "oro", "fuego") == "ok" and s.gemas == 500 and Gemas.compradas(s) == 500, "Oro con gemas ganadas sí; las compradas no se tocan")
 local antes = s.gemas
-ok(comprar(s, "caja") == "ok", "la caja se compra con cualquier gema")
+ok(comprar(s, "caja") == "solo_jugando" and s.gemas == antes, "la caja no se paga con gemas compradas")
+s.gemas -= 60; Gemas.despues(s, antes, "cosmetico")
 ok(Gemas.compradas(s) == 500 - (antes - s.gemas), "lo demás gasta primero las compradas")
 s.gemas = 10; Gemas.despues(s, 10, "")
 ok(Gemas.compradas(s) <= s.gemas and Gemas.ganadas(s) >= 0, "invariante 0 <= compradas <= gemas")
@@ -32,4 +33,4 @@ local m = Reglas.migrate(s)
 ok(m and Gemas.compradas(m) == Gemas.compradas(s), "la migración conserva las gemas compradas")
 
 if fallas > 0 then error("pruebas de gemas fallidas: " .. fallas) end
-print("✅ PRUEBAS GEMAS (Plata y Oro solo jugando): OK")
+print("✅ PRUEBAS GEMAS (Plata, Oro y caja solo jugando): OK")

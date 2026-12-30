@@ -1,3 +1,5 @@
+// RETIRADO COMO PRONÓSTICO (auditoría del 26-dic-2026): supone mucha más gente de la que llega a un juego nuevo. Para decidir, lee docs/MERCADO-Y-LANZAMIENTO.md §3.
+// Se conserva porque tools/ganancias.js usa su modelo de Roblox (corrida).
 // Simulación de mercado (Monte Carlo) para Brazaletes del Poder en Roblox. Uso: node tools/mercado.js [corridas=4000]
 // Modelo mensual de cohortes: jugadores nuevos (crecen 12 meses, luego −5 %/mes) → retención (curva potencia ajustada a D1/D7/D30) → MAU →
 // pagadores × gasto medio (Robux) → 70 % para el creador → DevEx a 0,0038 USD/Robux (tasa desde sep-2025).

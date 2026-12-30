@@ -100,10 +100,40 @@ function Reglas.botName(R, used)
 		end
 		if not used[n] then used[n] = true; return n end
 	end
-	local m = "Jugador" .. tostring(math.floor(R() * 99999)); used[m] = true; return m
+	local m = "Rival" .. tostring(math.floor(R() * 99999)); used[m] = true; return m
 end
 local OKCP = {}
 for _, c in utf8.codes("ÁÉÍÓÚÑÜáéíóúñü _-") do OKCP[c] = true end
+-- mismas reglas que badName de src/core.js: raíces en cualquier parte y palabras enteras (también con espacios o números)
+local MAY = {}
+for _, par in ipairs({ { "ÁÉÍÓÚÑÜ", "áéíóúñü" } }) do
+	local a, b = {}, {}
+	for _, c in utf8.codes(par[1]) do table.insert(a, c) end
+	for _, c in utf8.codes(par[2]) do table.insert(b, c) end
+	for i, c in ipairs(a) do MAY[c] = b[i] end
+end
+local function llano(w, leet)
+	local t = {}
+	for _, c in utf8.codes(w) do
+		if c >= 65 and c <= 90 then c = c + 32 elseif MAY[c] then c = MAY[c] elseif c >= 0x410 and c <= 0x42F then c = c + 32 end
+		local ch = utf8.char(c); table.insert(t, leet and D.LEET[ch] or ch)
+	end
+	return t
+end
+function Reglas.badName(n)
+	local T0, junto = {}, ""
+	for w in string.gmatch(n, "[^ _%-]+") do
+		junto = junto .. w; table.insert(T0, w)
+		table.insert(T0, (string.gsub(string.gsub(w, "^[0-9]+", ""), "[0-9]+$", "")))
+	end
+	table.insert(T0, junto)
+	local L = llano(junto, true); local l, c, ant = table.concat(L), {}, ""
+	for _, ch in ipairs(L) do if ch ~= ant then table.insert(c, ch) end; ant = ch end
+	local cs = table.concat(c)
+	for _, bad in ipairs(D.BAD) do if string.find(l, bad, 1, true) or string.find(cs, bad, 1, true) then return true end end
+	for _, w in ipairs(T0) do if table.find(D.BADW, table.concat(llano(w, true))) then return true end end
+	return false
+end
 function Reglas.cleanName(n)
 	n = tostring(n or "")
 	local out = {}
@@ -119,8 +149,7 @@ function Reglas.cleanName(n)
 	local cut, k = {}, 0
 	for _, c in utf8.codes(s) do k = k + 1; if k > 14 then break end; table.insert(cut, utf8.char(c)) end
 	s = table.concat(cut)
-	local l = string.lower(s)
-	for _, bad in ipairs(D.BAD) do if string.find(l, bad, 1, true) then return "" end end
+	if Reglas.badName(s) then return "" end
 	return s
 end
 
@@ -580,6 +609,10 @@ function Reglas.tourneySim(s, R, sk, lg)
 	end
 	return 1
 end
+-- cerrar el juego o perder la conexión a mitad del torneo lo anula: sin premio y sin castigo
+function Reglas.annulTour(s) local h = s.pend ~= nil; s.pend = nil; return h end
+-- con la misión de Vant o del Sin Nombre activa, basta llegar al Top 10 para subir al palco
+function Reglas.palco(s, rk) local o = Reglas.stepObj(s); return o and o.k == "boss" and rk <= 10 and o.who or "" end
 function Reglas.setPend(s, rk) s.pend = { r = clamp(round(rk), 1, 100), t = nowMs() } end
 function Reglas.applyTour(s, rk, lgId)
 	local L = Reglas.league(lgId)

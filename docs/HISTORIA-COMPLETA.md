@@ -1,6 +1,6 @@
 # Brazaletes del Poder
 
-**La historia completa** · versión 1.1.1
+**La historia completa** · versión 2.0.0
 
 > Este documento cuenta TODO, finales incluidos. Los diálogos son los mismos del juego. Donde la historia se divide según lo que decidas, están todos los caminos.
 
@@ -44,7 +44,7 @@
 
 **Don Tobías:** ¡Por fin llegas! Aquí no importa de dónde vienes: importa lo que construyes.
 
-**Don Tobías:** En Ánima el poder es magia. Y la magia bien usada se vuelve pan, herramientas y oro.
+**Don Tobías:** En Ánima el poder es magia. Y la magia que no da de comer es puro ruido.
 
 **Don Tobías:** Construye tu primer Puesto de Pan en la mesa del Tycoon. Un negocio pequeño alimenta sueños grandes.
 
@@ -86,7 +86,7 @@ Todos los caminos de Ánima se cruzan en la Plaza Ágora. Busca el portal.
 
 Descubres que en Ánima hay tres sendas: la fuerza, la técnica y el espíritu. Ninguna es la correcta. Tú eliges el orden.
 
-**Pip:** Entrena, pelea o invierte. Cualquier senda sirve. Lo importante es no rendirse.
+**Pip:** Entrena, pelea o invierte: cualquiera suma. Yo probé las tres y en las tres me caí.
 
 > **Tu misión:** Alcanza 60 de Poder (rango Aprendiz)
 
@@ -96,7 +96,7 @@ La maestra te enseña a respirar antes de moverte. Parece una pérdida de tiempo
 
 **Maestra Ren:** El poder sin calma se desborda. Ven a la cascada y respira conmigo.
 
-**Maestra Ren:** Inhala cuatro segundos. Exhala cuatro. Esto también sirve fuera del juego.
+**Maestra Ren:** Inhala cuatro segundos. Exhala cuatro. Sirve también cuando el miedo no es de una sombra.
 
 > **Tu misión:** Completa 3 respiraciones en la Cascada (Dojo)
 
@@ -130,7 +130,7 @@ En las Tierras Rotas derrotas a los Ecos que rondan el camino. Uno de ellos no p
 
 **Vant, el Anfitrión:** No temas perder. El poder que pierdas… encontrará un buen hogar.
 
-**El Heraldo:** Para inscribirte necesitas 120 de Poder. ¡Y valor!
+**El Heraldo:** Para inscribirte necesitas 120 de Poder. El valor no lo medimos: se nota solo.
 
 > **Tu misión:** Visita el Coliseo y habla con el Heraldo
 
@@ -192,11 +192,29 @@ Buscas el corazón del Gólem de Obsidiana, un guardián que lleva siglos sin qu
 
 ### Un fragmento
 
-**Tu mentor:** Esto es un fragmento del Brazalete del Origen. Hace siglos repartió el poder entre todos.
+*Si naciste en el Dojo (Discípulo):*
 
-**Tu mentor:** Si alguien juntara los fragmentos con el poder de cien derrotas en cada torneo…
+**Maestra Ren:** Un fragmento del Brazalete del Origen. Mi maestra me habló de él: hace siglos repartió el poder entre todos.
 
-**Tu mentor:** Entrena. Pero no para ser cruel. Entrena para que nadie tenga que perderlo todo.
+**Maestra Ren:** Si alguien junta los fragmentos con la fuerza de cien derrotas por torneo, tendrá la de todos.
+
+**Maestra Ren:** Entrena con calma. Quien pega con miedo pega dos veces y no acierta ninguna.
+
+*Si naciste en la Forja (Mercader):*
+
+**Don Tobías:** Déjame verlo a la luz… Es del Brazalete del Origen. El que repartía el poder cuando nadie cobraba por eso.
+
+**Don Tobías:** Haz la cuenta: cien derrotas por torneo, un torneo tras otro. Alguien lleva años llenando una bodega que no es suya.
+
+**Don Tobías:** Guarda fuerzas, que esa cuenta la vamos a cobrar completa. Y a cada quien se le devuelve lo suyo.
+
+*Si naciste en las Tierras Rotas (Superviviente):*
+
+**Kira:** Baja la voz. Eso es del Brazalete del Origen, el que repartía el poder entre todos.
+
+**Kira:** Cien caen en cada torneo. El que recoge lo que sueltan no es un anfitrión: es un cazador.
+
+**Kira:** Pega fuerte. Y cuando caiga uno, no pases de largo.
 
 > **Tu misión:** Lleva el fragmento a tu mentor
 
@@ -250,17 +268,17 @@ ACTO III · EL BRAZALETE DEL ORIGEN
 
 **Oráculo Nima:** Se rieron de él. Juró que nunca más sería “el que no vale nada”.
 
-**Oráculo Nima:** Creó el torneo. Hoy vale más que nadie… y sigue sintiéndose vacío.
+**Oráculo Nima:** Le quitó el torneo a su primer dueño y lo hizo suyo. De ese dueño nadie recuerda ni el nombre.
 
-**Oráculo Nima:** El poder no define tu valor. Él nunca lo aprendió. ¿Lo aprenderás tú?
+**Oráculo Nima:** Vant tiene el poder de miles y todavía mira la grada, a ver quién se ríe.
 
 > **Tu misión:** Habla con el Oráculo Nima (Plaza)
 
 ### Una mano
 
-**Dax:** ¿Por qué me ayudas? Nadie ayuda en Ánima…
+**Dax:** Quinientos de oro. ¿Y qué quieres a cambio? …¿Nada? Eso me asusta más.
 
-**Dax:** Gracias. Voy a reconstruir mi taller. Esta vez para enseñar, no para presumir.
+**Dax:** Voy a reconstruir mi taller. Esta vez para enseñar, no para presumir.
 
 > **Tu misión:** Ayuda a Dax con 500 de oro (Tierras Rotas)
 
@@ -284,7 +302,7 @@ Entre los diez mejores ya no hay gritos: solo pasos. Desde el palco, Vant se inc
 
 Desbloqueado: elemento LUZ en la Forja.
 
-**Vant, el Anfitrión:** Diez. Ya casi. Cuando ganes, subirás a mi palco. Solo.
+**Vant, el Anfitrión:** Diez. La próxima vez que llegues hasta aquí, sube a mi palco. Arriba no cabe nadie más.
 
 **Vant, el Anfitrión:** Antes de la última pelea, cena conmigo. Sin público. ¿Vienes?
 
@@ -296,7 +314,7 @@ Desbloqueado: elemento LUZ en la Forja.
 
 Ganas el Torneo Mundial y subes. El palco huele a frascos cerrados. Vant te espera de pie, con el poder de miles.
 
-> **Tu misión:** Gana el torneo y vence a Vant
+> **Tu misión:** Llega al Top 10 del torneo y vence a Vant en duelo
 
 **Vant, el Anfitrión:** ¿Cómo…? Tenía el poder de miles…
 
@@ -352,11 +370,21 @@ Semanas después, algo extraño ocurre en Ánima: de noche, pequeñas luces flot
 
 ### El palco vacío
 
+*Si rompiste el Brazalete:*
+
 **Vant, el Anfitrión:** Viniste. Pensé que nadie volvería a hablarme.
 
 **Vant, el Anfitrión:** Cada luz de esos frascos tenía un nombre. Me los sé todos. Los repito de noche.
 
-**Vant, el Anfitrión:** No te pido que me perdones. Te pido ayuda para hacer algo bien, por una vez.
+**Vant, el Anfitrión:** No me perdones. Sostén este frasco, que me tiemblan las manos.
+
+*Si te quedaste con el Brazalete:*
+
+**Vant, el Anfitrión:** Anfitrión. Suena raro decírselo a otra persona.
+
+**Vant, el Anfitrión:** Dejé frascos llenos en el palco que ahora es tuyo. Cada luz tiene un nombre y me los sé todos.
+
+**Vant, el Anfitrión:** Tú tienes las llaves y yo tengo la lista. Ábreme la puerta una noche. Solo una.
 
 > **Tu misión:** Busca a Vant en el Coliseo
 
@@ -386,11 +414,29 @@ Vas al agua del bosque a pescar luces. La mayoría de las noches solo pescas sil
 
 ### Lo que no se olvida
 
-**Tu mentor:** ¿Perdonar a Vant? Perdonar no es olvidar lo que hizo.
+*Si naciste en el Dojo (Discípulo):*
 
-**Tu mentor:** Es decidir que el daño no va a decidir quién eres tú.
+**Maestra Ren:** ¿A Vant? Olvidar, no he olvidado. Igual hoy le guardé un plato.
 
-**Tu mentor:** Y a veces, es darle a alguien la oportunidad de reparar lo que rompió.
+**Maestra Ren:** Un golpe se para dos veces: con el brazo y después con la cabeza. La segunda cuesta más.
+
+**Maestra Ren:** No te pido que lo quieras. Te pido que no termines pareciéndote a lo que te hizo.
+
+*Si naciste en la Forja (Mercader):*
+
+**Don Tobías:** Hay deudas que no se cobran porque el que debe ya no tiene con qué.
+
+**Don Tobías:** A Vant le anoté la suya. Al lado escribí: «paga con trabajo». Empezó ayer, barriendo.
+
+**Don Tobías:** Perdonar no es romper la cuenta. Es dejar que la pague.
+
+*Si naciste en las Tierras Rotas (Superviviente):*
+
+**Kira:** Ese torneo se llevó a tres amigos míos. No me pidas que sonría.
+
+**Kira:** Pero anoche vi a Vant en las Tierras, soltando luces de una en una. Sin nadie. Con miedo.
+
+**Kira:** No lo perdoné. Le presté mi linterna. Creo que se empieza por ahí.
 
 > **Tu misión:** Habla con tu mentor sobre el perdón
 
@@ -410,17 +456,37 @@ Lo que antes era esfuerzo ahora es oficio. Otros te piden que les enseñes.
 
 El torneo se vuelve a celebrar, pero ahora es una fiesta. Al final, ganadores y perdedores comen juntos, como al principio de los tiempos.
 
+*Si rompiste el Brazalete:*
+
 **El Heraldo:** Este año el torneo lo organiza el pueblo. Se llama Festival del Origen. Y el palco… está abierto para todos.
 
-> **Tu misión:** Queda en el Top 3 del torneo (Festival del Origen)
+*Si te quedaste con el Brazalete:*
+
+**El Heraldo:** El pueblo pidió un torneo sin palco. Lo llaman Festival del Origen. Quieren ver si su nuevo Anfitrión lo prohíbe.
+
+**Pip:** No lo vas a prohibir… ¿verdad? Ya colgamos las guirnaldas.
+
+> **Tu misión:** Queda entre los 16 mejores del torneo (Festival del Origen)
 
 ### Un nombre nuevo
 
-**Vant, el Anfitrión:** Te vi pelear. No para quitarle nada a nadie. Para demostrar algo a ti.
+*Si rompiste el Brazalete:*
+
+**Vant, el Anfitrión:** Te vi pelear. No le quitaste nada a nadie. No sabía que se podía.
 
 **Vant, el Anfitrión:** Devolví la última luz esta mañana. Era de una niña que me sonrió una vez, cuando nadie lo hacía.
 
 **Vant, el Anfitrión:** Ya no quiero que me llamen Anfitrión. Llámame Vant. Solo Vant.
+
+FIN DEL ACTO IV · Esa noche, en el Códice, una letra empezó a borrarse.
+
+*Si te quedaste con el Brazalete:*
+
+**Vant, el Anfitrión:** Te vi en la arena, con la gente. La silla del Anfitrión se quedó vacía todo el día.
+
+**Vant, el Anfitrión:** Con tus llaves devolví la última luz esta mañana. Era de una niña que me sonrió una vez, cuando nadie lo hacía.
+
+**Vant, el Anfitrión:** El Brazalete pesa, ¿verdad? El día que quieras soltarlo, yo te ayudo a cargarlo. Llámame Vant. Solo Vant.
 
 FIN DEL ACTO IV · Esa noche, en el Códice, una letra empezó a borrarse.
 
@@ -490,7 +556,7 @@ Tu historia pesa. Cada nivel de la Ruta es una página que alguien no podrá arr
 
 **Tu mentor:** Para enfrentar al olvido hace falta una vida difícil de olvidar. Sigue escribiendo la tuya.
 
-> **Tu misión:** Alcanza el nivel 80 de tu Ruta
+> **Tu misión:** Alcanza el nivel 40 de tu Ruta
 
 ### El primer Anfitrión
 
@@ -506,7 +572,7 @@ Tu historia pesa. Cada nivel de la Ruta es una página que alguien no podrá arr
 
 ### El Sin Nombre
 
-> **Tu misión:** Gana el torneo y enfrenta al Sin Nombre
+> **Tu misión:** Llega al Top 10 del torneo y enfrenta al Sin Nombre
 
 **El Sin Nombre:** No… no puedes ganarme. Nadie puede ganarle a nadie.
 
@@ -520,9 +586,9 @@ Entonces empieza por lo que hiciste hoy. Los nombres vienen después.
 
 Sigues viviendo hasta llenar cien páginas.
 
-**Oráculo Nima:** La página volvió al Códice, pero sigue en blanco. Le toca a quien haya vivido cien.
+**Oráculo Nima:** La página volvió al Códice, pero sigue en blanco. No la escribe quien más puede: la escribe quien vivió algo más y vuelve a contarlo.
 
-> **Tu misión:** Alcanza el nivel 100 de tu Ruta
+> **Tu misión:** Termina 1 Crónica más: será la centésima página
 
 **Oráculo Nima:** Queda escrito. Escucha… ¿Los oyes? Están contando tu historia en la Plaza.
 
@@ -686,7 +752,7 @@ Una noche nació un bebé sin brazalete. Se llamaba Vant. Las otras familias apa
 
 ### La regla del cien
 
-Ya adulto, Vant ofreció al Consejo un torneo grandioso: cien entran, uno gana. Todos aplaudieron. Nadie leyó la letra pequeña: “El poder perdido será custodiado por el Anfitrión”.
+Ya adulto, Vant se quedó con el torneo de otro hombre y le puso una regla nueva: cien entran, uno gana. El Consejo aplaudió. Nadie leyó la letra pequeña: “El poder perdido será custodiado por el Anfitrión”.
 
 ### Lo que no se cuenta
 

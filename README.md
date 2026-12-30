@@ -1,20 +1,22 @@
 # Brazaletes del Poder
 
-**RPG de acción estilo cómic y anime** para jugadores de 7 a 25 años: entrena en el Dojo, levanta tu negocio en Ciudad Forja, sobrevive a la Noche y conquista el **Torneo Mundial de 100**, donde perder cuesta poder pero nunca tus brazaletes. Hecho para Roblox, con una versión web que funciona **sin internet**.
+**RPG de acción estilo cómic y anime** para jugadores de 7 a 25 años: entrena en el Dojo, levanta tu negocio en Ciudad Forja, sobrevive a la Noche y conquista el **Torneo Mundial de 100**, donde perder cuesta poder pero nunca tus brazaletes. Funciona **sin internet** y tiene una versión en preparación para Roblox.
 
 **Página oficial:** https://juanfeliperico369-stack.github.io/RobloxPower/oficial/ (jugar, descargas para Windows, Mac y Linux, tiendas y privacidad)
 
 | Versión | Jugar en 2D | Jugar en 3D |
 |---|---|---|
-| **1.2.2** · un solo juego | https://juanfeliperico369-stack.github.io/RobloxPower/ | [/3d/](https://juanfeliperico369-stack.github.io/RobloxPower/3d/) |
+| **2.0.0** · un solo juego | https://juanfeliperico369-stack.github.io/RobloxPower/ | [/3d/](https://juanfeliperico369-stack.github.io/RobloxPower/3d/) |
 
 **Idiomas:** español, [English](https://juanfeliperico369-stack.github.io/RobloxPower/en/), [Português](https://juanfeliperico369-stack.github.io/RobloxPower/pt/), [Français](https://juanfeliperico369-stack.github.io/RobloxPower/fr/), [Русский](https://juanfeliperico369-stack.github.io/RobloxPower/ru/), [日本語](https://juanfeliperico369-stack.github.io/RobloxPower/ja/) y [简体中文](https://juanfeliperico369-stack.github.io/RobloxPower/zh/), en las dos ediciones, en 2D y en 3D.
 
 **Gratis:** todo se gana jugando. En las apps hay un anuncio por nivel y una versión completa opcional de 2,99 USD.
 
-Las dos son el mismo juego (mismas reglas y mismo formato de partida) con distinta identidad y firma. Ánima suma dificultad ajustable, zonas que se abren con la historia, viñetas de cómic por acto y pausas saludables. Ver [`docs/SEGUNDA-VERSION.md`](docs/SEGUNDA-VERSION.md).
+**Un solo juego:** la versión para dispositivos (web, Android, Windows, Mac y Linux) y la que se hace para Roblox comparten reglas, mundo e historia. Trae dificultad ajustable, zonas que se abren con la historia o todas abiertas, y pausas saludables.
 
-**Nuevo en 0.9 · el 3D propio:** la vista 3D usa un motor WebGL hecho aquí, sin librerías, con trazo de cómic. Corre sobre las mismas reglas y abre tu misma partida. El mismo mundo se levanta en Roblox desde un solo archivo (`src/mundo3d.js`). Ver [`docs/3D-Y-ROBLOX.md`](docs/3D-Y-ROBLOX.md).
+**Nuevo en 2.0 · taller de luz:** día y noche, sombras suaves, reflejos en el agua, niebla, haces de luz, nubes y materiales, sin perder la tinta de cómic. El 3D ya pelea igual que el 2D: golpe, poder del elemento y esquiva. Guardado a prueba de cierres, datos dañados y dos pestañas. Ver [`docs/ESTILO.md`](docs/ESTILO.md) §9.
+
+**El 3D propio:** la vista 3D usa un motor WebGL hecho aquí, sin librerías, con trazo de cómic. Corre sobre las mismas reglas y abre tu misma partida. El mismo mundo se levanta en Roblox desde un solo archivo (`src/mundo3d.js`). Ver [`docs/3D-Y-ROBLOX.md`](docs/3D-Y-ROBLOX.md).
 
 **Sobre las APK:** las Releases de GitHub tienen archivos **sin firmar** o de **prueba**, que no son oficiales. Las APK oficiales se firman con las llaves del autor, que no están en el repositorio (`tools/firmar.sh`); sus huellas están en [`SECURITY.md`](SECURITY.md). Un APK con otra huella no es oficial.
 
@@ -24,7 +26,7 @@ Las dos son el mismo juego (mismas reglas y mismo formato de partida) con distin
 - **7 elementos**, brazaletes por calidad y maestría, estilos marciales, ligas, clanes, eventos, logros, pesca, cocina, casa y mascotas.
 - **La Ruta:** 100 niveles, 5 temporadas y 74 piezas para vestirte. **En compañía:** hasta 4 personas, por internet o red local.
 - **Ética:** nada de lo que se vende da poder, sin cajas de botín pagadas, lo comprado no se pierde, chat seguro de frases fijas.
-- **Roblox:** el núcleo de reglas ya está traducido a Luau y verificado (7.148 casos idénticos a la versión web) en [`roblox/`](roblox/), y el mundo 3D ya se construye allí con estilo propio.
+- **Roblox:** el núcleo de reglas ya está traducido a Luau y verificado (7.163 casos idénticos a la versión web) en [`roblox/`](roblox/), y el mundo 3D ya se construye allí con estilo propio.
 
 ## Documentos
 [**La historia completa**](docs/HISTORIA-COMPLETA.md) ([PDF](docs/HISTORIA-COMPLETA.pdf)) · [**Negocio, lanzamiento y comunidad**](docs/MERCADO-Y-LANZAMIENTO.md) · [**Plan de Roblox**](docs/PLAN-ROBLOX.md) · [**Publicar paso a paso**](docs/PUBLICAR.md)

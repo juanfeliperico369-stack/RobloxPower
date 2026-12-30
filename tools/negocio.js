@@ -15,6 +15,8 @@ module.exports = {
   },
   // Anuncios de la web (Google H5 Games Ads). Vacío = la web muestra «anuncios de la casa» (sin red y sin rastreo).
   adsense: '',
+  // Correo público de contacto (privacidad, menores, errores). Vacío = solo el enlace de GitHub. Usa uno del juego, no el tuyo personal.
+  contacto: '',
   // Páginas en las tiendas. Vacío = «Próximamente».
   tiendas: { play: '', ios: '', steam: '', epic: '', microsoft: '', amazon: '', roblox: '' },
   descargas: 'https://github.com/juanfeliperico369-stack/RobloxPower/releases/latest'

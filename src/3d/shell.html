@@ -35,8 +35,11 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--mus);outline-offset
 .btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
 .btn.blk{background:var(--ink);color:var(--pap);border-color:var(--pap)}.btn.red{background:var(--red);color:#fff}.btn.tea{background:var(--tea);color:#fff}
 .acts{position:fixed;right:calc(14px + var(--sar));bottom:calc(18px + var(--sab));display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+#map3{width:88px;height:88px;border:3px solid var(--ink);border-radius:50% 44% 50% 46%;background:#0f5c66;box-shadow:3px 3px 0 var(--ink);pointer-events:none;justify-self:end}.torneo #map3{display:none}
 #bHit{width:84px;height:84px;border-radius:50%;font-size:22px}
 #bAct,#bBuy{max-width:58vw;font-size:16px}
+.cmb{display:flex;gap:8px;align-items:flex-end}.cmb div{display:flex;flex-direction:column;gap:8px}#bSk,#bDash{width:50px;height:50px;min-width:0;padding:0;border-radius:50%;font-size:24px;box-shadow:3px 3px 0 var(--ink);filter:saturate(.55) brightness(.8)}#bSk.ok,#bDash.ok{filter:none}
+#bSk{background:linear-gradient(0deg,var(--c,#ffd23a) var(--a,0%),#33333d var(--a,0%))}#bSk i{font-style:normal;font-family:Iconos,var(--fd)}#bDash{background:var(--tea);color:#fff}
 #joy{position:fixed;left:calc(22px + var(--sal));bottom:calc(26px + var(--sab));width:128px;height:128px;border-radius:50%;border:3px dashed rgba(242,232,213,.55);pointer-events:none}
 #joy i{position:absolute;left:39px;top:39px;width:50px;height:50px;border-radius:50%;background:var(--pap);border:3px solid var(--ink)}
 #msg{position:fixed;left:50%;top:calc(120px + var(--sat));transform:translateX(-50%);max-width:min(92vw,520px);background:var(--pap);color:var(--ink);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--acc);padding:10px 14px;font-weight:700;font-size:15px;line-height:1.35}
@@ -96,9 +99,9 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--mus);outline-offset
 <div class="bars"><div class="bar"><i id="bHp"></i><span>VIDA</span></div><div class="bar en"><i id="bEn"></i><span>ENERGÍA</span></div></div>
 <button id="nivB" aria-label="La Ruta: tu nivel"></button>
 <div class="side"><button class="btn blk" id="bMenu" aria-label="Menú: misión, crónicas y armario">☰</button><a class="btn blk" id="b2d" href="../index.html" aria-label="Volver al juego 2D">2D</a>
-  <button class="btn blk" id="bZin" aria-label="Acercar la cámara">＋</button><button class="btn blk" id="bZout" aria-label="Alejar la cámara">－</button></div>
+  <button class="btn blk" id="bZin" aria-label="Acercar la cámara">＋</button><button class="btn blk" id="bZout" aria-label="Alejar la cámara">－</button><canvas id="map3" width="176" height="176" aria-hidden="true"></canvas></div>
 <div id="joy" aria-hidden="true"><i></i></div>
-<div class="acts"><button class="btn tea" id="bBuy" hidden></button><button class="btn" id="bAct" hidden></button><button class="btn red" id="bHit" aria-label="Golpe">GOLPE</button></div>
+<div class="acts"><button class="btn tea" id="bBuy" hidden></button><button class="btn" id="bAct" hidden></button><div class="cmb"><div><button class="btn" id="bSk" aria-label="Poder del elemento"><i>⚡</i></button><button class="btn" id="bDash" aria-label="Esquivar">»</button></div><button class="btn red" id="bHit" aria-label="Golpe">GOLPE</button></div></div>
 <div id="meter" hidden><span id="mtT">¡PEGA EN LO VERDE!</span><div class="g" id="mtG"></div><div class="k" id="mtK"></div></div>
 <button id="qc" hidden aria-label="Tu misión"><small id="qA"></small><b id="qT"></b><span id="qH"></span><span class="qb"><i id="qP"></i></span></button>
 <div id="tb" hidden></div>
@@ -107,7 +110,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--mus);outline-offset
 <div id="msg" hidden></div><div id="toasts" aria-live="polite"></div>
 <div id="cover"><div class="card"><h1>{{NAME}}<br>3D</h1>
   <p id="cvTxt">Cargando…</p>
-  <p><b>Mover:</b> joystick o WASD · <b>Cámara:</b> arrastra, rueda o ＋/－ · <b>Golpe:</b> J o espacio · <b>Acción:</b> E · <b>Menú:</b> M</p>
+  <p><b>Mover:</b> joystick o WASD · <b>Cámara:</b> arrastra, rueda o ＋/－ · <b>Golpe:</b> J o espacio · <b>Poder:</b> K · <b>Esquiva:</b> L · <b>Acción:</b> E · <b>Menú:</b> M</p>
   <div class="row"><button class="btn" id="cvGo">JUGAR EN 3D</button><a class="btn blk" href="../index.html">VOLVER AL 2D</a></div></div></div>
 <script>{{CORE}}</script>
 <script>{{MUNDO}}</script>

@@ -1,0 +1,4 @@
+destreza 0.2 pérdida mediana 43% media 46.1% pierde ≥50%: 45% gana: 0.1%
+destreza 0.5 pérdida mediana 23% media 35.1% pierde ≥50%: 30% gana: 0.6%
+destreza 0.8 pérdida mediana 13% media 23.7% pierde ≥50%: 17% gana: 1.5%
+tamaño partida nueva (bytes): 5844
