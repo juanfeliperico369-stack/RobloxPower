@@ -1,27 +1,31 @@
 # Evidencia de autoría · Brazaletes del Poder
 
-Generado: 2026-12-29T17:54:53.600Z · reglas 2.0.0
+Generado: 2026-12-31T09:35:24.666Z · reglas 2.1.0
 
 Cada línea es la huella SHA-256 de un archivo. Cualquier cambio en el archivo cambia la huella: sirve para demostrar qué versión existía en esta fecha.
 
 ## Archivos publicados (APK/AAB/web)
 ```
-5a19a649cbca0dbdb938ee2e337cd8bf16ed1d17c3914d0e943511c4830e6e05  brazaletes-del-poder-v2.0.0.apk
-11e256e17acf1d735bab62eec4f26bf497a14c09f1b5bf674587f0d705389225  brazaletes-del-poder-v2.0.0.aab
-abfe14100c6cc2d69e1d2cfb02e632873ea6bfdc3846a1881fac7076ce68b9c8  brazaletes-del-poder-para-roblox.rbxl
+df43cf4b5afef120764a78447d47dba50de8bafc3dccdb2654107c4d7b406ed5  brazaletes-del-poder-v2.1.0.apk
+4c038cf6bd85feff36f68c14633ab4a71ade17893d56a7785ad8d225190509b5  brazaletes-del-poder-v2.1.0.aab
+f6adb3a4d407f3595ba5c918a06f91933208d267ee779c620ac00024d8cf2947  brazaletes-del-poder-para-roblox.rbxl
+a66be16fad8cde0259d361e6f1fca72c43d2b13a5b19e14375672bf271999722  juego-web-sin-internet-v2.1.0.zip
 ```
 
 ## Archivos del proyecto
 ```
-0ecc999fc21a054cb4514563553ab5efacca524c3708365b18ff351faa4d1b9c  src/3d/juego3d.js
+d2f821e2d8df401822d81a012ff2a67953688e4bf621f7764787de7050c2c0ed  src/3d/juego3d.js
 fb982c0335bc70d9a6e96ac105ca8836417e5fc0e8ccf615ee9bb77c050b35d8  src/3d/luz3d.js
 384fdae127f5837e61f60ebb2df07a15580836f9de7466929fa48ddf0d55d2b1  src/3d/malla3d.js
-bf5e5f23a91c54eb03f05269e802f1d0e748a7579bf629be3235275b19fd334f  src/3d/pantallas3d.css
-6e25c6b2eaf391211948cb43b5d57c817f2b23607f6eb0b28c3a58081ca8ef81  src/3d/shell.html
-4782cc3655661e1992af3548fce1bd97c01b53722d0c1552f4e20fa8efca1cf9  src/3d/vida3d.js
+7c63eb50b2e3263be7f1d2a81299bf51697560b5517136cf7f5e06c67939e8d3  src/3d/pantallas3d.css
+1ea20d24e51c35abcadfb95824cbfd2c6caf64df4dbd7f783fb6947e3eb42c5e  src/3d/shell.html
+c50f387188383fa8196aa876d120fd56f778156d3e93652dd54e13af13f4439f  src/3d/vida3d.js
 5773a489d866b8ba2bdf5199be1541edbdb95234b2125c3c6e53429eec576893  src/arte2d.js
+8a1107cb3985e6a40f38fab76bfcab8c52d02db0216bff9db478c40851270c32  src/brazo.css
+04232c2df42c1d70a7fe0e75340c88bb161b26b1228be10bd27c47561458c327  src/brazo.html
+597a10ef82eca07b4e888e1de0e440dbcd3ef0091520ec60f143b9b6913f329d  src/brazo.js
 54023ea0d8d12b4100f629628e593dccab4654cbbae39babbc9626106514b79e  src/coop.js
-a48754e114b3397a363c5f4358600934f6f31b2f7f0a704605e348bb5bcefc9d  src/core.js
+af47074beb64513abd3bb0ae1bc068698a372fd431dce8578a12e43ff838e6f7  src/core.js
 e8091c1b5f7ecb52526c130f317cd532eccd7c61382f08f4d0bfd44cfe1071ee  src/fonts/LICENCIAS.txt
 f2cd11ef1b180be613fa520e11368272651c85ce0cf9a6e073a980835b655aa5  src/fonts/cuerpo-ru.woff2
 eec5c0c8ca8e78e596dd2c04cd1979c99143a1f949ccd6270f3cb21d07a4b79b  src/fonts/cuerpo.woff2
@@ -30,68 +34,73 @@ d57385c73def4fbcc382d74611904476f3ade480c2d11c1175d51ff1a231f62f  src/fonts/titu
 7f65e47fb12db3437a6dc34d518a039db2f12b54929dc7aaa5f5ad1ec03fb589  src/fonts/titulos-ru.woff2
 8ca1b773dd76f7f2bf05db474d57d2d7afd8ba9530abbadf00fd1c38279f3da9  src/fonts/titulos-zh.woff2
 562d1266f82b44de5f402dfd2223203e2e916e8403542b906c1f380995f64198  src/fonts/titulos.woff2
-c60c5e3471cd7af24edae5a3176949784bac5b1801cffc81afdfe03981eea23b  src/game.js
+cccec2682b5430763eb5454ef3c82eea6574a755897637dbcb5ab3eac96b9e8c  src/game.js
 142b6299201f55efd7ae4598a4290bf1143282f28be247edb149d85a34124567  src/guardia.js
 7a36fc68ed4bd6319df6fdf353bfa3b8d1cc6699b9b171e52cbac431950d0503  src/moda.js
 533cdbd9dd91ecc7cfaa0137b9a59d6b5c4da4e28cc65cd97fd3396f21767e66  src/mundo3d.js
-257f5d68a86957eb96552da5577eb2e268d96a534de77a0ea30f2243bed17fe6  src/oficial.html
+0149c7aa00d3c12da91f53ee2a3c13285869d3eccfda22253aed7090af4cb9de  src/oficial.html
 99b45dfac62e1755451be68afa6b0b3704b39cc25667068d5452af1ec83ad5c5  src/oficial.js
-e7baeb51381a8bcc784d1e42d81961df3150b24027478f18e641f4a91798e30a  src/oficio.css
-899628e40e382b165eac8853f6b4a179daffbb43be58c8ec952384e01ddb75f7  src/pantallas.css
+8d29bfa215343fe1c65e1ca94f1bf705f3dec99786ebf557ea41fd7d0a34867d  src/oficio.css
+5e5ffec275b61d0315c3d23f303e93436c32350920176af17e68dfd4ff3baa02  src/pantallas.css
 8a98c309284a68a136cbba1a3471d1b832b4ebb97579073cdc1f7fcc68f73062  src/ruta.css
 dfb987fde55b837d399776c03e11bbed3c38937c72838b0b8fed8a108ab4206d  src/ruta.js
-21491a48d9bf9441af8db9c27ac5d885a8f6e524ca2439b5fec268474da2ec51  src/shell.html
-3a4a45c6bde88ad3c1f39b52c42a91ff94dee8327126c9d0575a26c51691370e  src/style.css
-0569e480ad2a51b48b83720670f756e1926d4c933f79803d26ee45e33501613b  src/ui.js
-8183fb8c209e16354897910d32e03aee1ecb8c781ea64e9debfd0d33b2d2a743  tools/android.sh
+3c4f762d5aec18a2445a40486c1c1e8d06d865377780a4c55e1baf410fd204ce  src/shell.html
+3ae72a2978a8e80d7dca1763c78c6a0eb776744dc2b795ec22cb892b5d4e6c0d  src/style.css
+2c921a89cccde4de4dd1f87bc4b4d3aa8ccff3760e38a11032b28e4145192a38  src/tira.css
+ec25441e108f2980c8decb2dc3df32493641ecfea72a3d92c2ea02b83de0c2b4  src/tira.js
+dffd42c8d1c86ca5951ceb20b81ad7528af54ce8aba13c370f8e9988b7e0b095  src/ui.js
+6c78ae52f12145649bf8af3ec8133e73513dd99034564007d7ceec6df12b2f81  tools/android.sh
 194d4cff37ff99b34376c23578025afc54713241449e375fa5f3e52d03028dfb  tools/assets.js
 e025b295d949504d12d1fd4805a85d51d44b6936cdd70ee8c1908bbfad6b59b1  tools/biblia.js
+17acc82904c9ed812026600d7573230cd2892fb923e7f3da063bbcdabef71948  tools/bot-brazalete.js
 ce426a62d268e2020c8136c7c50b23a35bb1a853c7b8e5cd05ff2586be15c53e  tools/bot-guardado.js
 4c76d3e86bf6a8d9d941cc52fc53cb6e346265dc4a239e00e51fc6dfc7727405  tools/bot-idiomas.js
 3ab5d668e0eaeefdfce356aea08ce07ee25f2cf397a973f9523983b2f2efa585  tools/bot-ruta.js
 7e78a2c7cd0be4dc916b7547f548fb11f28c16e7d16456fcfdfc1dba508f07c8  tools/bot.js
-402edecd5704381ca817c6f5192f74aabb98ff7673eed2372225860ae3b38966  tools/bot3d.js
-3e3622dd01f47aaac6a15db40c844d5249ee1654956d7c84cfe4b38c959d4c5c  tools/build.js
+6b2cd4529cf506ab13dcc351a75ca3a2ddca5dd9391bc6981f7115b05f82840c  tools/bot3d.js
+977a3223ab6a338f61570dcd9d823ae780cf5c0a070e2904bbda4cb15a7dea24  tools/build.js
 2a38f88b909992ff04d27c3d4c78b8c6d55713184db5b07ff55f121bf0fd3d5f  tools/capturas.js
-9fa14227bd9e26acfdfc8c23c4615b6d1d7c7d4b8951b415bf52122598432290  tools/check.js
+dedf9214732b689a17e1e1d24e3febce0d0a6b6a1dfeacb3da198f8a1ac65c13  tools/check.js
 82ee9b2c7862ed90fe5eb8b6c4296401099182e98452673eed3bc2bc5a54b049  tools/editions.js
 7a63d4d4475d6416b97de5a84512dbe3aed7fc23b002dd5e0a61c40bce7278ce  tools/evidencia.js
 598b376d495bdc001deb08e97d318b63fb47f6136597ad06a0fed67b732448eb  tools/firmar.sh
 ab1dd7cf82d716019627fd421b39eb1d3655c17c656c1df745563c6303efe148  tools/fuentes.py
 c28ec8d68908f510e4987fa733a28e095b630fd51e3eb4373d14b5d2f0c7ce1a  tools/ganancias.js
-5e4c18eb8b0c06654e569b864953b4e996dd0bab37e167d4dff1b8a128eb8b38  tools/gen-roblox.js
+7b10c3cb0f54aa8f9c00d3b44399c3c5bf09e6cb07b6e33320b70900af9f74ba  tools/gen-roblox.js
 05b9e18add8d3275ceaa92118d2514b2db9f82c269464d6bef54d9b412396ef9  tools/historia.js
-9549e9effc37dcd312800db55ac95c7958d274b19403edd4b1d26c14241cb987  tools/i18n.js
-ae8be7192e7abaf323ee9ac17f6b47144434ef73ac6f78b4f0d88f6b56530aae  tools/luacheck.js
+d0dcda79e84f8722d53dea1a9dfabf904a1d88e2fcc16daec16b5e409ee02706  tools/i18n.js
+82407e1e226d4d977cfc43230e0f5a9949fbeca89804b761bc158d86e2cf5208  tools/luacheck.js
 3d7cad640373eb954809c51f0541624d1d38d1b3210ba087ff66b3cd63cafd82  tools/mercado.js
 b061357ce7a1a16ffa4a3e841cdf97e0e844ea8c7a309bd87d233eed221151e1  tools/negocio.js
-ed5e944f3c2858ba237035af49f9fc6a6d30847ed97abf11f1022304ddd2da55  tools/pantallas.js
+8d63d9786bdc59869713ac66ad0628adc11f29ec735d2982cbe18261fc1653ad  tools/pantallas.js
 e20c25ccccf2c0e8ad739ccc4ea0a9173902d0e58086a7194531217dbbbbfafb  tools/pc.js
 a425a0ffd99ea7f690a6b458039fd27cfda219c2e6ead322d2b5b636d061ea82  tools/productos.js
+bccb3d9d12a761b12615996e82b3d5591b54d0d18bc4697fa23b364752f04cbd  tools/reporte.js
 0ba9ead103551a3c2cfc2847ee4e8366b00c427c9f4cc84efa9743c7fa891ac1  tools/roblox-archivo.sh
 55fb8d15292bd2c5c8524c6227b236a71ed4278a187aee464074184a2b7dda33  tools/roblox-mundo.js
 71b7951352f403998c6302004ff9381c66975d4e6306c1a9b607fd60ddfc1c88  tools/roblox-test.sh
 143f89418bf09cb5500a22c3b809fcd61f8c83275ea33e5bf0f83ea904954ccb  tools/sim.js
+496e5d776d7c1a26cd283bc44dbddf43c3c622da2076d3215da4030271afc5c6  tools/tira-android.js
 fb69673d4955e634e80135cfcff55fac027433c0a64c619e6b4b083b79ee40ab  tools/verify.js
 59a74d7e6db4d3fe72b39f2130cce94465d34361dc8855f4ede3dfac0596559c  roblox/.luaurc
 ff4a097e96254fd0b99b447f49247d521586a64efb204426a8ac3c46d2a2c880  roblox/README.md
 1d1a52e2294188fa37edfac2bf3aef614c26c831c277cc4bf471c9a2c8f5b567  roblox/default.project.json
 0c39e16a95dedff8bec0c95f374ca8fdbcdc399f94a1df82caea87a8c378ff30  roblox/publicar.project.json
-5db26c0cdc5e1c999f4e4a2a945a55460d9130aec2a3d00f78650e4634a28929  roblox/src/client/Cliente.client.luau
-2a2f224edddbe29d2e9ed866c3a8c40a892f587a2ce525c502d9bbc30dce095c  roblox/src/server/Combate.luau
+1d7bf9d5db62335e132dd3bc253d1687a462ce7cd1b0a9591702447afb770c1d  roblox/src/client/Cliente.client.luau
+b42a36ab7899cef42b90c442ee460b992011010974c7f2e7fe5dc4d253ecfab4  roblox/src/server/Combate.luau
 8e2c573a3223ceb616252d757f05588d5212c029c0f2f15e66f70b08e1d00978  roblox/src/server/ConstruirMundo.server.luau
 e2cf69ecc047d5995127ceb32d67fdd89bdb3292f91b3b61d62572ff7baebb0d  roblox/src/server/Gemas.luau
-92fb181a3c1cada98bd99f3d434af0de5480bfbc74ae8a7123d92c85f6a07f18  roblox/src/server/Golden.luau
+fbe9d5764ac6fe8ceecee945e7ced5eb325a1cf6fec4a51103c4926531df3dbb  roblox/src/server/Golden.luau
 3db1e80febeccee381e8ca96c4ec5f518baf55d762ff3b2c9be2bb443790436d  roblox/src/server/Medicion.luau
 7e0f472198c6e13ed6fd186e0aeb7dc990b9f8304d6af317650ae463007bb9c6  roblox/src/server/Pruebas.server.luau
-0aeed574a48d171677335a824d7c9f57191397fbeb5b03194ef3a666d89f9e9c  roblox/src/server/PruebasNucleo.luau
+c6911aa789152b52cb0bdb1c9157be8799da1e2ae9cf30e2a1c67b75de4102a0  roblox/src/server/PruebasNucleo.luau
 c60028a0695ba592b0f34862fcadd0c9947f89ef1d82f1a62d6372d39b860327  roblox/src/server/Sala.luau
-a612b0d637c155a8575a521628c763072dbec0227826358d983692fad05a770d  roblox/src/server/Servidor.server.luau
+49fa5f7976bf468e631e0126e2abae3bf23dee7b2a0759a6a0b39ff46a3b3ca9  roblox/src/server/Servidor.server.luau
 b9355d04293ea7cbd0a0d5e5f6e2a987821a4319569bef48b885d8a97758fb4c  roblox/src/server/Torneo.luau
-1681cade5704552b77ed27fdae2a1c841c8c5f696c2801a57b5b2853dc52c20d  roblox/src/shared/Datos.luau
+fa585f2b93210fa934bbaab2f261e655ff3a328458df866d44b9e4574aea7a0f  roblox/src/shared/Datos.luau
 be416f7cb8d91db1506c81d98631561d465d02b881ca325fc077313e4ea587c7  roblox/src/shared/Figuras.luau
 3ea1e78a6792cb1d43587282ecc25176e0498b55aa8209a76f21d77b23d06c40  roblox/src/shared/Mundo.luau
-e1e205ac44962f059fe2bb02f8b6a216c9239948354df8e3036886ffec567c68  roblox/src/shared/Reglas.luau
+e04cc692918cf071e94c1aee3da59a24419fa1c3d732ea17b2d3d512efe85c1f  roblox/src/shared/Reglas.luau
 fb3a593567e870f75e61c0cba1901a2d931f2f13ab025add1b3a93a9c70098a0  roblox/tests/gemas.luau
 a61bb83fd4a5e60046d7ab4905f70c81462af3aad09c960f116041d5f84399c4  roblox/tests/mundo.luau
 82d152972c3d7c672842ec0fec7800a4d5a3af9b1501cacb7805b8b545c8a3cc  roblox/tests/run.luau
@@ -117,24 +126,25 @@ b31684fdd71b25450154ebce58374d56a66a67582106a189f317c65a98a73791  pwa/favicon.pn
 28bf32796fd30e30b473ff04a31741c9d745346da4deb6382b917cb56de1438a  pwa/icon-192.png
 2f9694cc6593b229505eb1b52183a958b1051a3be32843c3b2ffc7de8a2e722b  pwa/icon-512.png
 d8d7bbf5173148d6623333cfc782daa1a98d98467cd1afcc0729166894b2afa6  pwa/icon-maskable-512.png
-6ca634966c1747d23b9628ae221efe0ecc8240253aba66f3f1dbb006e6708d96  pwa/oficial/armario.webp
-71fb64d2b8ebb52a662a025bbd01e975c8a488d3e3e1f53c8b6bf1b62bdb0ae9  pwa/oficial/bosque.webp
-11786035ac32c7146b7ff9220133f5d4943c06864038d4a6cb899b7cf35c2e18  pwa/oficial/comic.webp
-28627e6eb3b727a803d4bda8efcc19df59f770fbc9955eaf3380839a52a77656  pwa/oficial/decision.webp
-bff9d8e974cba615d4064648c40a618e9dbca92999925eb3465573a60acbb413  pwa/oficial/forja.webp
-fd1531d3cba30de8e6d1b6d8de0c497302a8e72ee484117433e478be9f734aab  pwa/oficial/noche.webp
-9a32166a52f44ff1372c37b0b1380e0ae96b7726d19f27006f6d07aa29b0b93d  pwa/oficial/pixel.webp
-4f782073a83ddfdf341ccd1dd09ddadccd631326adbaed4f43f498a45a4a8f8a  pwa/oficial/ruta.webp
-4ea7dd34f77fe0db7f6ed2fc39c9b5f676d57cf2f78a1b97c2c5297a634bbfb7  pwa/oficial/sala.webp
-b34436dc4978432a59a263662676d22fdee755468c8018c941f942ea937c04fa  pwa/oficial/tierras.webp
-7accc8410254ed8119f393c0037e18a40a305a830b5f7bdc682966f26d0b7d60  pwa/oficial/tres.webp
-e39fe99308ddb1340006114d187f06b3e8a1a458391db7ba0f1750d2a3e29e40  pwa/sw.js
-740208b145c63ad2b7d79e80d6897cf2d1005394ce773dc14d46ec1ec7a71761  dist/index.html
-e584128d23719df11359ff886d0fa3b55f444f73d0330cb211219f52acde9016  dist/3d/index.html
-564af5c55bc4d968b7f6ad2da907d98148cc71551656d37babce8069a1d40dc3  docs/BIBLIA.md
-b2ee02594c5f757a0bcb5b658972f16261d79e95227d0e9d6a902a4dda094755  docs/BIBLIA.pdf
+82c3f893bdb859a8312bd7f80bd6c9043bbc2217cb20cfadf248a6c182de341e  pwa/oficial/armario.webp
+ecdba32d1d7f9c9750209fe22eb6434e396db457503080caef69febb17804519  pwa/oficial/bosque.webp
+73619853354d42e0b1590a6ed5d6efd258ef89d9b7b742dd342af193c14260b2  pwa/oficial/comic.webp
+31cba04949ec2e245327bdcd279fbdb5e8c1b65d267cc595012fe2372e8433ee  pwa/oficial/decision.webp
+a9f8cf50a3fcfa7cde7d53f24b8f733b9801bb5dcf0a0614786e6be065a8a914  pwa/oficial/forja.webp
+142dc2e2eabb23eccb66b5462623410e7d9075e612736a2cbc38638698e0cccb  pwa/oficial/noche.webp
+ac643a0af552752d0faf36195a31c2a3caf0fc64cc2038474da1aa83900a6c8f  pwa/oficial/pixel.webp
+0c551070e03300f8b4bc2d9018b5f52dc07fd5a3948bb76e2b2743d256814e5d  pwa/oficial/ruta.webp
+2215002e7b028eaf850e5231601cd273eca59cf098fb24056ce38a603d594495  pwa/oficial/sala.webp
+5a6d24e1af3ae7a01c4876dc50e43f5a1b24c2cb6f17bad035dc141e5a49fc8b  pwa/oficial/tierras.webp
+8faa2fe3a5aaf6535f39a83bdeaed7d8192c99aec8807a629c61064bd13b9173  pwa/oficial/tira.webp
+5bfa6c3039b61ac46ccb836e85bacd2f52cf0d04045146d8becebb3eb7b52e2c  pwa/oficial/tres.webp
+3b4e710c07da6d975acb9687772295bea9741722330c85dc37f1551cb257795a  pwa/sw.js
+f78b5d840126e9e6e4ed08601d5d531d5ecb57436da56af8a3e5102dee1e48d2  dist/index.html
+829c0f8ddf51cf0478bc2c5ec0f536231eb4069f6fcad9b10cecc27818ee1aba  dist/3d/index.html
+66ac2c6541fcee3378211f5c7a7cdceffacb8f53415ef257b07bd68dd0f23b70  docs/BIBLIA.md
+59003ddfb8f49b951d2e38930c14e077ca5956b39cec14a54e1defc10a5380e6  docs/BIBLIA.pdf
 aaee0734a377eabebf49624a73d28a006c301057fc634a47af615b50a32bacee  LICENSE
-9012e3ce357df49aa8682acec816fed9c8a1c55d3a8ba79cc185c20de551a33b  README.md
+3ae9555df265af7238eb71301796bcd3243887c5ec272eb70c79a9b2658075ce  README.md
 ```
 
 ## Historial (commits)
@@ -240,6 +250,17 @@ e69d915 2026-12-26T03:24:13+00:00 Prompt de auditoría: alcance total y tabla de
 82ede48 2026-12-29T17:29:09+00:00 Equipos lentos: la calidad baja antes y se recuerda; pruebas de GitHub en paralelo
 7625620 2026-12-29T17:40:00+00:00 Consejo y medidor sin roces con letras anchas; entregas tardías en compañía no se pierden
 a53d482 2026-12-29T17:49:12+00:00 Medidor con holgura en tabletas en vertical
+13db0c5 2026-12-29T17:54:54+00:00 Evidencia y sumas de la 2.0.0
+f024d68 2026-12-29T18:41:27+00:00 Sumas de las descargas de computador 2.0.0
+243e766 2026-12-29T23:57:33+00:00 Entrega a la IA central: qué se hizo, qué no se probó y qué falta
+01c0a55 2026-12-30T02:49:14+00:00 Entrega de Claude A a la IA central: lo hecho, lo probado, lo que falta y cierre
+fcecd2e 2026-12-31T08:49:51+00:00 2.1.0 en proceso: El Brazalete (controles), contra, golpe cargado, Despertar, semilla de tinta y La Tira en 2D, 3D y PC
+f76e76a 2026-12-31T09:00:11+00:00 2.1.0 en proceso: La Tira en Android y en la web instalada, idiomas y robot de El Brazalete
+480c777 2026-12-31T09:05:19+00:00 Esquiva sin gestos perdidos y pantallas pequeñas del brazalete
+0cbaa42 2026-12-31T09:08:05+00:00 v2.1.0: El Brazalete, La Tira y reporte completo
+ae10724 2026-12-31T09:10:52+00:00 Robot del brazalete: de una en una en GitHub
+1e628f2 2026-12-31T09:16:40+00:00 Letrero del torneo sin rozar los controles; robot del brazalete sin interrupciones de la historia
+9a466f7 2026-12-31T09:27:08+00:00 3D: acción, medidor y minimapa sin roces en pantallas bajas y angostas
 ```
 
-Huella de este listado (sin esta línea): 774d678eb90b8e7247cd4de55ee1defcef25b2e70819bfdcdc9e5e641fbbf8be
+Huella de este listado (sin esta línea): 3d70ac94e36e1d7cd193627abb045014dfb2509ee82cc59749d4d276cc472e8c
