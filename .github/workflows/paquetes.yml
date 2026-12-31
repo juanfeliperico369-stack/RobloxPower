@@ -22,7 +22,7 @@ jobs:
     permissions: { contents: write } # crear la Release (queda en borrador hasta que estén todos los archivos)
     outputs: { tag: '${{ steps.v.outputs.tag }}' }
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { persist-credentials: false }
       - id: v
         env: { GH_TOKEN: '${{ github.token }}' }
@@ -36,7 +36,7 @@ jobs:
     timeout-minutes: 40
     permissions: { contents: write } # subir los archivos a la Release
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { persist-credentials: false }
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with: { node-version: 24 }
@@ -66,7 +66,7 @@ jobs:
       matrix:
         so: [ubuntu-latest, macos-latest]
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { persist-credentials: false }
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with: { node-version: 24 }
@@ -83,7 +83,7 @@ jobs:
     timeout-minutes: 10
     permissions: { contents: write } # subir el archivo a la Release
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { persist-credentials: false }
       - run: sh tools/roblox-archivo.sh
       - env: { GH_TOKEN: '${{ github.token }}' }
