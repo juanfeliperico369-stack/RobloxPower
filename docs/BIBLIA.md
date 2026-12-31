@@ -1,7 +1,7 @@
 # Biblia del proyecto · Brazaletes del Poder
 
 > Documento maestro del videojuego: visión, mundo, historia, personajes, sistemas, economía, ética, estética, tecnología y versiones.
-> Las tablas de datos se generan del código real (`src/core.js`, versión de reglas **2.0.0**) con `node tools/biblia.js`, así que no se desactualizan.
+> Las tablas de datos se generan del código real (`src/core.js`, versión de reglas **2.1.0**) con `node tools/biblia.js`, así que no se desactualizan.
 > Autor y titular: el creador del proyecto (GitHub `juanfeliperico369-stack`). Desarrollo asistido por IA bajo su dirección (ver `docs/DERECHOS-DE-AUTOR.md`).
 
 ## 1. Identidad
@@ -168,7 +168,7 @@ Daño ×1,25 si eres fuerte contra el rival, ×0,8 si eres débil.
 - **Eventos semanales:** Semana del Dojo (Entrenar rinde +25%.) · Feria de la Forja (Tu negocio produce +25% de oro.) · Luna de los Ecos (Derrotar enemigos da +25% de poder y chispas dobles.) · Semana de la Amistad (La amistad crece el doble y los puntos de clan valen doble.).
 - **Casa (Villa Serena):** Planta feliz, Cama mullida, Lámpara cálida, Mesa de té, Alfombra de cómic, Estante de trofeos, Sofá para amigos, Acuario. **Mascotas:** Bigotes Jr., Zorrito del Valle, Luciérnaga (se ganan con secundarias, no se compran).
 - **Estilos marciales:** Estilo Tigre: Golpes pesados: el tercer golpe del combo hace ×2.2 (normal ×1.7). · Estilo Grulla: Golpes veloces: 12% menos de espera entre golpes y +5% de crítico. · Estilo Dragón: El aura fluye: +50% de aura por golpe y poder especial +10%.
-- **Pesca:** Pez Linterna, Carpa de Tinta, Trucha Arcoíris, Pez Brazalete, Anguila Rayo, Koi del Eclipse, Pez Fantasma, Leviatán Bebé. **Cocina**, **logros** (30), **misiones diarias** (3 al día) y **amistad** con los 99 jugadores-bot.
+- **Pesca:** Pez Linterna, Carpa de Tinta, Trucha Arcoíris, Pez Brazalete, Anguila Rayo, Koi del Eclipse, Pez Fantasma, Leviatán Bebé. **Cocina**, **logros** (34), **misiones diarias** (3 al día) y **amistad** con los 99 jugadores-bot.
 
 ## 6. Ética y bienestar (no negociables)
 - Sin cajas de botín pagadas, sin «gacha», sin presión de tiempo para pagar, sin castigo por no entrar un día.
@@ -195,7 +195,7 @@ Daño ×1,25 si eres fuerte contra el rival, ×0,8 si eres débil.
 |  | Para dispositivos | Para Roblox |
 |---|---|---|
 | Nombre | Brazaletes del Poder | El mismo juego, sin la marca «Roblox» en el nombre |
-| Versión | 2.0.0 | Reglas 2.0.0 |
+| Versión | 2.1.0 | Reglas 2.1.0 |
 | Dónde | Web 2D y 3D, Android, Windows, Mac y Linux | Roblox (proyecto Rojo en `roblox/`) |
 | Web | https://juanfeliperico369-stack.github.io/RobloxPower/ | — |
 | Android | com.juanfeliperico.brazaletes · llave «bdp-original» | — |

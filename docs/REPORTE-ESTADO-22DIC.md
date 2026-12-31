@@ -1,4 +1,6 @@
-# Reporte del estado del proyecto · 22-dic-2026
+# Reporte del estado del proyecto · 22-dic-2026 (histórico)
+
+> Reemplazado por `docs/REPORTE-COMPLETO.md`.
 
 Para el autor. Versiones publicadas: **Original 0.15.1** y **Ánima 1.7.1**. Escrito por Claude A.
 Las cifras económicas son **estimaciones con supuestos explícitos**, no un avalúo ni una promesa de ingresos.

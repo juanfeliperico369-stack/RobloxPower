@@ -5,7 +5,7 @@ Abre un *issue* **sin detalles explotables** pidiendo un canal privado, o usa «
 (GitHub Security Advisories) en la pestaña *Security* del repositorio. Respuesta objetivo: 7 días.
 No publiques datos de jugadores ni pruebas contra cuentas reales.
 
-## Qué protege el juego (v2.0.0)
+## Qué protege el juego (v2.1.0)
 | Riesgo | Defensa |
 |---|---|
 | Partida importada o `localStorage` manipulado (XSS, *prototype pollution*, números imposibles) | `migrate()` limpia todo dato externo: sin claves `__proto__/constructor/prototype`, profundidad ≤ 8, tamaños acotados, cada campo validado contra listas (orígenes, zonas, títulos, finales, misiones, ligas…), nombres de bots `^[A-Za-z0-9_]{1,24}$`, números finitos y no negativos. Archivo máx. 512 KB. Pruebas: `tools/sim.js` (1b), bot de navegador y `PruebasNucleo.luau`. |
@@ -26,6 +26,15 @@ No publiques datos de jugadores ni pruebas contra cuentas reales.
 | Juego en compañía | Conexión directa con código de invitación; solo frases seguras; cada mensaje se valida. Quien está en tu sala puede conocer tu dirección IP: se avisa en el juego y en la página oficial |
 | Compras y anuncios en la app | Las confirma la tienda; la compra pendiente no entrega nada. Anuncios como contenido infantil, sin personalizar y sin identificador de publicidad del teléfono |
 | Límite conocido | Sin servidor propio, alguien con un teléfono modificado podría desbloquearse la versión completa. No afecta a los demás |
+
+## Añadido en 2.1.0 (La Tira)
+| Riesgo | Defensa |
+|---|---|
+| Aviso de Android | Receptor privado (no exportado), sin servicios encendidos y sin permiso de internet nuevo. Solo pide permiso para notificar, y únicamente si el jugador lo enciende |
+| Cuentas hechas fuera del juego (Java o *service worker*) | Al volver pasan por `tiraVuelve()` y `cleanTira()`: enteros con tope, máximo 40.000 viñetas. Tope de 8 horas sin tocar |
+| Ventanita del PC | Solo se permite la ventana `about:blank` llamada `tira`, sin Node, aislada y en caja de arena. Las demás se siguen abriendo en el navegador |
+| Trampa conocida | Adelantar el reloj del teléfono da hasta 8 horas de La Tira. No afecta a otros jugadores |
+Pruebas: `node tools/tira-android.js` y `node tools/bot-brazalete.js`.
 
 ## Añadido en 2.0.0 (auditoría del 26-dic)
 | Riesgo | Defensa |

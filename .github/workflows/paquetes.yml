@@ -8,7 +8,7 @@ name: Paquetes
 on:
   push:
     branches: [main]
-    paths: ['src/**', 'roblox/**', 'tools/roblox-archivo.sh', 'i18n/**', 'pc/**', 'pwa/**', 'tools/editions.js', 'tools/negocio.js', 'tools/android.sh', 'tools/pc.js', '.github/workflows/paquetes.yml']
+    paths: ['src/**', 'roblox/**', 'tools/roblox-archivo.sh', 'i18n/**', 'pc/**', 'pwa/**', 'android/**', 'tools/editions.js', 'tools/negocio.js', 'tools/android.sh', 'tools/pc.js', '.github/workflows/paquetes.yml']
   workflow_dispatch:
 permissions:
   contents: read

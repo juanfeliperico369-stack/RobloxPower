@@ -2,6 +2,14 @@
 
 Formato: una entrada por sesión, la más reciente arriba. Máximo ~10 líneas: qué cambió, qué se probó, qué falta.
 
+## 2026-12-31 · v2.1.0 · El Brazalete y La Tira
+- **Pedido:** volver a las referencias viendo partidas reales, controles nuevos, mecánicas nuevas (jugar desde la barra de tareas y las notificaciones) y un reporte completo.
+- **Controles (`src/brazo.*`):** una gema que se toca, se mantiene o se desliza, y cuentas para esquiva, contra, poder, fijar y Despertar. Dedos, teclado, ratón, mando y modo zurdo. Iguales en 2D, 3D y Roblox.
+- **La Tira (`src/tira.*`, `pc/main.js`, `android/`, `pwa/sw.js`)**, semilla de tinta y 12 bichos.
+- **Fallos corregidos:** los amigos en compañía no se dibujaban en 2D; la esquiva se perdía justo después de un golpe cargado.
+- **Probado:** todos los robots, 20 pantallas, 7.867 reglas de Roblox, 6.000 jugadas Java = JS y el programa de PC abierto en Linux.
+- **Falta:** teléfono real, Windows y Mac, Roblox Studio y personas jugando.
+
 ## 2026-12-29 (b) · entrega a la IA central
 - Por orden del autor se cierran las IA de apoyo. Todo lo hecho, lo que no se probó y lo que falta está en `docs/ENTREGA-A-IA-CENTRAL.md`.
 

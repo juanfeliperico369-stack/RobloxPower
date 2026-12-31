@@ -1,8 +1,8 @@
 # RELEVO · estado del proyecto para quien continúe (persona o IA)
 
-**Fecha:** 2026-12-29 · **Rama de trabajo:** `ccr-c09a962e-axs1lp` (unida a `main`) · **Versiones:** 2.0.0, un solo juego (y aparte su versión de Roblox).
+**Fecha:** 2026-12-31 · **Rama de trabajo:** `ccr-c09a962e-axs1lp` (unida a `main`) · **Versiones:** 2.1.0, un solo juego (y aparte su versión de Roblox).
 
-> **29-dic · cierre de las IA de apoyo:** la IA central empieza por `docs/ENTREGA-A-IA-CENTRAL.md` (qué se hizo, qué no se probó y qué falta).
+> **30-dic · hay una sola IA central.** El estado completo está en `docs/REPORTE-COMPLETO.md`. Lo que dejaron las IA de apoyo está en `docs/ENTREGA-A-IA-CENTRAL.md` (qué se hizo, qué no se probó y qué falta).
 
 > **Plan vigente entre las IA:** `docs/PLAN-UNICO.md` (una fase por IA, partición de archivos, buzón en `docs/buzon/`). Historia, cosméticos y enganches: `docs/HISTORIA-VIVA.md`. Estilo: `docs/ESTILO.md`.
 
@@ -55,7 +55,21 @@
 - **F4 · Beta con jugadores:** medir retención 2D frente a 3D; idiomas EN/PT.
 - **F5 · Auditoría y lanzamiento:** prueba completa, tiendas, DNDA y SIC, campaña.
 
-## 0·0·1. Lo último (29-dic-2026) · 2.0.0 · taller de luz y auditoría aplicada
+## 0·0·0. Lo último (31-dic-2026) · 2.1.0 · El Brazalete y La Tira
+| Pedido del 30-dic | Estado |
+|---|---|
+| Ponerse al día como IA central | Completado |
+| Investigar partidas reales de las referencias y adaptar ideas | Completado (`docs/REPORTE-COMPLETO.md` §4). YouTube no se pudo reproducir desde aquí |
+| Controles nuevos, originales e intuitivos | Completado en 2D, 3D y Roblox. En proceso: mando y dedos reales |
+| Mecánicas nuevas: contra, golpe cargado, Despertar, semilla de tinta, bichos | Completado en 2D y 3D. En Roblox, la semilla y La Tira: en proceso (solo reglas) |
+| Jugar desde la barra de tareas del PC | Completado (`pc/main.js`, `src/tira.js`). En proceso: verlo en Windows y Mac |
+| Jugar desde las notificaciones del celular | Completado en Android (`android/java`, `pwa/sw.js`). En proceso: verlo en un teléfono. iPhone: Apple no lo permite |
+| Reporte completo y entrega de todo | Completado |
+
+**Archivos nuevos:** `src/brazo.{html,css,js}` (controles, módulo `BRZ`), `src/tira.{js,css}` (módulo `TIR`), `android/` (aviso nativo), `tools/bot-brazalete.js`, `tools/tira-android.js`, `tools/reporte.js`.
+**Regla nueva:** las cuentas de La Tira están en tres sitios (JS, Luau y Java). Si cambias `TIRA` o `tira*` en `src/core.js`, corre `sh tools/roblox-test.sh` y `node tools/tira-android.js`.
+
+## 0·0·1. Antes (29-dic-2026) · 2.0.0 · taller de luz y auditoría aplicada
 | Pedido del 28-dic | Estado |
 |---|---|
 | 28 recursos de luz y materiales en el 3D, sin perder el estilo | Completado (`src/3d/luz3d.js`, `docs/ESTILO.md` §9). En proceso: medirlo en celulares reales |

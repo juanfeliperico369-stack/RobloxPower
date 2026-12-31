@@ -114,3 +114,9 @@ Regla: **la luz se simula, pero se pinta por franjas planas**. El contorno de ti
 
 **Calidades:** Ligera (dibujo directo), Media y Alta, en Menú → Ajustes. «Automática» mide el equipo y baja sola. Recuerda lo que aguantó; tocar «Automática» otra vez vuelve a medir. Sin tarjeta gráfica se queda en Ligera.
 **Roblox:** usa sus propias luces: día y noche con el mismo reloj, faroles, nubes, rayos de sol, enfoque lejano y sombras suaves. Roblox no permite programas de luz propios, así que no hay reflejos planares ni cáusticas allí.
+
+## 10. El Brazalete y La Tira (2.1.0)
+- **Los controles son un objeto del mundo**, no una fila de botones: tejido, gema y cuentas. El tejido encendido es el aura; el color sale del elemento.
+- **Una gema, tres gestos** (tocar, mantener, deslizar). Lo que casi nunca se usa va lejos del pulgar.
+- **La Tira se dibuja como un cómic:** viñetas, medianil claro, trama de puntos y fondo de rayos para el jefe. Mismo dibujo en la ventanita, el menú y el aviso.
+- **Bichos de tinta:** un signo de puntuación, dos ojos y dos patas. Nada más.

@@ -1,6 +1,6 @@
 # Negocio, mercado, lanzamiento y comunidad · Brazaletes del Poder
 
-> Diciembre de 2026 · versión 2.0.0. Para decidir usa la primera tabla de la sección 3, hecha por la auditoría externa con datos públicos. La de `node tools/ganancias.js` solo dice qué pasaría **si** llegara mucha gente.
+> Diciembre de 2026 · versión 2.1.0. Para decidir usa la primera tabla de la sección 3, hecha por la auditoría externa con datos públicos. La de `node tools/ganancias.js` solo dice qué pasaría **si** llegara mucha gente.
 
 ## 1. Las dos versiones
 | | Versión Normal (gratis) | Versión de Pago (2,99 USD) |
