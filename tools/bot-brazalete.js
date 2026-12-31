@@ -52,6 +52,7 @@ const PARTIDA = () => { const s = BDP.newState({ name: 'Robot', el: 'agua' }); s
       const v = await sw.evaluate(async () => { const o = await tLee(), p0 = o.t.p; o.ts -= 864e5; o.ini -= 864e5; tAvanza(o, Date.now()); return o.t.p - p0; }); ok(v > 2000 && v < 4500, 'el tope es de 8 horas', v); await vis(false); ok(await hasta(p, k => __bdp.S.tira.p >= k && __bdp.S.cnt.tira > 300, t.t.p, 8000), 'al volver se cobra'); ok(!(await E(() => __bdp.errors.length)), 'aviso: sin errores'); await p.context().close();
     }
   };
-  await Promise.all(Object.keys(pruebas).filter(k => !QUE || k === QUE).map(k => pruebas[k]().catch(e => { mal++; console.log('✖ ' + k + ': ' + e.message.split('\n')[0]); })));
+  const una = k => pruebas[k]().catch(e => { mal++; console.log('✖ ' + k + ': ' + e.message.split('\n')[0]); }), lista = Object.keys(pruebas).filter(k => !QUE || k === QUE);
+  if (process.env.CI) for (const k of lista) await una(k); else await Promise.all(lista.map(una)); // en GitHub, de una en una: el 3D sin tarjeta gráfica deja sin cuadros a los demás
   await b.close(); srv.close(); console.log(mal ? 'BRAZALETE: ' + mal + ' problema(s) de ' + n : 'BRAZALETE OK · ' + n + ' comprobaciones'); process.exit(mal ? 1 : 0);
 })();
