@@ -47,3 +47,4 @@
 @media(min-width:1600px) and (min-height:900px){#hud,#bAct,#coach,#toast,#tbar,.sheet,.panel,.cbody{zoom:1.25}}
 @media(min-width:2300px) and (min-height:1250px){#hud,#bAct,#coach,#toast,#tbar,.sheet,.panel,.cbody{zoom:1.65}}
 @media(min-width:3400px) and (min-height:1800px){#hud,#bAct,#coach,#toast,#tbar,.sheet,.panel,.cbody{zoom:2.4}}
+@media(max-height:310px) and (orientation:landscape){#mini{right:calc(180px + var(--sar))}}

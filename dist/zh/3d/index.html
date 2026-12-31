@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sAwA/Ybkge3z3/XRakZyRFWcpVixAJXdTzrkp4SmFjw=' 'sha256-CJEb47wR5o6SL9ZwhMQmtMCzdFRBjKS1VZ72dgJioWM=' 'sha256-YUv98VGQsMuoyDpby2JG9IB74jCggFm92euSD4+Amr4='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/rQL3pNdiAyMsdVGo678AvQODTIk8izQfVY3MtYwVuk=' 'sha256-CJEb47wR5o6SL9ZwhMQmtMCzdFRBjKS1VZ72dgJioWM=' 'sha256-dec4kZkoeNECvysM/IpVwHkfHjpDhGyrWc0Ip/RlE9Y='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#0b0b0f"><meta name="color-scheme" content="dark">
@@ -283,13 +283,13 @@ body[data-marco] .panel,body[data-marco] .dp{border-color:var(--marco);outline:3
 <div class="side"><button class="btn blk" id="bMenu" aria-label="菜单：任务、纪事和衣柜">☰</button><a class="btn blk" id="b2d" href="../index.html" aria-label="返回 2D 游戏">2D</a>
   <button class="btn blk" id="bZin" aria-label="拉近镜头">＋</button><button class="btn blk" id="bZout" aria-label="拉远镜头">－</button><canvas id="map3" width="176" height="176" aria-hidden="true"></canvas></div>
 <div id="joy" aria-hidden="true"><i></i></div>
-<div class="acts"><button class="btn tea" id="bBuy" hidden></button><button class="btn" id="bAct" hidden></button></div><div class="ctl3"><div id="brz" aria-label="El Brazalete: tus controles de combate"><canvas id="brzA" aria-hidden="true"></canvas>
-  <button id="bAtk" aria-label="Golpe: toca para pegar, mantén para cargar, desliza para esquivar"><small>攻击</small><kbd>J</kbd></button>
-  <button class="cta" id="bDes" aria-label="觉醒" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.6 6.2L21 5l-3 6 5 3.4-6.2 1L17 22l-5-4.3L7 22l.2-6.6L1 14.4l5-3.4L3 5l6.4 2.2z"/></svg><small>¡Ya!</small><kbd>R</kbd></button>
+<div class="acts"><button class="btn tea" id="bBuy" hidden></button><button class="btn" id="bAct" hidden></button></div><div class="ctl3"><div id="brz" aria-label="手环：你的战斗操作"><canvas id="brzA" aria-hidden="true"></canvas>
+  <button id="bAtk" aria-label="攻击：点击出招，按住蓄力，滑动闪避"><small>攻击</small><kbd>J</kbd></button>
+  <button class="cta" id="bDes" aria-label="觉醒" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.6 6.2L21 5l-3 6 5 3.4-6.2 1L17 22l-5-4.3L7 22l.2-6.6L1 14.4l5-3.4L3 5l6.4 2.2z"/></svg><small>就现在！</small><kbd>R</kbd></button>
   <button class="cta" id="bDash" aria-label="Esquivar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5l8 7-8 7 2.5-7zM12 5l9 7-9 7 2.5-7z"/></svg><small>闪避</small><kbd>L</kbd></button>
-  <button class="cta" id="bCon" aria-label="Contra: tócalo justo antes de que te peguen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8.5 3v6.5c0 5-3.5 8.5-8.5 10.5-5-2-8.5-5.5-8.5-10.5V5z"/><path class="in" d="M7 14l10-6M9 17l8-5"/></svg><small>Contra</small><kbd>F</kbd></button>
+  <button class="cta" id="bCon" aria-label="反击：在挨打前一刻点它"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8.5 3v6.5c0 5-3.5 8.5-8.5 10.5-5-2-8.5-5.5-8.5-10.5V5z"/><path class="in" d="M7 14l10-6M9 17l8-5"/></svg><small>反击</small><kbd>F</kbd></button>
   <button class="cta" id="bSk" aria-label="战力"><span id="skI">🔥</span><small>战力</small><div class="cd" id="skCd"></div><kbd>K</kbd></button>
-  <button class="cta" id="bFij" aria-label="Fijar un rival"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="tr" d="M12 4.5a7.5 7.5 0 1 0 .01 0zM12 1v6M12 17v6M1 12h6M17 12h6"/></svg><kbd>C</kbd></button>
+  <button class="cta" id="bFij" aria-label="锁定一个对手"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="tr" d="M12 4.5a7.5 7.5 0 1 0 .01 0zM12 1v6M12 17v6M1 12h6M17 12h6"/></svg><kbd>C</kbd></button>
 </div>
 </div>
 <div id="meter" hidden><span id="mtT">在绿色处出拳！</span><div class="g" id="mtG"></div><div class="k" id="mtK"></div></div>
@@ -1080,10 +1080,10 @@ var ACH = [
   { id: 'niv50', t: '半页', d: '征途达到 50 级', v: 'nivel', n: 50, g: 15 },
   { id: 'niv100', t: '第一百级', d: '征途达到 100 级', v: 'nivel', n: 100, g: 50 },
   { id: 'equipo', t: '结伴更好', d: '完成一个结伴挑战', v: 'reto', n: 1, g: 10 },
-  { id: 'contra', t: 'Ni un rasguño', d: 'Haz 50 contras perfectas', v: 'contra', n: 50, g: 15 },
-  { id: 'jardin', t: 'Jardín de tinta', d: 'Planta 10 semillas de tinta', v: 'semilla', n: 10, g: 15 },
-  { id: 'tira', t: 'De viñeta en viñeta', d: 'Avanza 500 viñetas en La Tira', v: 'tira', n: 500, g: 15 },
-  { id: 'bichos', t: 'Signos vivos', d: 'Reúne los 12 bichos de tinta', v: 'bich', n: 12, g: 30 }
+  { id: 'contra', t: '毫发无伤', d: '完成 50 次完美反击', v: 'contra', n: 50, g: 15 },
+  { id: 'jardin', t: '墨之花园', d: '种下 10 颗墨种', v: 'semilla', n: 10, g: 15 },
+  { id: 'tira', t: '一格接一格', d: '在漫画条中前进 500 格', v: 'tira', n: 500, g: 15 },
+  { id: 'bichos', t: '活的符号', d: '集齐 12 只墨灵', v: 'bich', n: 12, g: 30 }
 ];
 var ACHI = {}; ACH.forEach(function (a) { ACHI[a.id] = a; });
 function achVal(s, a) {
@@ -1637,18 +1637,18 @@ function cargaMul(t) { return t <= COM.carga0 ? 1 : 1 + (COM.cargaX - 1) * clamp
 
 /* ---------- bichos de tinta: signos de puntuación que cobraron vida. Se ganan jugando; ef es su maña en La Tira ---------- */
 var BICH = [
-  { id: 'borron', n: 'Borrón', g: '●', c: '#8f7bd6', w: 10, ef: 'cof', d: 'Se comió una mancha y le gustó.' },
-  { id: 'tildin', n: 'Tildín', g: '´', c: '#39c8ff', w: 10, ef: 'gol', d: 'Siempre cae sobre la vocal fuerte.' },
-  { id: 'comita', n: 'Comita', g: ',', c: '#2dffb3', w: 10, ef: 'oro', d: 'Pide una pausa. Pequeña, pero la pide.' },
-  { id: 'rayita', n: 'Rayita', g: '—', c: '#f0b429', w: 10, ef: 'chi', d: 'Quiere hablar en todos los diálogos.' },
-  { id: 'corchete', n: 'Corchete', g: '[ ]', c: '#ff7a2e', w: 6, ef: 'gol', d: 'Camina de lado, como los cangrejos.' },
-  { id: 'virgulilla', n: 'Virgulilla', g: '~', c: '#ff2fb3', w: 6, ef: 'oro', d: 'Vive encima de la eñe y no la presta.' },
-  { id: 'asterisco', n: 'Asterisco', g: '*', c: '#ffd23a', w: 6, ef: 'chi', d: 'Guarda aclaraciones al pie.' },
-  { id: 'dospuntos', n: 'Dos Puntos', g: ':', c: '#6fd3c7', w: 6, ef: 'cof', d: 'Son gemelos y siempre anuncian algo.' },
-  { id: 'arroba', n: 'Arroba', g: '@', c: '#c68642', w: 3, ef: 'oro', d: 'Un caracol que sabe dónde vive todo el mundo.' },
-  { id: 'interrogon', n: 'Interrogón', g: '?', c: '#a42cff', w: 3, ef: 'chi', d: 'Contesta cada pregunta con otra.' },
-  { id: 'exclamito', n: 'Exclamito', g: '!', c: '#e0262f', w: 3, ef: 'gol', d: 'No grita: así habla.' },
-  { id: 'puntofinal', n: 'Punto Final', g: '.', c: '#f2e8d5', w: 1, ef: 'cof', d: 'Cuando se sienta, la historia descansa.' }
+  { id: 'borron', n: '墨团', g: '●', c: '#8f7bd6', w: 10, ef: 'cof', d: '吃了一块污渍，还挺喜欢。' },
+  { id: 'tildin', n: '小重音', g: '´', c: '#39c8ff', w: 10, ef: 'gol', d: '总是落在最响的元音上。' },
+  { id: 'comita', n: '小逗号', g: ',', c: '#2dffb3', w: 10, ef: 'oro', d: '它想要停顿一下。很短，但它想要。' },
+  { id: 'rayita', n: '小破折', g: '—', c: '#f0b429', w: 10, ef: 'chi', d: '每段对话都想插一句。' },
+  { id: 'corchete', n: '小方括', g: '[ ]', c: '#ff7a2e', w: 6, ef: 'gol', d: '像螃蟹一样横着走。' },
+  { id: 'virgulilla', n: '小波浪', g: '~', c: '#ff2fb3', w: 6, ef: 'oro', d: '住在字母 ñ 头上，从不外借。' },
+  { id: 'asterisco', n: '小星号', g: '*', c: '#ffd23a', w: 6, ef: 'chi', d: '专门收藏脚注。' },
+  { id: 'dospuntos', n: '冒号兄弟', g: ':', c: '#6fd3c7', w: 6, ef: 'cof', d: '一对双胞胎，总在宣布什么。' },
+  { id: 'arroba', n: '小圈', g: '@', c: '#c68642', w: 3, ef: 'oro', d: '一只知道大家住哪儿的蜗牛。' },
+  { id: 'interrogon', n: '小问号', g: '?', c: '#a42cff', w: 3, ef: 'chi', d: '每个问题都用另一个问题来回答。' },
+  { id: 'exclamito', n: '小感叹', g: '!', c: '#e0262f', w: 3, ef: 'gol', d: '它没在喊：它说话就这样。' },
+  { id: 'puntofinal', n: '句号', g: '.', c: '#f2e8d5', w: 1, ef: 'cof', d: '它一坐下，故事就歇一歇。' }
 ], BICHI = {}; BICH.forEach(function (b, i) { b.i = i; BICHI[b.id] = b; });
 /* saca un bicho al azar; suerte (0-3) hace más probables los raros. Repetido = sube de nivel (hasta 5); al tope da chispas */
 function bichoSaca(s, R, suerte) {
@@ -2444,7 +2444,7 @@ var BRZ = (function () {
   function mando() {
     if (!navigator.getGamepads) return; var L = navigator.getGamepads(), p = null; for (var i = 0; i < L.length; i++) if (L[i] && L[i].connected && L[i].buttons.length > 9) { p = L[i]; break; }
     if (!p) { if (mandoOn) { mandoOn = 0; H.mueve(0, 0); } return; }
-    if (!mandoOn) { mandoOn = 1; H.aviso('Mando conectado: □/X golpe, ✕/A esquiva, △/Y poder, ○/B contra'); }
+    if (!mandoOn) { mandoOn = 1; H.aviso('手柄已连接：□/X 攻击，✕/A 闪避，△/Y 技能，○/B 反击'); }
     var x = p.axes[0] || 0, y = p.axes[1] || 0, l = Math.hypot(x, y); if (l < 0.2) x = y = 0; if (x || y || movio) H.mueve(x, y); movio = x || y;
     var ap = function (n) { return p.buttons[n] && (p.buttons[n].pressed || p.buttons[n].value > 0.5); };
     MB.forEach(function (b) {
@@ -3663,19 +3663,19 @@ function brio() { var m = PL.des > 0 ? C.COM.desAtk : 1; if (PL.cx > 0) { m *= C
 function gana(n) { if (PL.des <= 0) PL.aura = Math.min(100, PL.aura + n); }
 function golpeCargado(t) {
   if (PL.dead) return; var st = stats(), m = C.cargaMul(t), full = m >= C.COM.cargaX, r = full ? 3.3 : 2.6, n = 0; m *= brio(); mira(cercano(4)); PL.cd = st.cd; PL.hitT = 0.3; PL.combo = 0; EFE.push({ k: 'tajo', x: PL.x, z: PL.z, a: PL.a, c: colB(), r: full ? 2.9 : 2, l: 0.28, m: 0.28 }); if (full) EFE.push({ k: 'onda', x: PL.x, z: PL.z, c: colB(), r: 2.6, l: 0.35, m: 0.35 });
-  FOE.forEach(function (f) { if (f.hp <= 0) return; var dx = f.x - PL.x, dz = f.z - PL.z, d = Math.hypot(dx, dz) || 1; if (d > r) return; if (f.wd > 0 && !f.boss && f.t !== 'vant') { f.wd = 0; f.cd = 1; float('¡CORTADO!', f.x, 3, f.z, 'g'); } pega(f, st.atk * m, true, dx / d, dz / d, full ? 1.7 : 1, full ? '!!' : '!'); n++; });
+  FOE.forEach(function (f) { if (f.hp <= 0) return; var dx = f.x - PL.x, dz = f.z - PL.z, d = Math.hypot(dx, dz) || 1; if (d > r) return; if (f.wd > 0 && !f.boss && f.t !== 'vant') { f.wd = 0; f.cd = 1; float('打断！', f.x, 3, f.z, 'g'); } pega(f, st.atk * m, true, dx / d, dz / d, full ? 1.7 : 1, full ? '!!' : '!'); n++; });
   if (n) gana((full ? C.COM.cargaAura : 0) + 7 * (st.auraHit || 1) * n);
 }
 function contra() { if (PL.dead || PL.conCd > 0) return; PL.conT = C.COM.vent; PL.conCd = C.COM.contraCd; EFE.push({ k: 'onda', x: PL.x, z: PL.z, c: [0.5, 0.84, 0.9], r: 1, l: 0.26, m: 0.26 }); }
 function contraOk(f) {
-  PL.conT = 0; PL.conCd = 0; PL.iT = 0.5; PL.cx = C.COM.contraT; gana(C.COM.contraAura); S.cnt.contra++; float('¡CONTRA!', PL.x, 3, PL.z, 'g'); chispas(PL.x, 1.4, PL.z, [0.6, 0.95, 1], 26); EFE.push({ k: 'onda', x: PL.x, z: PL.z, c: [1, 1, 1], r: 2.4, l: 0.4, m: 0.4 });
+  PL.conT = 0; PL.conCd = 0; PL.iT = 0.5; PL.cx = C.COM.contraT; gana(C.COM.contraAura); S.cnt.contra++; float('反击！', PL.x, 3, PL.z, 'g'); chispas(PL.x, 1.4, PL.z, [0.6, 0.95, 1], 26); EFE.push({ k: 'onda', x: PL.x, z: PL.z, c: [1, 1, 1], r: 2.4, l: 0.4, m: 0.4 });
   if (f && f.t) { mira(f); var q = C.COM.aturde * (f.boss ? 0.55 : 1); f.wd = 0; f.kb = q; f.cd = Math.max(f.cd, q + 0.2); f.dio = 1; if (f.st === 'carga') f.t2 = 0; }
 }
 function despierta() {
-  if (PL.dead || PL.aura < 100 || PL.des > 0) return; PL.des = C.COM.des; PL.aura = 0; PL.skCd = 0; PL.iT = 0.5; float('¡DESPERTAR!', PL.x, 3.3, PL.z, 'g'); chispas(PL.x, 1.2, PL.z, colB(), 40); EFE.push({ k: 'onda', x: PL.x, z: PL.z, c: colB(), r: 4, l: 0.6, m: 0.6 });
+  if (PL.dead || PL.aura < 100 || PL.des > 0) return; PL.des = C.COM.des; PL.aura = 0; PL.skCd = 0; PL.iT = 0.5; float('觉醒！', PL.x, 3.3, PL.z, 'g'); chispas(PL.x, 1.2, PL.z, colB(), 40); EFE.push({ k: 'onda', x: PL.x, z: PL.z, c: colB(), r: 4, l: 0.6, m: 0.6 });
   var st = stats(); FOE.forEach(function (f) { var dx = f.x - PL.x, dz = f.z - PL.z, d = Math.hypot(dx, dz) || 1; if (f.hp > 0 && d < 3.4) pega(f, st.atk * 0.6, false, dx / d, dz / d, 1.6); });
 }
-function fijar() { if (PL.lock) { PL.lock = null; return; } var f = cercano(10); if (f) { PL.lock = f; float('FIJADO', f.x, 3, f.z, 'r'); } }
+function fijar() { if (PL.lock) { PL.lock = null; return; } var f = cercano(10); if (f) { PL.lock = f; float('锁定', f.x, 3, f.z, 'r'); } }
 function hit() {
   if (PL.cd > 0 || PL.dead) return; var st = stats(), n = 0;
   PL.combo = time - (PL.lastHit || -9) < 0.9 ? (PL.combo || 0) + 1 : 1; PL.lastHit = time; var c3 = PL.combo % 3 === 0, mu = (c3 ? st.combo3 || 1.7 : PL.combo % 3 === 2 ? 1.1 : 1) * brio();
@@ -3739,7 +3739,7 @@ function efectos3() {
 function herido(dm, f) { /* todo daño pasa por aquí: esquiva, escudo y dificultad */
   if (PL.dead) return false; if (PL.conT > 0) { contraOk(f); return false; } if (PL.iT > 0) { if (PL.dashT > 0 || PL.dashCd > 0.5) float('闪避！', PL.x, 2.6, PL.z, 'g'); return false; }
   dm *= (PL.shT > 0 ? 0.4 : 1) * dif()[0]; PL.hp -= dm; PL.iT = 0.35; chispas(PL.x, 1.3, PL.z, [0.9, 0.15, 0.18], 8); float('-' + C.fmt(dm), PL.x, 2.4, PL.z, 'r');
-  if (!S.tips.esq3) { S.tips.esq3 = 1; toast('El rojo avisa un golpe. ESQUIVA para que nada te toque, o toca CONTRA justo antes del golpe.'); } return true;
+  if (!S.tips.esq3) { S.tips.esq3 = 1; toast('红色预示攻击。闪避就不会被碰到，或在挨打前一刻点反击。'); } return true;
 }
 var ARENA = { pelea: 'eco', bosque: 'sombra' }, ARENAS = W.ESTACIONES.filter(function (e) { return ARENA[e.k]; });
 var BAG = { o: 0, ch: 0, gem: 0, n: 0 }, CT = W.COFRES.map(function () { return 0; }), enBosque = false;
@@ -3903,7 +3903,7 @@ var PANS = {
     var st = C.STORY[S.story.i], h = '<span class="k">' + esc(S.title || '没有称号') + ' · ⚡ ' + C.fmt(C.poder(S)) + ' · ◆ ' + S.gemas + '</span><h2>' + esc(S.name) + '</h2>';
     h += '<div class="vin"><b>' + esc($('qA').textContent) + '</b><br>' + esc($('qT').textContent) + '<br>' + esc($('qH').textContent) + '</div>';
     if (st.o && st.o.k === 'none') h += '<p>你的主线故事已经完成。现在灵境会根据你的所作所为，为你写下新的纪事。</p>';
-    return h + RU.salta() + (VISITA ? '' : '<p><a class="btn" href="../index.html?tira=1">La Tira: tu héroe en miniatura</a></p>') + PANS.secundarias() + '<p>莲师父（道场）：装备和流派。托比亚斯老爹（锻造城）：手环。索尔队长（广场）：氏族。罗莎奶奶（农园）：农场。你的家在静谧小镇。在这里获得的一切在 2D 中同样有效。</p>';
+    return h + RU.salta() + (VISITA ? '' : '<p><a class="btn" href="../index.html?tira=1">漫画条：迷你版的你</a></p>') + PANS.secundarias() + '<p>莲师父（道场）：装备和流派。托比亚斯老爹（锻造城）：手环。索尔队长（广场）：氏族。罗莎奶奶（农园）：农场。你的家在静谧小镇。在这里获得的一切在 2D 中同样有效。</p>';
   },
   cron: function () {
     var c = S.cron, tp = C.TEMPI[c.temp] || C.tempOf(Date.now()), u = c.cur, m = c.mem, h = '<span class="k">赛季 ' + tp.ic + ' ' + esc(tp.n.toUpperCase()) + ' · ' + c.sel + ' 印章</span><h2>纪事</h2>';
@@ -3953,8 +3953,8 @@ PANS.ajus = function () {
   function op(t, k, l, v) { return '<p class="k">' + t + '</p><div class="row">' + l.map(function (o) { return bt(k, o[0], o[1], String(v) === String(o[0]) ? 'gold' : 'blk'); }).join('') + '</div>'; }
   return '<span class="k">设置</span><h2>画面</h2>' + op('光照质量', 'grafQ', [['auto', '自动'], [0, '轻量'], [1, '中'], [2, '高']], GRAF.q) +
     '<p>轻量：直接绘制，适合任何设备。中：柔和阴影、天空与光晕。高：另加水面倒影、光束与雾气。</p>' + op('世界时间', 'grafH', [['ciclo', '昼夜交替'], ['dia', '永远白天'], ['tarde', '黄昏'], ['noche', '夜晚']], GRAF.h) +
-    '<h2>El Brazalete (controles)</h2>' + op('TAMAÑO', 'cfg3', [['ctT:0', 'Pequeño'], ['ctT:1', '普通'], ['ctT:2', 'Grande']], 'ctT:' + S.cfg.ctT) + op('TRANSPARENCIA', 'cfg3', [['ctO:0', 'Mucha'], ['ctO:1', 'Poca'], ['ctO:2', 'Nada']], 'ctO:' + S.cfg.ctO) + op('MANO', 'cfg3', [['zurdo:0', 'Diestro'], ['zurdo:1', 'Zurdo']], 'zurdo:' + S.cfg.zurdo) + op('AL MANTENER LA GEMA', 'cfg3', [['auto:0', 'Cargar el golpe'], ['auto:1', 'Golpear sin parar']], 'auto:' + S.cfg.auto) +
-    '<p>Gema: toca, mantén o desliza. Teclas: J golpe, L esquiva, F contra, K poder, C fijar, R despertar. Con mando: □/X, ✕/A, ○/B, △/Y, R1 y L2 + R2.</p><h2>Estilo</h2>' + op('风格', 'cfg3', [['px:0', '漫画'], ['px:1', '像素']], 'px:' + (S.cfg.px ? 1 : 0)) + op('平静模式（无闪光、无模糊）', 'cfg3', [['calm:0', '否'], ['calm:1', '是']], 'calm:' + (S.cfg.calm ? 1 : 0)) +
+    '<h2>手环（操作）</h2>' + op('大小', 'cfg3', [['ctT:0', '小'], ['ctT:1', '普通'], ['ctT:2', '大']], 'ctT:' + S.cfg.ctT) + op('透明度', 'cfg3', [['ctO:0', '高'], ['ctO:1', '低'], ['ctO:2', '无']], 'ctO:' + S.cfg.ctO) + op('惯用手', 'cfg3', [['zurdo:0', '右手模式'], ['zurdo:1', '左手模式']], 'zurdo:' + S.cfg.zurdo) + op('按住宝石时', 'cfg3', [['auto:0', '蓄力攻击'], ['auto:1', '持续攻击']], 'auto:' + S.cfg.auto) +
+    '<p>宝石：点击、按住或滑动。按键：J 攻击，L 闪避，F 反击，K 技能，C 锁定，R 觉醒。手柄：□/X、✕/A、○/B、△/Y、R1 和 L2 + R2。</p><h2>风格</h2>' + op('风格', 'cfg3', [['px:0', '漫画'], ['px:1', '像素']], 'px:' + (S.cfg.px ? 1 : 0)) + op('平静模式（无闪光、无模糊）', 'cfg3', [['calm:0', '否'], ['calm:1', '是']], 'calm:' + (S.cfg.calm ? 1 : 0)) +
     '<h2>难度</h2><div class="row">' + ['轻松', '普通', '挑战'].map(function (n, i) { return bt('cfg3', 'dif:' + i, n, S.cfg.dif === i ? 'gold' : 'blk'); }).join('') + '</div>' +
     (VISITA ? '' : '<h2>你的存档</h2><p>会自动保存在本设备。请不时下载一份副本。</p>' + bt('exp3', '', '导出存档', 'red'));
 };
@@ -4436,7 +4436,7 @@ RU.usar({ S: function () { return S; }, esc: esc, paneles: PANS, acciones: ACTS,
   re: function (n) { if (!PAN || (n && PAN.n !== n)) return; var i = $('coIn'), v = i && i.value, k = i && i.placeholder; renderPan(); i = $('coIn'); if (i && v && i.placeholder === k) i.value = v; },
   pos: function () { return running && !TR && !PL.dead ? { z: zonaAct || '', w: 3, x: +PL.x.toFixed(2), y: +PL.z.toFixed(2), d: +PL.a.toFixed(2), a: PL.hitT > 0 ? 1 : 0 } : null; } });
 $('nivB').addEventListener('click', function () { if (running && !busy()) openPan('ruta'); });
-function start() { $('cover').hidden = true; running = true; if (!VISITA) { med(S); RU.empezar(); } questBox(); storyCheck(); if (VISITA) toast('访客模式：不保存'); }
+function start() { $('cover').hidden = true; running = true; BRZ.aplica(); if (!VISITA) { med(S); RU.empezar(); } questBox(); storyCheck(); if (VISITA) toast('访客模式：不保存'); }
 function boot() {
   if (!gl) { $('cvTxt').textContent = '本设备没有 WebGL：请玩 2D 版，所有设备都能运行。'; $('cvGo').hidden = true; return; }
   try { initGL(); } catch (e) { $('cvTxt').textContent = '无法在本设备上启动 3D。请玩 2D 版。'; $('cvGo').hidden = true; return; }
@@ -4716,18 +4716,18 @@ boot();
   /* ---------- la semilla de tinta (C.SEM): el cometa cae en las Tierras Rotas y el Tintero está a la entrada de la Plaza ---------- */
   var TIN = { x: 6, z: 12.5 }, sT = 45, sCom = null, sSem = null, sLl = 0, sEt = 0, sSal = 0, AZ = [0.22, 0.78, 1];
   function semPaso(dt) {
-    PL.freno = sLl ? C.semVel(sEt) : 1; if (PL.dead) { if (sLl) { sLl = sEt = 0; sT = C.SEM.cada; toast('La semilla se rompió al caer. Caerá otro cometa.', true); } return; }
+    PL.freno = sLl ? C.semVel(sEt) : 1; if (PL.dead) { if (sLl) { sLl = sEt = 0; sT = C.SEM.cada; toast('你倒下时种子碎了。还会有彗星落下。', true); } return; }
     if (sCom) { if ((sCom.t -= dt) <= 0) { sSem = { x: sCom.x, z: sCom.z, t: C.SEM.espera }; sCom = null; chispas(sSem.x, 1, sSem.z, AZ, 50); EFE.push({ k: 'onda', x: sSem.x, z: sSem.z, c: AZ, r: 4, l: 0.6, m: 0.6 }); } return; }
-    if (sSem) { if ((sSem.t -= dt) <= 0) { sSem = null; sT = C.SEM.cada; toast('La semilla se secó. Caerá otro cometa.', true); } else if (Math.hypot(PL.x - sSem.x, PL.z - sSem.z) < 1.5) { sSem = null; sLl = 0.001; sEt = 1; sSal = 3; toast('¡Llevas la semilla! Crece mientras la cargas; plántala en el Tintero de la Plaza.'); } return; }
+    if (sSem) { if ((sSem.t -= dt) <= 0) { sSem = null; sT = C.SEM.cada; toast('种子干了。还会有彗星落下。', true); } else if (Math.hypot(PL.x - sSem.x, PL.z - sSem.z) < 1.5) { sSem = null; sLl = 0.001; sEt = 1; sSal = 3; toast('你拿到种子了！带着它会长大；把它种进广场的墨水瓶。'); } return; }
     if (sLl) {
-      sLl += dt; var e = C.semEtapa(sLl); if (e > sEt) { sEt = e; float('¡CRECE! x' + e, PL.x, 3.6, PL.z, 'g'); }
+      sLl += dt; var e = C.semEtapa(sLl); if (e > sEt) { sEt = e; float('长大了！ x' + e, PL.x, 3.6, PL.z, 'g'); }
       if ((sSal -= dt) <= 0) { sSal = 7 - sEt; if (FOE.filter(function (f) { return f.ar === 'caza' && f.hp > 0; }).length < 2 + sEt) for (var k = 0, a = Math.random() * 6.283; k < 8; k++, a += 0.8) { var x = PL.x + Math.cos(a) * 7, z = PL.z + Math.sin(a) * 7; if (libre(x, z)) { mk('eco', x, z, C.ringPower(S, 0), { ar: 'caza' }); chispas(x, 1, z, [0.6, 0.2, 1], 14); break; } } }
       if (Math.hypot(PL.x - TIN.x, PL.z - TIN.z) < 2.4) {
         var r = C.semPlanta(S, sEt, Math.random); sLl = sEt = 0; sT = C.SEM.cada; FOE.forEach(function (f) { if (f.ar === 'caza') f.hp = 0; }); chispas(TIN.x, 1.6, TIN.z, AZ, 60); EFE.push({ k: 'onda', x: TIN.x, z: TIN.z, c: AZ, r: 5, l: 0.7, m: 0.7 });
-        toast('¡Floreció! x' + r.e + ': +● ' + C.fmt(r.o) + ' +✧' + r.ch); if (r.b) toast((r.b.nu ? '¡Nuevo bicho de tinta: ' : 'Subió de nivel: ') + C.BICHI[r.b.id].n); save();
+        toast('开花了！ x' + r.e + ': +● ' + C.fmt(r.o) + ' +✧' + r.ch); if (r.b) toast((r.b.nu ? '新的墨灵： ' : '升级了： ') + C.BICHI[r.b.id].n); save();
       } return;
     }
-    if (enTierras() && (sT -= dt) <= 0) for (var j = 0; j < 30; j++) { var b = Math.random() * 6.283, q = 4 + Math.random() * 10, X = TZ.x + Math.cos(b) * q, Y = TZ.z + 2 + Math.sin(b) * q; if (libre(X, Y) && Math.hypot(X - PL.x, Y - PL.z) > 5) { sCom = { x: X, z: Y, t: 3 }; toast('☄ ¡Cometa de tinta! Trae su semilla al Tintero de la Plaza.'); break; } }
+    if (enTierras() && (sT -= dt) <= 0) for (var j = 0; j < 30; j++) { var b = Math.random() * 6.283, q = 4 + Math.random() * 10, X = TZ.x + Math.cos(b) * q, Y = TZ.z + 2 + Math.sin(b) * q; if (libre(X, Y) && Math.hypot(X - PL.x, Y - PL.z) > 5) { sCom = { x: X, z: Y, t: 3 }; toast('☄ 墨之彗星！把它的种子带到广场的墨水瓶。'); break; } }
   }
   function semBola(x, y, z, e) { var r = 0.22 + e * 0.11; part('esf', x, y, z, r, r * 1.15, r, time, [0.07, 0.16, 0.28], 0); part('esf', x - r * 0.35, y + r * 0.4, z + r * 0.5, r * 0.32, r * 0.32, r * 0.32, 0, AZ, 1); part('cono', x, y + r * 1.25, z, 0.1, 0.3, 0.1, time, [0.18, 1, 0.7], 0); for (var i = 0; i < e; i++) part('esf', x + Math.cos(time * 2 + i * 6.283 / e) * (r + 0.3), y, z + Math.sin(time * 2 + i * 6.283 / e) * (r + 0.3), 0.07, 0.07, 0.07, 0, AZ, 1); }
   function semPinta() {

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-rRBIGCWRy0pAayWXyqHUC7o99Xl5bv3tsiT6SeHs/0k=' 'sha256-P3NqcJPN7ZliOunZx6ZKAXSRkZ1AaOaiRwXjyoHMkXk=' 'sha256-bx8LtlbcbfJV8v9PRzaUOkyZOIx6SdN5eV8gn9dzgvU='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pglDuss+xo62XMZPOmKeHtxBcWlcMCETLzOUXMWAXSk=' 'sha256-P3NqcJPN7ZliOunZx6ZKAXSRkZ1AaOaiRwXjyoHMkXk=' 'sha256-bO3kH1CbcSnzAoQ/XOl+vwVG81IPMTcHobxL+h14vvk='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#0b0b0f"><meta name="color-scheme" content="dark">
@@ -283,13 +283,13 @@ body[data-marco] .panel,body[data-marco] .dp{border-color:var(--marco);outline:3
 <div class="side"><button class="btn blk" id="bMenu" aria-label="メニュー：任務、クロニクル、クローゼット">☰</button><a class="btn blk" id="b2d" href="../index.html" aria-label="2Dゲームに戻る">2D</a>
   <button class="btn blk" id="bZin" aria-label="カメラを近づける">＋</button><button class="btn blk" id="bZout" aria-label="カメラを遠ざける">－</button><canvas id="map3" width="176" height="176" aria-hidden="true"></canvas></div>
 <div id="joy" aria-hidden="true"><i></i></div>
-<div class="acts"><button class="btn tea" id="bBuy" hidden></button><button class="btn" id="bAct" hidden></button></div><div class="ctl3"><div id="brz" aria-label="El Brazalete: tus controles de combate"><canvas id="brzA" aria-hidden="true"></canvas>
-  <button id="bAtk" aria-label="Golpe: toca para pegar, mantén para cargar, desliza para esquivar"><small>攻撃</small><kbd>J</kbd></button>
-  <button class="cta" id="bDes" aria-label="目覚め" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.6 6.2L21 5l-3 6 5 3.4-6.2 1L17 22l-5-4.3L7 22l.2-6.6L1 14.4l5-3.4L3 5l6.4 2.2z"/></svg><small>¡Ya!</small><kbd>R</kbd></button>
+<div class="acts"><button class="btn tea" id="bBuy" hidden></button><button class="btn" id="bAct" hidden></button></div><div class="ctl3"><div id="brz" aria-label="腕輪：戦闘の操作"><canvas id="brzA" aria-hidden="true"></canvas>
+  <button id="bAtk" aria-label="攻撃：タップで攻撃、長押しでため、スワイプで回避"><small>攻撃</small><kbd>J</kbd></button>
+  <button class="cta" id="bDes" aria-label="目覚め" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.6 6.2L21 5l-3 6 5 3.4-6.2 1L17 22l-5-4.3L7 22l.2-6.6L1 14.4l5-3.4L3 5l6.4 2.2z"/></svg><small>今だ！</small><kbd>R</kbd></button>
   <button class="cta" id="bDash" aria-label="Esquivar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5l8 7-8 7 2.5-7zM12 5l9 7-9 7 2.5-7z"/></svg><small>回避</small><kbd>L</kbd></button>
-  <button class="cta" id="bCon" aria-label="Contra: tócalo justo antes de que te peguen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8.5 3v6.5c0 5-3.5 8.5-8.5 10.5-5-2-8.5-5.5-8.5-10.5V5z"/><path class="in" d="M7 14l10-6M9 17l8-5"/></svg><small>Contra</small><kbd>F</kbd></button>
+  <button class="cta" id="bCon" aria-label="カウンター：攻撃を受ける直前に押す"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8.5 3v6.5c0 5-3.5 8.5-8.5 10.5-5-2-8.5-5.5-8.5-10.5V5z"/><path class="in" d="M7 14l10-6M9 17l8-5"/></svg><small>カウンター</small><kbd>F</kbd></button>
   <button class="cta" id="bSk" aria-label="パワー"><span id="skI">🔥</span><small>パワー</small><div class="cd" id="skCd"></div><kbd>K</kbd></button>
-  <button class="cta" id="bFij" aria-label="Fijar un rival"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="tr" d="M12 4.5a7.5 7.5 0 1 0 .01 0zM12 1v6M12 17v6M1 12h6M17 12h6"/></svg><kbd>C</kbd></button>
+  <button class="cta" id="bFij" aria-label="相手をロックオン"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="tr" d="M12 4.5a7.5 7.5 0 1 0 .01 0zM12 1v6M12 17v6M1 12h6M17 12h6"/></svg><kbd>C</kbd></button>
 </div>
 </div>
 <div id="meter" hidden><span id="mtT">緑で打て！</span><div class="g" id="mtG"></div><div class="k" id="mtK"></div></div>
@@ -1080,10 +1080,10 @@ var ACH = [
   { id: 'niv50', t: '半ページ', d: '旅路のレベル50に到達する', v: 'nivel', n: 50, g: 15 },
   { id: 'niv100', t: '百番目', d: '旅路のレベル100に到達する', v: 'nivel', n: 100, g: 50 },
   { id: 'equipo', t: '仲間と一緒に', d: '仲間とチャレンジを1つ達成する', v: 'reto', n: 1, g: 10 },
-  { id: 'contra', t: 'Ni un rasguño', d: 'Haz 50 contras perfectas', v: 'contra', n: 50, g: 15 },
-  { id: 'jardin', t: 'Jardín de tinta', d: 'Planta 10 semillas de tinta', v: 'semilla', n: 10, g: 15 },
-  { id: 'tira', t: 'De viñeta en viñeta', d: 'Avanza 500 viñetas en La Tira', v: 'tira', n: 500, g: 15 },
-  { id: 'bichos', t: 'Signos vivos', d: 'Reúne los 12 bichos de tinta', v: 'bich', n: 12, g: 30 }
+  { id: 'contra', t: 'かすり傷ひとつなし', d: '完璧なカウンターを50回決める', v: 'contra', n: 50, g: 15 },
+  { id: 'jardin', t: '墨の庭', d: '墨の種を10個植える', v: 'semilla', n: 10, g: 15 },
+  { id: 'tira', t: 'コマからコマへ', d: 'コマ送りで500コマ進む', v: 'tira', n: 500, g: 15 },
+  { id: 'bichos', t: '生きた記号', d: '墨の虫12匹を集める', v: 'bich', n: 12, g: 30 }
 ];
 var ACHI = {}; ACH.forEach(function (a) { ACHI[a.id] = a; });
 function achVal(s, a) {
@@ -1637,18 +1637,18 @@ function cargaMul(t) { return t <= COM.carga0 ? 1 : 1 + (COM.cargaX - 1) * clamp
 
 /* ---------- bichos de tinta: signos de puntuación que cobraron vida. Se ganan jugando; ef es su maña en La Tira ---------- */
 var BICH = [
-  { id: 'borron', n: 'Borrón', g: '●', c: '#8f7bd6', w: 10, ef: 'cof', d: 'Se comió una mancha y le gustó.' },
-  { id: 'tildin', n: 'Tildín', g: '´', c: '#39c8ff', w: 10, ef: 'gol', d: 'Siempre cae sobre la vocal fuerte.' },
-  { id: 'comita', n: 'Comita', g: ',', c: '#2dffb3', w: 10, ef: 'oro', d: 'Pide una pausa. Pequeña, pero la pide.' },
-  { id: 'rayita', n: 'Rayita', g: '—', c: '#f0b429', w: 10, ef: 'chi', d: 'Quiere hablar en todos los diálogos.' },
-  { id: 'corchete', n: 'Corchete', g: '[ ]', c: '#ff7a2e', w: 6, ef: 'gol', d: 'Camina de lado, como los cangrejos.' },
-  { id: 'virgulilla', n: 'Virgulilla', g: '~', c: '#ff2fb3', w: 6, ef: 'oro', d: 'Vive encima de la eñe y no la presta.' },
-  { id: 'asterisco', n: 'Asterisco', g: '*', c: '#ffd23a', w: 6, ef: 'chi', d: 'Guarda aclaraciones al pie.' },
-  { id: 'dospuntos', n: 'Dos Puntos', g: ':', c: '#6fd3c7', w: 6, ef: 'cof', d: 'Son gemelos y siempre anuncian algo.' },
-  { id: 'arroba', n: 'Arroba', g: '@', c: '#c68642', w: 3, ef: 'oro', d: 'Un caracol que sabe dónde vive todo el mundo.' },
-  { id: 'interrogon', n: 'Interrogón', g: '?', c: '#a42cff', w: 3, ef: 'chi', d: 'Contesta cada pregunta con otra.' },
-  { id: 'exclamito', n: 'Exclamito', g: '!', c: '#e0262f', w: 3, ef: 'gol', d: 'No grita: así habla.' },
-  { id: 'puntofinal', n: 'Punto Final', g: '.', c: '#f2e8d5', w: 1, ef: 'cof', d: 'Cuando se sienta, la historia descansa.' }
+  { id: 'borron', n: 'シミ丸', g: '●', c: '#8f7bd6', w: 10, ef: 'cof', d: 'シミを食べたら、おいしかった。' },
+  { id: 'tildin', n: 'アクセン', g: '´', c: '#39c8ff', w: 10, ef: 'gol', d: 'いつも強い母音の上に落ちる。' },
+  { id: 'comita', n: 'コンマちゃん', g: ',', c: '#2dffb3', w: 10, ef: 'oro', d: '休みをちょうだい。ほんの少しでいいから。' },
+  { id: 'rayita', n: 'ダッシュン', g: '—', c: '#f0b429', w: 10, ef: 'chi', d: 'どの会話にも出たがる。' },
+  { id: 'corchete', n: 'カッコン', g: '[ ]', c: '#ff7a2e', w: 6, ef: 'gol', d: 'カニみたいに横歩き。' },
+  { id: 'virgulilla', n: 'チルダン', g: '~', c: '#ff2fb3', w: 6, ef: 'oro', d: '「ñ」の上に住んでいて、貸してくれない。' },
+  { id: 'asterisco', n: 'アスタリ', g: '*', c: '#ffd23a', w: 6, ef: 'chi', d: '脚注をためこんでいる。' },
+  { id: 'dospuntos', n: 'コロンズ', g: ':', c: '#6fd3c7', w: 6, ef: 'cof', d: '双子で、いつも何かを告げる。' },
+  { id: 'arroba', n: 'アットン', g: '@', c: '#c68642', w: 3, ef: 'oro', d: 'みんなの住所を知っているカタツムリ。' },
+  { id: 'interrogon', n: 'ハテナン', g: '?', c: '#a42cff', w: 3, ef: 'chi', d: '質問には質問で返す。' },
+  { id: 'exclamito', n: 'ビックリン', g: '!', c: '#e0262f', w: 3, ef: 'gol', d: '叫んでいるのではなく、これが普通の声。' },
+  { id: 'puntofinal', n: 'ピリオド', g: '.', c: '#f2e8d5', w: 1, ef: 'cof', d: '座ると、物語もひと休み。' }
 ], BICHI = {}; BICH.forEach(function (b, i) { b.i = i; BICHI[b.id] = b; });
 /* saca un bicho al azar; suerte (0-3) hace más probables los raros. Repetido = sube de nivel (hasta 5); al tope da chispas */
 function bichoSaca(s, R, suerte) {
@@ -2444,7 +2444,7 @@ var BRZ = (function () {
   function mando() {
     if (!navigator.getGamepads) return; var L = navigator.getGamepads(), p = null; for (var i = 0; i < L.length; i++) if (L[i] && L[i].connected && L[i].buttons.length > 9) { p = L[i]; break; }
     if (!p) { if (mandoOn) { mandoOn = 0; H.mueve(0, 0); } return; }
-    if (!mandoOn) { mandoOn = 1; H.aviso('Mando conectado: □/X golpe, ✕/A esquiva, △/Y poder, ○/B contra'); }
+    if (!mandoOn) { mandoOn = 1; H.aviso('コントローラー接続：□/X 攻撃、✕/A 回避、△/Y パワー、○/B カウンター'); }
     var x = p.axes[0] || 0, y = p.axes[1] || 0, l = Math.hypot(x, y); if (l < 0.2) x = y = 0; if (x || y || movio) H.mueve(x, y); movio = x || y;
     var ap = function (n) { return p.buttons[n] && (p.buttons[n].pressed || p.buttons[n].value > 0.5); };
     MB.forEach(function (b) {
@@ -3663,19 +3663,19 @@ function brio() { var m = PL.des > 0 ? C.COM.desAtk : 1; if (PL.cx > 0) { m *= C
 function gana(n) { if (PL.des <= 0) PL.aura = Math.min(100, PL.aura + n); }
 function golpeCargado(t) {
   if (PL.dead) return; var st = stats(), m = C.cargaMul(t), full = m >= C.COM.cargaX, r = full ? 3.3 : 2.6, n = 0; m *= brio(); mira(cercano(4)); PL.cd = st.cd; PL.hitT = 0.3; PL.combo = 0; EFE.push({ k: 'tajo', x: PL.x, z: PL.z, a: PL.a, c: colB(), r: full ? 2.9 : 2, l: 0.28, m: 0.28 }); if (full) EFE.push({ k: 'onda', x: PL.x, z: PL.z, c: colB(), r: 2.6, l: 0.35, m: 0.35 });
-  FOE.forEach(function (f) { if (f.hp <= 0) return; var dx = f.x - PL.x, dz = f.z - PL.z, d = Math.hypot(dx, dz) || 1; if (d > r) return; if (f.wd > 0 && !f.boss && f.t !== 'vant') { f.wd = 0; f.cd = 1; float('¡CORTADO!', f.x, 3, f.z, 'g'); } pega(f, st.atk * m, true, dx / d, dz / d, full ? 1.7 : 1, full ? '!!' : '!'); n++; });
+  FOE.forEach(function (f) { if (f.hp <= 0) return; var dx = f.x - PL.x, dz = f.z - PL.z, d = Math.hypot(dx, dz) || 1; if (d > r) return; if (f.wd > 0 && !f.boss && f.t !== 'vant') { f.wd = 0; f.cd = 1; float('阻止！', f.x, 3, f.z, 'g'); } pega(f, st.atk * m, true, dx / d, dz / d, full ? 1.7 : 1, full ? '!!' : '!'); n++; });
   if (n) gana((full ? C.COM.cargaAura : 0) + 7 * (st.auraHit || 1) * n);
 }
 function contra() { if (PL.dead || PL.conCd > 0) return; PL.conT = C.COM.vent; PL.conCd = C.COM.contraCd; EFE.push({ k: 'onda', x: PL.x, z: PL.z, c: [0.5, 0.84, 0.9], r: 1, l: 0.26, m: 0.26 }); }
 function contraOk(f) {
-  PL.conT = 0; PL.conCd = 0; PL.iT = 0.5; PL.cx = C.COM.contraT; gana(C.COM.contraAura); S.cnt.contra++; float('¡CONTRA!', PL.x, 3, PL.z, 'g'); chispas(PL.x, 1.4, PL.z, [0.6, 0.95, 1], 26); EFE.push({ k: 'onda', x: PL.x, z: PL.z, c: [1, 1, 1], r: 2.4, l: 0.4, m: 0.4 });
+  PL.conT = 0; PL.conCd = 0; PL.iT = 0.5; PL.cx = C.COM.contraT; gana(C.COM.contraAura); S.cnt.contra++; float('カウンター！', PL.x, 3, PL.z, 'g'); chispas(PL.x, 1.4, PL.z, [0.6, 0.95, 1], 26); EFE.push({ k: 'onda', x: PL.x, z: PL.z, c: [1, 1, 1], r: 2.4, l: 0.4, m: 0.4 });
   if (f && f.t) { mira(f); var q = C.COM.aturde * (f.boss ? 0.55 : 1); f.wd = 0; f.kb = q; f.cd = Math.max(f.cd, q + 0.2); f.dio = 1; if (f.st === 'carga') f.t2 = 0; }
 }
 function despierta() {
-  if (PL.dead || PL.aura < 100 || PL.des > 0) return; PL.des = C.COM.des; PL.aura = 0; PL.skCd = 0; PL.iT = 0.5; float('¡DESPERTAR!', PL.x, 3.3, PL.z, 'g'); chispas(PL.x, 1.2, PL.z, colB(), 40); EFE.push({ k: 'onda', x: PL.x, z: PL.z, c: colB(), r: 4, l: 0.6, m: 0.6 });
+  if (PL.dead || PL.aura < 100 || PL.des > 0) return; PL.des = C.COM.des; PL.aura = 0; PL.skCd = 0; PL.iT = 0.5; float('覚醒！', PL.x, 3.3, PL.z, 'g'); chispas(PL.x, 1.2, PL.z, colB(), 40); EFE.push({ k: 'onda', x: PL.x, z: PL.z, c: colB(), r: 4, l: 0.6, m: 0.6 });
   var st = stats(); FOE.forEach(function (f) { var dx = f.x - PL.x, dz = f.z - PL.z, d = Math.hypot(dx, dz) || 1; if (f.hp > 0 && d < 3.4) pega(f, st.atk * 0.6, false, dx / d, dz / d, 1.6); });
 }
-function fijar() { if (PL.lock) { PL.lock = null; return; } var f = cercano(10); if (f) { PL.lock = f; float('FIJADO', f.x, 3, f.z, 'r'); } }
+function fijar() { if (PL.lock) { PL.lock = null; return; } var f = cercano(10); if (f) { PL.lock = f; float('ロック', f.x, 3, f.z, 'r'); } }
 function hit() {
   if (PL.cd > 0 || PL.dead) return; var st = stats(), n = 0;
   PL.combo = time - (PL.lastHit || -9) < 0.9 ? (PL.combo || 0) + 1 : 1; PL.lastHit = time; var c3 = PL.combo % 3 === 0, mu = (c3 ? st.combo3 || 1.7 : PL.combo % 3 === 2 ? 1.1 : 1) * brio();
@@ -3739,7 +3739,7 @@ function efectos3() {
 function herido(dm, f) { /* todo daño pasa por aquí: esquiva, escudo y dificultad */
   if (PL.dead) return false; if (PL.conT > 0) { contraOk(f); return false; } if (PL.iT > 0) { if (PL.dashT > 0 || PL.dashCd > 0.5) float('かわせ！', PL.x, 2.6, PL.z, 'g'); return false; }
   dm *= (PL.shT > 0 ? 0.4 : 1) * dif()[0]; PL.hp -= dm; PL.iT = 0.35; chispas(PL.x, 1.3, PL.z, [0.9, 0.15, 0.18], 8); float('-' + C.fmt(dm), PL.x, 2.4, PL.z, 'r');
-  if (!S.tips.esq3) { S.tips.esq3 = 1; toast('El rojo avisa un golpe. ESQUIVA para que nada te toque, o toca CONTRA justo antes del golpe.'); } return true;
+  if (!S.tips.esq3) { S.tips.esq3 = 1; toast('赤は攻撃の合図。回避すれば当たらない。直前にカウンターを押してもいい。'); } return true;
 }
 var ARENA = { pelea: 'eco', bosque: 'sombra' }, ARENAS = W.ESTACIONES.filter(function (e) { return ARENA[e.k]; });
 var BAG = { o: 0, ch: 0, gem: 0, n: 0 }, CT = W.COFRES.map(function () { return 0; }), enBosque = false;
@@ -3903,7 +3903,7 @@ var PANS = {
     var st = C.STORY[S.story.i], h = '<span class="k">' + esc(S.title || '称号なし') + ' · ⚡ ' + C.fmt(C.poder(S)) + ' · ◆ ' + S.gemas + '</span><h2>' + esc(S.name) + '</h2>';
     h += '<div class="vin"><b>' + esc($('qA').textContent) + '</b><br>' + esc($('qT').textContent) + '<br>' + esc($('qH').textContent) + '</div>';
     if (st.o && st.o.k === 'none') h += '<p>メインの物語は終わった。これからはきみの行動から、アニマが新しいクロニクルを書く。</p>';
-    return h + RU.salta() + (VISITA ? '' : '<p><a class="btn" href="../index.html?tira=1">La Tira: tu héroe en miniatura</a></p>') + PANS.secundarias() + '<p>師範レン（道場）：装備と流派。トビアス親方（鍛冶の街）：腕輪。ソル隊長（広場）：一族。ローザばあちゃん（農園）：農場。家は静けさの里にある。ここで得たものはすべて2Dでも有効。</p>';
+    return h + RU.salta() + (VISITA ? '' : '<p><a class="btn" href="../index.html?tira=1">コマ送り：小さなヒーロー</a></p>') + PANS.secundarias() + '<p>師範レン（道場）：装備と流派。トビアス親方（鍛冶の街）：腕輪。ソル隊長（広場）：一族。ローザばあちゃん（農園）：農場。家は静けさの里にある。ここで得たものはすべて2Dでも有効。</p>';
   },
   cron: function () {
     var c = S.cron, tp = C.TEMPI[c.temp] || C.tempOf(Date.now()), u = c.cur, m = c.mem, h = '<span class="k">シーズン ' + tp.ic + ' ' + esc(tp.n.toUpperCase()) + ' · ' + c.sel + ' 印</span><h2>クロニクル</h2>';
@@ -3953,8 +3953,8 @@ PANS.ajus = function () {
   function op(t, k, l, v) { return '<p class="k">' + t + '</p><div class="row">' + l.map(function (o) { return bt(k, o[0], o[1], String(v) === String(o[0]) ? 'gold' : 'blk'); }).join('') + '</div>'; }
   return '<span class="k">設定</span><h2>画面</h2>' + op('光の品質', 'grafQ', [['auto', '自動'], [0, '軽い'], [1, '中'], [2, '高']], GRAF.q) +
     '<p>軽い：直接描画、どの端末でも動く。中：やわらかい影、空、輝き。高：さらに水面の反射、光の筋、霧。</p>' + op('世界の時刻', 'grafH', [['ciclo', '昼と夜'], ['dia', 'ずっと昼'], ['tarde', '夕暮れ'], ['noche', '夜']], GRAF.h) +
-    '<h2>El Brazalete (controles)</h2>' + op('TAMAÑO', 'cfg3', [['ctT:0', 'Pequeño'], ['ctT:1', 'ふつう'], ['ctT:2', 'Grande']], 'ctT:' + S.cfg.ctT) + op('TRANSPARENCIA', 'cfg3', [['ctO:0', 'Mucha'], ['ctO:1', 'Poca'], ['ctO:2', 'Nada']], 'ctO:' + S.cfg.ctO) + op('MANO', 'cfg3', [['zurdo:0', 'Diestro'], ['zurdo:1', 'Zurdo']], 'zurdo:' + S.cfg.zurdo) + op('AL MANTENER LA GEMA', 'cfg3', [['auto:0', 'Cargar el golpe'], ['auto:1', 'Golpear sin parar']], 'auto:' + S.cfg.auto) +
-    '<p>Gema: toca, mantén o desliza. Teclas: J golpe, L esquiva, F contra, K poder, C fijar, R despertar. Con mando: □/X, ✕/A, ○/B, △/Y, R1 y L2 + R2.</p><h2>Estilo</h2>' + op('スタイル', 'cfg3', [['px:0', 'コミック'], ['px:1', 'ドット絵']], 'px:' + (S.cfg.px ? 1 : 0)) + op('おだやかモード（点滅とぼかしなし）', 'cfg3', [['calm:0', 'いいえ'], ['calm:1', 'はい']], 'calm:' + (S.cfg.calm ? 1 : 0)) +
+    '<h2>腕輪（操作）</h2>' + op('大きさ', 'cfg3', [['ctT:0', '小'], ['ctT:1', 'ふつう'], ['ctT:2', '大']], 'ctT:' + S.cfg.ctT) + op('透明度', 'cfg3', [['ctO:0', '高'], ['ctO:1', '低'], ['ctO:2', 'なし']], 'ctO:' + S.cfg.ctO) + op('利き手', 'cfg3', [['zurdo:0', '右利き'], ['zurdo:1', '左利き']], 'zurdo:' + S.cfg.zurdo) + op('宝石を長押しすると', 'cfg3', [['auto:0', '攻撃をためる'], ['auto:1', '連続で攻撃']], 'auto:' + S.cfg.auto) +
+    '<p>宝石：タップ・長押し・スワイプ。キー：J 攻撃、L 回避、F カウンター、K パワー、C ロック、R 覚醒。コントローラー：□/X、✕/A、○/B、△/Y、R1、L2 + R2。</p><h2>スタイル</h2>' + op('スタイル', 'cfg3', [['px:0', 'コミック'], ['px:1', 'ドット絵']], 'px:' + (S.cfg.px ? 1 : 0)) + op('おだやかモード（点滅とぼかしなし）', 'cfg3', [['calm:0', 'いいえ'], ['calm:1', 'はい']], 'calm:' + (S.cfg.calm ? 1 : 0)) +
     '<h2>難易度</h2><div class="row">' + ['のんびり', 'ふつう', '挑戦'].map(function (n, i) { return bt('cfg3', 'dif:' + i, n, S.cfg.dif === i ? 'gold' : 'blk'); }).join('') + '</div>' +
     (VISITA ? '' : '<h2>セーブデータ</h2><p>この端末に自動で保存されます。ときどきコピーをダウンロードしよう。</p>' + bt('exp3', '', 'データを書き出す', 'red'));
 };
@@ -4436,7 +4436,7 @@ RU.usar({ S: function () { return S; }, esc: esc, paneles: PANS, acciones: ACTS,
   re: function (n) { if (!PAN || (n && PAN.n !== n)) return; var i = $('coIn'), v = i && i.value, k = i && i.placeholder; renderPan(); i = $('coIn'); if (i && v && i.placeholder === k) i.value = v; },
   pos: function () { return running && !TR && !PL.dead ? { z: zonaAct || '', w: 3, x: +PL.x.toFixed(2), y: +PL.z.toFixed(2), d: +PL.a.toFixed(2), a: PL.hitT > 0 ? 1 : 0 } : null; } });
 $('nivB').addEventListener('click', function () { if (running && !busy()) openPan('ruta'); });
-function start() { $('cover').hidden = true; running = true; if (!VISITA) { med(S); RU.empezar(); } questBox(); storyCheck(); if (VISITA) toast('訪問モード：保存されない'); }
+function start() { $('cover').hidden = true; running = true; BRZ.aplica(); if (!VISITA) { med(S); RU.empezar(); } questBox(); storyCheck(); if (VISITA) toast('訪問モード：保存されない'); }
 function boot() {
   if (!gl) { $('cvTxt').textContent = 'この端末には WebGL がない。どこでも動く2D版で遊ぼう。'; $('cvGo').hidden = true; return; }
   try { initGL(); } catch (e) { $('cvTxt').textContent = 'この端末では3Dを開始できなかった。2D版で遊ぼう。'; $('cvGo').hidden = true; return; }
@@ -4716,18 +4716,18 @@ boot();
   /* ---------- la semilla de tinta (C.SEM): el cometa cae en las Tierras Rotas y el Tintero está a la entrada de la Plaza ---------- */
   var TIN = { x: 6, z: 12.5 }, sT = 45, sCom = null, sSem = null, sLl = 0, sEt = 0, sSal = 0, AZ = [0.22, 0.78, 1];
   function semPaso(dt) {
-    PL.freno = sLl ? C.semVel(sEt) : 1; if (PL.dead) { if (sLl) { sLl = sEt = 0; sT = C.SEM.cada; toast('La semilla se rompió al caer. Caerá otro cometa.', true); } return; }
+    PL.freno = sLl ? C.semVel(sEt) : 1; if (PL.dead) { if (sLl) { sLl = sEt = 0; sT = C.SEM.cada; toast('倒れた拍子に種が割れた。また彗星が落ちてくる。', true); } return; }
     if (sCom) { if ((sCom.t -= dt) <= 0) { sSem = { x: sCom.x, z: sCom.z, t: C.SEM.espera }; sCom = null; chispas(sSem.x, 1, sSem.z, AZ, 50); EFE.push({ k: 'onda', x: sSem.x, z: sSem.z, c: AZ, r: 4, l: 0.6, m: 0.6 }); } return; }
-    if (sSem) { if ((sSem.t -= dt) <= 0) { sSem = null; sT = C.SEM.cada; toast('La semilla se secó. Caerá otro cometa.', true); } else if (Math.hypot(PL.x - sSem.x, PL.z - sSem.z) < 1.5) { sSem = null; sLl = 0.001; sEt = 1; sSal = 3; toast('¡Llevas la semilla! Crece mientras la cargas; plántala en el Tintero de la Plaza.'); } return; }
+    if (sSem) { if ((sSem.t -= dt) <= 0) { sSem = null; sT = C.SEM.cada; toast('種が乾いてしまった。また彗星が落ちてくる。', true); } else if (Math.hypot(PL.x - sSem.x, PL.z - sSem.z) < 1.5) { sSem = null; sLl = 0.001; sEt = 1; sSal = 3; toast('種を手に入れた！運ぶほど育つ。広場のインク壺に植えよう。'); } return; }
     if (sLl) {
-      sLl += dt; var e = C.semEtapa(sLl); if (e > sEt) { sEt = e; float('¡CRECE! x' + e, PL.x, 3.6, PL.z, 'g'); }
+      sLl += dt; var e = C.semEtapa(sLl); if (e > sEt) { sEt = e; float('育った！ x' + e, PL.x, 3.6, PL.z, 'g'); }
       if ((sSal -= dt) <= 0) { sSal = 7 - sEt; if (FOE.filter(function (f) { return f.ar === 'caza' && f.hp > 0; }).length < 2 + sEt) for (var k = 0, a = Math.random() * 6.283; k < 8; k++, a += 0.8) { var x = PL.x + Math.cos(a) * 7, z = PL.z + Math.sin(a) * 7; if (libre(x, z)) { mk('eco', x, z, C.ringPower(S, 0), { ar: 'caza' }); chispas(x, 1, z, [0.6, 0.2, 1], 14); break; } } }
       if (Math.hypot(PL.x - TIN.x, PL.z - TIN.z) < 2.4) {
         var r = C.semPlanta(S, sEt, Math.random); sLl = sEt = 0; sT = C.SEM.cada; FOE.forEach(function (f) { if (f.ar === 'caza') f.hp = 0; }); chispas(TIN.x, 1.6, TIN.z, AZ, 60); EFE.push({ k: 'onda', x: TIN.x, z: TIN.z, c: AZ, r: 5, l: 0.7, m: 0.7 });
-        toast('¡Floreció! x' + r.e + ': +● ' + C.fmt(r.o) + ' +✧' + r.ch); if (r.b) toast((r.b.nu ? '¡Nuevo bicho de tinta: ' : 'Subió de nivel: ') + C.BICHI[r.b.id].n); save();
+        toast('咲いた！ x' + r.e + ': +● ' + C.fmt(r.o) + ' +✧' + r.ch); if (r.b) toast((r.b.nu ? '新しい墨の虫： ' : 'レベルアップ： ') + C.BICHI[r.b.id].n); save();
       } return;
     }
-    if (enTierras() && (sT -= dt) <= 0) for (var j = 0; j < 30; j++) { var b = Math.random() * 6.283, q = 4 + Math.random() * 10, X = TZ.x + Math.cos(b) * q, Y = TZ.z + 2 + Math.sin(b) * q; if (libre(X, Y) && Math.hypot(X - PL.x, Y - PL.z) > 5) { sCom = { x: X, z: Y, t: 3 }; toast('☄ ¡Cometa de tinta! Trae su semilla al Tintero de la Plaza.'); break; } }
+    if (enTierras() && (sT -= dt) <= 0) for (var j = 0; j < 30; j++) { var b = Math.random() * 6.283, q = 4 + Math.random() * 10, X = TZ.x + Math.cos(b) * q, Y = TZ.z + 2 + Math.sin(b) * q; if (libre(X, Y) && Math.hypot(X - PL.x, Y - PL.z) > 5) { sCom = { x: X, z: Y, t: 3 }; toast('☄ 墨の彗星！種を広場のインク壺へ運ぼう。'); break; } }
   }
   function semBola(x, y, z, e) { var r = 0.22 + e * 0.11; part('esf', x, y, z, r, r * 1.15, r, time, [0.07, 0.16, 0.28], 0); part('esf', x - r * 0.35, y + r * 0.4, z + r * 0.5, r * 0.32, r * 0.32, r * 0.32, 0, AZ, 1); part('cono', x, y + r * 1.25, z, 0.1, 0.3, 0.1, time, [0.18, 1, 0.7], 0); for (var i = 0; i < e; i++) part('esf', x + Math.cos(time * 2 + i * 6.283 / e) * (r + 0.3), y, z + Math.sin(time * 2 + i * 6.283 / e) * (r + 0.3), 0.07, 0.07, 0.07, 0, AZ, 1); }
   function semPinta() {

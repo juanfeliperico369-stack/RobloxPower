@@ -95,13 +95,14 @@ var TIR = (function () {
     } catch (e) { errors.push('capas ' + e.message); } finally { PX.on = px0; } return o;
   }
   var NE = { eco: 0, lobo: 1, bandido: 2, reyeco: 3, golem: 4, alfa: 5 };
-  function paquete() { return { t: C.tiraSale(S.tira), ts: Date.now(), f: RUTAS.map(function (r) { return r.f.map(function (x) { return NE[x]; }); }), tx: { ti: 'La Tira · viñeta', je: 'Jefe', ru: RUTAS.map(function (r) { return r.n; }), go: 'Golpe', co: 'Sobre', cr: 'Ruta', so: 'sobres por abrir', de: 'Tu héroe descansa junto al fuego. Entra a verlo.' } }; }
+  function paquete() { return { t: C.tiraSale(S.tira), ts: Date.now(), f: RUTAS.map(function (r) { return r.f.map(function (x) { return NE[x]; }); }), tx: { ti: 'La Tira · viñeta', je: 'JEFE', no: 'La Tira', ru: RUTAS.map(function (r) { return r.n + ' · ' + r.d; }), go: 'Golpe', cr: 'Cambiar ruta', so: 'sobres por abrir', de: 'Tu héroe descansa junto al fuego. Entra a verlo.' } }; }
   function sale() { if (!S || !S.cfg.fondo || mode === 'off' || on === 2 || GUA.cedida) return; var m = puede(); if (!m) return; C.tiraCobra(S, Date.now()); S.tips.tiFuera = 1; save(); var p = paquete();
-    if (m === 'app') { nativo().empieza({ datos: JSON.stringify(p) }).catch(function () { }); return; }
+    if (m === 'app') { var ropa = JSON.stringify([playerLook(), S.tira.bi, brzColor()]), a = { datos: JSON.stringify(p) }; if (ropa !== ropaV) { a.capas = JSON.stringify(capas()); ropaV = ropa; } nativo().empieza(a).catch(function () { }); return; }
     if (Notification.permission === 'granted') navigator.serviceWorker.controller.postMessage({ tira: p }); }
+  var ropaV = '';
   function entra() { if (!S || !S.tips.tiFuera) return; delete S.tips.tiFuera; var m = puede(), ya = function (o) { var c = o && o.t; if (c && C.tiraVuelve(S, c)) { var r = C.tiraCobra(S, Date.now()); if (r) toast('Mientras no estabas, La Tira avanzó ' + r.v + ' viñetas: ' + premio(r), 'gold'); } save(); };
     if (m === 'app') nativo().para().then(function (r) { ya(r && r.datos ? JSON.parse(r.datos) : null); }, function () { ya(); });
-    else if (window.caches) caches.open('bdp-tira').then(function (c) { return c.match('estado').then(function (r) { return r ? r.json() : null; }).then(function (o) { ya(o); return c.delete('estado'); }); }).then(function () { var k = navigator.serviceWorker && navigator.serviceWorker.controller; if (k) k.postMessage({ tiraFin: 1 }); }).catch(function () { }); }
+    else { var k = navigator.serviceWorker && navigator.serviceWorker.controller; if (!k) return; var ch = new MessageChannel(); ch.port1.onmessage = function (e) { ya(e.data); }; k.postMessage({ tiraPide: 1 }, [ch.port2]); } }
   document.addEventListener('visibilitychange', function () { if (document.hidden) sale(); else entra(); });
   function fondoCfg(v) { if (!v) { S.cfg.fondo = 0; save(); return Promise.resolve(); } var m = puede(), ok = function () { S.cfg.fondo = 1; save(); toast('Listo: al salir del juego, tu héroe seguirá en la barra de notificaciones.', 'gold'); }, no = function () { toast('Falta el permiso de notificaciones. Puedes darlo en los ajustes del teléfono.', 'bad'); };
     if (m === 'app') return nativo().prepara({ capas: JSON.stringify(capas()) }).then(function (r) { if (r && r.ok) ok(); else no(); }, no);

@@ -38,6 +38,8 @@ function hud() {
   var b = $('bAct'); if (curInter && !paused) { b.hidden = false; if (b.textContent !== curInter.label) b.textContent = curInter.label; } else b.hidden = true;
   var r = C.rankOf(p); if (lastRank >= 0 && r > lastRank) { banner('¡' + C.RANKS[r][1].toUpperCase() + '!', 'Nuevo rango alcanzado'); sfx('up'); vib([30, 30, 60]); }
   lastRank = r; RU.hud($('nivB')); questBox();
+  if (P && P.aura >= 100 && mode === 'world' && P.des <= 0) tip('desp', 'Aura al 100 %: toca la cuenta dorada ¡YA! y DESPIERTA. Unos segundos con más fuerza y poderes gratis.');
+  if (S && S.cnt.kills >= 8 && mode === 'world') tip('carga', 'Mantén la gema y suéltala cuando brille: golpe cargado, corta los ataques rojos. Deslízala para esquivar.');
   if (P && P.aura >= E.cost && mode === 'world') tip('poder', 'Tu AURA está lista: toca el botón morado de PODER (' + E.sk + ').');
   if (time - (hud.mt || 0) > .2) { hud.mt = time; drawMini(); }
 }

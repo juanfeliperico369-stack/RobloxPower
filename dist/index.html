@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Z/5zhigWIAgLvdjpuUl3JiddW8YLgBFqUf6VrImKsYs=' 'sha256-lRtDp539WH+jOdMNceGZcIKbPIOVGIKMvvsqVgjYM78='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; media-src 'self' data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Z/5zhigWIAgLvdjpuUl3JiddW8YLgBFqUf6VrImKsYs=' 'sha256-lC4QZpvZX2v9sejDfqwmBXpM5QVAMBfrgee0j6sAhMM='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; media-src 'self' data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#0b0b0f"><meta name="color-scheme" content="dark">
@@ -366,7 +366,8 @@ body[data-marco] .panel,body[data-marco] .dp{border-color:var(--marco);outline:3
 .bichos{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:8px;margin:8px 0}
 .bic{display:grid;justify-items:center;gap:2px;padding:6px 6px 8px;background:#1b1b24;border:2.5px solid #3a3a45;color:var(--pap);text-align:center;font-size:12.5px;line-height:1.25;cursor:pointer}.bic canvas{width:64px;height:64px}.bic b{font-family:var(--fd);font-size:17px}.bic span{color:#b9ae97}.bic.on{border-color:var(--mus);background:#2b2616}.bic.no{opacity:.6;cursor:default}
 #enTira{position:fixed;inset:0;z-index:60;background:rgba(11,11,15,.86);display:flex;align-items:center;justify-content:center;text-align:center;padding:20px}#enTira b{font-size:34px;display:block}
-.teclas-t{width:100%;border-collapse:collapse;font-size:13px;line-height:1.3;margin:8px 0}.teclas-t th,.teclas-t td{border:1.5px solid rgba(155,145,124,.45);padding:5px 6px;text-align:left;vertical-align:top}.teclas-t th{color:var(--mus);font-weight:800}
+.teclas-t{width:100%;overflow-wrap:anywhere;border-collapse:collapse;font-size:13px;line-height:1.3;margin:8px 0}.teclas-t th,.teclas-t td{border:1.5px solid rgba(155,145,124,.45);padding:5px 6px;text-align:left;vertical-align:top}.teclas-t th{color:var(--mus);font-weight:800}
+@media(max-width:380px){.teclas-t{font-size:11px;table-layout:fixed}.teclas-t th,.teclas-t td{padding:4px 3px}}
 
 /* ---------- pantallas: vertical, horizontal, plegables, tabletas y monitores (se revisa con tools/pantallas.js) ---------- */
 .ov{padding:calc(10px + var(--sat)) calc(10px + var(--sar)) calc(10px + var(--sab)) calc(10px + var(--sal))}
@@ -417,6 +418,7 @@ body[data-marco] .panel,body[data-marco] .dp{border-color:var(--marco);outline:3
 @media(min-width:1600px) and (min-height:900px){#hud,#bAct,#coach,#toast,#tbar,.sheet,.panel,.cbody{zoom:1.25}}
 @media(min-width:2300px) and (min-height:1250px){#hud,#bAct,#coach,#toast,#tbar,.sheet,.panel,.cbody{zoom:1.65}}
 @media(min-width:3400px) and (min-height:1800px){#hud,#bAct,#coach,#toast,#tbar,.sheet,.panel,.cbody{zoom:2.4}}
+@media(max-height:310px) and (orientation:landscape){#mini{right:calc(180px + var(--sar))}}
 
 </style></head><body><noscript>Brazaletes del Poder necesita JavaScript activado.</noscript>
 <canvas id="cv"></canvas><div id="tone"></div>
@@ -3391,7 +3393,7 @@ function updFoe(f, dt) {
     case 'idle':
       f.t -= dt; if (f.t <= 0) { f.tx = f.hx + rnd(-90, 90); f.ty = f.hy + rnd(-90, 90); f.t = rnd(1.5, 4); }
       if (f.tx !== undefined && Math.hypot(f.tx - f.x, f.ty - f.y) > 8) step(f.tx, f.ty, f.sp * .4);
-      if (alive && d < f.aggro) { f.st = 'chase'; if (mode === 'world') tip('golpe', '¡Un enemigo! Toca ⚔ GOLPE. Tres golpes seguidos hacen un COMBO.'); }
+      if (alive && d < f.aggro) { f.st = 'chase'; if (mode === 'world') tip('golpe', '¡Un enemigo! Toca la gema GOLPE. Tres golpes seguidos hacen un COMBO.'); }
       break;
     case 'chase':
       if (!alive) { f.st = 'idle'; break; }
@@ -4129,13 +4131,14 @@ var TIR = (function () {
     } catch (e) { errors.push('capas ' + e.message); } finally { PX.on = px0; } return o;
   }
   var NE = { eco: 0, lobo: 1, bandido: 2, reyeco: 3, golem: 4, alfa: 5 };
-  function paquete() { return { t: C.tiraSale(S.tira), ts: Date.now(), f: RUTAS.map(function (r) { return r.f.map(function (x) { return NE[x]; }); }), tx: { ti: 'La Tira · viñeta', je: 'Jefe', ru: RUTAS.map(function (r) { return r.n; }), go: 'Golpe', co: 'Sobre', cr: 'Ruta', so: 'sobres por abrir', de: 'Tu héroe descansa junto al fuego. Entra a verlo.' } }; }
+  function paquete() { return { t: C.tiraSale(S.tira), ts: Date.now(), f: RUTAS.map(function (r) { return r.f.map(function (x) { return NE[x]; }); }), tx: { ti: 'La Tira · viñeta', je: 'JEFE', no: 'La Tira', ru: RUTAS.map(function (r) { return r.n + ' · ' + r.d; }), go: 'Golpe', cr: 'Cambiar ruta', so: 'sobres por abrir', de: 'Tu héroe descansa junto al fuego. Entra a verlo.' } }; }
   function sale() { if (!S || !S.cfg.fondo || mode === 'off' || on === 2 || GUA.cedida) return; var m = puede(); if (!m) return; C.tiraCobra(S, Date.now()); S.tips.tiFuera = 1; save(); var p = paquete();
-    if (m === 'app') { nativo().empieza({ datos: JSON.stringify(p) }).catch(function () { }); return; }
+    if (m === 'app') { var ropa = JSON.stringify([playerLook(), S.tira.bi, brzColor()]), a = { datos: JSON.stringify(p) }; if (ropa !== ropaV) { a.capas = JSON.stringify(capas()); ropaV = ropa; } nativo().empieza(a).catch(function () { }); return; }
     if (Notification.permission === 'granted') navigator.serviceWorker.controller.postMessage({ tira: p }); }
+  var ropaV = '';
   function entra() { if (!S || !S.tips.tiFuera) return; delete S.tips.tiFuera; var m = puede(), ya = function (o) { var c = o && o.t; if (c && C.tiraVuelve(S, c)) { var r = C.tiraCobra(S, Date.now()); if (r) toast('Mientras no estabas, La Tira avanzó ' + r.v + ' viñetas: ' + premio(r), 'gold'); } save(); };
     if (m === 'app') nativo().para().then(function (r) { ya(r && r.datos ? JSON.parse(r.datos) : null); }, function () { ya(); });
-    else if (window.caches) caches.open('bdp-tira').then(function (c) { return c.match('estado').then(function (r) { return r ? r.json() : null; }).then(function (o) { ya(o); return c.delete('estado'); }); }).then(function () { var k = navigator.serviceWorker && navigator.serviceWorker.controller; if (k) k.postMessage({ tiraFin: 1 }); }).catch(function () { }); }
+    else { var k = navigator.serviceWorker && navigator.serviceWorker.controller; if (!k) return; var ch = new MessageChannel(); ch.port1.onmessage = function (e) { ya(e.data); }; k.postMessage({ tiraPide: 1 }, [ch.port2]); } }
   document.addEventListener('visibilitychange', function () { if (document.hidden) sale(); else entra(); });
   function fondoCfg(v) { if (!v) { S.cfg.fondo = 0; save(); return Promise.resolve(); } var m = puede(), ok = function () { S.cfg.fondo = 1; save(); toast('Listo: al salir del juego, tu héroe seguirá en la barra de notificaciones.', 'gold'); }, no = function () { toast('Falta el permiso de notificaciones. Puedes darlo en los ajustes del teléfono.', 'bad'); };
     if (m === 'app') return nativo().prepara({ capas: JSON.stringify(capas()) }).then(function (r) { if (r && r.ok) ok(); else no(); }, no);
@@ -4206,6 +4209,8 @@ function hud() {
   var b = $('bAct'); if (curInter && !paused) { b.hidden = false; if (b.textContent !== curInter.label) b.textContent = curInter.label; } else b.hidden = true;
   var r = C.rankOf(p); if (lastRank >= 0 && r > lastRank) { banner('¡' + C.RANKS[r][1].toUpperCase() + '!', 'Nuevo rango alcanzado'); sfx('up'); vib([30, 30, 60]); }
   lastRank = r; RU.hud($('nivB')); questBox();
+  if (P && P.aura >= 100 && mode === 'world' && P.des <= 0) tip('desp', 'Aura al 100 %: toca la cuenta dorada ¡YA! y DESPIERTA. Unos segundos con más fuerza y poderes gratis.');
+  if (S && S.cnt.kills >= 8 && mode === 'world') tip('carga', 'Mantén la gema y suéltala cuando brille: golpe cargado, corta los ataques rojos. Deslízala para esquivar.');
   if (P && P.aura >= E.cost && mode === 'world') tip('poder', 'Tu AURA está lista: toca el botón morado de PODER (' + E.sk + ').');
   if (time - (hud.mt || 0) > .2) { hud.mt = time; drawMini(); }
 }

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lRXrXcxgztn23KHBo5NBMTb1NEiaY3bwOzv+YCMkSFg=' 'sha256-e9roixJpiCcrAzjP4fKbfesuQMMI2CWvcpPgWQGXjeM=' 'sha256-KSbQmfwKYuz4j7o8jy9jnSAG2DurJ/RQeLC80nhBY28='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5MQ90GGnfXfYQEul5O5T7DJpE8Sli9PMGNGqhDUFd50=' 'sha256-e9roixJpiCcrAzjP4fKbfesuQMMI2CWvcpPgWQGXjeM=' 'sha256-ZrNiUCODYULFqOrl3k1wTiOodrx0iKv2s02D1fVQLjI='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#0b0b0f"><meta name="color-scheme" content="dark">
@@ -282,13 +282,13 @@ body[data-marco] .panel,body[data-marco] .dp{border-color:var(--marco);outline:3
 <div class="side"><button class="btn blk" id="bMenu" aria-label="Menu : quête, chroniques et garde-robe">☰</button><a class="btn blk" id="b2d" href="../index.html" aria-label="Retour au jeu 2D">2D</a>
   <button class="btn blk" id="bZin" aria-label="Rapprocher la caméra">＋</button><button class="btn blk" id="bZout" aria-label="Éloigner la caméra">－</button><canvas id="map3" width="176" height="176" aria-hidden="true"></canvas></div>
 <div id="joy" aria-hidden="true"><i></i></div>
-<div class="acts"><button class="btn tea" id="bBuy" hidden></button><button class="btn" id="bAct" hidden></button></div><div class="ctl3"><div id="brz" aria-label="El Brazalete: tus controles de combate"><canvas id="brzA" aria-hidden="true"></canvas>
-  <button id="bAtk" aria-label="Golpe: toca para pegar, mantén para cargar, desliza para esquivar"><small>Coup</small><kbd>J</kbd></button>
-  <button class="cta" id="bDes" aria-label="Réveil" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.6 6.2L21 5l-3 6 5 3.4-6.2 1L17 22l-5-4.3L7 22l.2-6.6L1 14.4l5-3.4L3 5l6.4 2.2z"/></svg><small>¡Ya!</small><kbd>R</kbd></button>
+<div class="acts"><button class="btn tea" id="bBuy" hidden></button><button class="btn" id="bAct" hidden></button></div><div class="ctl3"><div id="brz" aria-label="Le Bracelet : tes commandes de combat"><canvas id="brzA" aria-hidden="true"></canvas>
+  <button id="bAtk" aria-label="Coup : touche pour frapper, maintiens pour charger, glisse pour esquiver"><small>Coup</small><kbd>J</kbd></button>
+  <button class="cta" id="bDes" aria-label="Réveil" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.6 6.2L21 5l-3 6 5 3.4-6.2 1L17 22l-5-4.3L7 22l.2-6.6L1 14.4l5-3.4L3 5l6.4 2.2z"/></svg><small>Go !</small><kbd>R</kbd></button>
   <button class="cta" id="bDash" aria-label="Esquivar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5l8 7-8 7 2.5-7zM12 5l9 7-9 7 2.5-7z"/></svg><small>Esquive</small><kbd>L</kbd></button>
-  <button class="cta" id="bCon" aria-label="Contra: tócalo justo antes de que te peguen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8.5 3v6.5c0 5-3.5 8.5-8.5 10.5-5-2-8.5-5.5-8.5-10.5V5z"/><path class="in" d="M7 14l10-6M9 17l8-5"/></svg><small>Contra</small><kbd>F</kbd></button>
+  <button class="cta" id="bCon" aria-label="Contre : touche-le juste avant d'être frappé"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8.5 3v6.5c0 5-3.5 8.5-8.5 10.5-5-2-8.5-5.5-8.5-10.5V5z"/><path class="in" d="M7 14l10-6M9 17l8-5"/></svg><small>Contre</small><kbd>F</kbd></button>
   <button class="cta" id="bSk" aria-label="Pouvoir"><span id="skI">🔥</span><small>Pouvoir</small><div class="cd" id="skCd"></div><kbd>K</kbd></button>
-  <button class="cta" id="bFij" aria-label="Fijar un rival"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="tr" d="M12 4.5a7.5 7.5 0 1 0 .01 0zM12 1v6M12 17v6M1 12h6M17 12h6"/></svg><kbd>C</kbd></button>
+  <button class="cta" id="bFij" aria-label="Verrouiller un rival"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="tr" d="M12 4.5a7.5 7.5 0 1 0 .01 0zM12 1v6M12 17v6M1 12h6M17 12h6"/></svg><kbd>C</kbd></button>
 </div>
 </div>
 <div id="meter" hidden><span id="mtT">FRAPPE DANS LE VERT !</span><div class="g" id="mtG"></div><div class="k" id="mtK"></div></div>
@@ -1079,10 +1079,10 @@ var ACH = [
   { id: 'niv50', t: 'Une demi-page', d: 'Atteins le niveau 50 de la Route', v: 'nivel', n: 50, g: 15 },
   { id: 'niv100', t: 'La centième', d: 'Atteins le niveau 100 de la Route', v: 'nivel', n: 100, g: 50 },
   { id: 'equipo', t: 'Mieux à plusieurs', d: 'Termine un défi à plusieurs', v: 'reto', n: 1, g: 10 },
-  { id: 'contra', t: 'Ni un rasguño', d: 'Haz 50 contras perfectas', v: 'contra', n: 50, g: 15 },
-  { id: 'jardin', t: 'Jardín de tinta', d: 'Planta 10 semillas de tinta', v: 'semilla', n: 10, g: 15 },
-  { id: 'tira', t: 'De viñeta en viñeta', d: 'Avanza 500 viñetas en La Tira', v: 'tira', n: 500, g: 15 },
-  { id: 'bichos', t: 'Signos vivos', d: 'Reúne los 12 bichos de tinta', v: 'bich', n: 12, g: 30 }
+  { id: 'contra', t: 'Pas une égratignure', d: 'Réussis 50 contres parfaits', v: 'contra', n: 50, g: 15 },
+  { id: 'jardin', t: 'Jardin d\'encre', d: 'Plante 10 graines d\'encre', v: 'semilla', n: 10, g: 15 },
+  { id: 'tira', t: 'De case en case', d: 'Avance de 500 cases dans La Bande', v: 'tira', n: 500, g: 15 },
+  { id: 'bichos', t: 'Signes vivants', d: 'Réunis les 12 bestioles d\'encre', v: 'bich', n: 12, g: 30 }
 ];
 var ACHI = {}; ACH.forEach(function (a) { ACHI[a.id] = a; });
 function achVal(s, a) {
@@ -1636,18 +1636,18 @@ function cargaMul(t) { return t <= COM.carga0 ? 1 : 1 + (COM.cargaX - 1) * clamp
 
 /* ---------- bichos de tinta: signos de puntuación que cobraron vida. Se ganan jugando; ef es su maña en La Tira ---------- */
 var BICH = [
-  { id: 'borron', n: 'Borrón', g: '●', c: '#8f7bd6', w: 10, ef: 'cof', d: 'Se comió una mancha y le gustó.' },
-  { id: 'tildin', n: 'Tildín', g: '´', c: '#39c8ff', w: 10, ef: 'gol', d: 'Siempre cae sobre la vocal fuerte.' },
-  { id: 'comita', n: 'Comita', g: ',', c: '#2dffb3', w: 10, ef: 'oro', d: 'Pide una pausa. Pequeña, pero la pide.' },
-  { id: 'rayita', n: 'Rayita', g: '—', c: '#f0b429', w: 10, ef: 'chi', d: 'Quiere hablar en todos los diálogos.' },
-  { id: 'corchete', n: 'Corchete', g: '[ ]', c: '#ff7a2e', w: 6, ef: 'gol', d: 'Camina de lado, como los cangrejos.' },
-  { id: 'virgulilla', n: 'Virgulilla', g: '~', c: '#ff2fb3', w: 6, ef: 'oro', d: 'Vive encima de la eñe y no la presta.' },
-  { id: 'asterisco', n: 'Asterisco', g: '*', c: '#ffd23a', w: 6, ef: 'chi', d: 'Guarda aclaraciones al pie.' },
-  { id: 'dospuntos', n: 'Dos Puntos', g: ':', c: '#6fd3c7', w: 6, ef: 'cof', d: 'Son gemelos y siempre anuncian algo.' },
-  { id: 'arroba', n: 'Arroba', g: '@', c: '#c68642', w: 3, ef: 'oro', d: 'Un caracol que sabe dónde vive todo el mundo.' },
-  { id: 'interrogon', n: 'Interrogón', g: '?', c: '#a42cff', w: 3, ef: 'chi', d: 'Contesta cada pregunta con otra.' },
-  { id: 'exclamito', n: 'Exclamito', g: '!', c: '#e0262f', w: 3, ef: 'gol', d: 'No grita: así habla.' },
-  { id: 'puntofinal', n: 'Punto Final', g: '.', c: '#f2e8d5', w: 1, ef: 'cof', d: 'Cuando se sienta, la historia descansa.' }
+  { id: 'borron', n: 'Pâté', g: '●', c: '#8f7bd6', w: 10, ef: 'cof', d: 'Il a mangé une tache et il a aimé ça.' },
+  { id: 'tildin', n: 'Accentin', g: '´', c: '#39c8ff', w: 10, ef: 'gol', d: 'Il tombe toujours sur la voyelle forte.' },
+  { id: 'comita', n: 'Virgulette', g: ',', c: '#2dffb3', w: 10, ef: 'oro', d: 'Elle demande une pause. Petite, mais elle la demande.' },
+  { id: 'rayita', n: 'Tiretta', g: '—', c: '#f0b429', w: 10, ef: 'chi', d: 'Il veut parler dans tous les dialogues.' },
+  { id: 'corchete', n: 'Crocheton', g: '[ ]', c: '#ff7a2e', w: 6, ef: 'gol', d: 'Il marche de côté, comme les crabes.' },
+  { id: 'virgulilla', n: 'Tildette', g: '~', c: '#ff2fb3', w: 6, ef: 'oro', d: 'Elle vit sur le ñ et ne le prête pas.' },
+  { id: 'asterisco', n: 'Astérisk', g: '*', c: '#ffd23a', w: 6, ef: 'chi', d: 'Il garde des notes de bas de page.' },
+  { id: 'dospuntos', n: 'Deux-Points', g: ':', c: '#6fd3c7', w: 6, ef: 'cof', d: 'Ils sont jumeaux et annoncent toujours quelque chose.' },
+  { id: 'arroba', n: 'Arobase', g: '@', c: '#c68642', w: 3, ef: 'oro', d: 'Un escargot qui sait où tout le monde habite.' },
+  { id: 'interrogon', n: 'Interrogon', g: '?', c: '#a42cff', w: 3, ef: 'chi', d: 'Il répond à chaque question par une autre.' },
+  { id: 'exclamito', n: 'Exclamito', g: '!', c: '#e0262f', w: 3, ef: 'gol', d: 'Il ne crie pas : il parle comme ça.' },
+  { id: 'puntofinal', n: 'Point Final', g: '.', c: '#f2e8d5', w: 1, ef: 'cof', d: 'Quand il s\'assoit, l\'histoire se repose.' }
 ], BICHI = {}; BICH.forEach(function (b, i) { b.i = i; BICHI[b.id] = b; });
 /* saca un bicho al azar; suerte (0-3) hace más probables los raros. Repetido = sube de nivel (hasta 5); al tope da chispas */
 function bichoSaca(s, R, suerte) {
@@ -2443,7 +2443,7 @@ var BRZ = (function () {
   function mando() {
     if (!navigator.getGamepads) return; var L = navigator.getGamepads(), p = null; for (var i = 0; i < L.length; i++) if (L[i] && L[i].connected && L[i].buttons.length > 9) { p = L[i]; break; }
     if (!p) { if (mandoOn) { mandoOn = 0; H.mueve(0, 0); } return; }
-    if (!mandoOn) { mandoOn = 1; H.aviso('Mando conectado: □/X golpe, ✕/A esquiva, △/Y poder, ○/B contra'); }
+    if (!mandoOn) { mandoOn = 1; H.aviso('Manette connectée : □/X coup, ✕/A esquive, △/Y pouvoir, ○/B contre'); }
     var x = p.axes[0] || 0, y = p.axes[1] || 0, l = Math.hypot(x, y); if (l < 0.2) x = y = 0; if (x || y || movio) H.mueve(x, y); movio = x || y;
     var ap = function (n) { return p.buttons[n] && (p.buttons[n].pressed || p.buttons[n].value > 0.5); };
     MB.forEach(function (b) {
@@ -3662,19 +3662,19 @@ function brio() { var m = PL.des > 0 ? C.COM.desAtk : 1; if (PL.cx > 0) { m *= C
 function gana(n) { if (PL.des <= 0) PL.aura = Math.min(100, PL.aura + n); }
 function golpeCargado(t) {
   if (PL.dead) return; var st = stats(), m = C.cargaMul(t), full = m >= C.COM.cargaX, r = full ? 3.3 : 2.6, n = 0; m *= brio(); mira(cercano(4)); PL.cd = st.cd; PL.hitT = 0.3; PL.combo = 0; EFE.push({ k: 'tajo', x: PL.x, z: PL.z, a: PL.a, c: colB(), r: full ? 2.9 : 2, l: 0.28, m: 0.28 }); if (full) EFE.push({ k: 'onda', x: PL.x, z: PL.z, c: colB(), r: 2.6, l: 0.35, m: 0.35 });
-  FOE.forEach(function (f) { if (f.hp <= 0) return; var dx = f.x - PL.x, dz = f.z - PL.z, d = Math.hypot(dx, dz) || 1; if (d > r) return; if (f.wd > 0 && !f.boss && f.t !== 'vant') { f.wd = 0; f.cd = 1; float('¡CORTADO!', f.x, 3, f.z, 'g'); } pega(f, st.atk * m, true, dx / d, dz / d, full ? 1.7 : 1, full ? '!!' : '!'); n++; });
+  FOE.forEach(function (f) { if (f.hp <= 0) return; var dx = f.x - PL.x, dz = f.z - PL.z, d = Math.hypot(dx, dz) || 1; if (d > r) return; if (f.wd > 0 && !f.boss && f.t !== 'vant') { f.wd = 0; f.cd = 1; float('COUPÉ !', f.x, 3, f.z, 'g'); } pega(f, st.atk * m, true, dx / d, dz / d, full ? 1.7 : 1, full ? '!!' : '!'); n++; });
   if (n) gana((full ? C.COM.cargaAura : 0) + 7 * (st.auraHit || 1) * n);
 }
 function contra() { if (PL.dead || PL.conCd > 0) return; PL.conT = C.COM.vent; PL.conCd = C.COM.contraCd; EFE.push({ k: 'onda', x: PL.x, z: PL.z, c: [0.5, 0.84, 0.9], r: 1, l: 0.26, m: 0.26 }); }
 function contraOk(f) {
-  PL.conT = 0; PL.conCd = 0; PL.iT = 0.5; PL.cx = C.COM.contraT; gana(C.COM.contraAura); S.cnt.contra++; float('¡CONTRA!', PL.x, 3, PL.z, 'g'); chispas(PL.x, 1.4, PL.z, [0.6, 0.95, 1], 26); EFE.push({ k: 'onda', x: PL.x, z: PL.z, c: [1, 1, 1], r: 2.4, l: 0.4, m: 0.4 });
+  PL.conT = 0; PL.conCd = 0; PL.iT = 0.5; PL.cx = C.COM.contraT; gana(C.COM.contraAura); S.cnt.contra++; float('CONTRE !', PL.x, 3, PL.z, 'g'); chispas(PL.x, 1.4, PL.z, [0.6, 0.95, 1], 26); EFE.push({ k: 'onda', x: PL.x, z: PL.z, c: [1, 1, 1], r: 2.4, l: 0.4, m: 0.4 });
   if (f && f.t) { mira(f); var q = C.COM.aturde * (f.boss ? 0.55 : 1); f.wd = 0; f.kb = q; f.cd = Math.max(f.cd, q + 0.2); f.dio = 1; if (f.st === 'carga') f.t2 = 0; }
 }
 function despierta() {
-  if (PL.dead || PL.aura < 100 || PL.des > 0) return; PL.des = C.COM.des; PL.aura = 0; PL.skCd = 0; PL.iT = 0.5; float('¡DESPERTAR!', PL.x, 3.3, PL.z, 'g'); chispas(PL.x, 1.2, PL.z, colB(), 40); EFE.push({ k: 'onda', x: PL.x, z: PL.z, c: colB(), r: 4, l: 0.6, m: 0.6 });
+  if (PL.dead || PL.aura < 100 || PL.des > 0) return; PL.des = C.COM.des; PL.aura = 0; PL.skCd = 0; PL.iT = 0.5; float('ÉVEIL !', PL.x, 3.3, PL.z, 'g'); chispas(PL.x, 1.2, PL.z, colB(), 40); EFE.push({ k: 'onda', x: PL.x, z: PL.z, c: colB(), r: 4, l: 0.6, m: 0.6 });
   var st = stats(); FOE.forEach(function (f) { var dx = f.x - PL.x, dz = f.z - PL.z, d = Math.hypot(dx, dz) || 1; if (f.hp > 0 && d < 3.4) pega(f, st.atk * 0.6, false, dx / d, dz / d, 1.6); });
 }
-function fijar() { if (PL.lock) { PL.lock = null; return; } var f = cercano(10); if (f) { PL.lock = f; float('FIJADO', f.x, 3, f.z, 'r'); } }
+function fijar() { if (PL.lock) { PL.lock = null; return; } var f = cercano(10); if (f) { PL.lock = f; float('VERROUILLÉ', f.x, 3, f.z, 'r'); } }
 function hit() {
   if (PL.cd > 0 || PL.dead) return; var st = stats(), n = 0;
   PL.combo = time - (PL.lastHit || -9) < 0.9 ? (PL.combo || 0) + 1 : 1; PL.lastHit = time; var c3 = PL.combo % 3 === 0, mu = (c3 ? st.combo3 || 1.7 : PL.combo % 3 === 2 ? 1.1 : 1) * brio();
@@ -3738,7 +3738,7 @@ function efectos3() {
 function herido(dm, f) { /* todo daño pasa por aquí: esquiva, escudo y dificultad */
   if (PL.dead) return false; if (PL.conT > 0) { contraOk(f); return false; } if (PL.iT > 0) { if (PL.dashT > 0 || PL.dashCd > 0.5) float('ESQUIVE !', PL.x, 2.6, PL.z, 'g'); return false; }
   dm *= (PL.shT > 0 ? 0.4 : 1) * dif()[0]; PL.hp -= dm; PL.iT = 0.35; chispas(PL.x, 1.3, PL.z, [0.9, 0.15, 0.18], 8); float('-' + C.fmt(dm), PL.x, 2.4, PL.z, 'r');
-  if (!S.tips.esq3) { S.tips.esq3 = 1; toast('El rojo avisa un golpe. ESQUIVA para que nada te toque, o toca CONTRA justo antes del golpe.'); } return true;
+  if (!S.tips.esq3) { S.tips.esq3 = 1; toast('Le rouge annonce un coup. ESQUIVE pour ne rien subir, ou touche CONTRE juste avant le coup.'); } return true;
 }
 var ARENA = { pelea: 'eco', bosque: 'sombra' }, ARENAS = W.ESTACIONES.filter(function (e) { return ARENA[e.k]; });
 var BAG = { o: 0, ch: 0, gem: 0, n: 0 }, CT = W.COFRES.map(function () { return 0; }), enBosque = false;
@@ -3902,7 +3902,7 @@ var PANS = {
     var st = C.STORY[S.story.i], h = '<span class="k">' + esc(S.title || 'Sans titre') + ' · ⚡ ' + C.fmt(C.poder(S)) + ' · ◆ ' + S.gemas + '</span><h2>' + esc(S.name) + '</h2>';
     h += '<div class="vin"><b>' + esc($('qA').textContent) + '</b><br>' + esc($('qT').textContent) + '<br>' + esc($('qH').textContent) + '</div>';
     if (st.o && st.o.k === 'none') h += '<p>Ton histoire principale est terminée. Maintenant, Ánima t\'écrit de nouvelles Chroniques avec ce que tu fais.</p>';
-    return h + RU.salta() + (VISITA ? '' : '<p><a class="btn" href="../index.html?tira=1">La Tira: tu héroe en miniatura</a></p>') + PANS.secundarias() + '<p>Maître Ren (Dojo) : équipement et styles. Don Tobías (Forge) : bracelets. Capitaine Sol (Place) : clans. Mamie Rosa (Vergers) : la ferme. Ta maison est à la Villa Sereine. Tout ce que tu gagnes ici compte en 2D.</p>';
+    return h + RU.salta() + (VISITA ? '' : '<p><a class="btn" href="../index.html?tira=1">La Bande : ton héros en miniature</a></p>') + PANS.secundarias() + '<p>Maître Ren (Dojo) : équipement et styles. Don Tobías (Forge) : bracelets. Capitaine Sol (Place) : clans. Mamie Rosa (Vergers) : la ferme. Ta maison est à la Villa Sereine. Tout ce que tu gagnes ici compte en 2D.</p>';
   },
   cron: function () {
     var c = S.cron, tp = C.TEMPI[c.temp] || C.tempOf(Date.now()), u = c.cur, m = c.mem, h = '<span class="k">SAISON ' + tp.ic + ' ' + esc(tp.n.toUpperCase()) + ' · ' + c.sel + ' SCEAUX</span><h2>Chroniques</h2>';
@@ -3952,8 +3952,8 @@ PANS.ajus = function () {
   function op(t, k, l, v) { return '<p class="k">' + t + '</p><div class="row">' + l.map(function (o) { return bt(k, o[0], o[1], String(v) === String(o[0]) ? 'gold' : 'blk'); }).join('') + '</div>'; }
   return '<span class="k">RÉGLAGES</span><h2>Image</h2>' + op('QUALITÉ DE LA LUMIÈRE', 'grafQ', [['auto', 'Automatique'], [0, 'Légère'], [1, 'Moyenne'], [2, 'Haute']], GRAF.q) +
     '<p>Légère : dessin direct, pour tout appareil. Moyenne : ombres douces, ciel et éclat. Haute : en plus, reflets dans l\'eau, rayons de lumière et brume.</p>' + op('HEURE DU MONDE', 'grafH', [['ciclo', 'Jour et nuit'], ['dia', 'Toujours le jour'], ['tarde', 'Crépuscule'], ['noche', 'Nuit']], GRAF.h) +
-    '<h2>El Brazalete (controles)</h2>' + op('TAMAÑO', 'cfg3', [['ctT:0', 'Pequeño'], ['ctT:1', 'Normal'], ['ctT:2', 'Grande']], 'ctT:' + S.cfg.ctT) + op('TRANSPARENCIA', 'cfg3', [['ctO:0', 'Mucha'], ['ctO:1', 'Poca'], ['ctO:2', 'Nada']], 'ctO:' + S.cfg.ctO) + op('MANO', 'cfg3', [['zurdo:0', 'Diestro'], ['zurdo:1', 'Zurdo']], 'zurdo:' + S.cfg.zurdo) + op('AL MANTENER LA GEMA', 'cfg3', [['auto:0', 'Cargar el golpe'], ['auto:1', 'Golpear sin parar']], 'auto:' + S.cfg.auto) +
-    '<p>Gema: toca, mantén o desliza. Teclas: J golpe, L esquiva, F contra, K poder, C fijar, R despertar. Con mando: □/X, ✕/A, ○/B, △/Y, R1 y L2 + R2.</p><h2>Estilo</h2>' + op('STYLE', 'cfg3', [['px:0', 'BD'], ['px:1', 'Pixel']], 'px:' + (S.cfg.px ? 1 : 0)) + op('MODE CALME (SANS FLASHS NI FLOU)', 'cfg3', [['calm:0', 'Non'], ['calm:1', 'Oui']], 'calm:' + (S.cfg.calm ? 1 : 0)) +
+    '<h2>Le Bracelet (commandes)</h2>' + op('TAILLE', 'cfg3', [['ctT:0', 'Petit'], ['ctT:1', 'Normal'], ['ctT:2', 'Grand']], 'ctT:' + S.cfg.ctT) + op('TRANSPARENCE', 'cfg3', [['ctO:0', 'Forte'], ['ctO:1', 'Légère'], ['ctO:2', 'Aucune']], 'ctO:' + S.cfg.ctO) + op('MAIN', 'cfg3', [['zurdo:0', 'Droitier'], ['zurdo:1', 'Gaucher']], 'zurdo:' + S.cfg.zurdo) + op('EN MAINTENANT LA GEMME', 'cfg3', [['auto:0', 'Charger le coup'], ['auto:1', 'Frapper sans arrêt']], 'auto:' + S.cfg.auto) +
+    '<p>Gemme : touche, maintiens ou glisse. Touches : J coup, L esquive, F contre, K pouvoir, C verrouiller, R éveil. Manette : □/X, ✕/A, ○/B, △/Y, R1 et L2 + R2.</p><h2>Style</h2>' + op('STYLE', 'cfg3', [['px:0', 'BD'], ['px:1', 'Pixel']], 'px:' + (S.cfg.px ? 1 : 0)) + op('MODE CALME (SANS FLASHS NI FLOU)', 'cfg3', [['calm:0', 'Non'], ['calm:1', 'Oui']], 'calm:' + (S.cfg.calm ? 1 : 0)) +
     '<h2>Difficulté</h2><div class="row">' + ['Détendu', 'Normal', 'Défi'].map(function (n, i) { return bt('cfg3', 'dif:' + i, n, S.cfg.dif === i ? 'gold' : 'blk'); }).join('') + '</div>' +
     (VISITA ? '' : '<h2>Ta partie</h2><p>Elle s\'enregistre toute seule sur cet appareil. Télécharge une copie de temps en temps.</p>' + bt('exp3', '', 'Exporter la partie', 'red'));
 };
@@ -4435,7 +4435,7 @@ RU.usar({ S: function () { return S; }, esc: esc, paneles: PANS, acciones: ACTS,
   re: function (n) { if (!PAN || (n && PAN.n !== n)) return; var i = $('coIn'), v = i && i.value, k = i && i.placeholder; renderPan(); i = $('coIn'); if (i && v && i.placeholder === k) i.value = v; },
   pos: function () { return running && !TR && !PL.dead ? { z: zonaAct || '', w: 3, x: +PL.x.toFixed(2), y: +PL.z.toFixed(2), d: +PL.a.toFixed(2), a: PL.hitT > 0 ? 1 : 0 } : null; } });
 $('nivB').addEventListener('click', function () { if (running && !busy()) openPan('ruta'); });
-function start() { $('cover').hidden = true; running = true; if (!VISITA) { med(S); RU.empezar(); } questBox(); storyCheck(); if (VISITA) toast('Mode visite : pas de sauvegarde'); }
+function start() { $('cover').hidden = true; running = true; BRZ.aplica(); if (!VISITA) { med(S); RU.empezar(); } questBox(); storyCheck(); if (VISITA) toast('Mode visite : pas de sauvegarde'); }
 function boot() {
   if (!gl) { $('cvTxt').textContent = 'Cet appareil n\'a pas WebGL : joue à la version 2D, qui marche partout.'; $('cvGo').hidden = true; return; }
   try { initGL(); } catch (e) { $('cvTxt').textContent = 'Impossible de lancer la 3D sur cet appareil. Joue à la version 2D.'; $('cvGo').hidden = true; return; }
@@ -4715,18 +4715,18 @@ boot();
   /* ---------- la semilla de tinta (C.SEM): el cometa cae en las Tierras Rotas y el Tintero está a la entrada de la Plaza ---------- */
   var TIN = { x: 6, z: 12.5 }, sT = 45, sCom = null, sSem = null, sLl = 0, sEt = 0, sSal = 0, AZ = [0.22, 0.78, 1];
   function semPaso(dt) {
-    PL.freno = sLl ? C.semVel(sEt) : 1; if (PL.dead) { if (sLl) { sLl = sEt = 0; sT = C.SEM.cada; toast('La semilla se rompió al caer. Caerá otro cometa.', true); } return; }
+    PL.freno = sLl ? C.semVel(sEt) : 1; if (PL.dead) { if (sLl) { sLl = sEt = 0; sT = C.SEM.cada; toast('La graine s\'est brisée dans ta chute. Une autre comète tombera.', true); } return; }
     if (sCom) { if ((sCom.t -= dt) <= 0) { sSem = { x: sCom.x, z: sCom.z, t: C.SEM.espera }; sCom = null; chispas(sSem.x, 1, sSem.z, AZ, 50); EFE.push({ k: 'onda', x: sSem.x, z: sSem.z, c: AZ, r: 4, l: 0.6, m: 0.6 }); } return; }
-    if (sSem) { if ((sSem.t -= dt) <= 0) { sSem = null; sT = C.SEM.cada; toast('La semilla se secó. Caerá otro cometa.', true); } else if (Math.hypot(PL.x - sSem.x, PL.z - sSem.z) < 1.5) { sSem = null; sLl = 0.001; sEt = 1; sSal = 3; toast('¡Llevas la semilla! Crece mientras la cargas; plántala en el Tintero de la Plaza.'); } return; }
+    if (sSem) { if ((sSem.t -= dt) <= 0) { sSem = null; sT = C.SEM.cada; toast('La graine a séché. Une autre comète tombera.', true); } else if (Math.hypot(PL.x - sSem.x, PL.z - sSem.z) < 1.5) { sSem = null; sLl = 0.001; sEt = 1; sSal = 3; toast('Tu portes la graine ! Elle grandit pendant que tu la portes ; plante-la dans l\'Encrier de la Place.'); } return; }
     if (sLl) {
-      sLl += dt; var e = C.semEtapa(sLl); if (e > sEt) { sEt = e; float('¡CRECE! x' + e, PL.x, 3.6, PL.z, 'g'); }
+      sLl += dt; var e = C.semEtapa(sLl); if (e > sEt) { sEt = e; float('ELLE GRANDIT ! x' + e, PL.x, 3.6, PL.z, 'g'); }
       if ((sSal -= dt) <= 0) { sSal = 7 - sEt; if (FOE.filter(function (f) { return f.ar === 'caza' && f.hp > 0; }).length < 2 + sEt) for (var k = 0, a = Math.random() * 6.283; k < 8; k++, a += 0.8) { var x = PL.x + Math.cos(a) * 7, z = PL.z + Math.sin(a) * 7; if (libre(x, z)) { mk('eco', x, z, C.ringPower(S, 0), { ar: 'caza' }); chispas(x, 1, z, [0.6, 0.2, 1], 14); break; } } }
       if (Math.hypot(PL.x - TIN.x, PL.z - TIN.z) < 2.4) {
         var r = C.semPlanta(S, sEt, Math.random); sLl = sEt = 0; sT = C.SEM.cada; FOE.forEach(function (f) { if (f.ar === 'caza') f.hp = 0; }); chispas(TIN.x, 1.6, TIN.z, AZ, 60); EFE.push({ k: 'onda', x: TIN.x, z: TIN.z, c: AZ, r: 5, l: 0.7, m: 0.7 });
-        toast('¡Floreció! x' + r.e + ': +● ' + C.fmt(r.o) + ' +✧' + r.ch); if (r.b) toast((r.b.nu ? '¡Nuevo bicho de tinta: ' : 'Subió de nivel: ') + C.BICHI[r.b.id].n); save();
+        toast('Elle a fleuri ! x' + r.e + ': +● ' + C.fmt(r.o) + ' +✧' + r.ch); if (r.b) toast((r.b.nu ? 'Nouvelle bestiole d\'encre : ' : 'Niveau supérieur : ') + C.BICHI[r.b.id].n); save();
       } return;
     }
-    if (enTierras() && (sT -= dt) <= 0) for (var j = 0; j < 30; j++) { var b = Math.random() * 6.283, q = 4 + Math.random() * 10, X = TZ.x + Math.cos(b) * q, Y = TZ.z + 2 + Math.sin(b) * q; if (libre(X, Y) && Math.hypot(X - PL.x, Y - PL.z) > 5) { sCom = { x: X, z: Y, t: 3 }; toast('☄ ¡Cometa de tinta! Trae su semilla al Tintero de la Plaza.'); break; } }
+    if (enTierras() && (sT -= dt) <= 0) for (var j = 0; j < 30; j++) { var b = Math.random() * 6.283, q = 4 + Math.random() * 10, X = TZ.x + Math.cos(b) * q, Y = TZ.z + 2 + Math.sin(b) * q; if (libre(X, Y) && Math.hypot(X - PL.x, Y - PL.z) > 5) { sCom = { x: X, z: Y, t: 3 }; toast('☄ Comète d\'encre ! Apporte sa graine à l\'Encrier de la Place.'); break; } }
   }
   function semBola(x, y, z, e) { var r = 0.22 + e * 0.11; part('esf', x, y, z, r, r * 1.15, r, time, [0.07, 0.16, 0.28], 0); part('esf', x - r * 0.35, y + r * 0.4, z + r * 0.5, r * 0.32, r * 0.32, r * 0.32, 0, AZ, 1); part('cono', x, y + r * 1.25, z, 0.1, 0.3, 0.1, time, [0.18, 1, 0.7], 0); for (var i = 0; i < e; i++) part('esf', x + Math.cos(time * 2 + i * 6.283 / e) * (r + 0.3), y, z + Math.sin(time * 2 + i * 6.283 / e) * (r + 0.3), 0.07, 0.07, 0.07, 0, AZ, 1); }
   function semPinta() {

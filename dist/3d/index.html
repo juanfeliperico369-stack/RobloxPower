@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Z/5zhigWIAgLvdjpuUl3JiddW8YLgBFqUf6VrImKsYs=' 'sha256-y40/Q4PxQQIQKilxhhBTOJwWM9xOFkubARTP2dtEa/Q=' 'sha256-ogi3/TQhy7FWUGjYZkmhUJFp0ch4PNQcHTxTQyOZqq0='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Z/5zhigWIAgLvdjpuUl3JiddW8YLgBFqUf6VrImKsYs=' 'sha256-y40/Q4PxQQIQKilxhhBTOJwWM9xOFkubARTP2dtEa/Q=' 'sha256-23eIjOgJ9IHndeIk1z/R8EcDunEpJVHGllAdx6PfbNY='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#0b0b0f"><meta name="color-scheme" content="dark">
@@ -4435,7 +4435,7 @@ RU.usar({ S: function () { return S; }, esc: esc, paneles: PANS, acciones: ACTS,
   re: function (n) { if (!PAN || (n && PAN.n !== n)) return; var i = $('coIn'), v = i && i.value, k = i && i.placeholder; renderPan(); i = $('coIn'); if (i && v && i.placeholder === k) i.value = v; },
   pos: function () { return running && !TR && !PL.dead ? { z: zonaAct || '', w: 3, x: +PL.x.toFixed(2), y: +PL.z.toFixed(2), d: +PL.a.toFixed(2), a: PL.hitT > 0 ? 1 : 0 } : null; } });
 $('nivB').addEventListener('click', function () { if (running && !busy()) openPan('ruta'); });
-function start() { $('cover').hidden = true; running = true; if (!VISITA) { med(S); RU.empezar(); } questBox(); storyCheck(); if (VISITA) toast('Modo visita: no se guarda'); }
+function start() { $('cover').hidden = true; running = true; BRZ.aplica(); if (!VISITA) { med(S); RU.empezar(); } questBox(); storyCheck(); if (VISITA) toast('Modo visita: no se guarda'); }
 function boot() {
   if (!gl) { $('cvTxt').textContent = 'Este dispositivo no tiene WebGL: juega la versión 2D, que funciona en todos.'; $('cvGo').hidden = true; return; }
   try { initGL(); } catch (e) { $('cvTxt').textContent = 'No se pudo iniciar el 3D en este dispositivo. Juega la versión 2D.'; $('cvGo').hidden = true; return; }

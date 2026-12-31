@@ -16,7 +16,7 @@ if (/'unsafe-eval'|script-src[^;]*'unsafe-inline'|script-src[^;]*\*/.test(csp)) 
 scripts.forEach(src => { const h = "'sha256-" + crypto.createHash('sha256').update(src, 'utf8').digest('base64') + "'"; if (csp.indexOf(h) < 0) { bad++; console.error('script sin hash en la CSP', dir); } });
 if (/\son[a-z]+="/i.test(html.replace(/<script>[\s\S]*?<\/script>/g, ''))) { bad++; console.error('manejador en línea en el HTML', dir); }
 const GLOBALS = new Set(('window RTCPeerConnection escape unescape encodeURIComponent decodeURIComponent btoa atob document navigator location console Math Date JSON Array Object String Number Boolean Promise Set Map Blob URL FileReader ' +
-  'setTimeout clearTimeout setInterval clearInterval requestAnimationFrame performance localStorage confirm alert isFinite parseInt parseFloat isNaN ' +
+  'screen Notification MessageChannel Response setTimeout clearTimeout setInterval clearInterval requestAnimationFrame performance localStorage confirm alert isFinite parseInt parseFloat isNaN ' +
   'matchMedia innerWidth innerHeight devicePixelRatio AudioContext caches self fetch module globalThis Uint8Array Error undefined NaN Infinity arguments ' +
   'addEventListener getComputedStyle structuredClone Float32Array Uint32Array Int32Array Uint16Array ArrayBuffer Int8Array').split(' '));
 scripts.forEach((src, i) => {

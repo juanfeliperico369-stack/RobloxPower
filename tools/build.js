@@ -52,6 +52,7 @@ function build(e, lang) {
   fs.mkdirSync(out, { recursive: true });
   fs.writeFileSync(path.join(out, 'index.html'), html);
   fs.writeFileSync(path.join(out, 'sw.js'), rd('pwa/sw.js').replace('{{CACHE}}', e.cache + (lang === 'es' ? '' : lang + '-')).replace('{{VER}}', ver)
+    .replace('{{TIRA}}', () => { const C = require('../src/core.js'); return 'var TIRA = ' + JSON.stringify(C.TIRA) + ';\n' + ['tiraJefe', 'tiraVida', 'tiraDa', 'tiraPasa', 'tiraAviso', 'tiraRuta'].map(k => C[k].toString()).join('\n'); })
     .replace('{{LEGACY}}', lang === 'es' ? e.legacy : '').replace('{{EXCL}}', JSON.stringify(lang === 'es' ? e.exclude.concat(I18N.LANGS.map(l => l + '/')) : [])));
   const icons = [['icon-192.png', '192x192', 'any'], ['icon-512.png', '512x512', 'any'], ['icon-maskable-512.png', '512x512', 'maskable']];
   fs.writeFileSync(path.join(out, 'manifest.webmanifest'), JSON.stringify({

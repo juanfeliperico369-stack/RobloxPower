@@ -495,7 +495,7 @@ function updFoe(f, dt) {
     case 'idle':
       f.t -= dt; if (f.t <= 0) { f.tx = f.hx + rnd(-90, 90); f.ty = f.hy + rnd(-90, 90); f.t = rnd(1.5, 4); }
       if (f.tx !== undefined && Math.hypot(f.tx - f.x, f.ty - f.y) > 8) step(f.tx, f.ty, f.sp * .4);
-      if (alive && d < f.aggro) { f.st = 'chase'; if (mode === 'world') tip('golpe', '¡Un enemigo! Toca ⚔ GOLPE. Tres golpes seguidos hacen un COMBO.'); }
+      if (alive && d < f.aggro) { f.st = 'chase'; if (mode === 'world') tip('golpe', '¡Un enemigo! Toca la gema GOLPE. Tres golpes seguidos hacen un COMBO.'); }
       break;
     case 'chase':
       if (!alive) { f.st = 'idle'; break; }

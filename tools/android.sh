@@ -23,11 +23,15 @@ npx cap add android | tail -1
 cp -r "$ROOT/$ICONOS/android/res/." android/app/src/main/res/
 F=android/app/src/main/res/values/ic_launcher_background.xml; [ ! -f "$F" ] || sed -i "s/#[0-9A-Fa-f]\{6\}/$FONDO/" "$F"
 sed -i "s/versionCode [= ]*[0-9]\+/versionCode = $CODE/; s/versionName [= ]*\"[^\"]*\"/versionName = \"$VER\"/" android/app/build.gradle
+# La Tira en la barra de notificaciones (android/java): se copia al proyecto, se declara y se registra en la actividad.
+JV=android/app/src/main/java/$(echo "$APPID" | tr . /); cp "$ROOT"/android/java/*.java "$JV/"; cp "$ROOT/android/ic_tira.xml" android/app/src/main/res/drawable/
+sed -i "s/^package .*;/package $APPID;/" "$JV"/Tira*.java; sed -i 's/^\( *\)super.onCreate(savedInstanceState);/\1registerPlugin(TiraPlugin.class);\n&/' "$JV/MainActivity.java"; grep -q TiraPlugin "$JV/MainActivity.java"
 # AdMob: identificador de la app (obligatorio) y anuncios aptos para todo público. Se quita el identificador de publicidad del teléfono.
 node -e "
   const fs = require('fs'), f = 'android/app/src/main/AndroidManifest.xml'; let s = fs.readFileSync(f, 'utf8');
   if (!/xmlns:tools/.test(s)) s = s.replace('<manifest ', '<manifest xmlns:tools=\"http://schemas.android.com/tools\" ');
   s = s.replace('</application>', '    <meta-data android:name=\"com.google.android.gms.ads.APPLICATION_ID\" android:value=\"$ADMOB\" />\n    </application>\n    <uses-permission android:name=\"com.google.android.gms.permission.AD_ID\" tools:node=\"remove\" />');
+  s = s.replace('</application>', '    <receiver android:name=\".TiraAviso\" android:exported=\"false\" />\n    </application>\n    <uses-permission android:name=\"android.permission.POST_NOTIFICATIONS\" />');
   s = s.replace(/android:allowBackup=\"[^\"]*\"/, 'android:allowBackup=\"true\"'); fs.writeFileSync(f, s);
   const g = 'android/variables.gradle'; if (fs.existsSync(g)) { let v = fs.readFileSync(g, 'utf8').replace(/minSdkVersion = \d+/, 'minSdkVersion = 26'); fs.writeFileSync(g, v); }"
 npx cap sync android | tail -4
