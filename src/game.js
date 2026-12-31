@@ -463,7 +463,7 @@ function updPlayer(dt) {
   if (time - P.lastHurt > 3) heal(cs.maxHp * cs.regen * dt * (mode === 'world' ? 3 : 1));
   if (inp.atk || (inp.hold && P.atkCd <= 0)) { attack(); inp.atk = 0; }
   if (inp.sk) { skill(); inp.sk = 0; }
-  if (inp.dash) { dash(inp.dx, inp.dy); inp.dash = inp.dx = inp.dy = 0; }
+  if (inp.dash && P.dashT <= 0) { dash(inp.dx, inp.dy); inp.dash = inp.dx = inp.dy = 0; }
   if (inp.suelta) { golpeCargado(inp.suelta); inp.suelta = 0; }
   if (P.shieldT > 0 && Math.random() < .3) parts(P.x + rnd(-14, 14), P.y - rnd(0, 40), '#d08a3c', 1, 30);
   var vA = C.visColor(S, 'aura'), vR = visC('rastro');

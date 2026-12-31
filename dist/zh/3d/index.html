@@ -256,17 +256,17 @@ body[data-marco] .panel,body[data-marco] .dp{border-color:var(--marco);outline:3
 #cover{padding:calc(10px + var(--sat)) calc(10px + var(--sar)) calc(10px + var(--sab)) calc(10px + var(--sal))}#cover .card{max-height:100%;overflow:auto}
 @media(orientation:portrait) and (max-width:599px){
  :root{--t:106px}.top{display:grid;grid-template-columns:repeat(3,auto) 1fr;right:calc(60px + var(--sar))}.zb{grid-column:1/-1;justify-self:start;max-width:100%}.side{top:calc(8px + var(--sat))}
- #toasts{top:calc(var(--t) + 124px + var(--sat))}#meter{bottom:calc(238px + var(--sab))}#dlg{bottom:calc(18px + var(--sab))}
+ #toasts{top:calc(var(--t) + 124px + var(--sat))}#meter{bottom:calc(336px + var(--sab))}#dlg{bottom:calc(18px + var(--sab))}
 }
 @media(orientation:portrait) and (max-height:620px){#map3{width:66px;height:66px}}
 .side{justify-items:end}
-@media(orientation:portrait) and (min-width:600px){#meter{bottom:calc(238px + var(--sab))}}
-@media(max-width:359px){#meter{bottom:calc(268px + var(--sab))!important}.bars{width:138px}#nivB{left:calc(152px + var(--sal))}#joy{width:108px;height:108px;left:12px}#joy i{left:29px;top:29px}.chip{font-size:12px;padding:2px 4px}#cover h1{font-size:31px}}
+@media(orientation:portrait) and (min-width:600px){#meter{bottom:calc(336px + var(--sab))}}
+@media(max-width:359px){#meter{bottom:calc(346px + var(--sab))!important}.bars{width:138px}#nivB{left:calc(152px + var(--sal))}#joy{width:108px;height:108px;left:12px}#joy i{left:29px;top:29px}.chip{font-size:12px;padding:2px 4px}#cover h1{font-size:31px}}
 @media(max-width:300px){.chip{font-size:11px;padding:2px 3px}.top{gap:3px}}
 @media(orientation:landscape) and (max-height:480px){
  :root{--t:58px}.top{right:calc(214px + var(--sar));flex-wrap:nowrap}.zb{max-width:30vw;flex:0 1 auto;height:48px;overflow:hidden}.zb small{font-size:10px!important;letter-spacing:0!important}.zb small,.zb b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}.top .chip{flex:none}.zb b{font-size:15px}.chip{font-size:13px;padding:2px 6px}
  .side{top:calc(8px + var(--sat));grid-auto-flow:column}#map3{position:absolute;right:0;top:50px;width:74px;height:74px}.acts{flex-direction:row;align-items:flex-end}#bAct,#bBuy{max-width:22vw;font-size:14px}
- #joy{width:108px;height:108px;bottom:calc(14px + var(--sab))}#joy i{left:29px;top:29px}#qc{padding:3px 8px}#qH{display:none}#meter{bottom:calc(96px + var(--sab));width:min(40vw,360px)}
+ #joy{width:108px;height:108px;bottom:calc(14px + var(--sab))}#joy i{left:29px;top:29px}#qc{padding:3px 8px}#qH{display:none}#meter{bottom:calc(134px + var(--sab));width:min(40vw,360px)}
  #tb{top:calc(var(--t) + var(--sat))}#toasts{top:calc(var(--t) + 44px + var(--sat));left:calc(50% + 90px);max-width:40vw}#msg{top:calc(62px + var(--sat));max-width:50vw}#dlg{bottom:calc(8px + var(--sab));padding:0 calc(10px + var(--sar)) 0 calc(10px + var(--sal))}.dp{max-width:680px}
  .ruX{font-size:clamp(54px,22vh,90px)!important}
 }
@@ -274,6 +274,8 @@ body[data-marco] .panel,body[data-marco] .dp{border-color:var(--marco);outline:3
 @media(min-width:1600px) and (min-height:900px){.top,.bars,#nivB,.side,.acts,#qc,#tb,.pc,.dp,#toasts,#meter{zoom:1.25}}
 @media(min-width:2300px) and (min-height:1250px){.top,.bars,#nivB,.side,.acts,#qc,#tb,.pc,.dp,#toasts,#meter{zoom:1.65}}
 @media(min-width:3400px) and (min-height:1800px){.top,.bars,#nivB,.side,.acts,#qc,#tb,.pc,.dp,#toasts,#meter{zoom:2.4}}
+@media(max-width:300px){#joy{width:88px;height:88px;left:8px}#joy i{left:19px;top:19px;width:44px;height:44px}}
+@media(max-height:600px) and (orientation:portrait){#meter{bottom:calc(314px + var(--sab))!important;height:24px}#meter span{display:none}}
 </style></head><body><noscript>3D 视图需要 JavaScript 和 WebGL。</noscript>
 <canvas id="cv" aria-label="3D 世界"></canvas><div id="tone"></div><div id="fl"></div>
 <div class="top"><div class="zb"><small>力量手环</small><b id="zN">集会广场</b></div>

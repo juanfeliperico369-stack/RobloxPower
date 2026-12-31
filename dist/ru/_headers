@@ -5,9 +5,9 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), bluetooth=()
   Cross-Origin-Opener-Policy: same-origin
 /
-  Content-Security-Policy: default-src 'none'; script-src 'sha256-s5y2TJKKoe6nyjQSMdQcvaxQjfEI1JygRaR+tJ2oGLk=' 'sha256-uPHwFSvVdaB6TnguZS9FvUohs/A/IghEKr2AyCfnv08='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; media-src 'self' data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'; frame-ancestors 'self'
+  Content-Security-Policy: default-src 'none'; script-src 'sha256-s5y2TJKKoe6nyjQSMdQcvaxQjfEI1JygRaR+tJ2oGLk=' 'sha256-2U6MULZJOBsaGDBqpg7bafI7DPUY6AGv+V9DdaYqnO0='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; media-src 'self' data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'; frame-ancestors 'self'
 /index.html
-  Content-Security-Policy: default-src 'none'; script-src 'sha256-s5y2TJKKoe6nyjQSMdQcvaxQjfEI1JygRaR+tJ2oGLk=' 'sha256-uPHwFSvVdaB6TnguZS9FvUohs/A/IghEKr2AyCfnv08='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; media-src 'self' data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'; frame-ancestors 'self'
+  Content-Security-Policy: default-src 'none'; script-src 'sha256-s5y2TJKKoe6nyjQSMdQcvaxQjfEI1JygRaR+tJ2oGLk=' 'sha256-2U6MULZJOBsaGDBqpg7bafI7DPUY6AGv+V9DdaYqnO0='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; media-src 'self' data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'; frame-ancestors 'self'
 /3d/
   Content-Security-Policy: default-src 'none'; script-src 'sha256-s5y2TJKKoe6nyjQSMdQcvaxQjfEI1JygRaR+tJ2oGLk=' 'sha256-siU+Naiy+N/jsc+4ajDWhMvHUUUBZxItvu1g8bOBiig=' 'sha256-RRReyQlFZQAhKEII+nlkm8HDj4+RcDR/dvDG8ydcAes='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-ancestors 'self'
 /3d/index.html

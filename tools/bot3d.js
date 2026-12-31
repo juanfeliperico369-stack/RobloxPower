@@ -54,7 +54,7 @@ const until = async (p, f, ms) => { const t0 = Date.now(); while (Date.now() - t
   // tierras rotas: pelear con Ecos
   await E(() => { __bdp3d.S.stats.fue += 400; __bdp3d.tp(0, 36); }); const k0 = await E(() => __bdp3d.S.cnt.kills);
   check(await until(p, () => __bdp3d.foes.some(f => f.hp > 0), 8000), 'aparecen Ecos');
-  for (let i = 0; i < 80 && !(await E(k0 => __bdp3d.S.cnt.kills > k0, k0)); i++) { await E(() => { const f = __bdp3d.foes.find(q => q.hp > 0 && q.t === 'eco'); if (f) __bdp3d.tp(f.x + 1, f.z); }); await p.click('#bHit'); await sleep(120); }
+  for (let i = 0; i < 80 && !(await E(k0 => __bdp3d.S.cnt.kills > k0, k0)); i++) { await E(() => { const f = __bdp3d.foes.find(q => q.hp > 0 && q.t === 'eco'); if (f) __bdp3d.tp(f.x + 1, f.z); }); await p.click('#bAtk'); await sleep(120); }
   check(await E(k0 => __bdp3d.S.cnt.kills > k0, k0), 'derrota un Eco con killReward');
   if (SHOTS) { await E(() => { __bdp3d.CAM.tz = 0.9; }); await sleep(600); await p.screenshot({ path: path.join(SHOTS, '3d-tierras.png') }); }
   // Huertos: regar y cosechar con la granja real; comprar parcela

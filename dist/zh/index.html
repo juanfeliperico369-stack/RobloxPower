@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/rQL3pNdiAyMsdVGo678AvQODTIk8izQfVY3MtYwVuk=' 'sha256-j3KTkMmGBKCq+MfJslpe4gVcFiG2zD7l55tAfR7gUo8='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; media-src 'self' data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/rQL3pNdiAyMsdVGo678AvQODTIk8izQfVY3MtYwVuk=' 'sha256-7xxB8UgBEK76HkHVjo1O1bXEEVtS0gUg1F2vEcxot70='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; media-src 'self' data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#0b0b0f"><meta name="color-scheme" content="dark">
@@ -3362,7 +3362,7 @@ function updPlayer(dt) {
   if (time - P.lastHurt > 3) heal(cs.maxHp * cs.regen * dt * (mode === 'world' ? 3 : 1));
   if (inp.atk || (inp.hold && P.atkCd <= 0)) { attack(); inp.atk = 0; }
   if (inp.sk) { skill(); inp.sk = 0; }
-  if (inp.dash) { dash(inp.dx, inp.dy); inp.dash = inp.dx = inp.dy = 0; }
+  if (inp.dash && P.dashT <= 0) { dash(inp.dx, inp.dy); inp.dash = inp.dx = inp.dy = 0; }
   if (inp.suelta) { golpeCargado(inp.suelta); inp.suelta = 0; }
   if (P.shieldT > 0 && Math.random() < .3) parts(P.x + rnd(-14, 14), P.y - rnd(0, 40), '#d08a3c', 1, 30);
   var vA = C.visColor(S, 'aura'), vR = visC('rastro');
