@@ -10,10 +10,11 @@ const PARTIDA = () => { const s = BDP.newState({ name: 'Robot', el: 'agua' }); s
   await new Promise(r => srv.listen(0, r)); const U = 'http://localhost:' + srv.address().port + '/', b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   const abre = async (u, o, ini) => { const c = await b.newContext(Object.assign({ viewport: { width: 844, height: 390 } }, o)); c.setDefaultTimeout(60000); const p = await c.newPage(); p.errores = []; p.on('pageerror', e => p.errores.push(e.message)); if (ini) await p.addInitScript(ini); await p.goto(U + '?qa=1'); await p.evaluate(PARTIDA); await p.goto(U + u); return p; };
   const hasta = async (p, f, a, t) => { try { await p.waitForFunction(f, a, { timeout: t || 20000 }); return true; } catch (e) { return false; } };
-  const entra2d = async p => { await p.click('#cvCont'); await hasta(p, () => __bdp.P && __bdp.mode === 'world'); await p.evaluate(() => { while (__bdp.dlg) __bdp.dlgNext(); __bdp.close(); __bdp.S.cfg.dif = 0; }); await sleep(900); await p.evaluate(() => { while (__bdp.dlg) __bdp.dlgNext(); __bdp.close(); }); };
+  const entra2d = async p => { await p.click('#cvCont'); await hasta(p, () => __bdp.P && __bdp.mode === 'world'); await p.evaluate(() => { while (__bdp.dlg) __bdp.dlgNext(); __bdp.close(); __bdp.S.cfg.dif = 0; setInterval(() => { while (__bdp.dlg) __bdp.dlgNext(); }, 80); }); // la historia no interrumpe la prueba
+    await sleep(900); await p.evaluate(() => { while (__bdp.dlg) __bdp.dlgNext(); __bdp.close(); }); };
   const pruebas = {
     '2d': async () => {
-      const p = await abre('?qa=1', { hasTouch: true }, () => { window.__pads = null; navigator.getGamepads = () => window.__pads ? [window.__pads] : []; }); await entra2d(p); const E = (f, a) => p.evaluate(f, a);
+      const p = await abre('?qa=1', { hasTouch: true }, () => { window.__pads = null; navigator.getGamepads = () => window.__pads ? [window.__pads] : []; }); await entra2d(p); const E = (f, a) => p.evaluate(f, a); await E(() => setInterval(() => { if (!document.getElementById('ov').hidden) __bdp.close(); }, 80));
       const cerca = () => E(() => { const P = __bdp.P, f = __bdp.ents().find(e => e.k === 'foe' && e.hp > 0 && !e.dead); if (!f) return false; f.x = P.x + 34; f.y = P.y; f.hp = f.maxHp = 1e6; f.kbT = 0; P.dir = 3; P.hp = P.cs.maxHp; P.iT = 0; return true; });
       ok(await cerca(), '2D: hay un rival cerca');
       const G = await (await p.$('#bAtk')).boundingBox(), gx = G.x + G.width / 2, gy = G.y + G.height / 2;

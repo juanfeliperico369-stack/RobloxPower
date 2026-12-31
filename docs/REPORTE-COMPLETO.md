@@ -121,7 +121,7 @@ Busqué partidas reales, no tráileres. **YouTube no dejó reproducir los videos
 **La prueba encontró un fallo real que ya se corrigió:** si esquivabas justo al soltar un golpe cargado, el juego ignoraba el gesto.
 
 **Sin probar. No lo doy por bueno:**
-1. **El aviso en un celular Android real.** Compila y sus cuentas coinciden, pero no lo he visto en un teléfono.
+1. **El aviso en un celular Android real.** Compila y sus cuentas coinciden, pero no lo he visto en un teléfono. Intenté probarlo en un Android simulado y no se pudo descargar.
 2. **La Tira en Windows y Mac.** Solo se abrió en Linux. Encima de juegos a pantalla completa puede no verse.
 3. **Roblox Studio.** El archivo nunca se ha abierto allí.
 4. **La luz Media y Alta del 3D** en un equipo con tarjeta gráfica.
