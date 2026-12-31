@@ -264,8 +264,8 @@ body[data-marco] .panel,body[data-marco] .dp{border-color:var(--marco);outline:3
 @media(max-width:300px){.chip{font-size:11px;padding:2px 3px}.top{gap:3px}}
 @media(orientation:landscape) and (max-height:480px){
  :root{--t:58px}.top{right:calc(214px + var(--sar));flex-wrap:nowrap}.zb{max-width:30vw;flex:0 1 auto;height:48px;overflow:hidden}.zb small{font-size:10px!important;letter-spacing:0!important}.zb small,.zb b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}.top .chip{flex:none}.zb b{font-size:15px}.chip{font-size:13px;padding:2px 6px}
- .side{top:calc(8px + var(--sat));grid-auto-flow:column}#map3{position:absolute;right:0;top:50px;width:74px;height:74px}.acts{flex-direction:row;align-items:flex-end}#bAct,#bBuy{max-width:22vw;font-size:14px}
- #joy{width:108px;height:108px;bottom:calc(14px + var(--sab))}#joy i{left:29px;top:29px}#qc{padding:3px 8px}#qH{display:none}#meter{bottom:calc(134px + var(--sab));width:min(40vw,360px)}
+ .side{top:calc(8px + var(--sat));grid-auto-flow:column}#map3{position:absolute;right:0;top:49px;width:66px;height:66px}#brz{transform:scale(.88)}.acts{right:calc(188px + var(--sar));bottom:calc(14px + var(--sab));gap:8px}.zurdo .acts{right:auto;left:calc(188px + var(--sal))}#bAct,#bBuy{max-width:22vw;font-size:14px}
+ #joy{width:108px;height:108px;bottom:calc(14px + var(--sab))}#joy i{left:29px;top:29px}#qc{padding:3px 8px}#qH{display:none}#meter{bottom:auto;left:auto;transform:none;top:calc(84px + var(--sat));right:calc(92px + var(--sar));width:min(36vw,360px)}
  #tb{top:calc(var(--t) + var(--sat))}#toasts{top:calc(var(--t) + 44px + var(--sat));left:calc(50% + 90px);max-width:40vw}#msg{top:calc(62px + var(--sat));max-width:50vw}#dlg{bottom:calc(8px + var(--sab));padding:0 calc(10px + var(--sar)) 0 calc(10px + var(--sal))}.dp{max-width:680px}
  .ruX{font-size:clamp(54px,22vh,90px)!important}
 }
@@ -275,6 +275,9 @@ body[data-marco] .panel,body[data-marco] .dp{border-color:var(--marco);outline:3
 @media(min-width:3400px) and (min-height:1800px){.top,.bars,#nivB,.side,.acts,#qc,#tb,.pc,.dp,#toasts,#meter{zoom:2.4}}
 @media(max-width:300px){#joy{width:88px;height:88px;left:8px}#joy i{left:19px;top:19px;width:44px;height:44px}}
 @media(max-height:600px) and (orientation:portrait){#meter{bottom:calc(314px + var(--sab))!important;height:24px}#meter span{display:none}}
+@media(max-height:310px) and (orientation:landscape){#meter{top:calc(60px + var(--sat));height:24px}#meter span{display:none}}
+@media(orientation:portrait) and (max-width:599px){#meter{left:calc(12px + var(--sal));transform:none;width:calc(100vw - 124px)}.zurdo #meter{left:calc(12px + var(--sal))}}
+@media(orientation:portrait) and (max-width:359px){.acts{bottom:calc(184px + var(--sab));gap:6px}#bAct,#bBuy{font-size:14px;min-height:40px;padding-top:4px;padding-bottom:4px}}
 </style></head><body><noscript>La vue 3D a besoin de JavaScript et de WebGL.</noscript>
 <canvas id="cv" aria-label="Monde 3D"></canvas><div id="tone"></div><div id="fl"></div>
 <div class="top"><div class="zb"><small>BRACELETS DU POUVOIR</small><b id="zN">Place Agora</b></div>

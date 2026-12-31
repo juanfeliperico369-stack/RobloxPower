@@ -20,14 +20,14 @@ const MIDE = ([sels, libres, corredizo]) => {
 const MARGEN = (w, h) => h < 500 && w > 800 ? '--sal:44px;--sar:44px;--sab:21px' : w < 500 && h > 800 ? '--sat:47px;--sab:34px' : '';   // muesca y barra del sistema
 (async () => {
   await new Promise(r => srv.listen(0, r)); const U = 'http://localhost:' + srv.address().port + '/', b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }); let mal = 0, n = 0;
-  const HUD = ['.zbox', '.chip', '#bMenu', '#bChat', '.bars', '#nivB', '#mini', '#quest', '#tbar', '#bAct', '#bAtk', '#bSk', '#bDash', '#bCon', '#bFij', '#bDes', '#coach', '#joyHint'], HUD3 = ['.zb', '.top .chip', '.bars', '#nivB', '#bMenu', '#b2d', '#bZin', '#bZout', '#joy', '#bAtk', '#bSk', '#bDash', '#bCon', '#bFij', '#bDes', '#bAct', '#bBuy', '#qc', '#tb', '#meter'];
+  const HUD = ['.zbox', '.chip', '#bMenu', '#bChat', '.bars', '#nivB', '#mini', '#quest', '#tbar', '#bAct', '#bAtk', '#bSk', '#bDash', '#bCon', '#bFij', '#bDes', '#coach', '#joyHint'], HUD3 = ['.zb', '#map3', '.top .chip', '.bars', '#nivB', '#bMenu', '#b2d', '#bZin', '#bZout', '#joy', '#bAtk', '#bSk', '#bDash', '#bCon', '#bFij', '#bDes', '#bAct', '#bBuy', '#qc', '#tb', '#meter'];
   const una = async ([w, h]) => {
     const ctx = await b.newContext({ viewport: { width: w, height: h }, isMobile: Math.min(w, h) < 900 && w < 1300, hasTouch: Math.min(w, h) < 900 && w < 1300, deviceScaleFactor: 1 }); ctx.setDefaultTimeout(90000); // los equipos de GitHub dibujan el 3D sin tarjeta gráfica
 
     const ve = async (p, est, sels, libres, corr) => { n++; const r = await p.evaluate(MIDE, [sels, libres || [], corr || []]); if (SH) await p.screenshot({ path: path.join(SH, est + '-' + w + 'x' + h + '.png') }); if (r.length) { mal += r.length; console.log('✖ ' + w + '×' + h + ' ' + est + ': ' + r.slice(0, 7).join(' | ')); } };
     const muesca = (p, w, h) => p.evaluate(s => { const e = document.documentElement; for (const k of ['--sat', '--sab', '--sal', '--sar']) e.style.removeProperty(k); e.style.cssText += s; }, MARGEN(w, h));
     const OTRA = process.env.LETRA; // LETRA=ancha simula un equipo cuyas letras de respaldo son más anchas y altas
-    const abre = async u => { const p = await ctx.newPage(); p.on('pageerror', e => { mal++; console.log('✖ ' + w + '×' + h + ' error: ' + e.message); }); await p.goto(U + u); await muesca(p, w, h); if (OTRA) await p.addStyleTag({ content: '#tbar,.chip,.chip *,.zb *,.zbox *,.bar span{font-family:"DejaVu Sans",Verdana,sans-serif!important}' }); await sleep(500); return p; };
+    const abre = async u => { const p = await ctx.newPage(); p.on('pageerror', e => { mal++; console.log('✖ ' + w + '×' + h + ' error: ' + e.message); }); await p.goto(U + u); await muesca(p, w, h); if (OTRA) await p.addStyleTag({ content: '#tbar,#bAct,#bBuy,#meter,.chip,.chip *,.zb *,.zbox *,.bar span{font-family:"DejaVu Sans",Verdana,sans-serif!important}' }); await sleep(500); return p; };
     if (!QUE || QUE === '2d') {
       const p = await abre('?qa=1'); await ve(p, 'portada', [], [], ['.cover', '.cbody']); await p.click('#cvNew'); await sleep(200); await ve(p, 'crear', [], [], ['.cover', '.cbody', '.card']);
       await p.fill('#crName', 'Pantallas'); await p.click('#crGo'); await sleep(500); await ve(p, 'dialogo', ['.panel'], [], ['.panel']);
