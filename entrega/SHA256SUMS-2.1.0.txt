@@ -2,3 +2,7 @@ df43cf4b5afef120764a78447d47dba50de8bafc3dccdb2654107c4d7b406ed5  brazaletes-del
 4c038cf6bd85feff36f68c14633ab4a71ade17893d56a7785ad8d225190509b5  brazaletes-del-poder-v2.1.0.aab
 f6adb3a4d407f3595ba5c918a06f91933208d267ee779c620ac00024d8cf2947  brazaletes-del-poder-para-roblox.rbxl
 a66be16fad8cde0259d361e6f1fca72c43d2b13a5b19e14375672bf271999722  juego-web-sin-internet-v2.1.0.zip
+4e3d9d7df27e904f4b9c47d136dedb94bfe1638a857dc49fb45bda96dbb71ed1  brazaletes-del-poder-linux-x64.tar.gz
+f62226643130e6c83cfeb7f266a151704a7b9f23c9cbdca0bfe148df36816563  brazaletes-del-poder-mac-arm64.zip
+9327073b8e4286133904ce7c84f71b91e765e8e84d6e6c4abcae540514960d24  brazaletes-del-poder-mac-x64.zip
+510c71a08d1a4e1b799b6895ca91ee6b3d2f55e9571055e124cc7b715024df35  brazaletes-del-poder-windows-x64.zip
