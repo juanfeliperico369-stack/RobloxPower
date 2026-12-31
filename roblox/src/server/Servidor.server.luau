@@ -61,7 +61,7 @@ local Accion = Instance.new("RemoteFunction"); Accion.Name = "Accion"; Accion.Pa
 local Estado = Instance.new("RemoteEvent"); Estado.Name = "Estado"; Estado.Parent = carpeta
 local Dialogo = Instance.new("RemoteEvent"); Dialogo.Name = "Dialogo"; Dialogo.Parent = carpeta -- { titulo, lineas = {{nombre, texto}} }
 local Aviso = Instance.new("RemoteEvent"); Aviso.Name = "Aviso"; Aviso.Parent = carpeta -- (texto, tono)
-local Golpe = Instance.new("RemoteEvent"); Golpe.Name = "Golpe"; Golpe.Parent = carpeta -- ("golpe" | "aura")
+local Golpe = Instance.new("RemoteEvent"); Golpe.Name = "Golpe"; Golpe.Parent = carpeta -- ("golpe" | "carga" | "suelta" | "aura" | "contra" | "despierta")
 local TorneoEv = Instance.new("RemoteEvent"); TorneoEv.Name = "Torneo"; TorneoEv.Parent = carpeta -- {fase, txt} · estrategia · nil (fin)
 local Dojo = Instance.new("RemoteEvent"); Dojo.Name = "Dojo"; Dojo.Parent = carpeta -- servidor→cliente: {act, periodo} o nil (cerrar)
 
@@ -457,6 +457,7 @@ Combate.alGanar = function(p, tipo, r)
 	if r then Medicion.paso(p, 4) end
 	revisar(p)
 end
+Combate.alContra = function(p) Aviso:FireClient(p, "¡CONTRA PERFECTA! Tu siguiente golpe pega más.", "ok") end
 Combate.alMorir = function(p, e)
 	local b = bolsa[p]
 	if b and b.n > 0 then bolsa[p] = { o = 0, ch = 0, gem = 0, n = 0 }; Aviso:FireClient(p, "Caíste en el Bosque: perdiste la bolsa de cofres.", "mal")
@@ -465,8 +466,9 @@ Combate.alMorir = function(p, e)
 end
 Golpe.OnServerEvent:Connect(function(p, tipo)
 	local s = estados[p]
-	if not s or (tipo ~= "golpe" and tipo ~= "aura") then return end
-	if not ritmo[p] then return end
+	if not s or not ritmo[p] then return end
+	if tipo == "carga" or tipo == "contra" or tipo == "despierta" then Combate.boton(p, tipo); return end
+	if tipo ~= "golpe" and tipo ~= "suelta" and tipo ~= "aura" then return end
 	Combate.atacar(p, s, tipo, estados)
 end)
 

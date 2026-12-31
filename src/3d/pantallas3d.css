@@ -8,7 +8,7 @@
 #cover{padding:calc(10px + var(--sat)) calc(10px + var(--sar)) calc(10px + var(--sab)) calc(10px + var(--sal))}#cover .card{max-height:100%;overflow:auto}
 @media(orientation:portrait) and (max-width:599px){
  :root{--t:106px}.top{display:grid;grid-template-columns:repeat(3,auto) 1fr;right:calc(60px + var(--sar))}.zb{grid-column:1/-1;justify-self:start;max-width:100%}.side{top:calc(8px + var(--sat))}
- #toasts{top:calc(var(--t) + 124px + var(--sat))}.cmb{margin-top:46px}#meter{bottom:calc(238px + var(--sab))}#dlg{bottom:calc(18px + var(--sab))}
+ #toasts{top:calc(var(--t) + 124px + var(--sat))}#meter{bottom:calc(238px + var(--sab))}#dlg{bottom:calc(18px + var(--sab))}
 }
 @media(orientation:portrait) and (max-height:620px){#map3{width:66px;height:66px}}
 .side{justify-items:end}

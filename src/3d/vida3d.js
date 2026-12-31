@@ -89,7 +89,6 @@
   };
   /* el botón de acción del 2D también llama a la versión nueva */
   $('bAct').removeEventListener('click', act0); $('bAct').addEventListener('click', function () { act(); });
-  $('bHit').removeEventListener('click', hit0); $('bHit').addEventListener('click', function () { hit(); });
   hud = function () {
     hud0(); var a = $('bAct');
     if (near && near.k === 'frag') a.textContent = 'LEER FRAGMENTO';
@@ -124,7 +123,7 @@
     if (!ACTOS[a] || S.tips['acto' + a]) return true; S.tips['acto' + a] = 1; save(); openPan('acto', { n: a }); return true;
   }
   step = function (dt) {
-    step0(dt); banda(dt);
+    step0(dt); banda(dt); if (!TR && !VISITA) semPaso(dt);
     if ((calT -= dt) <= 0) { calT = 10; calendario(); }
     if (actoVisto !== S.story.i && actoCheck()) actoVisto = S.story.i;
     if (!VISITA && !document.hidden) { sesT += dt; if (sesT >= pausaEn && !busy() && !TR && !QUIET) { pausaEn = sesT + 45 * 60; openPan('pausa', { min: Math.round(sesT / 60) }); } }
@@ -169,7 +168,7 @@
     EXTRA.forEach(function (e) {
       gema3(e.x, 1.3 + Math.sin(time * 2.5 + e.x) * 0.15, e.z, hexRGB('#39c8ff'), 1.5);
     });
-    dibujaGente();
+    dibujaGente(); if (!TR && !VISITA) semPinta();
     if (!VISITA && !TR) NPCPOS.forEach(function (e) { var sq = C.sideFor(S, e.npc); if (sq && (!sq.st || C.sideReady(S, sq.q.id))) part('caja', e.x, 3.3 + Math.sin(time * 4) * 0.15, e.z, 0.18, 0.55, 0.18, time, hexRGB(sq.st ? '#2dffb3' : '#f0b429'), 1); });
     if (GESTO.t > 0 && GESTO.k === 'baile') PL.a += DT * 9;
   };
@@ -263,6 +262,31 @@
   };
   ACTS.party = function (v) { var bi = +v, on = S.party.indexOf(bi) < 0; if (C.setParty(S, bi, on)) { toast(on ? S.bots[bi].n + ' se une a tu grupo 🤝' : S.bots[bi].n + ' salió del grupo'); aliados(); gente(); save(); } renderPan(); };
   ACTS.say = function (v) { closePan(); var t = C.CHAT[+v]; if (t) { charla(t); COOP.di(+v); } };
+
+  /* ---------- la semilla de tinta (C.SEM): el cometa cae en las Tierras Rotas y el Tintero está a la entrada de la Plaza ---------- */
+  var TIN = { x: 6, z: 12.5 }, sT = 45, sCom = null, sSem = null, sLl = 0, sEt = 0, sSal = 0, AZ = [0.22, 0.78, 1];
+  function semPaso(dt) {
+    PL.freno = sLl ? C.semVel(sEt) : 1; if (PL.dead) { if (sLl) { sLl = sEt = 0; sT = C.SEM.cada; toast('La semilla se rompió al caer. Caerá otro cometa.', true); } return; }
+    if (sCom) { if ((sCom.t -= dt) <= 0) { sSem = { x: sCom.x, z: sCom.z, t: C.SEM.espera }; sCom = null; chispas(sSem.x, 1, sSem.z, AZ, 50); EFE.push({ k: 'onda', x: sSem.x, z: sSem.z, c: AZ, r: 4, l: 0.6, m: 0.6 }); } return; }
+    if (sSem) { if ((sSem.t -= dt) <= 0) { sSem = null; sT = C.SEM.cada; toast('La semilla se secó. Caerá otro cometa.', true); } else if (Math.hypot(PL.x - sSem.x, PL.z - sSem.z) < 1.5) { sSem = null; sLl = 0.001; sEt = 1; sSal = 3; toast('¡Llevas la semilla! Crece mientras la cargas; plántala en el Tintero de la Plaza.'); } return; }
+    if (sLl) {
+      sLl += dt; var e = C.semEtapa(sLl); if (e > sEt) { sEt = e; float('¡CRECE! x' + e, PL.x, 3.6, PL.z, 'g'); }
+      if ((sSal -= dt) <= 0) { sSal = 7 - sEt; if (FOE.filter(function (f) { return f.ar === 'caza' && f.hp > 0; }).length < 2 + sEt) for (var k = 0, a = Math.random() * 6.283; k < 8; k++, a += 0.8) { var x = PL.x + Math.cos(a) * 7, z = PL.z + Math.sin(a) * 7; if (libre(x, z)) { mk('eco', x, z, C.ringPower(S, 0), { ar: 'caza' }); chispas(x, 1, z, [0.6, 0.2, 1], 14); break; } } }
+      if (Math.hypot(PL.x - TIN.x, PL.z - TIN.z) < 2.4) {
+        var r = C.semPlanta(S, sEt, Math.random); sLl = sEt = 0; sT = C.SEM.cada; FOE.forEach(function (f) { if (f.ar === 'caza') f.hp = 0; }); chispas(TIN.x, 1.6, TIN.z, AZ, 60); EFE.push({ k: 'onda', x: TIN.x, z: TIN.z, c: AZ, r: 5, l: 0.7, m: 0.7 });
+        toast('¡Floreció! x' + r.e + ': +● ' + C.fmt(r.o) + ' +✧' + r.ch); if (r.b) toast((r.b.nu ? '¡Nuevo bicho de tinta: ' : 'Subió de nivel: ') + C.BICHI[r.b.id].n); save();
+      } return;
+    }
+    if (enTierras() && (sT -= dt) <= 0) for (var j = 0; j < 30; j++) { var b = Math.random() * 6.283, q = 4 + Math.random() * 10, X = TZ.x + Math.cos(b) * q, Y = TZ.z + 2 + Math.sin(b) * q; if (libre(X, Y) && Math.hypot(X - PL.x, Y - PL.z) > 5) { sCom = { x: X, z: Y, t: 3 }; toast('☄ ¡Cometa de tinta! Trae su semilla al Tintero de la Plaza.'); break; } }
+  }
+  function semBola(x, y, z, e) { var r = 0.22 + e * 0.11; part('esf', x, y, z, r, r * 1.15, r, time, [0.07, 0.16, 0.28], 0); part('esf', x - r * 0.35, y + r * 0.4, z + r * 0.5, r * 0.32, r * 0.32, r * 0.32, 0, AZ, 1); part('cono', x, y + r * 1.25, z, 0.1, 0.3, 0.1, time, [0.18, 1, 0.7], 0); for (var i = 0; i < e; i++) part('esf', x + Math.cos(time * 2 + i * 6.283 / e) * (r + 0.3), y, z + Math.sin(time * 2 + i * 6.283 / e) * (r + 0.3), 0.07, 0.07, 0.07, 0, AZ, 1); }
+  function semPinta() {
+    part('cil', TIN.x, 0.55, TIN.z, 0.95, 1.1, 0.95, 0, [0.11, 0.16, 0.27], 0); part('cil', TIN.x, 1.2, TIN.z, 0.6, 0.25, 0.6, 0, [0.06, 0.09, 0.16], 0); part('cil', TIN.x, 1.34, TIN.z, 0.45, 0.04, 0.45, 0, AZ, 1);
+    if (sLl) { part('aro', TIN.x, 0.12, TIN.z, 2.4, 0.3, 2.4, 0, AZ, 1); semBola(PL.x, 2.9 + sEt * 0.12 + Math.sin(time * 5) * 0.06, PL.z, sEt); }
+    if (sSem) { semBola(sSem.x, 0.8 + Math.sin(time * 4) * 0.12, sSem.z, 1); part('cil', sSem.x, 4, sSem.z, 0.09, 8, 0.09, 0, AZ, 1); }
+    if (sCom) { var k = sCom.t / 3; part('cil', sCom.x, 0.05, sCom.z, 1.7, 0.03, 1.7, 0, [0.05, 0.05, 0.08], 0); part('aro', sCom.x, 0.1, sCom.z, 1.7, 0.2, 1.7, 0, AZ, 1); part('esf', sCom.x + k * 6, 0.5 + k * 16, sCom.z - k * 6, 0.55, 0.55, 0.55, time * 5, [0.06, 0.06, 0.1], 0); for (var i = 1; i < 6; i++) part('esf', sCom.x + (k + i * 0.05) * 6, 0.5 + (k + i * 0.05) * 16, sCom.z - (k + i * 0.05) * 6, 0.4 - i * 0.06, 0.4 - i * 0.06, 0.4 - i * 0.06, 0, AZ, 1); }
+  }
+  SEM3 = { meta: function () { return TR ? null : sLl ? TIN : sSem || sCom; }, qa: function (o) { if (o.t !== undefined) sT = o.t; if (o.lleva) { sLl = o.lleva; sEt = C.semEtapa(sLl); sSem = sCom = null; } return { t: sT, com: sCom, sem: sSem, lleva: sLl, et: sEt, tin: TIN }; } };
 
   /* ---------- arranque ---------- */
   if (S) { lugares(); gente(); aliados(); }

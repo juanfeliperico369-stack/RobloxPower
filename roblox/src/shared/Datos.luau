@@ -2,7 +2,7 @@
 -- ARCHIVO GENERADO por tools/gen-roblox.js desde src/core.js — NO EDITAR A MANO.
 -- Índices: BLD[i].i y STI son base 0 (igual que en la versión HTML) para que las partidas sean compatibles.
 return {
-	VERSION = "2.0.0",
+	VERSION = "2.1.0",
 	SAVE_KEY = "bdp.save.v1",
 	M = "@m",
 	EL = {
@@ -1665,6 +1665,34 @@ return {
 			v = "reto",
 			n = 1,
 			g = 10
+		}, {
+			id = "contra",
+			t = "Ni un rasguño",
+			d = "Haz 50 contras perfectas",
+			v = "contra",
+			n = 50,
+			g = 15
+		}, {
+			id = "jardin",
+			t = "Jardín de tinta",
+			d = "Planta 10 semillas de tinta",
+			v = "semilla",
+			n = 10,
+			g = 15
+		}, {
+			id = "tira",
+			t = "De viñeta en viñeta",
+			d = "Avanza 500 viñetas en La Tira",
+			v = "tira",
+			n = 500,
+			g = 15
+		}, {
+			id = "bichos",
+			t = "Signos vivos",
+			d = "Reúne los 12 bichos de tinta",
+			v = "bich",
+			n = 12,
+			g = 30
 		}},
 	FISH = {{
 			id = "linterna",
@@ -2826,6 +2854,152 @@ return {
 		eco = "Ecos",
 		lobo = "Lobos de Ceniza",
 		bandido = "Bandidos"
+	},
+	COM = {
+		vent = 0.26,
+		contraCd = 1.2,
+		contraAura = 22,
+		aturde = 1.2,
+		contraX = 1.6,
+		contraT = 2,
+		carga0 = 0.22,
+		carga1 = 0.75,
+		cargaX = 2.4,
+		cargaAura = 10,
+		des = 8,
+		desAtk = 1.35,
+		desVel = 1.15,
+		desSk = 0.5
+	},
+	BICH = {{
+			id = "borron",
+			n = "Borrón",
+			g = "●",
+			c = "#8f7bd6",
+			w = 10,
+			ef = "cof",
+			d = "Se comió una mancha y le gustó.",
+			i = 0
+		}, {
+			id = "tildin",
+			n = "Tildín",
+			g = "´",
+			c = "#39c8ff",
+			w = 10,
+			ef = "gol",
+			d = "Siempre cae sobre la vocal fuerte.",
+			i = 1
+		}, {
+			id = "comita",
+			n = "Comita",
+			g = ",",
+			c = "#2dffb3",
+			w = 10,
+			ef = "oro",
+			d = "Pide una pausa. Pequeña, pero la pide.",
+			i = 2
+		}, {
+			id = "rayita",
+			n = "Rayita",
+			g = "—",
+			c = "#f0b429",
+			w = 10,
+			ef = "chi",
+			d = "Quiere hablar en todos los diálogos.",
+			i = 3
+		}, {
+			id = "corchete",
+			n = "Corchete",
+			g = "[ ]",
+			c = "#ff7a2e",
+			w = 6,
+			ef = "gol",
+			d = "Camina de lado, como los cangrejos.",
+			i = 4
+		}, {
+			id = "virgulilla",
+			n = "Virgulilla",
+			g = "~",
+			c = "#ff2fb3",
+			w = 6,
+			ef = "oro",
+			d = "Vive encima de la eñe y no la presta.",
+			i = 5
+		}, {
+			id = "asterisco",
+			n = "Asterisco",
+			g = "*",
+			c = "#ffd23a",
+			w = 6,
+			ef = "chi",
+			d = "Guarda aclaraciones al pie.",
+			i = 6
+		}, {
+			id = "dospuntos",
+			n = "Dos Puntos",
+			g = ":",
+			c = "#6fd3c7",
+			w = 6,
+			ef = "cof",
+			d = "Son gemelos y siempre anuncian algo.",
+			i = 7
+		}, {
+			id = "arroba",
+			n = "Arroba",
+			g = "@",
+			c = "#c68642",
+			w = 3,
+			ef = "oro",
+			d = "Un caracol que sabe dónde vive todo el mundo.",
+			i = 8
+		}, {
+			id = "interrogon",
+			n = "Interrogón",
+			g = "?",
+			c = "#a42cff",
+			w = 3,
+			ef = "chi",
+			d = "Contesta cada pregunta con otra.",
+			i = 9
+		}, {
+			id = "exclamito",
+			n = "Exclamito",
+			g = "!",
+			c = "#e0262f",
+			w = 3,
+			ef = "gol",
+			d = "No grita: así habla.",
+			i = 10
+		}, {
+			id = "puntofinal",
+			n = "Punto Final",
+			g = ".",
+			c = "#f2e8d5",
+			w = 1,
+			ef = "cof",
+			d = "Cuando se sienta, la historia descansa.",
+			i = 11
+		}},
+	SEM = {
+		cada = 150,
+		espera = 60,
+		etapa = 9,
+		max = 4,
+		peso = 0.07
+	},
+	TIRA = {
+		ritmo = 1200,
+		auto = 10,
+		toque = 10,
+		gran = 40,
+		racha = 8,
+		aviso = 60,
+		cof = 5,
+		cofMax = 6,
+		tope = 28800000,
+		fresca = 400,
+		resto = 0.2,
+		cofDia = 40
 	},
 	NIVMAX = 100,
 	SEAS = {{

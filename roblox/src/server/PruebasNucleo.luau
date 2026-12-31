@@ -62,6 +62,10 @@ return function(Reglas, G)
 			elseif f == "chestLoot" then r = Reglas.chestLoot(s, Reglas.mulberry(a[1]), a[2])
 			elseif f == "fishRoll" then r = Reglas.fishRoll(Reglas.mulberry(a[1]), a[2])
 			elseif f == "killReward" then r = Reglas.killReward(s, a[1], a[2], Reglas.mulberry(a[3]))
+			elseif f == "bichoSaca" then r = Reglas.bichoSaca(s, Reglas.mulberry(a[1]), a[2])
+			elseif f == "semPlanta" then r = Reglas.semPlanta(s, a[1], Reglas.mulberry(a[2]))
+			elseif f == "tiraCofre" then r = Reglas.tiraCofre(s, a[1], Reglas.mulberry(a[2]))
+			elseif f == "tiraRuta" or f == "tiraPasa" or f == "tiraToque" or f == "tiraAviso" then r = Reglas[f](s.tira, table.unpack(a))
 			elseif f == "advance" then r = Reglas.advance(s).id
 			elseif f == "makeField" then
 				local fld = Reglas.makeField(s, Reglas.mulberry(a[1]))

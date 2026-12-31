@@ -618,11 +618,28 @@ local function cambiarVista(_, e)
 end
 yo.CharacterAdded:Connect(function() if desdeArriba then task.wait(); workspace.CurrentCamera.CameraType = Enum.CameraType.Scriptable end end)
 CAS:BindAction("VistaBDP", cambiarVista, true, Enum.KeyCode.V, Enum.KeyCode.ButtonR3)
-CAS:SetTitle("VistaBDP", "VISTA"); CAS:SetPosition("VistaBDP", UDim2.new(1, -230, 1, -190))
-CAS:BindAction("GolpeBDP", function(_, e) return atacar("golpe", e) end, true, Enum.KeyCode.F, Enum.KeyCode.ButtonX)
+-- EL BRAZALETE: la gema (GOLPE) en el centro y las cuentas en arco. Tocar la gema pega; mantenerla carga el golpe y al soltar sale.
+CAS:BindAction("GolpeBDP", function(_, e)
+	if e == Enum.UserInputState.Begin then Golpe:FireServer("golpe"); Golpe:FireServer("carga") -- pega ya y empieza a cargar
+	elseif e == Enum.UserInputState.End then
+		if os.clock() - (yo:GetAttribute("CargaT") or 0) > D.COM.carga0 then Golpe:FireServer("suelta") end
+	end
+	if e == Enum.UserInputState.Begin then yo:SetAttribute("CargaT", os.clock()) end
+	return Enum.ContextActionResult.Sink
+end, true, Enum.KeyCode.F, Enum.KeyCode.ButtonX)
 CAS:BindAction("AuraBDP", function(_, e) return atacar("aura", e) end, true, Enum.KeyCode.Q, Enum.KeyCode.ButtonY)
-CAS:SetTitle("GolpeBDP", "GOLPE"); CAS:SetTitle("AuraBDP", "AURA")
-CAS:SetPosition("GolpeBDP", UDim2.new(1, -150, 1, -150)); CAS:SetPosition("AuraBDP", UDim2.new(1, -230, 1, -110))
+CAS:BindAction("ContraBDP", function(_, e) return atacar("contra", e) end, true, Enum.KeyCode.C, Enum.KeyCode.ButtonB)
+CAS:BindAction("DespiertaBDP", function(_, e) return atacar("despierta", e) end, true, Enum.KeyCode.G, Enum.KeyCode.ButtonL1)
+for i, b in { { "GolpeBDP", "GOLPE", -150, -150 }, { "AuraBDP", "PODER", -236, -112 }, { "ContraBDP", "CONTRA", -222, -190 }, { "DespiertaBDP", "¡DESPIERTA!", -146, -236 }, { "VistaBDP", "VISTA", -66, -236 } } do
+	CAS:SetTitle(b[1], b[2]); CAS:SetPosition(b[1], UDim2.new(1, b[3], 1, b[4]))
+end
+do -- el Despertar solo se ofrece con el aura llena
+	local function pinta()
+		local au, des = yo:GetAttribute("Aura") or 0, yo:GetAttribute("Despertar") or 0
+		CAS:SetTitle("DespiertaBDP", des > 0 and (tostring(des) .. " s") or au >= 100 and "¡DESPIERTA!" or (tostring(au) .. "%"))
+	end
+	yo:GetAttributeChangedSignal("Aura"):Connect(pinta); yo:GetAttributeChangedSignal("Despertar"):Connect(pinta); task.defer(pinta)
+end
 
 -- estaciones: los textos de los personajes salen de Shared.Mundo (el mismo de la web); el Heraldo abre el torneo
 local TXT, NPC = {}, {}

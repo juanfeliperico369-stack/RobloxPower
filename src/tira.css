@@ -1,0 +1,6 @@
+/* ---------- La Tira ---------- */
+#tiCv{display:block;width:100%;height:132px;cursor:pointer;touch-action:manipulation;margin:8px 0;box-shadow:4px 4px 0 var(--red)}
+.bichos{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:8px;margin:8px 0}
+.bic{display:grid;justify-items:center;gap:2px;padding:6px 6px 8px;background:#1b1b24;border:2.5px solid #3a3a45;color:var(--pap);text-align:center;font-size:12.5px;line-height:1.25;cursor:pointer}.bic canvas{width:64px;height:64px}.bic b{font-family:var(--fd);font-size:17px}.bic span{color:#b9ae97}.bic.on{border-color:var(--mus);background:#2b2616}.bic.no{opacity:.6;cursor:default}
+#enTira{position:fixed;inset:0;z-index:60;background:rgba(11,11,15,.86);display:flex;align-items:center;justify-content:center;text-align:center;padding:20px}#enTira b{font-size:34px;display:block}
+.teclas-t{width:100%;border-collapse:collapse;font-size:13px;line-height:1.3;margin:8px 0}.teclas-t th,.teclas-t td{border:1.5px solid rgba(155,145,124,.45);padding:5px 6px;text-align:left;vertical-align:top}.teclas-t th{color:var(--mus);font-weight:800}

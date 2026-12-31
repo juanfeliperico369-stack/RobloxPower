@@ -186,10 +186,10 @@ function Reglas.newState(o)
 		gear = { fue = 0, tec = 0, esp = 0 }, elix = 0, tyc = {}, caja = 0, cos = { aura = 0, capa = 0 }, friends = {}, party = {}, side = {}, tips = {}, compras = {}, frag = {}, clan = { id = "", since = 0, week = 0, pts = 0, last = {} }, evt = "", ach = {}, fish = {}, farm = { p = { 0 }, lv = 0, auto = 0 }, trof = {}, house = { f = {} }, pet = "", style = "", styles = {}, vis = { capa = "", aura = "", rastro = "", gorro = "", mascara = "", golpe = "", tinta = "", marco = "" }, niv = { l = 1, x = 0, v = 1 }, dec = {}, tod = 0, cron = { n = 0, cur = nil, mem = { b = 0, v = 0, i = 0 }, an = {}, nem = -1, sel = 0, temp = "", last = "" },
 		zone = O.z, story = { i = 0, n = 0, seen = "" }, unlock = {}, ending = "",
 		daily = { day = "", q = {} },
-		cnt = { taps = 0, kills = 0, deaths = 0, oroTot = 0, play = 0, tours = 0, wins = 0, best = 0, cook = 0, harvest = 0, chest = 0, cron = 0, paz = 0, reto = 0 },
+		cnt = { taps = 0, kills = 0, deaths = 0, oroTot = 0, play = 0, tours = 0, wins = 0, best = 0, cook = 0, harvest = 0, chest = 0, cron = 0, paz = 0, reto = 0, contra = 0, tira = 0, semilla = 0 },
 		tours = {}, title = "", pend = nil,
 		bots = makeBots(seed),
-		cfg = { snd = 1, mus = 1, q = 1, vib = 1, big = 0, calm = 0, dif = 1, px = 0, guia = 0 },
+		cfg = { snd = 1, mus = 1, q = 1, vib = 1, big = 0, calm = 0, dif = 1, px = 0, guia = 0, auto = 0, zurdo = 0, ctT = 1, ctO = 2, fondo = 0 }, bich = {}, tira = Reglas.tiraNueva(),
 	}
 	for _, d in ipairs(D.BLD) do s.tyc[d.id] = 0 end
 	return s
@@ -240,7 +240,7 @@ sanitize = function(d)
 	d.en = clamp(d.en, 0, 1e6); if d.hp ~= -1 then d.hp = nn(d.hp) end
 	for _, k in ipairs({ "fue", "tec", "esp" }) do d.stats[k] = nn(d.stats[k]); d.gear[k] = clamp(trunc(isNum(d.gear[k]) and d.gear[k] or 0), 0, 1e4) end
 	for k, v in pairs(d.cnt) do d.cnt[k] = nn(v) end
-	for k, v in pairs(d.cfg) do if k == "dif" then d.cfg[k] = clamp(math.floor(v + 0.5), 0, 2) else d.cfg[k] = T(v) and 1 or 0 end end
+	for k, v in pairs(d.cfg) do if k == "dif" or k == "ctT" or k == "ctO" then d.cfg[k] = clamp(math.floor(v + 0.5), 0, 2) else d.cfg[k] = T(v) and 1 or 0 end end
 	local B0 = nil
 	for i, b in ipairs(d.bots) do
 		if type(b) == "table" and botNameOk(b.n) and isNum(b.p) and b.p >= 0 and table.find(D.ELK5, b.el) and isNum(b.h) then d.bots[i] = { n = b.n, p = b.p, el = b.el, h = b.h }
@@ -326,6 +326,9 @@ function Reglas.migrate(o)
 	local function ent(v, a, b) return isNum(v) and math.floor(v) == v and v >= a and v <= b end
 	if nv and ent(nv.l, 1, D.NIVMAX) then d.niv = { l = nv.l, x = clamp(nn(nv.x), 0, Reglas.nivNeed(nv.l)), v = ent(nv.v, 1, nv.l) and nv.v or nv.l }
 	else d.niv = { l = 1, x = 0, v = 1 } end
+	d.bich = {}
+	for _, b in ipairs(D.BICH) do local l = type(o.bich) == "table" and o.bich[b.id] or 0; if ent(l, 1, 5) then d.bich[b.id] = l end end
+	d.tira = Reglas.cleanTira(o.tira, d)
 	d.cron = Reglas.cleanCron(o.cron); d.vis = Reglas.cleanVis(o.vis, d)
 	local nm = Reglas.cleanName(d.name); d.name = nm ~= "" and nm or "Heroe"; d.v = 1; d.ver = D.VERSION
 	if not nv then d.niv = { l = 1, x = 0, v = 1 }; Reglas.xpAdd(d, Reglas.xpHist(d)); d.niv.v = d.niv.l end -- partidas de antes de la 1.0
@@ -823,6 +826,7 @@ function Reglas.achVal(s, a)
 	if v == "frag" then return Reglas.fragCount(s) end
 	if v == "side" then local n = 0 for _, q in pairs(s.side) do if q.s == 2 then n += 1 end end return n end
 	if v == "brz" then return #s.brz end
+	if v == "bich" then local nb = 0 for _ in pairs(s.bich) do nb += 1 end return nb end
 	if v == "poder" then return Reglas.poder(s) end
 	if v == "nivel" then return s.niv.l end
 	if v == "clan" then return s.clan.pts end
@@ -1319,6 +1323,90 @@ function Reglas.retoMatch(i, t, d) local r = D.RETOS[i + 1]; return (r ~= nil an
 function Reglas.retoPrem(s, i)
 	if not D.RETOS[i + 1] then return false end
 	Reglas.xpAdd(s, 500); s.gemas += 10; Reglas.addOro(s, round(400 + Reglas.prod(s) * 120)); s.cnt.reto = (s.cnt.reto or 0) + 1; return true
+end
+
+---------------------------------------------------------------- combate hondo, bichos de tinta, semilla y La Tira (src/core.js)
+local COM, SEM, TIRA = D.COM, D.SEM, D.TIRA
+local BICHI = {}
+for _, b in ipairs(D.BICH) do BICHI[b.id] = b end
+Reglas.BICHI = BICHI
+function Reglas.cargaMul(t) if t <= COM.carga0 then return 1 end return 1 + (COM.cargaX - 1) * clamp((t - COM.carga0) / (COM.carga1 - COM.carga0), 0, 1) end
+function Reglas.tiraNueva() return { p = 1, g = 0, c = 0, rt = 1, r = 0, q = { 0, 0, 0 }, j = 0, k = 0, e = 0, bi = "", dia = "", n = 0, kn = 0, fc = 0 } end
+function Reglas.tiraBicho(s, id)
+	if T(id) and not s.bich[id] then return false end
+	s.tira.bi = id or ""; s.tira.e = (T(id) and BICHI[id].ef == "gol") and 1 + s.bich[id] or 0; return true
+end
+function Reglas.bichoSaca(s, R, suerte)
+	local tot, W = 0, {}
+	for i, b in ipairs(D.BICH) do local w = b.w >= 10 and b.w or b.w * (1 + clamp(suerte, 0, 3)); tot += w; W[i] = w end
+	local x, i = R() * tot, 1
+	while i < #W and x >= W[i] do x -= W[i]; i += 1 end
+	local b = D.BICH[i]; local l = s.bich[b.id] or 0
+	if l < 5 then s.bich[b.id] = l + 1 else s.chispas += 5 end
+	if l == 0 and not T(s.tira.bi) then Reglas.tiraBicho(s, b.id) end
+	return { id = b.id, l = math.min(5, l + 1), nu = l == 0, tope = l >= 5 }
+end
+function Reglas.semEtapa(t) return clamp(1 + math.floor(t / SEM.etapa), 1, SEM.max) end
+function Reglas.semVel(e) return 1 - SEM.peso * clamp(e, 0, SEM.max) end
+function Reglas.semPlanta(s, e, R)
+	e = clamp(trunc(e), 1, SEM.max)
+	local L = Reglas.chestLoot(s, R, math.min(2, e - 1)); local o = L.o * e
+	Reglas.addOro(s, o); s.chispas += L.ch + e; s.cnt.semilla += 1
+	local b = nil; if R() < 0.25 * e then b = Reglas.bichoSaca(s, R, e - 1) end
+	ev(s, "chest", { n = 1 })
+	return { o = o, ch = L.ch + e, e = e, b = b }
+end
+function Reglas.tiraJefe(p) return p % 10 == 0 end
+function Reglas.tiraVida(p) if p % 10 == 0 then return 240 + 20 * math.min(8, math.floor(p / 50)) end return 40 + 10 * math.floor(p % 10 / 3) end
+function Reglas.tiraDa(t, n)
+	local v = 0; t.g += n
+	while t.g >= Reglas.tiraVida(t.p) do
+		t.g -= Reglas.tiraVida(t.p)
+		if Reglas.tiraJefe(t.p) then t.j += 1 else t.q[t.rt + 1] += 1 end
+		if t.p % TIRA.cof == 0 and t.k < TIRA.cofMax then t.k += 1 end
+		t.p += 1; v += 1
+	end
+	return v
+end
+function Reglas.tiraPasa(t, ms) t.r += math.max(0, math.min(TIRA.tope, math.floor(ms))); local n = math.floor(t.r / TIRA.ritmo); t.r -= n * TIRA.ritmo; return Reglas.tiraDa(t, n * (TIRA.auto + t.e)) end
+function Reglas.tiraToque(t) t.c += 1; return Reglas.tiraDa(t, t.c % TIRA.racha == 0 and TIRA.gran or TIRA.toque) end
+function Reglas.tiraAviso(t) return Reglas.tiraDa(t, TIRA.aviso) end
+function Reglas.tiraRuta(t, rt) t.rt = trunc(rt) % 3; return t.rt end
+local function tiraMana(s, ef) local b = s.tira.bi; if T(b) and s.bich[b] and BICHI[b].ef == ef then return 1 + 0.06 * s.bich[b] end return 1 end
+local function tiraDia(s, now) local d = Reglas.today(now); if s.tira.dia ~= d then s.tira.dia = d; s.tira.n = 0; s.tira.kn = 0 end end
+function Reglas.tiraCobra(s, now)
+	tiraDia(s, now)
+	local t = s.tira; local P, tot = math.max(Reglas.poder(s), 50), t.q[1] + t.q[2] + t.q[3] + t.j
+	if tot == 0 then return nil end
+	local fr = math.min(tot, math.max(0, TIRA.fresca - t.n)); local k = (fr + (tot - fr) * TIRA.resto) / tot
+	local uo, ug = Reglas.prod(s) * 1.5 + 2 + math.sqrt(P) * 0.25, 0.05 * (1 + math.sqrt(P) / 4) * Reglas.mLeg(s)
+	local g = (t.q[1] + t.j * 2) * ug * k
+	local o = math.floor((t.q[2] + t.q[1] * 0.2 + t.q[3] * 0.2 + t.j * 4) * uo * k * tiraMana(s, "oro"))
+	t.fc += (t.q[3] * 0.12 + t.j * 0.5) * k * tiraMana(s, "chi"); local ch = math.floor(t.fc); t.fc -= ch
+	s.stats.fue += g * 0.4; s.stats.tec += g * 0.3; s.stats.esp += g * 0.3; Reglas.addOro(s, o); s.chispas += ch
+	t.n += tot; s.cnt.tira += tot; local r = { v = tot, j = t.j, g = g, o = o, ch = ch }; t.q = { 0, 0, 0 }; t.j = 0; return r
+end
+function Reglas.tiraCofre(s, now, R)
+	tiraDia(s, now)
+	local t = s.tira; if t.k < 1 then return nil end
+	t.k -= 1; t.kn += 1
+	local ll = t.kn <= TIRA.cofDia; local L = Reglas.chestLoot(s, R, 0)
+	local o = round(L.o * (ll and 0.6 or 0.15) * tiraMana(s, "oro")); local ch, b = 0, nil
+	if ll and R() < 0.5 then ch = 1 end
+	if ll and R() < 0.09 * tiraMana(s, "cof") then b = Reglas.bichoSaca(s, R, 0) end
+	Reglas.addOro(s, o); s.chispas += ch; return { o = o, ch = ch, b = b }
+end
+function Reglas.cleanTira(o, s)
+	local t = Reglas.tiraNueva(); if type(o) ~= "table" then return t end
+	local function ent(v, a, b) return isNum(v) and math.floor(v) == v and v >= a and v <= b end
+	if ent(o.p, 1, 1e8) then t.p = o.p end; if ent(o.g, 0, Reglas.tiraVida(t.p) - 1) then t.g = o.g end; if ent(o.c, 0, 1e9) then t.c = o.c end
+	if ent(o.rt, 0, 2) then t.rt = o.rt end; if ent(o.r, 0, TIRA.ritmo) then t.r = o.r end
+	if type(o.q) == "table" then for i = 1, 3 do if ent(o.q[i], 0, 40000) then t.q[i] = o.q[i] end end end
+	if ent(o.j, 0, 4000) then t.j = o.j end; if ent(o.k, 0, TIRA.cofMax) then t.k = o.k end; if ent(o.n, 0, 1e6) then t.n = o.n end; if ent(o.kn, 0, 1e6) then t.kn = o.kn end
+	if isNum(o.fc) and o.fc >= 0 and o.fc < 1 then t.fc = o.fc end
+	if type(o.dia) == "string" and (string.match(o.dia, "^%d%d%d%d%-%d%d?%-%d%d?$")) then t.dia = o.dia end
+	if type(o.bi) == "string" and BICHI[o.bi] and s.bich[o.bi] then t.bi = o.bi; t.e = BICHI[o.bi].ef == "gol" and 1 + s.bich[o.bi] or 0 end
+	return t
 end
 
 return Reglas

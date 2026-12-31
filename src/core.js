@@ -2,7 +2,7 @@
    Lo usan el juego (navegador) y tools/sim.js (Node). Todas las fórmulas viven aquí. */
 (function (root) {
 'use strict';
-var VERSION = '2.0.0';
+var VERSION = '2.1.0';
 var SAVE_KEY = 'bdp.save.v1';
 
 /* ---------- utilidades ---------- */
@@ -279,10 +279,11 @@ function newState(o) {
     gear: { fue: 0, tec: 0, esp: 0 }, elix: 0, tyc: {}, caja: 0, cos: { aura: 0, capa: 0 }, friends: [], party: [], side: {}, tips: {}, compras: {}, frag: {}, clan: { id: '', since: 0, week: 0, pts: 0, last: {} }, evt: '', ach: {}, fish: {}, farm: { p: [0], lv: 0, auto: 0 }, trof: {}, house: { f: {} }, pet: '', style: '', styles: {}, vis: { capa: '', aura: '', rastro: '', gorro: '', mascara: '', golpe: '', tinta: '', marco: '' }, niv: { l: 1, x: 0, v: 1 }, dec: {}, tod: 0, cron: { n: 0, cur: null, mem: { b: 0, v: 0, i: 0 }, an: [], nem: -1, sel: 0, temp: '', last: '' },
     zone: O.z, story: { i: 0, n: 0, seen: '' }, unlock: {}, ending: '',
     daily: { day: '', q: [] },
-    cnt: { taps: 0, kills: 0, deaths: 0, oroTot: 0, play: 0, tours: 0, wins: 0, best: 0, cook: 0, harvest: 0, chest: 0, cron: 0, paz: 0, reto: 0 },
+    cnt: { taps: 0, kills: 0, deaths: 0, oroTot: 0, play: 0, tours: 0, wins: 0, best: 0, cook: 0, harvest: 0, chest: 0, cron: 0, paz: 0, reto: 0, contra: 0, tira: 0, semilla: 0 },
     tours: [], title: '', pend: null,
     bots: makeBots(seed),
-    cfg: { snd: 1, mus: 1, q: 1, vib: 1, big: 0, calm: 0, dif: 1, px: 0, guia: 0 }
+    bich: {}, tira: tiraNueva(),
+    cfg: { snd: 1, mus: 1, q: 1, vib: 1, big: 0, calm: 0, dif: 1, px: 0, guia: 0, auto: 0, zurdo: 0, ctT: 1, ctO: 2, fondo: 0 }
   };
   BLD.forEach(function (d) { s.tyc[d.id] = 0; });
   return s;
@@ -346,7 +347,7 @@ function migrate(o) {
   d.en = clamp(d.en, 0, 1e6); if (d.hp !== -1) d.hp = nn(d.hp);
   ['fue', 'tec', 'esp'].forEach(function (k) { d.stats[k] = nn(d.stats[k]); d.gear[k] = clamp(d.gear[k] | 0, 0, 1e4); });
   for (var ck in d.cnt) d.cnt[ck] = nn(d.cnt[ck]);
-  for (var fk in d.cfg) d.cfg[fk] = fk === 'dif' ? clamp(Math.round(d.cfg[fk]), 0, 2) : d.cfg[fk] ? 1 : 0;
+  for (var fk in d.cfg) d.cfg[fk] = fk === 'dif' || fk === 'ctT' || fk === 'ctO' ? clamp(Math.round(d.cfg[fk]), 0, 2) : d.cfg[fk] ? 1 : 0;
   ['tyc', 'cos'].forEach(function (k) { for (var q in d[k]) if (!isNum(d[k][q]) || d[k][q] < 0) d[k][q] = 0; });
   d.brz = (d.brz || []).filter(function (b) { return b && has(EL, b.el) && isNum(b.t) && isNum(b.id); }).slice(0, 64).map(function (b) { return { id: b.id | 0, el: b.el, t: clamp(b.t | 0, 0, 4), m: isNum(b.m) && b.m > 0 ? b.m : 0 }; });
   if (!d.brz.length) d.brz = [{ id: 1, el: 'fuego', t: 0, m: 0 }];
@@ -385,6 +386,7 @@ function migrate(o) {
   var nv = o.niv && typeof o.niv === 'object' ? o.niv : null;
   if (nv && intIn(nv.l, 1, NIVMAX)) d.niv = { l: nv.l, x: clamp(nn(nv.x), 0, nivNeed(nv.l)), v: intIn(nv.v, 1, nv.l) ? nv.v : nv.l };
   else d.niv = { l: 1, x: 0, v: 1 };
+  d.bich = {}; BICH.forEach(function (b) { var l = o.bich && typeof o.bich === 'object' ? o.bich[b.id] : 0; if (intIn(l, 1, 5)) d.bich[b.id] = l; }); d.tira = cleanTira(o.tira, d);
   d.cron = cleanCron(o.cron); d.vis = cleanVis(o.vis, d);
   d.tours = d.tours.filter(function (x) { return x && isNum(x.d) && isNum(x.r) && isNum(x.pct) && isNum(x.lost) && isNum(x.p0); }).slice(0, 20).map(function (x) { var r = { d: x.d, r: clamp(x.r, 1, 100), pct: x.pct, lost: x.lost, p0: x.p0 }; if (has(LEAGUEI, x.lg)) r.lg = x.lg; return r; });
   d.pend = d.pend && isNum(d.pend.r) && isNum(d.pend.t) ? { r: clamp(Math.round(d.pend.r), 1, 100), t: d.pend.t } : null;
@@ -772,7 +774,11 @@ var ACH = [
   { id: 'paz', t: 'De rival a amigo', d: 'Dale la mano a tu rival en una crónica', v: 'paz', n: 1, g: 10 },
   { id: 'niv50', t: 'Media página', d: 'Llega al nivel 50 de la Ruta', v: 'nivel', n: 50, g: 15 },
   { id: 'niv100', t: 'La centésima', d: 'Llega al nivel 100 de la Ruta', v: 'nivel', n: 100, g: 50 },
-  { id: 'equipo', t: 'Mejor en compañía', d: 'Completa un reto en compañía', v: 'reto', n: 1, g: 10 }
+  { id: 'equipo', t: 'Mejor en compañía', d: 'Completa un reto en compañía', v: 'reto', n: 1, g: 10 },
+  { id: 'contra', t: 'Ni un rasguño', d: 'Haz 50 contras perfectas', v: 'contra', n: 50, g: 15 },
+  { id: 'jardin', t: 'Jardín de tinta', d: 'Planta 10 semillas de tinta', v: 'semilla', n: 10, g: 15 },
+  { id: 'tira', t: 'De viñeta en viñeta', d: 'Avanza 500 viñetas en La Tira', v: 'tira', n: 500, g: 15 },
+  { id: 'bichos', t: 'Signos vivos', d: 'Reúne los 12 bichos de tinta', v: 'bich', n: 12, g: 30 }
 ];
 var ACHI = {}; ACH.forEach(function (a) { ACHI[a.id] = a; });
 function achVal(s, a) {
@@ -781,6 +787,7 @@ function achVal(s, a) {
   if (v === 'frag') return fragCount(s);
   if (v === 'side') { var n = 0; for (var k in s.side) if (s.side[k].s === 2) n++; return n; }
   if (v === 'brz') return s.brz.length;
+  if (v === 'bich') return Object.keys(s.bich).length;
   if (v === 'poder') return poder(s);
   if (v === 'nivel') return s.niv.l;
   if (v === 'clan') return s.clan.pts;
@@ -1318,6 +1325,91 @@ function offline(s, now) {
 }
 
 
+/* ---------- combate hondo: golpe cargado, contra y despertar (las mismas cifras en 2D, 3D y Roblox) ----------
+   vent: segundos que dura la guardia · cont*: aura que da y cuánto pega el siguiente golpe · des*: el Despertar */
+var COM = { vent: 0.26, contraCd: 1.2, contraAura: 22, aturde: 1.2, contraX: 1.6, contraT: 2, carga0: 0.22, carga1: 0.75, cargaX: 2.4, cargaAura: 10, des: 8, desAtk: 1.35, desVel: 1.15, desSk: 0.5 };
+function cargaMul(t) { return t <= COM.carga0 ? 1 : 1 + (COM.cargaX - 1) * clamp((t - COM.carga0) / (COM.carga1 - COM.carga0), 0, 1); }
+
+/* ---------- bichos de tinta: signos de puntuación que cobraron vida. Se ganan jugando; ef es su maña en La Tira ---------- */
+var BICH = [
+  { id: 'borron', n: 'Borrón', g: '●', c: '#8f7bd6', w: 10, ef: 'cof', d: 'Se comió una mancha y le gustó.' },
+  { id: 'tildin', n: 'Tildín', g: '´', c: '#39c8ff', w: 10, ef: 'gol', d: 'Siempre cae sobre la vocal fuerte.' },
+  { id: 'comita', n: 'Comita', g: ',', c: '#2dffb3', w: 10, ef: 'oro', d: 'Pide una pausa. Pequeña, pero la pide.' },
+  { id: 'rayita', n: 'Rayita', g: '—', c: '#f0b429', w: 10, ef: 'chi', d: 'Quiere hablar en todos los diálogos.' },
+  { id: 'corchete', n: 'Corchete', g: '[ ]', c: '#ff7a2e', w: 6, ef: 'gol', d: 'Camina de lado, como los cangrejos.' },
+  { id: 'virgulilla', n: 'Virgulilla', g: '~', c: '#ff2fb3', w: 6, ef: 'oro', d: 'Vive encima de la eñe y no la presta.' },
+  { id: 'asterisco', n: 'Asterisco', g: '*', c: '#ffd23a', w: 6, ef: 'chi', d: 'Guarda aclaraciones al pie.' },
+  { id: 'dospuntos', n: 'Dos Puntos', g: ':', c: '#6fd3c7', w: 6, ef: 'cof', d: 'Son gemelos y siempre anuncian algo.' },
+  { id: 'arroba', n: 'Arroba', g: '@', c: '#c68642', w: 3, ef: 'oro', d: 'Un caracol que sabe dónde vive todo el mundo.' },
+  { id: 'interrogon', n: 'Interrogón', g: '?', c: '#a42cff', w: 3, ef: 'chi', d: 'Contesta cada pregunta con otra.' },
+  { id: 'exclamito', n: 'Exclamito', g: '!', c: '#e0262f', w: 3, ef: 'gol', d: 'No grita: así habla.' },
+  { id: 'puntofinal', n: 'Punto Final', g: '.', c: '#f2e8d5', w: 1, ef: 'cof', d: 'Cuando se sienta, la historia descansa.' }
+], BICHI = {}; BICH.forEach(function (b, i) { b.i = i; BICHI[b.id] = b; });
+/* saca un bicho al azar; suerte (0-3) hace más probables los raros. Repetido = sube de nivel (hasta 5); al tope da chispas */
+function bichoSaca(s, R, suerte) {
+  var tot = 0, W = BICH.map(function (b) { var w = b.w >= 10 ? b.w : b.w * (1 + clamp(suerte, 0, 3)); tot += w; return w; }), x = R() * tot, i = 0;
+  while (i < W.length - 1 && x >= W[i]) { x -= W[i]; i++; }
+  var b = BICH[i], l = s.bich[b.id] || 0, nu = l === 0; if (l < 5) s.bich[b.id] = l + 1; else s.chispas += 5;
+  if (nu && !s.tira.bi) tiraBicho(s, b.id);
+  return { id: b.id, l: Math.min(5, l + 1), nu: nu, tope: l >= 5 };
+}
+
+/* ---------- la semilla de tinta: cae un cometa, la cargas a casa y crece mientras te arriesgas ----------
+   cada: segundos entre cometas · etapa: segundos para crecer · peso: lo que frena cada etapa */
+var SEM = { cada: 150, espera: 60, etapa: 9, max: 4, peso: 0.07 };
+function semEtapa(t) { return clamp(1 + Math.floor(t / SEM.etapa), 1, SEM.max); }
+function semVel(e) { return 1 - SEM.peso * clamp(e, 0, SEM.max); }
+function semPlanta(s, e, R) {
+  e = clamp(e | 0, 1, SEM.max); var L = chestLoot(s, R, Math.min(2, e - 1)), o = L.o * e; addOro(s, o); s.chispas += L.ch + e; s.cnt.semilla++;
+  var b = R() < 0.25 * e ? bichoSaca(s, R, e - 1) : null; ev(s, 'chest', { n: 1 });
+  return { o: o, ch: L.ch + e, e: e, b: b };
+}
+
+/* ---------- La Tira: tu héroe avanza viñeta a viñeta fuera del juego (barra de tareas, ventanita o notificaciones) ----------
+   Todo son enteros para que Android (Java) y el aviso de la web cuenten exactamente igual. El golpe se mide en décimos.
+   p viñeta · g golpes dados · c racha de toques · rt ruta (0 dojo, 1 forja, 2 tierras) · r milisegundos sueltos · q viñetas por cobrar · j jefes · k cofres · e ayuda del bicho */
+var TIRA = { ritmo: 1200, auto: 10, toque: 10, gran: 40, racha: 8, aviso: 60, cof: 5, cofMax: 6, tope: 28800000, fresca: 400, resto: 0.2, cofDia: 40 };
+function tiraNueva() { return { p: 1, g: 0, c: 0, rt: 1, r: 0, q: [0, 0, 0], j: 0, k: 0, e: 0, bi: '', dia: '', n: 0, kn: 0, fc: 0 }; }
+function tiraJefe(p) { return p % 10 === 0; }
+function tiraVida(p) { return tiraJefe(p) ? 240 + 20 * Math.min(8, Math.floor(p / 50)) : 40 + 10 * Math.floor(p % 10 / 3); }
+function tiraDa(t, n) { /* suma n décimos de golpe; devuelve cuántas viñetas se ganaron */
+  var v = 0; t.g += n;
+  while (t.g >= tiraVida(t.p)) { t.g -= tiraVida(t.p); if (tiraJefe(t.p)) t.j++; else t.q[t.rt]++; if (t.p % TIRA.cof === 0 && t.k < TIRA.cofMax) t.k++; t.p++; v++; }
+  return v;
+}
+function tiraPasa(t, ms) { t.r += Math.max(0, Math.min(TIRA.tope, Math.floor(ms))); var n = Math.floor(t.r / TIRA.ritmo); t.r -= n * TIRA.ritmo; return tiraDa(t, n * (TIRA.auto + t.e)); }
+function tiraToque(t) { t.c++; return tiraDa(t, t.c % TIRA.racha === 0 ? TIRA.gran : TIRA.toque); }
+function tiraAviso(t) { return tiraDa(t, TIRA.aviso); } /* cada toque desde la notificación vale por varios */
+function tiraRuta(t, rt) { t.rt = ((rt | 0) % 3 + 3) % 3; return t.rt; }
+function tiraBicho(s, id) { if (id && !s.bich[id]) return false; s.tira.bi = id || ''; s.tira.e = id && BICHI[id].ef === 'gol' ? 1 + s.bich[id] : 0; return true; }
+function tiraMana(s, ef) { var b = s.tira.bi; return b && s.bich[b] && BICHI[b].ef === ef ? 1 + 0.06 * s.bich[b] : 1; }
+function tiraDia(s, now) { var d = today(now); if (s.tira.dia !== d) { s.tira.dia = d; s.tira.n = 0; s.tira.kn = 0; } }
+/* cobra lo avanzado. Las primeras viñetas del día pagan completo; después, una parte: La Tira acompaña, no reemplaza jugar */
+function tiraCobra(s, now) {
+  tiraDia(s, now); var t = s.tira, P = Math.max(poder(s), 50), tot = t.q[0] + t.q[1] + t.q[2] + t.j; if (!tot) return null;
+  var fr = Math.min(tot, Math.max(0, TIRA.fresca - t.n)), k = (fr + (tot - fr) * TIRA.resto) / tot, uo = prod(s) * 1.5 + 2 + Math.sqrt(P) * 0.25, ug = 0.05 * (1 + Math.sqrt(P) / 4) * mLeg(s);
+  var g = (t.q[0] + t.j * 2) * ug * k, o = Math.floor((t.q[1] + t.q[0] * 0.2 + t.q[2] * 0.2 + t.j * 4) * uo * k * tiraMana(s, 'oro'));
+  t.fc += (t.q[2] * 0.12 + t.j * 0.5) * k * tiraMana(s, 'chi'); var ch = Math.floor(t.fc); t.fc -= ch;
+  s.stats.fue += g * 0.4; s.stats.tec += g * 0.3; s.stats.esp += g * 0.3; addOro(s, o); s.chispas += ch;
+  t.n += tot; s.cnt.tira += tot; var r = { v: tot, j: t.j, g: g, o: o, ch: ch }; t.q = [0, 0, 0]; t.j = 0; return r;
+}
+function tiraCofre(s, now, R) {
+  tiraDia(s, now); var t = s.tira; if (t.k < 1) return null; t.k--; t.kn++; var ll = t.kn <= TIRA.cofDia, L = chestLoot(s, R, 0), o = Math.round(L.o * (ll ? 0.6 : 0.15) * tiraMana(s, 'oro')), ch = ll && R() < 0.5 ? 1 : 0, b = ll && R() < 0.09 * tiraMana(s, 'cof') ? bichoSaca(s, R, 0) : null;
+  addOro(s, o); s.chispas += ch; return { o: o, ch: ch, b: b };
+}
+/* lo que sale del juego (aviso de Android o de la web) y lo que vuelve: solo contadores, nunca oro ni poder */
+var TIRAK = ['p', 'g', 'c', 'rt', 'r', 'j', 'k', 'e'];
+function tiraSale(t) { var o = { q: t.q.slice() }; TIRAK.forEach(function (k) { o[k] = t[k]; }); return o; }
+function tiraVuelve(s, o) { if (!o || typeof o !== 'object' || !(o.p >= s.tira.p) || o.p - s.tira.p > 40000) return false; var x = {}; for (var k in s.tira) x[k] = s.tira[k]; TIRAK.forEach(function (q) { x[q] = o[q]; }); x.q = o.q; s.tira = cleanTira(x, s); return true; }
+function cleanTira(o, s) {
+  var t = tiraNueva(); if (!o || typeof o !== 'object') return t;
+  if (intIn(o.p, 1, 1e8)) t.p = o.p; if (intIn(o.g, 0, tiraVida(t.p) - 1)) t.g = o.g; if (intIn(o.c, 0, 1e9)) t.c = o.c; if (intIn(o.rt, 0, 2)) t.rt = o.rt; if (intIn(o.r, 0, TIRA.ritmo)) t.r = o.r;
+  if (Array.isArray(o.q)) for (var i = 0; i < 3; i++) if (intIn(o.q[i], 0, 40000)) t.q[i] = o.q[i];
+  if (intIn(o.j, 0, 4000)) t.j = o.j; if (intIn(o.k, 0, TIRA.cofMax)) t.k = o.k; if (intIn(o.n, 0, 1e6)) t.n = o.n; if (intIn(o.kn, 0, 1e6)) t.kn = o.kn; if (isNum(o.fc) && o.fc >= 0 && o.fc < 1) t.fc = o.fc;
+  if (typeof o.dia === 'string' && /^\d{4}-\d\d?-\d\d?$/.test(o.dia)) t.dia = o.dia;
+  if (has(BICHI, o.bi) && s.bich[o.bi]) { t.bi = o.bi; t.e = BICHI[o.bi].ef === 'gol' ? 1 + s.bich[o.bi] : 0; } return t;
+}
+
 /* Medición de la beta (F4): solo en el equipo del jugador, sin nombre ni identificador.
    Seis pasos del embudo (los mismos de Roblox) y los días en que se jugó, contados desde el primero. */
 var MED = ['entro', 'personaje', 'mision1', 'pelea1', 'torneo1', 'cronica1'];
@@ -1360,6 +1452,8 @@ var API = {
   farmG: farmG, farmVal: farmVal, farmCost: farmCost, farmBuy: farmBuy, farmTick: farmTick, farmHarvest: farmHarvest, farmWater: farmWater, chestLoot: chestLoot, bankBag: bankBag,
   LEAGUES: LEAGUES, LEAGUEI: LEAGUEI, league: league, leagueOpen: leagueOpen, aliveAt2: aliveAt2, mastLv: mastLv,
   FURN: FURN, FURNI: FURNI, comfort: comfort, furnBuy: furnBuy, setLook: setLook, PETS: PETS, PETI: PETI, petOwned: petOwned, setPet: setPet, STYLES: STYLES, styleBuy: styleBuy, styleSet: styleSet,
+  COM: COM, cargaMul: cargaMul, BICH: BICH, BICHI: BICHI, bichoSaca: bichoSaca, SEM: SEM, semEtapa: semEtapa, semVel: semVel, semPlanta: semPlanta,
+  TIRA: TIRA, tiraNueva: tiraNueva, tiraJefe: tiraJefe, tiraVida: tiraVida, tiraDa: tiraDa, tiraPasa: tiraPasa, tiraToque: tiraToque, tiraAviso: tiraAviso, tiraRuta: tiraRuta, tiraBicho: tiraBicho, tiraCobra: tiraCobra, tiraCofre: tiraCofre, tiraSale: tiraSale, tiraVuelve: tiraVuelve,
   MED: MED, medNote: medNote, medCode: medCode,
   NIVMAX: NIVMAX, SEAS: SEAS, XPT: XPT, XPE: XPE, RBX: RBX, nivNeed: nivNeed, nivPrem: nivPrem, nivCosm: nivCosm, seasOf: seasOf, xpAdd: xpAdd, titles: titles, titleSet: titleSet, unlockAll: unlockAll, skipStep: skipStep, pr: pr,
   DEC: DEC, DECK: DECK, decPend: decPend, decide: decide, cleanDec: cleanDec, novela: novela, RETOS: RETOS, retoMatch: retoMatch, match: match, retoPrem: retoPrem, onEv: null

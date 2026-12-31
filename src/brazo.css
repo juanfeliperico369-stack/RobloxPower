@@ -1,0 +1,23 @@
+/* ---------- EL BRAZALETE: los controles de combate (2D y 3D). La gema pega; las cuentas del arco hacen lo demás ---------- */
+#brz{position:absolute;right:calc(12px + var(--sar));bottom:calc(12px + var(--sab));width:188px;height:190px;pointer-events:none;transform-origin:100% 100%}
+#brzA{position:absolute;right:-10px;bottom:-6px;width:210px;height:210px;pointer-events:none}
+#brz button{position:absolute;pointer-events:auto;padding:0;margin:0;min-width:0;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--fd);text-transform:uppercase;color:#fff;touch-action:none;cursor:pointer;-webkit-user-select:none;user-select:none}
+#bAtk{right:27px;bottom:30px;width:80px;height:80px;background:none;border:0;font-size:20px;text-shadow:0 0 3px var(--ink),2px 2px 0 var(--ink),-1px -1px 0 var(--ink),1px -1px 0 var(--ink),-1px 1px 0 var(--ink)}
+#bAtk small{font-size:19px;letter-spacing:.02em}
+.cta{width:52px;height:52px;background:var(--cu,var(--pap));border:3px solid var(--ink)!important;box-shadow:inset 0 0 0 2.5px rgba(255,255,255,.5),inset 0 -7px 0 rgba(0,0,0,.16),0 4px 0 var(--ink);transition:transform .12s,filter .2s}
+.cta svg{width:22px;height:22px;fill:currentColor;stroke:var(--ink);stroke-width:1.2;stroke-linejoin:round;paint-order:stroke}.cta svg .in{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round}.cta svg .tr{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+.cta small{font-size:10.5px;line-height:1;margin-top:1px;color:inherit}
+.cta:active,.cta.dn{transform:translateY(3px) scale(.96)}
+.cta.no{filter:saturate(.35) brightness(.78)}
+#bDash{right:133px;bottom:57px;--cu:#f2e8d5;color:var(--ink)!important}#bCon{right:106px;bottom:109px;--cu:#7fd6e6;color:var(--ink)!important}
+#bSk{right:54px;bottom:135px;--cu:#5b2a86;overflow:hidden}#bSk #skI{font-size:21px;line-height:1.05;font-family:Iconos,var(--fd)}#bSk .cd{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.55);pointer-events:none}
+#bFij{right:-1px;bottom:128px;width:44px;height:44px;--cu:#3a3a45}#bFij.on{--cu:#e0262f}
+#bDes{right:124px;bottom:-2px;width:50px;height:50px;--cu:var(--mus);color:var(--ink)!important;animation:desp .7s infinite alternate}
+@keyframes desp{to{transform:scale(1.13);filter:brightness(1.25)}}.calm #bDes{animation:none}
+#brz kbd{display:none;position:absolute;right:-5px;top:-5px;min-width:19px;height:19px;padding:0 4px;border-radius:5px;background:var(--ink);color:var(--pap);border:1.5px solid var(--pap);font:700 11px/16px var(--fb);text-shadow:none;text-align:center}#bAtk kbd{right:4px;top:2px}#bSk{overflow:visible}#bSk .cd{border-radius:0 0 26px 26px}
+.teclas #brz kbd{display:block}
+#brz.op0{opacity:.5}#brz.op1{opacity:.78}#brz.tm0{transform:scale(.86)}#brz.tm2{transform:scale(1.17)}
+/* zurdos: el brazalete a la izquierda y el movimiento a la derecha */
+.zurdo #brz{right:auto;left:calc(12px + var(--sal));transform-origin:0 100%}.zurdo #joyHint{left:auto;right:calc(22px + var(--sar))}
+@media(max-width:359px){#brz{transform:scale(.88)}#brz.tm0{transform:scale(.8)}#brz.tm2{transform:scale(1)}}
+@media(min-width:1600px) and (min-height:900px){#brz{zoom:1.25}}@media(min-width:2300px) and (min-height:1250px){#brz{zoom:1.65}}@media(min-width:3400px) and (min-height:1800px){#brz{zoom:2.4}}

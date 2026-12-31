@@ -46,6 +46,7 @@ local cd = {} -- [Player] = { golpe = t, aura = t, combo = n, comboT = t }
 local jefeT = { golem = 0, reyeco = 0, alfa = 45 }
 Combate.buf = {} -- [Player] = { atk, hp } ventajas del torneo (Torneo.luau)
 Combate.alMorir = nil -- function(p, enemigo) que pone el servidor (historia, cofres)
+Combate.alContra = nil -- function(p, enemigo): contra perfecta
 Combate.alGanar = nil -- function(p, tipo, recompensa)
 
 local function hrp(p) local c = p.Character; return c and c:FindFirstChild("HumanoidRootPart") end
@@ -87,8 +88,11 @@ end
 -- poder del enemigo CONTRA un jugador concreto
 local function eP(e, s) return e.eP or Reglas.ringPower(s, ANILLO[e.tipo]) * (EXTRA[e.tipo] or 1) end
 
+-- el brazalete de cada jugador, para que su pantalla lo pinte: aura de 0 a 100 y segundos de Despertar que quedan
+local function brazo(p) local c = cd[p]; if not c then return end; p:SetAttribute("Aura", math.floor(c.au)); p:SetAttribute("Despertar", math.max(0, math.ceil(c.des - os.clock()))) end
+local COM = D.COM
 function Combate.vida(p) return vida[p] or 1 end
-function Combate.entrar(p) vida[p] = 1; cd[p] = { golpe = 0, aura = 0, combo = 0, comboT = 0 } end
+function Combate.entrar(p) vida[p] = 1; cd[p] = { golpe = 0, aura = 0, combo = 0, comboT = 0, au = 30, carga = nil, contra = 0, vent = 0, cx = 0, des = 0 }; brazo(p) end
 function Combate.salir(p)
 	vida[p] = nil; cd[p] = nil
 	for parte, e in pairs(enemigos) do
@@ -137,12 +141,29 @@ local function danar(p, s, e, dmg, estados)
 	if e.f <= 0 then matar(e, estados) end
 end
 
+-- botones del brazalete: "carga" (empieza a cargar), "contra" (guardia corta) y "despierta" (aura llena). El tiempo lo mide el servidor.
+function Combate.boton(p, tipo)
+	local c, t = cd[p], os.clock()
+	if not c or (vida[p] or 0) <= 0 then return false end
+	if tipo == "carga" then c.carga = t; return true end
+	if tipo == "contra" then
+		if t < c.contra then return false end
+		c.contra = t + COM.contraCd; c.vent = t + COM.vent + 0.12; return true -- 0.12 s de cortesía por la conexión
+	end
+	if tipo == "despierta" and c.au >= 100 and t >= c.des then c.au = 0; c.des = t + COM.des; brazo(p); return true end
+	return false
+end
+
 -- tipo: "golpe" (al más cercano, combo de 3) o "aura" (a todos alrededor, cada 4 s). Devuelve true si pegó.
 function Combate.atacar(p, s, tipo, estados)
 	local c, h = cd[p], hrp(p)
 	if not c or not h or (vida[p] or 0) <= 0 then return false end
 	local f, t = Reglas.combat(s), os.clock()
-	if tipo == "golpe" then
+	local desp = t < c.des
+	if desp then f.atk *= COM.desAtk end
+	if tipo == "golpe" or tipo == "suelta" then -- «suelta» = golpe cargado: el tiempo de carga lo midió el servidor
+		local mc = tipo == "suelta" and c.carga and Reglas.cargaMul(math.min(3, t - c.carga)) or 1
+		c.carga = nil
 		if t < c.golpe then return false end
 		c.golpe = t + f.cd
 		local mejor, md = nil, ALCANCE
@@ -154,13 +175,14 @@ function Combate.atacar(p, s, tipo, estados)
 		end
 		if not mejor then c.combo = 0; return false end
 		c.combo = (t - c.comboT < 1.2) and (c.combo % 3) + 1 or 1; c.comboT = t
-		local dmg = f.atk * (R() < f.crit and 1.8 or 1) * (c.combo == 3 and f.combo3 or 1)
+		local dmg = f.atk * (R() < f.crit and 1.8 or 1) * (c.combo == 3 and f.combo3 or 1) * mc * (t < c.cx and COM.contraX or 1)
+		c.cx = 0; if not desp then c.au = math.min(100, c.au + 7 * f.auraHit + (mc >= COM.cargaX and COM.cargaAura or 0)) end; brazo(p)
 		danar(p, s, mejor, dmg, estados)
 		if f.steal > 0 then vida[p] = math.min(1, vida[p] + f.steal * 0.2) end
 		return true
 	elseif tipo == "aura" then
 		if t < c.aura then return false end
-		c.aura = t + 4
+		c.aura = t + 4 * (desp and COM.desSk or 1)
 		local pego = false
 		for _, e in pairs(enemigos) do
 			if (not e.dueno or e.dueno == p) and (e.parte.Position - h.Position).Magnitude < AURA then
@@ -188,6 +210,9 @@ function Combate.paso(dt, estados)
 	-- regeneración del jugador
 	for p, v in pairs(vida) do
 		local s = estados[p]
+		local c = cd[p]
+		if s and c and os.clock() >= c.des and c.au < 100 then c.au = math.min(100, c.au + Reglas.combat(s).aura * 0.35 * dt) end
+		if c and math.floor(c.au) ~= p:GetAttribute("Aura") or c and c.des > 0 then brazo(p); if os.clock() > c.des + 1 then c.des = 0 end end
 		if s and v > 0 and v < 1 then vida[p] = math.min(1, v + Reglas.combat(s).regen * dt) end
 	end
 	-- enemigos: buscan al jugador más cercano, se acercan y pegan
@@ -215,7 +240,12 @@ function Combate.paso(dt, estados)
 		if obj and od < GOLPE_ENEMIGO + e.parte.Size.X / 2 and e.t <= 0 then
 			e.t = F.cd
 			local s = estados[obj]
-			if s then
+			local co = cd[obj]
+			if s and co and ahora < co.vent then -- contra perfecta: no duele, lo aturde y el siguiente golpe pega más
+				co.vent = 0; co.contra = 0; co.au = math.min(100, co.au + COM.contraAura); co.cx = ahora + COM.contraT
+				e.quieto = ahora + COM.aturde; e.t = COM.aturde; s.cnt.contra += 1; brazo(obj)
+				if Combate.alContra then Combate.alContra(obj, e) end
+			elseif s then
 				local f = Reglas.combat(s)
 				local fs = Reglas.foeStats(e.tipo, eP(e, s), e.el)
 				local b = Combate.buf[obj]

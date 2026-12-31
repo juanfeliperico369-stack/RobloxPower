@@ -34,8 +34,7 @@ function hud() {
   var p = C.poder(S); $('cP').textContent = C.fmt(p); $('cO').textContent = C.fmt(S.oro); $('cG').textContent = C.fmt(S.gemas); $('cC').textContent = C.fmt(S.chispas);
   if (P) { $('bHp').style.width = Math.max(0, P.hp / P.cs.maxHp * 100) + '%'; $('bAu').style.width = P.aura + '%'; }
   $('bEn').style.width = (S.en / C.enMax(S) * 100) + '%';
-  var E = C.EL[C.eqB(S).el]; $('skI').textContent = E.ic;
-  if (P) { $('skCd').style.height = Math.max(0, P.skCd / E.cd * 100) + '%'; $('bSk').classList.toggle('no', P.aura < E.cost); }
+  var E = C.EL[C.eqB(S).el];
   var b = $('bAct'); if (curInter && !paused) { b.hidden = false; if (b.textContent !== curInter.label) b.textContent = curInter.label; } else b.hidden = true;
   var r = C.rankOf(p); if (lastRank >= 0 && r > lastRank) { banner('¡' + C.RANKS[r][1].toUpperCase() + '!', 'Nuevo rango alcanzado'); sfx('up'); vib([30, 30, 60]); }
   lastRank = r; RU.hud($('nivB')); questBox();
@@ -175,6 +174,7 @@ function renderPanel() {
   $('ov').innerHTML = '<div class="sheet' + (pap ? ' pap' : '') + '">' + (nox ? '' : '<button class="x" data-a="close" aria-label="Cerrar">✕</button>') + h + '</div>';
   var s2 = $('ov').querySelector('.sheet'); s2.scrollTop = sc; afford();
   var pc = $('ov').querySelector('canvas[data-av]'); if (pc) { var g = pc.getContext('2d'); g.save(); g.translate(pc.width / 2, pc.height - 12); g.scale(2.4, 2.4); drawAvatar(g, 0, 0, playerLook(), { dir: 0, el: brzColor(), aura: auraC() }); g.restore(); }
+  TIR.monta();
 }
 function afford() { var bs = $('ov').querySelectorAll('[data-cost]'); for (var i = 0; i < bs.length; i++) { var c = +bs[i].dataset.cost, k = bs[i].dataset.cur || 'oro'; bs[i].disabled = (S[k] < c) || bs[i].dataset.lock === '1'; } var ls = $('ov').querySelectorAll('[data-live]'); for (i = 0; i < ls.length; i++) ls[i].textContent = C.fmt(S[ls[i].dataset.live]); }
 function head(k, t, sub) { return '<div class="band"><span class="spaced">' + k + '</span><span class="spaced">' + C.fmt(S.oro) + ' ●</span></div><h2 class="mega">' + t + '</h2>' + (sub ? '<p class="kick">' + sub + '</p>' : ''); }
@@ -333,7 +333,7 @@ var PANELS = {
   },
   chat: function () { var h = '<h2 class="mega">Chat rápido</h2><p class="m">Gestos de roleplay:</p><div class="row">' + bt('emote', 'saludo', '👋 Saludar', undefined, '', 'tea') + bt('emote', 'baile', '💃 Bailar', undefined, '', 'tea') + bt('emote', 'sentar', '🪑 Sentarse', undefined, '', 'tea') + '</div><p class="m">Frases seguras para saludar y hacer amigos.</p><div class="row">'; C.CHAT.forEach(function (t, i) { h += bt('say', i, esc(t), undefined, '', 'pap'); }); return h + '</div>'; },
   menu: function () {
-    var tabs = [['perfil', 'Perfil'], ['ruta', 'La Ruta'], ['mis', 'Misiones'], ['novela', 'Novela'], ['armario', 'Armario'], ['coop', 'En compañía'], ['amigos', 'Amigos'], ['clan', 'Clan'], ['logros', 'Logros'], ['codice', 'Códice'], ['brz', 'Brazaletes'], ['rank', 'Ranking'], ['shop', 'Tienda'], ['cron', 'Crónicas'], ['cfg', 'Ajustes'], ['guia', 'Guía']], t = PANEL.tab || 'perfil'; tabs = tabs.filter(function (x) { return x[0] === t || RU.abre(x[0]); });
+    var tabs = [['perfil', 'Perfil'], ['ruta', 'La Ruta'], ['tira', 'La Tira'], ['mis', 'Misiones'], ['novela', 'Novela'], ['armario', 'Armario'], ['coop', 'En compañía'], ['amigos', 'Amigos'], ['clan', 'Clan'], ['logros', 'Logros'], ['codice', 'Códice'], ['brz', 'Brazaletes'], ['rank', 'Ranking'], ['shop', 'Tienda'], ['cron', 'Crónicas'], ['cfg', 'Ajustes'], ['guia', 'Guía']], t = PANEL.tab || 'perfil'; tabs = tabs.filter(function (x) { return x[0] === t || RU.abre(x[0]); });
     var h = '<div class="tabs">' + tabs.map(function (x) { return '<button class="' + (x[0] === t ? 'on' : '') + '" data-a="tab" data-v="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>';
     if (t === 'rank') return h + PANELS.rank(); if (t === 'shop') return h + PANELS.tiendaR() + PANELS.shop(); if (t === 'ruta' || t === 'novela' || t === 'coop') return h + PANELS[t](); if (t === 'armario') return h + PANELS.armario(PANEL.cat); if (t === 'brz') return h + PANELS.forge().replace(/data-a="(up|newb)"[^>]*>/g, 'disabled>');
     if (t === 'perfil') {
@@ -344,6 +344,7 @@ var PANELS = {
       if (S.tours.length) { h += '<div class="spaced gold" style="margin:12px 0 4px">Historial</div><table class="tb">'; S.tours.slice(0, 6).forEach(function (x) { h += '<tr><td>#' + x.r + '</td><td>−' + x.pct + '%</td><td>' + C.fmt(x.p0) + ' ⚡</td></tr>'; }); h += '</table>'; }
       return h;
     }
+    if (t === 'tira') return h + TIR.panel();
     if (t === 'mis') {
       var st = C.STORY[S.story.i], pr = C.stepProg(S);
       h += '<div class="spaced gold">Historia · ' + (st.act <= 5 ? 'Acto ' + ['I', 'II', 'III', 'IV', 'V'][st.act - 1] : 'Epílogo') + '</div><h2 class="mega" style="font-size:36px">' + st.t + '</h2><p>' + C.stepHint(S) + (pr[1] > 1 ? ' · ' + C.fmt(pr[0]) + '/' + C.fmt(pr[1]) : '') + '</p>' + RU.salta();
@@ -373,14 +374,14 @@ var PANELS = {
     }
     if (t === 'cfg') {
       var on = function (k) { return S.cfg[k] ? 'Sí' : 'No'; };
-      h += '<h2 class="mega">Ajustes</h2><p class="m">' + esc(ED.name) + ' · v' + ED.ver + (ED.ver !== ED.core ? ' · reglas ' + ED.core : '') + '</p><div class="list">' + item('🔊', 'Sonido', 'Efectos sintetizados', bt('cfg', 'snd', on('snd'))) + item('🎵', 'Música', 'Melodías por zona', bt('cfg', 'mus', on('mus'))) + item('📱', 'Calidad alta', 'Desactívala en celulares modestos', bt('cfg', 'q', on('q'))) + item('👾', 'Estilo píxel', 'Dibuja el mundo como arte de píxel; apágalo para volver al cómic', bt('cfg', 'px', on('px'))) + item('📳', 'Vibración', 'En golpes y daño', bt('cfg', 'vib', on('vib'))) + item('🔠', 'Texto grande', 'Diálogos, misiones y avisos más grandes', bt('cfg', 'big', on('big'))) + item('🕊️', 'Modo calma', 'Sin destellos ni sacudidas de pantalla (fotosensibilidad)', bt('cfg', 'calm', on('calm'))) + '</div>';
+      h += '<h2 class="mega">Ajustes</h2><p class="m">' + esc(ED.name) + ' · v' + ED.ver + (ED.ver !== ED.core ? ' · reglas ' + ED.core : '') + '</p><div class="list">' + item('🔊', 'Sonido', 'Efectos sintetizados', bt('cfg', 'snd', on('snd'))) + item('🎵', 'Música', 'Melodías por zona', bt('cfg', 'mus', on('mus'))) + item('📱', 'Calidad alta', 'Desactívala en celulares modestos', bt('cfg', 'q', on('q'))) + item('👾', 'Estilo píxel', 'Dibuja el mundo como arte de píxel; apágalo para volver al cómic', bt('cfg', 'px', on('px'))) + item('📳', 'Vibración', 'En golpes y daño', bt('cfg', 'vib', on('vib'))) + item('🔠', 'Texto grande', 'Diálogos, misiones y avisos más grandes', bt('cfg', 'big', on('big'))) + item('🕊️', 'Modo calma', 'Sin destellos ni sacudidas de pantalla (fotosensibilidad)', bt('cfg', 'calm', on('calm'))) + '</div>' + controles(on);
       h += '<div class="spaced gold" style="margin:14px 0 6px">Dificultad</div><div class="list">' + DIFS.map(function (d, i) { return item(['🌱', '⚔', '🔥'][i], d.n, d.d, S.cfg.dif === i ? '<span class="tag ok">Activa</span>' : bt('dif', i, 'Elegir', undefined, '', 'pap')); }).join('') + (S.tod ? '' : item('🧭', 'Modo guiado', 'Las zonas se abren con la historia; apágalo para ir a donde quieras', bt('cfg', 'guia', on('guia')))) + '</div><div class="spaced gold" style="margin:14px 0 6px">Tu sesión</div>' + sessHTML();
       h += '<div class="spaced gold" style="margin:14px 0 6px">Tu partida</div><div class="row">' + (VIEJA.lee() ? bt('deAnima', '', '⇄ Traer mi partida de Ánima', undefined, '', 'blk') : '') + bt('exp', '', '⬇ Exportar partida', undefined, '', 'tea') + bt('imp', '', '⬆ Importar', undefined, '', 'pap') + (GUA.copia() ? bt('expDan', '', '⬇ Copia de la partida dañada', undefined, '', 'blk') : '') + bt('reset', '', 'Borrar partida', undefined, '', 'red') + '</div><p class="m">Se guarda sola en este dispositivo. Exporta un archivo para respaldarla o pasarla a otro teléfono.</p><p class="pag">Versión ' + C.VERSION + '</p>';
       h += '<div class="spaced gold" style="margin:14px 0 6px">Idioma · Language</div>' + idiomas();
       var mm = med(S); h += '<div class="spaced gold" style="margin:14px 0 6px">Medición de la beta</div><p class="m">Se guarda solo en este equipo, sin tu nombre ni ningún dato tuyo, y nunca sale de aquí. Si estás probando el juego, copia el código y envíaselo al autor si quieres.</p>' + (mm ? '<div class="film">' + esc(C.medCode(mm, ED.id)) + '</div>' : '') + '<div class="row">' + bt('medCopy', '', '📋 Copiar código', undefined, '', 'pap') + '</div>';
       return h;
     }
-    return h + '<h2 class="mega">Cómo jugar</h2><div class="film">MOVER: joystick (izquierda) o WASD · GOLPE: ⚔ o J/espacio · PODER: K · ESQUIVA: » o L/shift · INTERACTUAR: botón amarillo o E · MENÚ: M</div>' +
+    return h + '<h2 class="mega">Cómo jugar</h2>' + leyenda() +
       '<p><b class="gold">Poder</b> = (Fuerza + Técnica + Espíritu) × brazalete × legado.</p><p><b class="gold">Dojo</b>: entrena con ritmo (saco), precisión (katas) y calma (respiración 4-4).</p><p><b class="gold">Forja</b>: tu negocio produce oro. El Espíritu multiplica la producción. El oro compra elixires, equipo y brazaletes.</p><p><b class="gold">Tierras Rotas</b>: 3 anillos de dificultad. Derrotar enemigos da poder, oro y chispas. Esquiva los círculos rojos.</p><p><b class="gold">Villa Serena</b> (noroeste de la Plaza): tu casa. Muebles = confort (energía más rápida), armario, mascotas y visitas de amigos.</p><p><b class="gold">Ligas</b>: Bronce, Plata, Oro y Leyendas. Más alta = rivales más fuertes y más premio. El torneo tiene 3 fases: la Noche, el Cerco y los duelos.</p><p><b class="gold">Artes marciales</b>: aprende estilos con la Maestra Ren (Tigre, Grulla, Dragón). Cada brazalete gana maestría al usarlo.</p><p><b class="gold">Huertos del Valle</b> (al norte de la Forja): granja tycoon. Riega tocando, cosecha y contrata ayudantes.</p><p><b class="gold">Bosque de la Niebla</b> (al sur de las Tierras Rotas): zona de terror. Tu linterna se gasta; los cofres solo son tuyos si sales con vida.</p><p><b class="gold">Elementos</b>: 🔥 Fuego > 🌀 Viento > ⛰️ Tierra > ⚡ Rayo > 💧 Agua > 🔥 Fuego (×1.25 de daño al que vences, ×0.8 al que te vence). 🌑 Sombra y ✨ Luz se dañan ×1.25 entre sí. Antes de cada duelo puedes cambiar de brazalete.</p><p><b class="gold">Códice</b>: 7 fragmentos del Origen escondidos (haces de luz azul). Cada uno cuenta parte de la historia de Ánima.</p><p><b class="gold">Torneo</b>: pierdes el % de poder igual a tu puesto. El 25% vuelve como Legado. Brazaletes, equipo y negocio nunca se pierden.</p><p class="kick">Juega con calma, toma descansos y trata bien a los demás. El poder no define tu valor.</p>';
   }
 };
@@ -424,6 +425,8 @@ var ACTS = {
   choose: function (v) { closePanel(); C.choose(S, v); refreshCombat(); save(); sfx('win'); dialog(ENDS[S.ending], function () { banner('FIN', S.title); hudFull(); }); },
   say: function (v) { closePanel(); quickChat(C.CHAT[+v]); COOP.di(+v); },
   party: function (v) { var bi = +v, on = S.party.indexOf(bi) < 0; if (C.setParty(S, bi, on)) { toast(on ? S.bots[bi].n + ' se une a tu grupo 🤝' : S.bots[bi].n + ' salió del grupo', 'ok'); if (mode === 'world') { ents = ents.filter(function (e) { return e.k !== 'ally'; }); spawnParty(); } save(); } renderPanel(); },
+  tiAbre: TIR.abre, tiRuta: function (v) { C.tiraRuta(S.tira, +v); save(); renderPanel(); }, tiBicho: function (v) { C.tiraBicho(S, S.tira.bi === v ? '' : v); sfx('ui'); save(); renderPanel(); }, tiFondo: function (v) { TIR.fondo(+v).then(function () { renderPanel(); }); },
+  ctl: function (v) { v = v.split(':'); if (v[0] === 'ctT' || v[0] === 'ctO') S.cfg[v[0]] = C.clamp(+v[1] | 0, 0, 2); applyA11y(); save(); renderPanel(); },
   cfg: function (v) { S.cfg[v] = S.cfg[v] ? 0 : 1; applyA11y(); if (v === 'q') { MAPS = {}; resize(); document.body.classList.toggle('low', !S.cfg.q); if (mode === 'world') { var z = MAP.id; MAP = null; loadZone(z); } } save(); renderPanel(); },
   exp: function () { exportSave(); }, expDan: function () { bajaCopia(); },
   medCopy: function () { var m = med(S), t = m ? C.medCode(m, ED.id) : ''; var ok = function () { toast('Código copiado. Envíalo solo si quieres.'); }, no = function () { toast('Mantén pulsado el código de arriba para copiarlo'); }; if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, no); else no(); },
@@ -628,7 +631,6 @@ function resize() {
   if (MG.on) mgResize();
 }
 window.addEventListener('resize', resize); window.addEventListener('orientationchange', function () { joy.id = -1; joy.x = joy.y = 0; $('joy').style.display = 'none'; setTimeout(resize, 250); });
-var KMAP = { ' ': 'atk', j: 'atk', k: 'sk', l: 'dash', shift: 'dash' };
 window.addEventListener('keydown', function (e) {
   var k = e.key.toLowerCase(); if (e.target && e.target.tagName === 'INPUT') return;
   if (MG.on) { if ((k === ' ' || k === 'j' || k === 'enter') && !e.repeat) { mgAct('down'); e.preventDefault(); } if (k === 'escape') mgEnd(); return; }
@@ -636,19 +638,19 @@ window.addEventListener('keydown', function (e) {
   if (!$('ov').hidden) { if (k === 'escape' && PANEL && ['strat', 'res', 'cine', 'choice', 'ruNiv', 'ruDec', 'ruAd'].indexOf(PANEL.n) < 0) closePanel(); return; }
   if (mode === 'off') return;
   keys[k] = 1; if (k === ' ' || k.indexOf('arrow') === 0) e.preventDefault();
-  if (e.repeat) return; au();
-  var a = KMAP[k]; if (a) { inp[a] = 1; if (a === 'atk') inp.hold = 1; }
+  if (e.repeat) return; au(); BRZ.tecla(k, 1);
   if (k === 'e' || k === 'enter') interact();
   if (k === 'm' || k === 'escape') openPanel('menu');
 });
-window.addEventListener('keyup', function (e) { var k = e.key.toLowerCase(); keys[k] = 0; if (k === ' ' || k === 'j') inp.hold = 0; if (MG.on && (k === ' ' || k === 'j' || k === 'enter')) mgAct('up'); });
-window.addEventListener('blur', function () { keys = {}; inp.hold = 0; joy.id = -1; $('joy').style.display = 'none'; });
+window.addEventListener('keyup', function (e) { var k = e.key.toLowerCase(); keys[k] = 0; BRZ.tecla(k, 0); if (MG.on && (k === ' ' || k === 'j' || k === 'enter')) mgAct('up'); });
+window.addEventListener('blur', function () { keys = {}; joy.id = -1; $('joy').style.display = 'none'; });
 cv.addEventListener('pointerdown', function (e) {
   au(); if (mode === 'off' || paused || !P) return;
-  if (e.pointerType !== 'mouse' && e.clientX < W * .5) { if (joy.id < 0) { joy.id = e.pointerId; joy.ox = e.clientX; joy.oy = e.clientY; joy.x = joy.y = 0; var j = $('joy'); j.style.display = 'block'; j.style.left = e.clientX + 'px'; j.style.top = e.clientY + 'px'; j.firstChild.style.transform = ''; try { cv.setPointerCapture(e.pointerId); } catch (er) { } } return; }
-  if (e.pointerType === 'mouse') { face(P, (e.clientX - W / 2) / Z + cam.x, (e.clientY - H / 2) / Z + cam.y + 20); if (e.button === 2) inp.sk = 1; else inp.atk = 1; return; }
+  if (e.pointerType !== 'mouse' && (S.cfg.zurdo ? e.clientX > W * .5 : e.clientX < W * .5)) { if (joy.id < 0) { joy.id = e.pointerId; joy.ox = e.clientX; joy.oy = e.clientY; joy.x = joy.y = 0; var j = $('joy'); j.style.display = 'block'; j.style.left = e.clientX + 'px'; j.style.top = e.clientY + 'px'; j.firstChild.style.transform = ''; try { cv.setPointerCapture(e.pointerId); } catch (er) { } } return; }
+  if (e.pointerType === 'mouse') { face(P, (e.clientX - W / 2) / Z + cam.x, (e.clientY - H / 2) / Z + cam.y + 20); if (e.button === 2) inp.sk = 1; else if (e.button === 1) inp.dash = 1; else { BRZ.baja(); ratonAb = 1; } return; }
   inp.atk = 1;
 });
+var ratonAb = 0; window.addEventListener('pointerup', function () { if (ratonAb) { ratonAb = 0; BRZ.sube(); } });
 cv.addEventListener('contextmenu', function (e) { e.preventDefault(); });
 cv.addEventListener('pointermove', function (e) {
   if (e.pointerId !== joy.id) return; var dx = e.clientX - joy.ox, dy = e.clientY - joy.oy, l = Math.hypot(dx, dy), m = 50;
@@ -656,9 +658,12 @@ cv.addEventListener('pointermove', function (e) {
 });
 function joyEnd(e) { if (e.pointerId === joy.id) { joy.id = -1; joy.x = joy.y = 0; $('joy').style.display = 'none'; } }
 cv.addEventListener('pointerup', joyEnd); cv.addEventListener('pointercancel', joyEnd);
-function hold(id, on, off) { var b = $(id); b.addEventListener('pointerdown', function (e) { e.preventDefault(); au(); if (!paused) on(); }); if (off) ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (n) { b.addEventListener(n, off); }); }
-hold('bAtk', function () { inp.atk = 1; inp.hold = 1; }, function () { inp.hold = 0; });
-hold('bSk', function () { inp.sk = 1; }); hold('bDash', function () { inp.dash = 1; });
+BRZ.usar({
+  cfg: function () { return S && S.cfg; }, listo: function () { return !!P && !paused && mode !== 'off' && !P.dead && !MG.on; }, toca: au, aviso: function (t) { if (S) toast(t, 'gold'); },
+  golpe: function () { inp.atk = 1; }, suelta: function (t) { inp.suelta = t; }, esquiva: function (x, y) { inp.dash = 1; inp.dx = x || 0; inp.dy = y || 0; }, contra: contra, poder: function () { inp.sk = 1; }, fija: fijar, despierta: despierta,
+  accion: function () { if (DLG.q) dlgNext(); else if (MG.on) { mgAct('down'); setTimeout(function () { mgAct('up'); }, 90); } else interact(); }, menu: function () { if (!$('ov').hidden) closePanel(); else if (mode === 'world') openPanel('menu'); },
+  mueve: function (x, y) { joy.id = x || y ? 99 : -1; joy.x = x; joy.y = y; }
+});
 $('bAct').addEventListener('click', function () { au(); interact(); });
 $('bMenu').addEventListener('click', function () { au(); sfx('ui'); openPanel('menu'); });
 $('bChat').addEventListener('click', function () { au(); sfx('ui'); if (mode === 'world') openPanel('chat'); });
@@ -724,7 +729,16 @@ function eventCheck() { var prev = S.evt, id = C.eventSync(S, Date.now()), e = C
 function achTick() { var got = C.achCheck(S); got.forEach(function (id, k) { var a = C.ACHI[id]; setTimeout(function () { banner('¡LOGRO!', a.t + ' · +' + a.g + ' ◆'); sfx('win'); toast('🏅 Logro: ' + a.t + ' (+' + a.g + ' ◆)', 'gold'); }, k * 1500); }); if (got.length) save(); }
 function clanCheck() { eventCheck(); var r = C.clanWeek(S, Date.now()); if (r) { banner('¡SEMANA DE CLAN!', 'Puesto ' + r.place + ' · +' + r.gems + ' ◆'); toast('Tu clan quedó ' + r.place + '.º. Aportaste ' + r.pts + ' pts → +' + r.gems + ' ◆', 'gold'); save(); } }
 function i0(x) { for (var i = 0; i < S.bots.length; i++) if (S.bots[i].n === x.n) return i % 3; return 0; }
-function applyA11y() { document.body.classList.toggle('big', !!S.cfg.big); document.body.classList.toggle('calm', !!S.cfg.calm); }
+/* ---------- controles: ajustes y hoja de ayuda (la misma en Ajustes y en la Guía) ---------- */
+function leyenda() {
+  var F = [['Moverte', 'Arrastra en el lado izquierdo', 'WASD o flechas', 'Palanca izquierda'], ['Golpe', 'Toca la gema', 'J, espacio o clic', '□ / X'], ['Golpe cargado', 'Mantén la gema y suelta', 'Mantén J o clic', 'Mantén □ / X'], ['Esquiva', 'Cuenta Esquiva, o desliza la gema hacia donde quieras', 'L, Shift o clic central', '✕ / A'], ['Contra', 'Cuenta Contra, justo antes del golpe', 'F', '○ / B'], ['Poder', 'Cuenta morada', 'K o clic derecho', '△ / Y'], ['Despertar', 'Aparece con el aura al 100 %', 'R', 'L2 + R2'], ['Fijar rival', 'Cuenta de la mira', 'C', 'R1 / RB'], ['Hablar y usar', 'Botón amarillo', 'E', 'L1 / LB'], ['Menú', '☰', 'M', 'Start']];
+  return '<table class="teclas-t"><tr><th></th><th>Dedos</th><th>Teclado y ratón</th><th>Mando</th></tr>' + F.map(function (f) { return '<tr><th>' + f[0] + '</th><td>' + f[1] + '</td><td>' + f[2] + '</td><td>' + f[3] + '</td></tr>'; }).join('') + '</table>';
+}
+function controles(on) {
+  var op = function (k, l) { return l.map(function (n, i) { return bt('ctl', k + ':' + i, n, undefined, '', S.cfg[k] === i ? 'tea' : 'pap'); }).join(' '); };
+  return '<div class="spaced gold" style="margin:14px 0 6px">El Brazalete (controles)</div><div class="list">' + item('✋', 'Zurdo', 'Pasa el brazalete a la izquierda y el movimiento a la derecha', bt('cfg', 'zurdo', on('zurdo'))) + item('⚔', 'Golpe automático', 'Al mantener la gema pega sin parar, en vez de cargar', bt('cfg', 'auto', on('auto'))) + '</div><p class="m">Tamaño</p><div class="row">' + op('ctT', ['Pequeño', 'Normal', 'Grande']) + '</div><p class="m">Transparencia</p><div class="row">' + op('ctO', ['Mucha', 'Poca', 'Nada']) + '</div>' + leyenda();
+}
+function applyA11y() { BRZ.aplica(); document.body.classList.toggle('big', !!S.cfg.big); document.body.classList.toggle('calm', !!S.cfg.calm); }
 function showPage(f, all) { openPanel('page', { f: f, all: all }); }
 function startGame(st, isNew) {
   S = st; if (isNew && ((navigator.deviceMemory || 8) <= 3 || (navigator.hardwareConcurrency || 8) <= 4)) S.cfg.q = 0;
@@ -742,6 +756,7 @@ function startGame(st, isNew) {
   if (isNew) setTimeout(function () { tip('mover', 'Muévete con el joystick (lado izquierdo de la pantalla) o con WASD.'); tip('flecha', 'Sigue la flecha amarilla y el «!» : te llevan a tu misión.'); }, 9000);
   if (isNew) dialog([['nar', 'En Ánima cada persona nace con un brazalete. No responde a lo que deseas: responde a lo que haces.'], ['nar', 'Cada temporada, el Anfitrión organiza el Torneo Mundial. Cien entran. Uno gana. Los demás pierden poder según su puesto.'], ['nar', 'Hoy empieza tu historia, ' + S.name + '. ' + C.ORIG[S.origin].d]], function () { storyCheck(); });
   else setTimeout(storyCheck, 600);
+  TIR.entra(); if (!isNew && /[?&]tira=1/.test(location.search)) setTimeout(function () { if (!DLG.q && !PANEL) openPanel('menu', 'tira'); }, 700);
 }
 /* Primera visita: si el navegador habla otro de nuestros idiomas, se abre en ese. Tocar un idioma lo deja elegido. */
 function idiomaAuto() {
@@ -770,7 +785,7 @@ function frame(ts) {
   requestAnimationFrame(frame);
   var dt = Math.min(.05, Math.max(0, (ts - lastTs) / 1000) || 0); lastTs = ts; time += dt;
   try {
-    if (S && mode !== 'off') { C.tick(S, dt); saveT += dt; if (saveT > 10) { saveT = 0; save(); } }
+    if (S && mode !== 'off' && !TIR.fuera) { TIR.cuadro(dt); C.tick(S, dt); saveT += dt; if (saveT > 10) { saveT = 0; save(); } }
     if (mode !== 'off' && mode !== 'pause' && !paused && P) { var g = dt; if (hitstop > 0) { hitstop -= dt; g = dt * .15; } for (var ts = 0; ts < TSCALE && mode !== 'pause' && !paused; ts++) update(g); scT += dt; if (scT > .5) { scT = 0; storyCheck(); if ((time | 0) % 60 === 0) clanCheck(); if ((time * 2 | 0) % 2 === 0) achTick(); } }
     sessTick(dt);
     if (MG.on) { mgUpdate(dt); mgDraw(); }
@@ -778,6 +793,7 @@ function frame(ts) {
     if (mode !== 'off') render(); else if (coverAnim) drawCover();
     hudT += dt; if (hudT > .1 && S && mode !== 'off') { hudT = 0; hud(); if (PANEL && !$('ov').hidden) afford(); }
     if (mode !== 'off') musicTick();
+    BRZ.mando(); if (P && S && mode !== 'off') { var eB = C.EL[C.eqB(S).el]; BRZ.pinta({ c: brzColor(), ic: eB.ic, au: P.aura, sk: P.skCd > 0 ? P.skCd / eB.cd : 0, skOk: P.des > 0 || P.aura >= eB.cost, da: P.dashCd <= 0, co: P.conCd <= 0, fij: !!P.lock, des: P.des / C.COM.des }); }
     governor(dt);
   } catch (e) { errors.push(e.message + ' @ ' + String(e.stack || '').split('\n')[1]); if (errors.length > 60) errors.shift(); }
 }
@@ -805,7 +821,7 @@ if (/[?&]qa=1(&|$)/.test(location.search)) window.__bdp = {
   ents: function () { return ents; }, go: loadZone, tourStart: tourStart, mg: mgStart, mgAct: mgAct, mgEnd: mgEnd, panel: openPanel, close: closePanel, act: function (a, v) { ACTS[a](v); },
   loadDuelTest: function (pw) { TR = { buf: { atk: 1, hp: 1, au: 1 }, br: [] }; loadDuel({ type: 'duelo', eP: pw, name: 'Prueba', el: 'rayo', look: botLook(120) }); TR.cd = 0; TR.opp.frozen = 0; TR.duelTest = 1; },
   set rscale(v) { RSCALE = v; resize(); }, set ts(v) { TSCALE = Math.max(1, Math.min(8, v | 0)); }, chat: function (t) { quickChat(t); }, dlgNext: dlgNext, get dlg() { return !!DLG.q; }, interact: interact, storyCheck: storyCheck, start: startGame, inp: inp, keys: keys, save: save,
-  RU: RU, COOP: COOP, zoneOpen: zoneOpen, sess: SESS, set crw(v) { CRW = v; }, storyCheck: storyCheck, ED: ED,
+  RU: RU, COOP: COOP, SEMI: SEMI, TIR: TIR, BRZ: BRZ, contra: contra, despierta: despierta, fijar: fijar, zoneOpen: zoneOpen, sess: SESS, set crw(v) { CRW = v; }, storyCheck: storyCheck, ED: ED,
   draw: { avatar: drawAvatar, aro: aroTejido, zocalo: zocalo2, ctext: ctext, NPCL: NPCL },
   nightSkip: function () { if (mode === 'night') TR.t = TR.L.night - .1; }, cercoSkip: function () { if (mode === 'cerco') TR.ct = C.TOUR.cercoT - .1; }, killOpp: function () { if (mode === 'duel' && TR.opp) { TR.opp.hp = 0; TR.cd = 0; } }, hurtMe: function () { if (P) { P.iT = 0; hurtP(1e9); } }
 };

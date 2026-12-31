@@ -52,7 +52,7 @@ const MODA = require('../src/moda.js');
 const DATA = { VERSION: C.VERSION, SAVE_KEY: C.SAVE_KEY, M: C.M, EL: C.EL, ELK5: C.ELK5, TIERS: C.TIERS, RANKS: C.RANKS, ORIG: C.ORIG, NPC: C.NPC, ZONES: C.ZONES, FOES: C.FOES, RINGS: C.RINGS,
   BLD: C.BLD, ACT: C.ACT, GEAR: C.GEAR, SHOP: C.SHOPL, TOUR: C.TOUR, LOOK: C.LOOK, CHAT: C.CHAT, BOTCHAT: C.BOTCHAT, REPLY: C.REPLY, STORY: C.STORY, SIDE: C.SIDE, DQ: C.DQ,
   FORGE: C.FORGE.slice(1), NEWB: C.NEWB, NA: C.NA, NB: C.NB, BAD: C.BAD, BADW: C.BADW, LEET: C.LEET, CYCLE: C.CYCLE, FOE_EL: C.FOE_EL, FRAG: C.FRAG, CLANS: C.CLANS, CLANPTS: C.CLANPTS, EVENTS: C.EVENTS, ACH: C.ACH, FISH: C.FISH, LEAGUES: C.LEAGUES, FURN: C.FURN, PETS: C.PETS, STYLES: C.STYLES,
-  TEMPS: C.TEMPS, TEMPSEL: C.TEMPSEL, ZOBJ: C.ZOBJ, COSAS: C.COSAS, FALL: C.FALL, HILOS: C.HILOS, CRONLV: C.CRONLV, COSM: C.COSM, VISK: C.VISK, KPL: C.KPL, NIVMAX: C.NIVMAX, SEAS: C.SEAS, XPT: C.XPT, XPE: C.XPE, DEC: C.DEC, DECK: C.DECK, RETOS: C.RETOS, MODA: MODA.NPCL, PEI: MODA.PEI, TRAJE: MODA.TRAJE };
+  TEMPS: C.TEMPS, TEMPSEL: C.TEMPSEL, ZOBJ: C.ZOBJ, COSAS: C.COSAS, FALL: C.FALL, HILOS: C.HILOS, CRONLV: C.CRONLV, COSM: C.COSM, VISK: C.VISK, KPL: C.KPL, COM: C.COM, BICH: C.BICH, SEM: C.SEM, TIRA: C.TIRA, NIVMAX: C.NIVMAX, SEAS: C.SEAS, XPT: C.XPT, XPE: C.XPE, DEC: C.DEC, DECK: C.DECK, RETOS: C.RETOS, MODA: MODA.NPCL, PEI: MODA.PEI, TRAJE: MODA.TRAJE };
 const datosSrc = '--!nonstrict\n-- ARCHIVO GENERADO por tools/gen-roblox.js desde src/core.js — NO EDITAR A MANO.\n-- Índices: BLD[i].i y STI son base 0 (igual que en la versión HTML) para que las partidas sean compatibles.\nreturn ' + lua(DATA) + '\n';
 const back = parseLua(datosSrc.slice(datosSrc.indexOf('return ') + 7));
 if (JSON.stringify(norm(back)) !== JSON.stringify(norm(DATA))) { console.error('✖ Datos.luau no coincide al releerlo'); process.exit(1); }
@@ -86,6 +86,7 @@ const fn = (f, a, r) => cases.fn.push({ f, a, r: r === undefined ? null : r });
 for (let r = 0; r < 5; r++) [0, .3, .999, 1].forEach(f => fn('rankLoss', [r, f], C.rankLoss(r, f)));
 [0, 1, 7, 25, 60].forEach(n => { fn('bMile', [n], C.bMile(n)); fn('gearCost', [n % 21], C.gearCost(n % 21)); fn('gearMul', [n % 21], C.gearMul(n % 21)); fn('elixCost', [n], C.elixCost(n)); fn('cajaCost', [n % 9], C.cajaCost(n % 9)); });
 C.BLD.forEach(d => [0, 3, 40].forEach(n => fn('bCost', [d.id, n], C.bCost(d.id, n))));
+[0, .1, .22, .3, .5, .74, .75, 3].forEach(t => fn('cargaMul', [t], C.cargaMul(t))); [0, 8.9, 9, 20, 27, 99].forEach(t => { fn('semEtapa', [t], C.semEtapa(t)); fn('semVel', [t / 10], C.semVel(t / 10)); });
 [NOW, Date.UTC(2024, 1, 29, 23, 59), Date.UTC(2030, 11, 31, 5), Date.UTC(1999, 0, 1)].forEach(t => fn('today', [t], C.today(t)));
 ['  Nova<script>  ', 'idiota123', 'Ñandú   Pro', 'José_María-99 extra largo', '', 'ÁÉÍÓÚ áéíóú ñÑüÜ', 'Sexto', 'Essex', 'Calculo', 'Cálculo', 'Maricarmen', 'Vergara', 'Ashitaka', 'sh1t', 'h i t l e r', 'Puta777', 'M13rda', 'fuuuck', 'el culo', 'SEX', 'ХУЙ', 'Diputada', 'Níger', '777'].forEach(n => fn('cleanName', [n], C.cleanName(n)));
 [0, 59, 60, 1500, 999999, 1e6].forEach(p => fn('rankOf', [p], C.rankOf(p)));
@@ -188,6 +189,11 @@ cases.sc.push(scenario('discipulo', 11, 'fuego', 300), scenario('mercader', 22, 
   for (let k = 0; k < 24; k++) { const a = [700 + k, (k % 6) / 5, ['bronce', 'plata', 'oro', 'leyenda'][k % 4]]; op('tourneySim', a, C.tourneySim(s, C.mulberry(a[0]), a[1], a[2])); }
   C.FISH.forEach((fi, k) => op('fishCatch', [fi.id], C.fishCatch(s, fi.id))); for (let r2 = 1; r2 <= 4; r2++) op('cookRound', [r2], C.cookRound(s, r2));
   for (const [st, en] of [['d1', 'compartir'], ['d1', 'corona'], ['d5', 'corona'], ['d8', '']]) { s.story.i = C.STI[st]; s.ending = en; op('setStory', [C.STI[st], en], C.stepDialog(s, 'd')); }
+  for (let k = 0; k < 60; k++) op('bichoSaca', [4000 + k, k % 4], C.bichoSaca(s, C.mulberry(4000 + k), k % 4));
+  for (let e = 0; e < 6; e++) op('semPlanta', [e, 5000 + e], C.semPlanta(s, e, C.mulberry(5000 + e)));
+  for (const b of ['comita', 'exclamito', 'zz', 'asterisco', '', 'borron']) { op('tiraBicho', [b], C.tiraBicho(s, b));
+    for (const [f, a] of [['tiraRuta', [b.length]], ['tiraPasa', [777123]], ['tiraToque', []], ['tiraPasa', [1199]], ['tiraToque', []], ['tiraAviso', []], ['tiraPasa', [9e8]]]) op(f, a, C[f](s.tira, ...a));
+    op('tiraCobra', [NOW], C.tiraCobra(s, NOW)); op('tiraCobra', [NOW], C.tiraCobra(s, NOW)); for (let k = 0; k < 7; k++) op('tiraCofre', [NOW + (b.length % 2) * 864e5, 6000 + k], C.tiraCofre(s, NOW + (b.length % 2) * 864e5, C.mulberry(6000 + k))); op('migrate', [], C.serialize(C.migrate(JSON.parse(C.serialize(s)))) === C.serialize(s) ? 1 : 0); }
   s.story.i = 0; s.ending = ''; op('setStory', [0, ''], C.stepDialog(s, 'd'));
   s.cnt.taps = 600; s.cnt.kills = 1200; op('setCnt', [{ taps: 600, kills: 1200 }]); op('achCheck', [], C.achCheck(s)); op('achCheck', [], C.achCheck(s));
   cases.sc.push(sc);

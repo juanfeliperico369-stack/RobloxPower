@@ -24,14 +24,12 @@
 .t2,.outl{color:var(--mus);-webkit-text-stroke:0;text-shadow:1px 2px 0 var(--mus2),2px 4px 0 var(--mus2)}
 .ctag{text-shadow:0 3px 0 var(--tea2)}
 /* botones: tabla pintada con filete, canto grueso abajo */
-.btn,.ab,#bAct,.ruO,.opt{border-width:2.5px;border-radius:var(--corte)}
+.btn,#bAct,.ruO,.opt{border-width:2.5px;border-radius:var(--corte)}
 .btn:nth-child(even),.ruO:nth-of-type(even),.opt:nth-of-type(even){border-radius:var(--corte2)}
 .btn{letter-spacing:.015em;box-shadow:inset 0 0 0 2px transparent,inset 0 0 0 3.5px rgba(255,255,255,.42),0 4px 0 var(--ink)}
 .btn.blk{box-shadow:inset 0 0 0 2px var(--ink),inset 0 0 0 3.5px rgba(240,180,41,.55),0 4px 0 rgba(0,0,0,.6);border-color:var(--ink)}
 .btn.sm{box-shadow:inset 0 0 0 2px transparent,inset 0 0 0 3px rgba(255,255,255,.38),0 3px 0 var(--ink)}
 .btn:active{transform:translateY(3px);box-shadow:inset 0 0 0 2px transparent,inset 0 0 0 3.5px rgba(255,255,255,.42),0 1px 0 var(--ink)}
-.ab,#bHit{border-radius:47% 53% 51% 49%/52% 48% 53% 47%!important;box-shadow:inset 0 0 0 3px transparent,inset 0 0 0 4.500px rgba(255,255,255,.45),0 5px 0 var(--ink)}
-.ab small{font-size:12px}
 .ruO,.opt{clip-path:none!important;box-shadow:inset 0 0 0 3px transparent,inset 0 0 0 4.500px rgba(255,255,255,.3),0 4px 0 #0b0b0f}
 /* papeles */
 .zbox,.zb{border:0;border-radius:var(--corte2);box-shadow:inset 0 0 0 2px var(--ink),inset 0 0 0 3.5px var(--mus);padding:5px 11px 6px}

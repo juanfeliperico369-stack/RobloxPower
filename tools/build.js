@@ -17,7 +17,7 @@ const OFL = '/* Letras: versiones modificadas de Londrina Solid (2011 The Londri
 const letras = lang => OFL + cara('Titulos', 'titulos') + cara('Cuerpo', 'cuerpo', 'font-weight:400 800;') + cara('Iconos', 'iconos') +
   (lang === 'ru' ? cara('Titulos', 'titulos-ru', CIR) + cara('Cuerpo', 'cuerpo-ru', 'font-weight:400 800;' + CIR) : lang === 'ja' || lang === 'zh' ? cara('Titulos', 'titulos-' + lang, 'unicode-range:U+2E80-9FFF,U+FF00-FFEF;') : '');
 const sinVS = t => t.replace(/\uFE0F/g, ''); // el selector de variante obligaría a usar el emoji del sistema
-const css = rd('src/style.css') + '\n' + rd('src/ruta.css') + '\n' + rd('src/oficio.css') + '\n' + rd('src/pantallas.css');
+const css = rd('src/style.css') + '\n' + rd('src/ruta.css') + '\n' + rd('src/oficio.css') + '\n' + rd('src/brazo.css') + '\n' + rd('src/tira.css') + '\n' + rd('src/pantallas.css');
 // Canal de publicación (tools/negocio.js explica cada uno): web, pc, android, ios (gratis con anuncios) o tienda (Versión de Pago, todo desbloqueado).
 const CANAL = process.env.BDP_CANAL || 'web', NEG = require('./negocio');
 if (['web', 'pc', 'android', 'ios', 'tienda'].indexOf(CANAL) < 0) throw new Error('BDP_CANAL desconocido: ' + CANAL);
@@ -25,7 +25,7 @@ const APP = CANAL === 'android' || CANAL === 'ios';
 const neg = { precio: NEG.precio, propina: NEG.propina, precios: NEG.precios, espera: NEG.espera, donar: APP || CANAL === 'tienda' ? '' : NEG.donar, adsense: CANAL === 'web' ? NEG.adsense : '' };
 if (APP) neg.admob = { prueba: NEG.admob.prueba, [CANAL]: NEG.admob[CANAL] };
 const personajes2d = () => { const a = rd('src/arte2d.js'), i = a.indexOf('/* ================= ENEMIGOS'); if (i < 0) throw new Error('arte2d.js: falta la marca ENEMIGOS'); return "var DIB2 = (function () { var INK = '#0b0b0f', PAP = '#f2e8d5', TAU = Math.PI * 2, S = null, Z = 1, DPR = 1, time = 1.2;\n" + a.slice(0, i) + '\nreturn drawAvatar; })();\n'; }; // personajes 2D para el Armario de la vista 3D
-const comun = () => T(rd('src/guardia.js')) + '\n' + T(rd('src/ruta.js')) + '\n' + T(rd('src/coop.js')) + '\n';
+const comun = () => T(rd('src/guardia.js')) + '\n' + T(rd('src/ruta.js')) + '\n' + T(rd('src/coop.js')) + '\n' + T(rd('src/brazo.js')) + '\n';
 // Idiomas: el español es la fuente; en/, pt/, fr/, ru/, ja/ y zh/ se traducen aquí, en el armado (tools/i18n.js). La partida es la misma.
 const LANGS = ['es'].concat(I18N.LANGS), DIC = { es: null }; for (const l of I18N.LANGS) DIC[l] = I18N.dic(l);
 let core = core0, D = null;
@@ -37,13 +37,13 @@ function build(e, lang) {
   const ver = e.ver || VER, outRel = e.out + (lang === 'es' ? '' : '/' + lang), out = R(outRel), site = e.site + (lang === 'es' ? '' : lang + '/');
   const edition = { id: e.id, ver: ver, core: VER, name: e.name, short: e.short, site: site, lang: lang, langs: langLinks(lang), langN: I18N.NOMBRES, canal: CANAL, neg: neg };
   const coreJs = sinVS('\n' + core + '\n');
-  const gameJs = sinVS("\n(function(){'use strict';\nvar ED = " + JSON.stringify(edition) + ";\n" + comun() + T(rd('src/moda.js')) + '\n' + T(rd('src/arte2d.js')) + '\n' + T(rd('src/game.js')) + '\n' + T(rd('src/ui.js')) + '\n})();\n');
+  const gameJs = sinVS("\n(function(){'use strict';\nvar ED = " + JSON.stringify(edition) + ";\n" + comun() + T(rd('src/moda.js')) + '\n' + T(rd('src/arte2d.js')) + '\n' + T(rd('src/game.js')) + '\n' + T(rd('src/tira.js')) + '\n' + T(rd('src/ui.js')) + '\n})();\n');
   // CSP: solo se ejecutan los dos scripts propios (por hash). Sin red externa, sin objetos, sin <base>, sin formularios.
   let csp = ["default-src 'none'", 'script-src ' + sha(coreJs) + ' ' + sha(gameJs), "style-src 'unsafe-inline'", "img-src 'self' data: blob:",
     'font-src data:', "connect-src 'self'", "manifest-src 'self'", "worker-src 'self'", "media-src 'self' data: blob:", "base-uri 'none'", "form-action 'none'", "object-src 'none'"].join('; ');
   // Solo si el autor puso su cuenta de anuncios web: la CSP se abre a los servidores de Google (nada más cambia).
   if (neg.adsense) csp = csp.replace("style-src", "'strict-dynamic' https:; style-src").replace("script-src ", "script-src 'unsafe-inline' ").replace("img-src 'self'", "img-src 'self' https:").replace("connect-src 'self'", "connect-src 'self' https:") + '; frame-src https:';
-  const html = TH(rd('src/shell.html')).replace('<html lang="es">', '<html lang="' + lang + '">')
+  const html = TH(rd('src/shell.html').replace('{{BRAZO}}', () => rd('src/brazo.html'))).replace('<html lang="es">', '<html lang="' + lang + '">')
     .replace('{{ALT}}', () => LANGS.map(l => '<link rel="alternate" hreflang="' + (l === 'zh' ? 'zh-Hans' : l) + '" href="' + e.site + (l === 'es' ? '' : l + '/') + '">').join('') + '<link rel="alternate" hreflang="x-default" href="' + e.site + '">')
     .split('{{SITE}}').join(site).split('{{NAME}}').join(e.name).split('{{SHORT}}').join(e.short)
     .split('{{DESC}}').join(TT(e.desc)).split('{{OG}}').join(TT(e.og)).split('{{THEME}}').join(e.theme)
@@ -72,7 +72,7 @@ function build3d(e, ver, lang, outRel) {
   const juegoJs = sinVS("\n(function(){'use strict';\nvar ED = " + JSON.stringify(edition) + ";\n" + comun() + T(rd('src/moda.js')) + '\n' + T(personajes2d()) + T(rd('src/3d/malla3d.js')) + '\n' + T(rd('src/3d/luz3d.js')) + '\n' + T(rd('src/3d/juego3d.js')) + '\n' + T(rd('src/3d/vida3d.js')) + '\n})();\n');
   const csp = ["default-src 'none'", 'script-src ' + sha(coreJs) + ' ' + sha(mundoJs) + ' ' + sha(juegoJs), "style-src 'unsafe-inline'", "img-src 'self' data:",
     "font-src data:", "connect-src 'none'", "base-uri 'none'", "form-action 'none'", "object-src 'none'"].join('; ');
-  const html = TH(rd('src/3d/shell.html')).replace('{{LETRAS}}', () => letras(lang)).replace('{{OFICIO}}', () => rd('src/oficio.css') + '\n' + rd('src/3d/pantallas3d.css')).replace('<html lang="es">', '<html lang="' + lang + '">').split('{{NAME}}').join(e.name).replace('{{THEME}}', e.theme).replace('{{ACCENT}}', e.accent).replace('{{RUTACSS}}', () => rd('src/ruta.css'))
+  const html = TH(rd('src/3d/shell.html').replace('{{BRAZO}}', () => rd('src/brazo.html'))).replace('{{LETRAS}}', () => letras(lang)).replace('{{OFICIO}}', () => rd('src/oficio.css') + '\n' + rd('src/brazo.css') + '\n' + rd('src/3d/pantallas3d.css')).replace('<html lang="es">', '<html lang="' + lang + '">').split('{{NAME}}').join(e.name).replace('{{THEME}}', e.theme).replace('{{ACCENT}}', e.accent).replace('{{RUTACSS}}', () => rd('src/ruta.css'))
     .replace('{{CSP}}', csp).replace('{{CORE}}', () => coreJs).replace('{{MUNDO}}', () => mundoJs).replace('{{JUEGO}}', () => juegoJs);
   const out = R(outRel + '/3d'); fs.mkdirSync(out, { recursive: true }); fs.writeFileSync(path.join(out, 'index.html'), html);
   console.log(path.relative(R('.'), path.join(out, 'index.html')), (html.length / 1024).toFixed(0) + ' KB · ' + e.name + ' 3D' + (lang === 'es' ? '' : ' · ' + lang));

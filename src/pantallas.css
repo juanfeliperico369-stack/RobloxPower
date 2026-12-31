@@ -19,7 +19,7 @@
 @media(max-width:400px){.cband{padding-left:6px;padding-right:6px}.cband>div{font-size:14.5px;letter-spacing:0!important;padding:4px 3px}}
 @media(max-width:359px){
  .t1{font-size:16.4vw}.t2{font-size:14vw}.cband{padding-left:4px;padding-right:4px}.cband>div{font-size:12.5px!important;padding:4px 2px}.bars{width:42vw}#mini{width:72px;height:58px}.chip{font-size:14px;padding:1px 5px}#tbar{top:calc(158px + var(--sat));font-size:15px}
- .abtns{transform:scale(.86);transform-origin:bottom right}#bAct{bottom:calc(188px + var(--sab));font-size:17px}#joyHint{left:10px;width:80px;height:80px}
+ #bAct{bottom:calc(188px + var(--sab));font-size:17px}#joyHint{left:10px;width:80px;height:80px}
  .sheet{padding:12px}.sheet .it{flex-wrap:wrap}.sheet .it .ic{width:30px;font-size:22px}.sheet .it .tx{flex-basis:120px}
 }
 /* celular en horizontal: la acción va al lado de los golpes, el consejo entre la misión y el mapa, y los avisos abajo */
@@ -44,6 +44,6 @@
 }
 /* tabletas y monitores: hojas más anchas en dos columnas y letreros a escala */
 @media(min-width:900px){.sheet:has(.list){width:min(100%,880px)}.sheet .list{grid-template-columns:1fr 1fr;align-items:start}.sheet .list>:only-child{grid-column:1/-1}}
-@media(min-width:1600px) and (min-height:900px){#hud,.abtns,#bAct,#coach,#toast,#tbar,.sheet,.panel,.cbody{zoom:1.25}}
-@media(min-width:2300px) and (min-height:1250px){#hud,.abtns,#bAct,#coach,#toast,#tbar,.sheet,.panel,.cbody{zoom:1.65}}
-@media(min-width:3400px) and (min-height:1800px){#hud,.abtns,#bAct,#coach,#toast,#tbar,.sheet,.panel,.cbody{zoom:2.4}}
+@media(min-width:1600px) and (min-height:900px){#hud,#bAct,#coach,#toast,#tbar,.sheet,.panel,.cbody{zoom:1.25}}
+@media(min-width:2300px) and (min-height:1250px){#hud,#bAct,#coach,#toast,#tbar,.sheet,.panel,.cbody{zoom:1.65}}
+@media(min-width:3400px) and (min-height:1800px){#hud,#bAct,#coach,#toast,#tbar,.sheet,.panel,.cbody{zoom:2.4}}
