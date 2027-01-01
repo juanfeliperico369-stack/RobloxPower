@@ -4,6 +4,7 @@ Formato: una entrada por sesión, la más reciente arriba. Máximo ~10 líneas: 
 
 ## 2027-01-01 · entrega de la 2.1.0 a la IA central
 - Por orden del autor, esta IA para y cierra. Lo hecho, lo no probado, los huecos y lo que falta están en `docs/ENTREGA-CLAUDE-2.1.0.md`. Sin cambios en el juego.
+- **Decisión del autor:** nada privado. El repositorio sigue público, se cancela la mudanza y una IA audita todo con `docs/PROMPT-AUDITORIA.md`, puesto al día para la 2.1.0. Las llaves de firma siguen fuera.
 
 ## 2026-12-31 · v2.1.0 · El Brazalete y La Tira
 - **Pedido:** volver a las referencias viendo partidas reales, controles nuevos, mecánicas nuevas (jugar desde la barra de tareas y las notificaciones) y un reporte completo.

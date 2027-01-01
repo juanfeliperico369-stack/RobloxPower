@@ -21,7 +21,7 @@ Los informes 00 a 06 están tal como los dejó la IA auditora. Aquí, qué se hi
 | H15 dos simulaciones | Completado | La optimista queda retirada; el plan usa la mediana de 5 USD al año |
 | H16 costos de Roblox | Completado | Requisitos para menores de 16, más CrazyGames y Poki |
 | H17 correo de contacto | En proceso | El campo ya existe en `tools/negocio.js`; falta que el autor dé un correo del juego |
-| H18 repositorio privado | En proceso | Falta que el autor lo cree |
+| H18 repositorio privado | Se deja igual a propósito | El autor decidió el 1-ene-2027 que todo siga público para que una IA lo audite |
 | H19 filtro de nombres | Completado | Palabras enteras, números y espacios; igual en Roblox |
 | H20 creación | Completado | Texto de ayuda claro y dos avisos distintos |
 | H21 consejo en horizontal | Completado | Más pequeño y pegado a la barra de arriba, lejos de tu personaje |

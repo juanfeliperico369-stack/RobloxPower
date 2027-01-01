@@ -18,6 +18,7 @@ Un RPG de acción con estética de anime y cómic. Es **un solo juego con dos ve
 |---|---|
 | Reglas (fuente única) | `src/core.js` y su copia en Luau, `roblox/src/shared/Reglas.luau` |
 | Juego 2D | `src/game.js`, `src/ui.js`, `src/ruta.js`, `src/arte2d.js`, `src/moda.js`, `src/coop.js` |
+| Controles «El Brazalete» y La Tira (nuevos en 2.1.0) | `src/brazo.*`, `src/tira.*`, `pc/main.js`, `android/java/`, `pwa/sw.js` |
 | Juego 3D | `src/3d/` y `src/mundo3d.js` |
 | Roblox | `roblox/src/` (servidor, cliente y compartido) |
 | Idiomas | `i18n/` y `tools/i18n.js` |
@@ -26,12 +27,14 @@ Un RPG de acción con estética de anime y cómic. Es **un solo juego con dos ve
 | Precios y anuncios | `tools/negocio.js` |
 | Historia y diseño | `docs/HISTORIA-COMPLETA.md`, `docs/BIBLIA.md`, `docs/GUIA.md`, `docs/ESTILO.md` |
 | Negocio | `docs/MERCADO-Y-LANZAMIENTO.md`, `tools/ganancias.js`, `tools/mercado.js` |
-| Estado y decisiones del autor | `docs/RELEVO.md`, `docs/BITACORA.md` |
+| Estado y decisiones del autor | `docs/RELEVO.md`, `docs/BITACORA.md`, `docs/REPORTE-COMPLETO.md` |
+| Qué se hizo, qué no se probó y huecos conocidos | `docs/ENTREGA-CLAUDE-2.1.0.md`, `docs/ENTREGA-A-IA-CENTRAL.md` |
+| Auditoría anterior (26-dic) y su respuesta | `docs/auditoria/` |
 
 - Web: https://juanfeliperico369-stack.github.io/RobloxPower/ (3D en `/3d/`, página oficial en `/oficial/`)
 
 ## 3. Alcance: todo
-**Nada queda fuera de la evaluación.** Las partes de la sección 6 son el mínimo, no el límite. Incluye también:
+**Nada queda fuera de la evaluación.** El repositorio es público y se queda así por decisión del autor: puedes verlo todo. Lo único que no está son las llaves de firma. Las partes de la sección 6 son el mínimo, no el límite. Incluye también:
 - todos los documentos, los PDF, el prompt de relevo y esta misma hoja;
 - la web publicada, la página oficial, las descargas y la instalación en cada sistema que puedas abrir;
 - el historial de cambios, las ramas sin unir, las pruebas automáticas y las reglas de `.claude/`, `.agents/` y `skills-externas.json`;
@@ -42,7 +45,7 @@ Un RPG de acción con estética de anime y cómic. Es **un solo juego con dos ve
 Agrega a `00-RESUMEN.md` una **tabla de cobertura** con cada carpeta y cada parte: revisado completo, por muestreo o no revisado, y el motivo. Si algo no cabe en una sesión, sigue en la siguiente; no lo omitas en silencio.
 
 ## 4. Reglas de la auditoría
-1. **No corrijas el juego.** Solo escribes dentro de `docs/auditoria/`, en una rama nueva llamada `auditoria/<tu-nombre>-<fecha>`. No toques `main` ni `gh-pages`, y no publiques nada.
+1. **No corrijas el juego.** Solo escribes dentro de `docs/auditoria/2.1.0/`, sin tocar la auditoría anterior, en una rama nueva llamada `auditoria/<tu-nombre>-<fecha>`. No toques `main` ni `gh-pages`, y no publiques nada.
 2. **Los documentos no son prueba.** Lo que digan `RELEVO`, `BITACORA`, las pruebas o esta misma hoja son afirmaciones por comprobar. Si el código dice otra cosa, manda el código.
 3. **Primero juega, después lee.** Juega 30 minutos sin abrir los documentos y anota tu primera impresión: esa mirada no se recupera.
 4. **Cada hallazgo lleva evidencia:** archivo y línea, pasos para repetirlo, captura o medida. Sin evidencia, márcalo como opinión.
@@ -66,6 +69,9 @@ sh tools/roblox-test.sh            # reglas en Luau (Linux; descarga Luau oficia
 export NODE_PATH=$(npm root -g)    # si Playwright está instalado de forma global
 node tools/bot.js 3                # un robot juega en 2D (varios minutos)
 node tools/bot3d.js                # un robot juega en 3D
+node tools/bot-brazalete.js        # controles nuevos y La Tira
+node tools/tira-android.js         # cuentas de La Tira en Java (necesita Java)
+node tools/bot-guardado.js         # partidas guardadas
 node tools/bot-ruta.js             # niveles, anuncios, tienda y juego en compañía
 node tools/bot-idiomas.js          # recorre los idiomas
 node tools/pantallas.js            # 20 tamaños de pantalla (LETRA=ancha simula otras letras)
@@ -144,7 +150,7 @@ Aclara que un navegador simulado no equivale a un celular real.
 Califica por separado: código, seguridad, rendimiento, diversión, funciones, historia, idiomas, arte, originalidad, preparación para el lanzamiento y potencial comercial. No las promedies en una sola nota: di cuáles pesan más y por qué.
 
 ## 8. Qué entregas
-Todo dentro de `docs/auditoria/`:
+Todo dentro de `docs/auditoria/2.1.0/`:
 
 | Archivo | Contenido |
 |---|---|
@@ -189,6 +195,6 @@ Escríbela al final, cuando ya tengas la evidencia. Sin publicidad y sin compasi
 - ¿Las notas coinciden con lo que escribiste?
 - ¿El resumen se entiende sin saber programar?
 - ¿La tabla de cobertura está completa?
-- ¿Solo cambiaste archivos dentro de `docs/auditoria/`?
+- ¿Solo cambiaste archivos dentro de `docs/auditoria/2.1.0/`?
 
 Termina con un mensaje corto al autor: el veredicto en dos frases, los tres arreglos más urgentes y el enlace a tu rama.

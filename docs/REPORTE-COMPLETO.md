@@ -156,14 +156,14 @@ Para decidir, estas cifras de la auditoría externa, hechas con datos públicos:
 1. **Instalar el APK en tu celular** y jugar diez minutos. Enciende La Tira en el menú y mira si el aviso aparece.
 2. **Abrir el archivo `.rbxl` en Roblox Studio** y contarme qué falla.
 3. **Que 20 a 50 personas lo jueguen** y anotar cuántas vuelven al día siguiente.
-4. Crear el repositorio privado, el correo del juego y las cuentas de tiendas, anuncios y donaciones.
+4. Crear el correo del juego y las cuentas de tiendas, anuncios y donaciones.
 5. Guardar las llaves de firma en dos lugares seguros. Si se pierden, no se puede actualizar la app.
 
 ### Lo sigo yo
 1. Corregir de inmediato lo que reportes de esas pruebas.
 2. La Tira y la semilla dentro de Roblox.
 3. Siluetas más distintas para cada personaje.
-4. La mudanza al repositorio privado. Antes de quitar algo del público te muestro la lista y espero tu sí.
+4. Los arreglos que pida la auditoría. El repositorio se queda público, por decisión tuya del 1 de enero.
 
 ## 10. Dónde está todo
 | Qué | Dónde |

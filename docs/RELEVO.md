@@ -74,7 +74,7 @@
 |---|---|
 | 28 recursos de luz y materiales en el 3D, sin perder el estilo | Completado (`src/3d/luz3d.js`, `docs/ESTILO.md` §9). En proceso: medirlo en celulares reales |
 | Aplicar la auditoría de la otra IA | Completado: 23 de 26. Tabla en `docs/auditoria/RESPUESTA.md` |
-| Repositorio privado (H18) y correo de contacto (H17) | En proceso: esperan al autor |
+| Correo de contacto (H17) | En proceso: espera al autor |
 | Prueba con 20 a 50 personas, Roblox Studio, tiendas | No completado: solo el autor |
 
 **Archivos nuevos:** `src/3d/luz3d.js`, `src/guardia.js`, `tools/bot-guardado.js`.
@@ -101,7 +101,7 @@
 | **Vertical y horizontal en todo tipo de pantalla (25-dic, noche)** | Completado en 1.2.0: 20 tamaños revisados con `tools/pantallas.js`, que también corre en GitHub |
 | **Publicar, actualizar y entregar todo (26-dic)** | Completado: 1.2.2 en la web, en descargas y entregada al autor |
 | **Prompt para que otra IA audite el proyecto (26-dic)** | Completado: `docs/PROMPT-AUDITORIA.md`. La auditoría está hecha y aplicada: `docs/auditoria/RESPUESTA.md` |
-| **Mudar el proyecto a un repositorio privado y dejar público solo lo público (26-dic)** | En proceso: falta que el autor cree el repositorio privado. Después se copia con su historial, se comprueba y solo entonces se limpia el público, con su confirmación |
+| Repositorio privado | **Cancelado el 1-ene-2027 por el autor:** todo queda público para que una IA lo audite. No se muda ni se quita nada |
 | **Plan de negocio y simulación definitiva (26-dic)** | No completado: se hace con la auditoría y con datos de jugadores reales |
 | Roblox completo | En proceso (código completo; falta jugarlo en Studio). `docs/PLAN-ROBLOX.md` |
 | Simulación de ganancias, lanzamiento y comunidad | Completado (`docs/MERCADO-Y-LANZAMIENTO.md`) |

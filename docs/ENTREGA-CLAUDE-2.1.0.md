@@ -71,7 +71,7 @@
 | Cerrar los huecos de la sección 5 | Central |
 | Siluetas de personajes más distintas | Central, si el autor lo quiere |
 | Correo del juego, donaciones, AdMob y tiendas | Autor |
-| Repositorio privado. **Antes de quitar algo del público, mostrar la lista al autor y esperar su sí** | Autor crea, central muda |
+| Auditoría completa con `docs/PROMPT-AUDITORIA.md`. El repositorio se queda **público**: el autor canceló la mudanza a uno privado el 1-ene-2027 | IA auditora; la central corrige |
 | PR abiertos: 2, 3 y 5 (documentos y skills); 6, 7 y 8 (Dependabot) | Central |
 | Borrador de Release `v1.0.1`, que nunca se publicó | Central |
 

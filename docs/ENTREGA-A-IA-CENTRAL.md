@@ -51,7 +51,7 @@
 | Abrir el `.rbxl` en Studio, corregir escala y ritmo, poner los IDs de productos | Autor y central |
 | Prueba con 20 a 50 personas | Autor |
 | Correo del juego (`contacto` en `tools/negocio.js`), donación, AdMob y enlaces de tiendas: hoy vacíos o de prueba | Autor |
-| Repositorio privado y mudanza. **Antes de quitar algo del público, mostrarle la lista al autor y esperar su sí** | Autor crea, central muda |
+| Repositorio privado y mudanza: **cancelado por el autor el 1-ene-2027**, todo queda público | Nadie |
 | Secretos de firma en GitHub, si se quiere que la Release salga firmada | Autor |
 | Siluetas de personajes más distintas entre sí (nota de arte de la auditoría) | Central, si el autor lo quiere |
 | Decidir sobre los PR abiertos: 2, 3 y 5 (documentos y skills) y 6, 7 y 8 (Dependabot) | Central |
