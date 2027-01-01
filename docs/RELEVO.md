@@ -1,8 +1,8 @@
 # RELEVO · estado del proyecto para quien continúe (persona o IA)
 
-**Fecha:** 2026-12-31 · **Rama de trabajo:** `ccr-c09a962e-axs1lp` (unida a `main`) · **Versiones:** 2.1.0, un solo juego (y aparte su versión de Roblox).
+**Fecha:** 2027-01-01 · **Rama de trabajo:** `ccr-c09a962e-axs1lp` (unida a `main`) · **Versiones:** 2.1.0, un solo juego (y aparte su versión de Roblox).
 
-> **30-dic · hay una sola IA central.** El estado completo está en `docs/REPORTE-COMPLETO.md`. Lo que dejaron las IA de apoyo está en `docs/ENTREGA-A-IA-CENTRAL.md` (qué se hizo, qué no se probó y qué falta).
+> **1-ene-2027 · cierre de las IA de apoyo.** La IA central empieza por `docs/ENTREGA-CLAUDE-2.1.0.md`. El estado completo está en `docs/REPORTE-COMPLETO.md`. Lo anterior a la 2.1.0 está en `docs/ENTREGA-A-IA-CENTRAL.md` (qué se hizo, qué no se probó y qué falta).
 
 > **Plan vigente entre las IA:** `docs/PLAN-UNICO.md` (una fase por IA, partición de archivos, buzón en `docs/buzon/`). Historia, cosméticos y enganches: `docs/HISTORIA-VIVA.md`. Estilo: `docs/ESTILO.md`.
 
